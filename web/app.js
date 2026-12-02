@@ -7,7 +7,7 @@ const views = {
 const params = new URLSearchParams(location.search);
 let view = Object.hasOwn(views, params.get("view")) ? params.get("view") : "market";
 let language = ["en","zh"].includes(params.get("lang")) ? params.get("lang") : localStorage.getItem("pco-language") || "en";
-let filter = "all", model, snapshotBuiltAt;
+let filter = "all", archiveOnly = false, model, snapshotBuiltAt;
 const main = document.querySelector("#main");
 const dialog = document.querySelector("#export-dialog");
 const t = (en, zh) => language === "zh" ? zh : en;
@@ -122,6 +122,8 @@ function economics() {
 
 function lifecycle() {
   const data = model.card_lifecycle_metrics;
+  const archive = new Set(data.archive_awards);
+  const cycles = archiveOnly ? data.cycles.filter(c=>archive.has(c.award.signature)) : data.cycles;
   return `${title("Card Lifecycle","卡牌生命周期","Follow the same NFT from each award to its matching return. The ledger captures a partial lifetime.","逐轮追踪同一 NFT 的发卡和对应回购，记录可见范围内的生命周期。")}
   ${status()}
   <section class="section">${heading(t("One mint, matched awards and returns","同一 mint 的发卡与回购"),t("Finalized Solana evidence","Solana 已定稿证据"))}
@@ -129,7 +131,10 @@ function lifecycle() {
   ${stat(t("Opening payments","开包入金"),money(data.paid_atoms)+" USDC",t("Includes routed funding","包含中转入金"))}
   ${stat(t("Buyback payouts","回购实付"),money(data.recovered_atoms)+" USDC",t("Observed return settlement","已观察回购结算"))}
   ${stat(t("Coverage","覆盖"),t("Partial","部分"),t("One Core NFT","一枚 Core NFT"))}</div></section>
-  <ol class="timeline section">${data.cycles.map(c=>`<li><div><time datetime="${new Date(c.award.timestamp*1000).toISOString()}">${absolute(c.award.timestamp,true)}</time></div>
+  <div class="labels section" aria-label="${t("Lifecycle scope","生命周期范围")}">
+  <button type="button" class="button" data-archive="all" aria-pressed="${!archiveOnly}">${t("All verified rounds","所有已核验循环")}</button>
+  <button type="button" class="button" data-archive="seed" aria-pressed="${archiveOnly}">${t("Original five rounds","最初五轮")}</button></div>
+  <ol class="timeline section">${cycles.map(c=>`<li><div><time datetime="${new Date(c.award.timestamp*1000).toISOString()}">${absolute(c.award.timestamp,true)}</time></div>
    <article><div class="pair"><div><small>${t("Opening payment","开包入金")}</small><b>${money(c.payment.atoms)} USDC</b></div>
    <div><small>${t("Buyback payout","回购实付")}</small><b>${money(c.buyback.atoms)} USDC</b></div></div>
    <p class="sub">${t("Award to buyback","发卡至回购")} · ${c.buyback.timestamp-c.award.timestamp} ${t("sec","秒")}${c.payment.funding==="routed"?" · "+t("Routed funding","中转入金"):""}</p>
@@ -182,6 +187,12 @@ document.querySelector("#lang").addEventListener("click",()=>{
 });
 main.addEventListener("click",event=>{
   if (event.target.closest("[data-export]") && model) openExport();
+  const archiveOption = event.target.closest("[data-archive]");
+  if (archiveOption) {
+    archiveOnly = archiveOption.dataset.archive === "seed";
+    render();
+    main.querySelector(`[data-archive="${archiveOption.dataset.archive}"]`)?.focus();
+  }
   const option = event.target.closest("[data-filter]");
   if(option){filter=option.dataset.filter;render(); main.querySelector(`[data-filter="${filter}"]`)?.focus();}
 });

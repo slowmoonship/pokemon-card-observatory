@@ -66,7 +66,10 @@ class PublicEvidence(unittest.TestCase):
             self.assertIsNone(overview["data"]["matched_24h"])
             self.assertEqual(overview["data"]["cycles"], 5)
             self.assertFalse(list(destination.rglob("*.ipynb")))
+            lifecycle = load(destination / "data/card_lifecycle_metrics.json")
+            self.assertEqual(len(lifecycle["data"]["archive_awards"]), 5)
             statuses = load(destination / "data/data_status.json")
+            self.assertEqual(statuses["data"]["freshness"], "sample_only")
             self.assertIsNone(statuses["data"]["recent_publish_success_time"])
 
 

@@ -351,6 +351,9 @@ def export(state, destination, species):
         group["paid_atoms"] += row["payment"]["atoms"]
         group["recovered_atoms"] += row["buyback"]["atoms"]
         entries.extend({"kind": kind, **entry} for kind, entry in row.items())
+    archive_transactions = set(load(ROOT / "config/cohort.json")["transactions"])
+    archive_awards = [row["award"]["signature"] for row in cycles if row["award"]["signature"] in archive_transactions]
+    status = state["status"]
     panels = {
         "overview": {"cohort_size": 1, "cycles": len(cycles), "paid_atoms": paid, "recovered_atoms": refund,
                      "direct_cycles": sum(row["payment"]["funding"] == "direct" for row in cycles),
@@ -363,11 +366,14 @@ def export(state, destination, species):
         "species_market_metrics": {"registry": species, "asset_counts": None, "insured_values": None,
                                    "sale_prices": None, "coverage": None, "reason": "identity_and_vendor_join_restricted"},
         "card_lifecycle_metrics": {"mint": state["mint"], "cycles": cycles, "paid_atoms": paid, "recovered_atoms": refund,
-                                   "coverage": "partial", "entity": "single_core_nft"},
+                                   "coverage": "partial", "entity": "single_core_nft", "archive_awards": archive_awards},
         "data_status": {"health": state["status"], "recent_valid_data_time": utc(latest), "recent_collection_time": last,
                         "last_attempt": state["last_attempt"], "observed_from": utc(oldest),
                         "poll_coverage_from": utc(state["poll_started"]) if state["poll_started"] else None,
-                        "recent_publish_success_time": None, "scope": "one_mint", "requests": state["requests"]},
+                        "recent_publish_success_time": None, "scope": "one_mint", "requests": state["requests"],
+                        "freshness": {"archive": "sample_only", "checked": "checked", "retained": "stale"}[status],
+                        "reason": "source_check_failed" if status == "retained" else None,
+                        "source_status": status, "tested_refresh_intervals_minutes": [5, 15, 30]},
     }
     for name, content in panels.items():
         reference = name == "species_market_metrics"
