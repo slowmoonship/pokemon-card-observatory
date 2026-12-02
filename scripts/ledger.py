@@ -280,7 +280,7 @@ def update(rpc, state, now):
     cycles, waiting = pair(events)
     cycles = sorted(state["cycles"] + cycles, key=lambda r: (r["award"]["slot"], r["award"]["signature"]))
     return {**state, "cycles": cycles, "checkpoint": head, "pending": sorted(waiting),
-            "poll_started": state["poll_started"] if state["poll_started"] is not None else min(oldest or now, cutoff),
+            "poll_started": state["poll_started"] if state["poll_started"] is not None else oldest if oldest is not None else now,
             "last_success": utc(now), "last_attempt": utc(now), "status": "checked", "requests": rpc.requests}
 
 

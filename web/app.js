@@ -7,15 +7,15 @@ const views = {
 const params = new URLSearchParams(location.search);
 let view = Object.hasOwn(views, params.get("view")) ? params.get("view") : "market";
 let language = ["en","zh"].includes(params.get("lang")) ? params.get("lang") : localStorage.getItem("pco-language") || "en";
-let filter = "all", model;
+let filter = "all", model, snapshotBuiltAt;
 const main = document.querySelector("#main");
 const dialog = document.querySelector("#export-dialog");
 const t = (en, zh) => language === "zh" ? zh : en;
 const txt = (value) => String(value ?? "").replace(/[&<>"']/g,(ch)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const money = (value) => value == null ? "—" : (value/1e6).toLocaleString(language === "zh"?"zh-CN":"en-US",{maximumFractionDigits:2});
-const absolute = (value, short=false) => !value ? "—" : new Intl.DateTimeFormat(language === "zh"?"zh-CN":"en-GB", {
-  timeZone:"UTC", month:"short",day:"numeric", ...(short?{}:{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}),
-}).format(new Date(typeof value==="number"?value*1000:value)) + (short?"":" UTC");
+const absolute = (value, seconds=false) => !value ? "—" : new Intl.DateTimeFormat(language === "zh"?"zh-CN":"en-GB", {
+  timeZone:"UTC", month:"short",day:"numeric", hour:"2-digit",minute:"2-digit",hourCycle:"h23", ...(seconds?{second:"2-digit"}:{}),
+}).format(new Date(typeof value==="number"?value*1000:value)) + " UTC";
 const role = (kind) => ({
   payment:t("Opening payment","开包入金"),award:t("NFT awarded","NFT 发卡"),buyback:t("Buyback settled","回购已结算"),
 }[kind] || kind);
@@ -37,7 +37,8 @@ function status() {
     checked ? t("Source checked","来源已核验") : t("Verified archive","已核验的历史档案");
   return `<div class="statusbar"><span data-health class="status-label ${stale?"stale":""}">${label}</span>
   <span>${t("Latest verified event","最新已核验事件")} · ${absolute(snapshot.recent_valid_data_time)}</span>
-  <span>${t("Last successful check","最近成功检查")} · ${absolute(checked)}${lag !== null?` · ${lag} ${t("min ago","分钟前")}`:""}</span></div>`;
+  <span>${t("Last successful check","最近成功检查")} · ${absolute(checked)}${lag !== null?` · ${lag} ${t("min ago","分钟前")}`:""}</span>
+  <span>${t("Snapshot built","快照生成")} · ${absolute(snapshotBuiltAt)}</span></div>`;
 }
 
 function chart(rows, description, gold=false) {
@@ -53,6 +54,14 @@ function market() {
   const priceRows = model.machine_metrics.map(row=>({label:money(row.price_atoms)+" USDC",value:row.cycles}));
   const daily = model.daily_market_metrics.map(row=>({label:row.date,value:row.cycles}));
   const events = model.latest_events.slice(0,5);
+  const hourly = new Map();
+  for (const cycle of model.card_lifecycle_metrics.cycles) {
+    const hour = new Date(cycle.award.timestamp * 1000).toISOString().slice(0,13);
+    hourly.set(hour, (hourly.get(hour) || 0) + 1);
+  }
+  const recentHours = [...hourly.entries()].sort().slice(-6).map(([hour,value])=>({
+    label:hour.slice(5).replace("T"," ") + ":00", value,
+  }));
   return `<div class="hero"><img class="hero-media" src="./assets/collector-slab.webp" alt="" fetchpriority="high" width="1536" height="1024">
    <div class="hero-copy"><div class="eyebrow">${t("Pokémon card research","宝可梦卡牌研究")}</div>
    <h1>${t("Pokémon Card<br>Observatory","宝可梦卡牌<br>观察站")}</h1><p>${t("Follow physical card collectibles on-chain, one verified transaction at a time.","从可核对的链上交易出发，观察宝可梦实体卡牌的流转。")}</p>
@@ -63,7 +72,10 @@ function market() {
    ${stat(t("Opening payments","开包入金"),money(overview.paid_atoms)+" USDC",t("Observed across matched rounds","已配对循环的链上累计入金"))}
    ${stat(t("Buyback payouts","回购实付"),money(overview.recovered_atoms)+" USDC",t("Settled on Solana","已在 Solana 结算"))}
    ${stat(t("Matched, latest 24h","近 24 小时配对"),overview.matched_24h??"—",overview.matched_24h==null?t("Waiting for cohort coverage","等待样本观察窗口"):t("Tracked NFT only","范围为所追踪的 NFT"))}</div></section>
-   <section class="section grid"><article class="panel"><div class="panel-head"><h3>${t("Opening price distribution","开包金额分布")}</h3><p class="sub">${t("Count of matched rounds by on-chain payment","按链上入金金额统计的已配对循环")}</p></div>${chart(priceRows,t("Rounds by opening payment","按开包金额的循环数"))}</article>
+   <section class="section grid"><article class="panel"><div class="panel-head"><h3>${t("Opening price distribution","开包金额分布")}</h3><p class="sub">${t("Count of matched rounds by on-chain payment","按链上入金金额统计的已配对循环")}</p></div>${chart(priceRows,t("Rounds by opening payment","按开包金额的循环数"))}
+   <div class="subchart"><h3>${t("Recent observed hours · UTC","近期有观测的时段 · UTC")}</h3>
+   <p class="sub">${t("Most recent six occupied hourly bins","有配对发卡的最近六个小时区间")}</p>
+   ${chart(recentHours,t("Observed awards by UTC hour","按 UTC 小时统计的已观察发卡"),true)}</div></article>
    <article class="panel"><div class="panel-head"><h3>${t("Latest verified events","最近已核验事件")}</h3><p class="sub">${t("Finalized Solana · tracked specimen","Solana 已定稿 · 追踪样本")}</p></div>
    <ul class="events">${events.map(e=>`<li><span class="dot ${txt(e.kind)}"></span><span><b>${txt(role(e.kind))}</b><time>${absolute(e.timestamp)}</time></span>${explorer(e.signature,t("Verify","验证"))}</li>`).join("")}</ul></article></section>
    <section class="section panel"><h3>${t("Observed activity by UTC day","按 UTC 日观察到的活动")}</h3><p class="sub">${t("Matched awards in the tracked cohort; days outside it are omitted.","仅显示追踪样本内已匹配的发卡日。")}</p>${chart(daily,t("Daily observed awards","每日已观察发卡"),true)}
@@ -117,7 +129,7 @@ function lifecycle() {
   ${stat(t("Opening payments","开包入金"),money(data.paid_atoms)+" USDC",t("Includes routed funding","包含中转入金"))}
   ${stat(t("Buyback payouts","回购实付"),money(data.recovered_atoms)+" USDC",t("Observed return settlement","已观察回购结算"))}
   ${stat(t("Coverage","覆盖"),t("Partial","部分"),t("One Core NFT","一枚 Core NFT"))}</div></section>
-  <ol class="timeline section">${data.cycles.map(c=>`<li><div><time>${absolute(c.award.timestamp)}</time></div>
+  <ol class="timeline section">${data.cycles.map(c=>`<li><div><time datetime="${new Date(c.award.timestamp*1000).toISOString()}">${absolute(c.award.timestamp,true)}</time></div>
    <article><div class="pair"><div><small>${t("Opening payment","开包入金")}</small><b>${money(c.payment.atoms)} USDC</b></div>
    <div><small>${t("Buyback payout","回购实付")}</small><b>${money(c.buyback.atoms)} USDC</b></div></div>
    <p class="sub">${t("Award to buyback","发卡至回购")} · ${c.buyback.timestamp-c.award.timestamp} ${t("sec","秒")}${c.payment.funding==="routed"?" · "+t("Routed funding","中转入金"):""}</p>
@@ -180,6 +192,7 @@ try {
     if(!response.ok) throw new Error("data unavailable");
     const body = await response.json();
     if(body.schema_version !== "0.2.0" || body.data == null) throw new Error("unsupported data");
+    if(name === "data_status") snapshotBuiltAt = body.generated_at;
     return [name,body.data];
   }));
   model = Object.fromEntries(contracts);

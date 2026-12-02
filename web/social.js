@@ -39,28 +39,29 @@ export function poster(model, category, ratio, locale) {
     rows=registry.filter(r=>r.eevee_family).map(r=>[`#${r.id}  ${t(r.en,r.zh)}`,1]);
     subtitle=t("Eevee family members in the focus registry","研究名录涵盖的伊布家族物种");
   } else if(category==="recovery"){
-    rows=direct.map((r,i)=>[t("Round ","样本 ")+(i+1),Math.round(100*r.buyback.atoms/r.payment.atoms),"%"]);
-    subtitle=t("Buyback payout / direct payment · before fees","回购实付／直接入金 · 扣费前");
+    rows=direct.slice(-8).map((r,i)=>[t("Sample ","样本 ")+(Math.max(0,direct.length-8)+i+1),Math.round(100*r.buyback.atoms/r.payment.atoms),"%"]);
+    subtitle=t(`Buyback payout / direct payment before fees · ${rows.length} of ${direct.length} samples`,`回购实付／直接入金，扣费前 · 展示 ${direct.length} 笔中的 ${rows.length} 笔`);
   } else if(category==="lifecycle"){
-    rows=life.cycles.map((r,i)=>[`#${i+1} · ${new Date(r.award.timestamp*1000).toISOString().slice(11,19)}`,r.buyback.timestamp-r.award.timestamp,t(" sec"," 秒")]);
-    subtitle=t("Time from award to buyback · one NFT · UTC","单枚 NFT 自发卡至回购 · UTC");
+    rows=life.cycles.slice(-8).map((r,i)=>[`#${Math.max(0,life.cycles.length-8)+i+1} · ${new Date(r.award.timestamp*1000).toISOString().slice(11,19)}`,r.buyback.timestamp-r.award.timestamp,t(" sec"," 秒")]);
+    subtitle=t(`From award to buyback · one NFT · latest ${rows.length} of ${life.cycles.length} · UTC`,`单枚 NFT 发卡至回购 · ${life.cycles.length} 轮中的最近 ${rows.length} 轮 · UTC`);
   } else if(category==="daily"){
-    rows=model.daily_market_metrics.map(r=>[r.date,r.cycles]);
-    subtitle=t("Matched awards by UTC day · tracked cohort","按 UTC 日统计的已配对发卡 · 追踪样本");
+    rows=model.daily_market_metrics.slice(-8).map(r=>[r.date,r.cycles]);
+    subtitle=t(`Matched awards · latest ${rows.length} observed UTC days · one NFT`,`单枚 NFT 的已配对发卡 · 有观测的最近 ${rows.length} 个 UTC 日`);
   } else if(category==="price"){
     rows=model.machine_metrics.map(r=>[money(r.price_atoms)+" USDC",r.cycles]);
     subtitle=t("Matched rounds by observed opening payment","按已观察开包入金统计的配对循环");
   } else {
     rows=[[t("Opening payments","开包入金"),life.paid_atoms/1e6," USDC"],[t("Buyback payouts","回购实付"),life.recovered_atoms/1e6," USDC"]];
-    subtitle=t(`${life.cycles.length} matched cycles · tracked NFT`,`${life.cycles.length} 轮配对 · 单枚 NFT`);
+    subtitle=t(`${life.cycles.length} matched cycles · gross amounts include routed funding`,`${life.cycles.length} 轮配对 · 入金总额包含中转入金`);
   }
   const top=pad*3.42, bottom=height-pad*1.55;
   write(subtitle,pad,top,Math.min(30,width*.029),soft);
   const content=bottom-top-45;
-  const line=Math.min(content/Math.max(rows.length,1),112);
+  const line=Math.min(content/Math.max(rows.length,1),148);
+  const firstRow=top+(content-line*rows.length)*.46;
   const max=Math.max(1,...rows.map(r=>r[1]));
   rows.forEach(([label,value,unit=""],i)=>{
-    const y=top+line*(i+.8);
+    const y=firstRow+line*(i+.8);
     const left=pad+width*.30;
     const length=width*.38;
     write(label,pad,y,Math.min(31,line*.48),"#fff",650,width*.28);
