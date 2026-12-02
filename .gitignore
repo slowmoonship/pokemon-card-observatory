@@ -1,0 +1,8 @@
+_site/
+__pycache__/
+.env
+.env.*
+*.duckdb*
+*.parquet
+raw-check.json
+*.ipynb

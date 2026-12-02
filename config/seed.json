@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "mint": "5gz8867AjqX9kfrEfSMmuaRxrUKYBaCYWz5GP6oJ6LW5",
+  "cycles": [
+    {
+      "payment": {
+        "signature": "6682KgfU1ueMveGhLaL6Q57eZBVBv2oX92q3wBsGyst3Abo1vbPFZGgGznzx81w4Q7i1FKsz9qX7w1Fu1xFguZR2",
+        "timestamp": 1796148088,
+        "slot": 476259004,
+        "atoms": 25000000,
+        "funding": "direct"
+      },
+      "award": {
+        "signature": "LkpmM1FFqmHLneaGmuPxWNEsd6N4rdM56kaMboCXHNabZuLs2X6D89PxTxwUH9fKKCMop4nQn167XEScGwd1ztu",
+        "timestamp": 1796148089,
+        "slot": 476259008,
+        "atoms": null
+      },
+      "buyback": {
+        "signature": "2EHgFV1RvU8haq5AtnvWFprzASMecNNTXL4BgEqk6yHDVFm7otbkS1tP6R2qC2AiQfYpCWRGPEGWEibCn9CJUvDx",
+        "timestamp": 1796148118,
+        "slot": 476259142,
+        "atoms": 47600000
+      }
+    },
+    {
+      "payment": {
+        "signature": "3Dc9WGjbCqsUui3geK3BQVDCeu2BmXBpU26PqiAtVHxj7avbC62gLqm2mUXimLCaBLQwxtZoUPQy3rC7JM618Txp",
+        "timestamp": 1796149321,
+        "slot": 476264724,
+        "atoms": 50000000,
+        "funding": "direct"
+      },
+      "award": {
+        "signature": "4o7UNBe4r4Qun4GSjNRrwKrQPDajdnma2ksMkKEB64qgko6E7ATNT7cKSabu3w2ArSSuSb3dzMSsd51wEXjnUVHi",
+        "timestamp": 1796149321,
+        "slot": 476264728,
+        "atoms": null
+      },
+      "buyback": {
+        "signature": "3cDPASKpN6vRxyiuMAtp2q3i2DogGkU9SLtyxZAH8wbT22FBu4rJuv3qfqXHMRQGtMmqWtjVWM1u3SHjXArreyZj",
+        "timestamp": 1796149327,
+        "slot": 476264752,
+        "atoms": 47600000
+      }
+    },
+    {
+      "payment": {
+        "signature": "2YHuaNzBiTGsckqkRJBXL4zkpM1UtPn6VHLvNAmrPAFQcj4VB67sx3Y3jJJDw9mm2FVyGyUUYvHSziDGACVYaGTj",
+        "timestamp": 1796154885,
+        "slot": 476290610,
+        "atoms": 50000000,
+        "funding": "routed"
+      },
+      "award": {
+        "signature": "WqXPmJ2ZB7SuFWPan8AadybJ9CnafGuG7FEy1LZd3EAGTFMQ7YPWgbvnDJZtBkUAQ43XFa5HTavCbYtQXQmsbFY",
+        "timestamp": 1796154886,
+        "slot": 476290616,
+        "atoms": null
+      },
+      "buyback": {
+        "signature": "3PQFhREtc6CzoooMyj5FR4EvWwBXWYfQobnMUF4Ddc7yhTmsUCDHWGZm9xiU3DAg5fKH567NS75Y3k5mGzw9U9Mb",
+        "timestamp": 1796154889,
+        "slot": 476290630,
+        "atoms": 47600000
+      }
+    },
+    {
+      "payment": {
+        "signature": "4hbKDbkRsUHZgHwUs4pxN54wcBdZ3fuUmgTXUayM9H82tELuqiLWtM2nto5R2uhcb2FPRKquDNoxrB9WZ8g6enGJ",
+        "timestamp": 1796160964,
+        "slot": 476318869,
+        "atoms": 25000000,
+        "funding": "direct"
+      },
+      "award": {
+        "signature": "zCr5YuZ9KnarSM4dPrq84gY9GQkLxeC2LvzRwEpMLnA45zj4Z9V1fzgJbcBo7UySsjpxeta6Gnh67KeggKCJhRb",
+        "timestamp": 1796160965,
+        "slot": 476318873,
+        "atoms": null
+      },
+      "buyback": {
+        "signature": "21wqCaEEba4k5JeXZ6MQxd3gBd8PGyMNfeb6UsxFMuQnDe9mQ7q8u15HtH3oEgQpuQBnm9R59sN9tGF5pXvzxfo4",
+        "timestamp": 1796160997,
+        "slot": 476319022,
+        "atoms": 47600000
+      }
+    },
+    {
+      "payment": {
+        "signature": "vptcFg19KirmrdvNTWsi2vEnQwLVQyHxhyfM5bRtstsSnfLTnXkjdSqbD9pGLpYep1z2Kb3esAJ84WYYAQ1vLc5",
+        "timestamp": 1796169082,
+        "slot": 476356648,
+        "atoms": 50000000,
+        "funding": "direct"
+      },
+      "award": {
+        "signature": "3E5FcZ6xk9jhrUSkkJCKZGNUGRyasF8AwTuZTWPtD8uWFsTkG3CsDNoBe5EB7L3jdf6iuQ3DtiAFGp4LzzYA4mje",
+        "timestamp": 1796169083,
+        "slot": 476356654,
+        "atoms": null
+      },
+      "buyback": {
+        "signature": "4TV8APSLoavKdvcEj5m6omAyLpeZUsp3YEz9dKZZzm3hxPa8A6NxPyEu7ghA8iEHiGhzh5kXjfRdKHfzCwVyQt26",
+        "timestamp": 1796169105,
+        "slot": 476356755,
+        "atoms": 47600000
+      }
+    }
+  ],
+  "checkpoint": null,
+  "pending": [],
+  "poll_started": null,
+  "last_success": null,
+  "last_attempt": "2026-12-02T11:26:50Z",
+  "status": "archive",
+  "requests": 0
+}

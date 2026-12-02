@@ -1,0 +1,27 @@
+name: Verify historical seed
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 4 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: archival-proof
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recheck original finalized signatures
+        run: |
+          python3 -B scripts/ledger.py --state "$RUNNER_TEMP/archive.json" --out "$RUNNER_TEMP/archive-data"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          expected = json.loads(Path("config/seed.json").read_text())
+          actual = json.loads((Path(os.environ["RUNNER_TEMP"]) / "archive.json").read_text())
+          assert actual["cycles"][:len(expected["cycles"])] == expected["cycles"]
+          print("Historical evidence reverified")
+          PY

@@ -1,0 +1,170 @@
+[
+  {
+    "id": 25,
+    "en": "Pikachu",
+    "zh": "皮卡丘",
+    "generation": "generation-i",
+    "group": "ordinary",
+    "eevee_family": false
+  },
+  {
+    "id": 6,
+    "en": "Charizard",
+    "zh": "喷火龙",
+    "generation": "generation-i",
+    "group": "ordinary",
+    "eevee_family": false
+  },
+  {
+    "id": 151,
+    "en": "Mew",
+    "zh": "梦幻",
+    "generation": "generation-i",
+    "group": "mythical",
+    "eevee_family": false
+  },
+  {
+    "id": 150,
+    "en": "Mewtwo",
+    "zh": "超梦",
+    "generation": "generation-i",
+    "group": "legendary",
+    "eevee_family": false
+  },
+  {
+    "id": 133,
+    "en": "Eevee",
+    "zh": "伊布",
+    "generation": "generation-i",
+    "group": "ordinary",
+    "eevee_family": true
+  },
+  {
+    "id": 134,
+    "en": "Vaporeon",
+    "zh": "水伊布",
+    "generation": "generation-i",
+    "group": "ordinary",
+    "eevee_family": true
+  },
+  {
+    "id": 135,
+    "en": "Jolteon",
+    "zh": "雷伊布",
+    "generation": "generation-i",
+    "group": "ordinary",
+    "eevee_family": true
+  },
+  {
+    "id": 136,
+    "en": "Flareon",
+    "zh": "火伊布",
+    "generation": "generation-i",
+    "group": "ordinary",
+    "eevee_family": true
+  },
+  {
+    "id": 196,
+    "en": "Espeon",
+    "zh": "太阳伊布",
+    "generation": "generation-ii",
+    "group": "ordinary",
+    "eevee_family": true
+  },
+  {
+    "id": 197,
+    "en": "Umbreon",
+    "zh": "月亮伊布",
+    "generation": "generation-ii",
+    "group": "ordinary",
+    "eevee_family": true
+  },
+  {
+    "id": 470,
+    "en": "Leafeon",
+    "zh": "叶伊布",
+    "generation": "generation-iv",
+    "group": "ordinary",
+    "eevee_family": true
+  },
+  {
+    "id": 471,
+    "en": "Glaceon",
+    "zh": "冰伊布",
+    "generation": "generation-iv",
+    "group": "ordinary",
+    "eevee_family": true
+  },
+  {
+    "id": 700,
+    "en": "Sylveon",
+    "zh": "仙子伊布",
+    "generation": "generation-vi",
+    "group": "ordinary",
+    "eevee_family": true
+  },
+  {
+    "id": 249,
+    "en": "Lugia",
+    "zh": "洛奇亚",
+    "generation": "generation-ii",
+    "group": "legendary",
+    "eevee_family": false
+  },
+  {
+    "id": 250,
+    "en": "Ho-oh",
+    "zh": "凤王",
+    "generation": "generation-ii",
+    "group": "legendary",
+    "eevee_family": false
+  },
+  {
+    "id": 384,
+    "en": "Rayquaza",
+    "zh": "烈空坐",
+    "generation": "generation-iii",
+    "group": "legendary",
+    "eevee_family": false
+  },
+  {
+    "id": 382,
+    "en": "Kyogre",
+    "zh": "盖欧卡",
+    "generation": "generation-iii",
+    "group": "legendary",
+    "eevee_family": false
+  },
+  {
+    "id": 383,
+    "en": "Groudon",
+    "zh": "固拉多",
+    "generation": "generation-iii",
+    "group": "legendary",
+    "eevee_family": false
+  },
+  {
+    "id": 94,
+    "en": "Gengar",
+    "zh": "耿鬼",
+    "generation": "generation-i",
+    "group": "ordinary",
+    "eevee_family": false
+  },
+  {
+    "id": 129,
+    "en": "Magikarp",
+    "zh": "鲤鱼王",
+    "generation": "generation-i",
+    "group": "ordinary",
+    "eevee_family": false
+  },
+  {
+    "id": 130,
+    "en": "Gyarados",
+    "zh": "暴鲤龙",
+    "generation": "generation-i",
+    "group": "ordinary",
+    "eevee_family": false
+  }
+]

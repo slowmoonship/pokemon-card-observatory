@@ -1,0 +1,85 @@
+name: Refresh verified cohort and deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      simulate_failure:
+        description: Verify retention by simulating an RPC outage
+        type: boolean
+        default: false
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+
+concurrency:
+  group: public-pages
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore verified public state
+        run: |
+          ref=refs/heads/obs-state
+          if git ls-remote --exit-code --heads origin "$ref" >/dev/null; then
+            git fetch --no-tags origin "$ref"
+            git rev-parse FETCH_HEAD > "$RUNNER_TEMP/state-parent"
+            git show FETCH_HEAD:state.json > "$RUNNER_TEMP/state.json"
+            echo "Recovered public checkpoint from $(cat "$RUNNER_TEMP/state-parent")"
+          else
+            result=$?
+            if [ "$result" -ne 2 ]; then exit "$result"; fi
+            cp config/seed.json "$RUNNER_TEMP/state.json"
+            echo "Bootstrapped from the audited seed"
+          fi
+      - name: Check finalized transactions
+        env:
+          SIMULATE_FAILURE: ${{ inputs.simulate_failure || false }}
+        run: |
+          args=()
+          if [ "$SIMULATE_FAILURE" = true ]; then args+=(--simulate-failure); fi
+          python3 -B scripts/ledger.py --state "$RUNNER_TEMP/state.json" --out "$RUNNER_TEMP/contracts" "${args[@]}"
+      - name: Verify and build public artifact
+        run: |
+          python3 -B -m unittest discover -s tests
+          python3 -B scripts/prepare.py --state "$RUNNER_TEMP/state.json" --out _site
+      - name: Persist validated checkpoint
+        env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          export GIT_INDEX_FILE="$RUNNER_TEMP/state-index"
+          blob=$(git hash-object -w "$RUNNER_TEMP/state.json")
+          git read-tree --empty
+          git update-index --add --cacheinfo "100644,$blob,state.json"
+          tree=$(git write-tree)
+          args=()
+          if test -f "$RUNNER_TEMP/state-parent"; then args+=(-p "$(cat "$RUNNER_TEMP/state-parent")"); fi
+          snapshot=$(git commit-tree "$tree" "${args[@]}" -m "Record public state for run $GITHUB_RUN_ID")
+          git push origin "$snapshot:refs/heads/obs-state"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      id-token: write
+      pages: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
