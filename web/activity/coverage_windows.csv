@@ -1,0 +1,2 @@
+window_id,start_utc,end_utc,pages,earliest_signature,latest_signature,finalized_slot,requests,rate_limits,timeouts,missing_transactions,complete,gap,account_scope,rule_version
+sink-900s-1796300615,2026-12-03T12:23:35Z,2026-12-03T12:38:35Z,42,2MwW8x7uB91jwkFJ7oXJTHfrnFtZg71YfGQvHXJJHNfF7UMrYu9E9yZKwxQ8wvdZnZ72i64BU8wDjnWNsMiatdB7,56BFSzmf89WPKXKTJnbkpnqVGgZDCQBYpkTURDzFAL2j19VKfNc8eQercG1XTeWa3aCtqk4hdC38vd6Jagbk5fuR,476973716,603,0,25,0,True,False,verified_sink_token_then_observed_inventories,v05-account-window-1

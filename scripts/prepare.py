@@ -18,20 +18,24 @@ PUBLIC_FILES = (
 COHORT_SUFFIXES = {".json", ".csv", ".md", ".txt", ".parquet"}
 
 
-def copy_cohort(destination):
-    source = ROOT / "web" / "cohort"
+def copy_tree(source_name, destination):
+    source = ROOT / "web" / source_name
     copied = []
     if not source.exists():
         return copied
     for path in sorted(item for item in source.rglob("*") if item.is_file()):
         if path.name != "SHA256SUMS" and (path.suffix.lower() not in COHORT_SUFFIXES or "private" in path.parts):
-            raise ValueError("unexpected cohort artifact")
-        relative = Path("cohort") / path.relative_to(source)
+            raise ValueError(f"unexpected {source_name} artifact")
+        relative = Path(source_name) / path.relative_to(source)
         target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, target)
         copied.append(relative.as_posix())
     return copied
+
+
+def copy_cohort(destination):
+    return [*copy_tree("cohort", destination), *copy_tree("activity", destination)]
 
 
 def prepare(state_file, destination):

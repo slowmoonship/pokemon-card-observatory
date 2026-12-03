@@ -5,6 +5,11 @@ const titles = {
   verified_nft_cycles: ["Verified cash cycles", "已核验现金闭环"],
   daily_verified_activity: ["Verified activity by day", "按日汇总的已核验活动"],
   tracked_nft_registry: ["Tracked NFT registry", "有链接发卡的 NFT 名录"],
+  account_registry: ["Account registry", "账户注册表"],
+  coverage_windows: ["Coverage windows", "覆盖窗口"],
+  collection_runs: ["Collection runs", "采集记录"],
+  unmatched_events: ["Unmatched events", "未能配对的事件"],
+  unknown_ip_events: ["Unknown-IP events", "IP 未确认的事件"],
 };
 
 function moneyLabel(atoms) {
@@ -28,8 +33,8 @@ export function cohortHome(api, model, cohort) {
   const holdValue = hold && hold.n ? String(hold.p50) : "—";
   return `${api.title("home", "pond", "leaf", api.t("SlowMoonShip field station", "SlowMoonShip 的卡牌观察站"),
     api.t("Slowbro’s Card Lab", "呆河马的卡牌研究所"),
-    api.t("A small Pokémon card field station. The frozen sample and the live card are kept in separate notebooks.",
-      "一座小小的宝可梦卡牌观察站。冻结研究样本和持续观察的那张卡，记在两本不同的笔记里。"))}
+    api.t("A small Pokémon card field station. The frozen sample, the live card, and the account window stay in separate notebooks.",
+      "一座小小的宝可梦卡牌观察站。冻结样本、持续观察的那张卡，和账户时间窗口，记在三本不同的笔记里。"))}
     ${api.status()}
     <section class="panel feature specimen-plate">
       ${api.badge("book", api.t("Frozen research sample", "冻结研究样本"))}
@@ -95,7 +100,7 @@ export function cohortEconomics(api, cohort) {
     </section>`;
 }
 
-export function cohortSelector(api, cohort, selected) {
+export function cohortSelector(api, cohort, selected, activity) {
   const options = [`<option value="featured"${selected === "featured" ? " selected" : ""}>${api.t("Featured single NFT", "特色案例 · 原单枚 NFT")}</option>`];
   for (const nft of cohort.nfts.nfts) {
     const prefix = nft.pilot_prefix ? api.t(" · pilot", " · 试点") : "";
@@ -104,6 +109,14 @@ export function cohortSelector(api, cohort, selected) {
       `样本 ${String(nft.position).padStart(2, "0")} · ${nft.closed_cycles} 轮已配对${prefix}`,
     );
     options.push(`<option value="${nft.position}"${String(nft.position) === selected ? " selected" : ""}>${api.txt(label)}</option>`);
+  }
+  for (const nft of activity?.nfts.nfts.filter((item) => item.closed_cycles) || []) {
+    const value = `w:${nft.position}`;
+    const label = api.t(
+      `15-minute window · ${nft.closed_cycles} matched · species unknown`,
+      `15 分钟窗口 · ${nft.closed_cycles} 轮已配对 · 物种未定`,
+    );
+    options.push(`<option value="${value}"${value === selected ? " selected" : ""}>${api.txt(label)}</option>`);
   }
   return `<label class="sub">${api.t("Choose a verified NFT", "切换已核验 NFT")}<select data-nft class="nft-select">${options.join("")}</select></label>`;
 }
@@ -144,5 +157,111 @@ export function cohortArchive(api, cohort) {
       ${api.external("./cohort/" + manifest.checksums, "SHA256")}
     </div>
     ${cohort.overview.statements.discovery_zh ? api.note(api.language === "zh" ? cohort.overview.statements.discovery_zh : cohort.overview.statements.discovery_en) : ""}
+  </section>`;
+}
+
+export function activityHome(api, activity) {
+  if (!activity) return "";
+  const sample = activity.overview;
+  const hold = sample.hold_seconds;
+  return `<section class="section panel">
+    ${api.badge("chart", api.t("Account window", "账户时间窗口"))}
+    ${api.heading(api.t("Fifteen finalized minutes", "十五分钟最终确认窗口"),
+      api.t(`${sample.start_utc} → ${sample.end_utc}. These counts stay in their own notebook.`,
+        `${sample.start_utc} 至 ${sample.end_utc}。这些数字留在自己的笔记里。`))}
+    <div class="stat-grid">
+      ${api.stat(api.t("Verified payments", "已核验付款"), sample.payments)}
+      ${api.stat(api.t("Verified awards", "已核验发卡"), sample.rewards)}
+      ${api.stat(api.t("Verified buybacks", "已核验回购"), sample.buybacks)}
+      ${api.stat(api.t("Closed cash cycles", "完整现金闭环"), sample.closed_cycles)}
+    </div>
+    <p class="hold-callout"><span>${api.t("Conditional hold, matched buybacks in this window", "条件性持有时间 · 只含本窗口已配对回购")}</span>
+      <b>${api.txt(hold.median)}</b><small>${api.t(`seconds · median · n=${hold.n}`, `秒 · 中位数 · n=${hold.n}`)}</small></p>
+    ${api.note(api.language === "zh" ? sample.statements.scope_zh : sample.statements.scope_en)}
+    <a class="feature-link" href="${api.url("market")}">${api.icon("chart")}${api.t("Open this window", "查看这个窗口")} →</a>
+  </section>`;
+}
+
+export function activityMarket(api, activity) {
+  if (!activity) return "";
+  const sample = activity.overview;
+  const tiers = sample.tiers.map((row) => ({
+    label: `${row.usdc_atoms / 1e6} USDC · n=${row.cycles}`,
+    value: row.cycles,
+  }));
+  return `<section class="section panel">${api.heading(api.t("Fifteen-minute account window", "十五分钟账户窗口"),
+      api.t("Payments, awards and buybacks found from the payment account and observed inventories. Not platform volume.",
+        "这些付款、发卡和回购来自付款账户和本窗口观察到的库存账户，不是全平台交易量。"))}
+    <div class="stat-grid">
+      ${api.stat(api.t("Verified payments", "已核验付款"), sample.payments)}
+      ${api.stat(api.t("Verified awards", "已核验发卡"), sample.rewards)}
+      ${api.stat(api.t("Verified buybacks", "已核验回购"), sample.buybacks)}
+      ${api.stat(api.t("New Pokémon NFTs", "新发现的宝可梦 NFT"), sample.distinct_mints)}
+      ${api.stat(api.t("Signature pages", "签名页"), sample.pages)}
+      ${api.stat(api.t("Missing transactions", "缺失交易"), sample.missing_transactions)}
+    </div>
+    <h3>${api.t("Closed cycles by opening amount", "按开包金额统计的闭环")}</h3>
+    ${api.chart(tiers, api.t("Closed cycles by opening amount", "按开包金额统计的闭环"))}
+    ${api.note(api.t(`HTTP attempts ${sample.requests}, timeouts ${sample.timeouts}, HTTP 429 ${sample.rate_limits}. Coverage ${sample.complete ? "complete for the paged accounts" : "incomplete"}.`,
+      `HTTP 尝试 ${sample.requests} 次，超时 ${sample.timeouts} 次，429 为 ${sample.rate_limits} 次。已翻页账户的覆盖${sample.complete ? "完整" : "不完整"}。`))}
+    ${api.note(api.language === "zh" ? sample.statements.scope_zh : sample.statements.scope_en)}
+  </section>`;
+}
+
+export function activityEconomics(api, activity) {
+  if (!activity) return "";
+  const sample = activity.overview;
+  const recovery = sample.tiers.map((row) => ({
+    label: `${row.usdc_atoms / 1e6} USDC · n=${row.cycles}`,
+    value: Math.round(row.median_recovery * 1000) / 10,
+  }));
+  return `<section class="section panel">${api.heading(api.t("Fifteen-minute closed cycles", "十五分钟窗口里的闭环"),
+      api.t("Median cash recovery where a direct buyback was matched. The summed ratio is shown separately.",
+        "回收率中位数只统计已经配到直接回购的闭环。合计比率另外列出。"))}
+    <div class="stat-grid">
+      ${api.stat(api.t("Closed direct cycles", "直接付款闭环"), sample.direct_cycles)}
+      ${api.stat(api.t("Median recovery", "回收率中位数"), sample.median_recovery == null ? "—" : `${Math.round(sample.median_recovery * 1000) / 10}%`)}
+      ${api.stat(api.t("Summed payout / payment", "回购合计 ÷ 付款合计"), sample.sum_recovery == null ? "—" : `${Math.round(sample.sum_recovery * 1000) / 10}%`)}
+      ${api.stat(api.t("Realized difference", "已实现差额"), api.money(sample.recovered_atoms - sample.paid_atoms), "USDC")}
+    </div>
+    ${api.chart(recovery, api.t("Median direct recovery by opening amount", "按开包金额的直接回收率中位数"), "blue", "%", 100)}
+    ${api.note(api.language === "zh" ? sample.statements.recovery_zh : sample.statements.recovery_en)}
+  </section>`;
+}
+
+export function activityLife(activity, selected) {
+  if (!activity || !String(selected).startsWith("w:")) return null;
+  const nft = activity.nfts.nfts.find((item) => `w:${item.position}` === selected);
+  if (!nft) return null;
+  const paid = nft.cycles.reduce((sum, cycle) => sum + cycle.payment.atoms, 0);
+  const recovered = nft.cycles.reduce((sum, cycle) => sum + cycle.buyback.atoms, 0);
+  return {
+    mint: nft.mint, cycles: nft.cycles, paid_atoms: paid, recovered_atoms: recovered,
+    archive_awards: [], window: true, identity: nft.identity, closed_cycles: nft.closed_cycles,
+  };
+}
+
+export function activityArchive(api, activity) {
+  if (!activity) return "";
+  const manifest = activity.manifest;
+  const cards = manifest.datasets.map((dataset) => `<article class="panel dataset">
+      <div class="heading"><h3>${api.txt(api.t(...(titles[dataset.key] || [dataset.key, dataset.key])))}</h3><span class="tag">${api.t("Reviewed window", "已审核窗口")}</span></div>
+      <p class="sub">${api.t(`${dataset.rows} rows · 15-minute account window`, `${dataset.rows} 行 · 15 分钟账户窗口`)}</p>
+      <div class="actions">
+        <a class="button" href="./activity/${dataset.files.csv}" download>${api.icon("download")}CSV</a>
+        ${dataset.files.parquet ? `<a class="button" href="./activity/${dataset.files.parquet}" download>${api.icon("download")}Parquet</a>` : ""}
+        <a class="button" href="./activity/${dataset.files.json}" download>${api.icon("download")}JSON</a>
+      </div></article>`).join("");
+  return `<section class="section">${api.heading(api.t("Reviewed 15-minute window", "已审核的 15 分钟窗口"),
+      api.t("Chain facts from one finalized account window. Restricted platform metadata is not included.",
+        "来自一个最终确认账户窗口的链上事实。受限平台元数据没有放进来。"))}
+    <div class="catalog">${cards}</div>
+    <div class="actions section">
+      ${api.external("./activity/" + manifest.dictionary, api.t("Data dictionary", "数据字典"))}
+      ${api.external("./activity/" + manifest.quality, api.t("Quality report", "质量报告"))}
+      ${api.external("./activity/" + manifest.coverage, api.t("Time coverage", "时间覆盖"))}
+      ${api.external("./activity/" + manifest.license_path, api.t("License and sources", "许可与来源"))}
+      ${api.external("./activity/" + manifest.checksums, "SHA256")}
+    </div>
   </section>`;
 }

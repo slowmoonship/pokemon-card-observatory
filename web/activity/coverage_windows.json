@@ -1,0 +1,19 @@
+[
+  {
+    "window_id": "sink-900s-1796300615",
+    "start_utc": "2026-12-03T12:23:35Z",
+    "end_utc": "2026-12-03T12:38:35Z",
+    "pages": 42,
+    "earliest_signature": "2MwW8x7uB91jwkFJ7oXJTHfrnFtZg71YfGQvHXJJHNfF7UMrYu9E9yZKwxQ8wvdZnZ72i64BU8wDjnWNsMiatdB7",
+    "latest_signature": "56BFSzmf89WPKXKTJnbkpnqVGgZDCQBYpkTURDzFAL2j19VKfNc8eQercG1XTeWa3aCtqk4hdC38vd6Jagbk5fuR",
+    "finalized_slot": 476973716,
+    "requests": 603,
+    "rate_limits": 0,
+    "timeouts": 25,
+    "missing_transactions": 0,
+    "complete": true,
+    "gap": false,
+    "account_scope": "verified_sink_token_then_observed_inventories",
+    "rule_version": "v05-account-window-1"
+  }
+]

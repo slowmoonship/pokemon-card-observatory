@@ -1,0 +1,839 @@
+[
+  {
+    "mint": "5bRYBZgkQYK6rortcgobpvDkHxfgcpS9RZCuhVwTVdP9",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:38:29Z",
+    "last_utc": "2026-12-03T12:38:34Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "Bij5RYvn4s7TH41B5g9GtyEkjkRxhLiwaA442ogBnPFQ",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:37:57Z",
+    "last_utc": "2026-12-03T12:38:19Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "Dvs42KTmCYRDe3Cjt4K1r4RgcAjKSttUXr2T4shVo3aH",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:37:29Z",
+    "last_utc": "2026-12-03T12:38:00Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "99xsvhHWez12y3NReFpxLUYxGekpHMQQvp8UrA9ezyXs",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:37:26Z",
+    "last_utc": "2026-12-03T12:37:41Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "6EDH7fJ2d9fwfvdKCNLLBQpiicqvmi5q7KvvSXtNGHgw",
+    "identity": "pokemon_species_unknown",
+    "rewards": 2,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:35:46Z",
+    "last_utc": "2026-12-03T12:37:18Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "8KEcscnB7cvDwYRf6mSecWcYBHL2cijVNKRSB3rTfkLd",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:36:52Z",
+    "last_utc": "2026-12-03T12:37:17Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "EFpthMAVPdt2s4otRVtKvnsRiwbLGc47v6izRW5BwwRr",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:37:10Z",
+    "last_utc": "2026-12-03T12:37:15Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "7C5c3g4rmPfW2XG2Mg1hpQTaHfqp9ZTK1PfA176arXyu",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:37:03Z",
+    "last_utc": "2026-12-03T12:37:10Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "Ht9QDLA8eP9wJu6f7CLAZWzjnHzju6KURhwjqXb5RSv8",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:37:53Z",
+    "last_utc": "2026-12-03T12:38:20Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "5KEEw8E72vXpv5wcjiQUE1QnxnH6MaFiQDhCo1UY62KX",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:36:50Z",
+    "last_utc": "2026-12-03T12:37:03Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "26PXVPvAZMeVwsNZ3DipSQZJwnS3QFq9JkZ5NtqGBgoF",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:36:49Z",
+    "last_utc": "2026-12-03T12:37:00Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "FzxBRC15hXJadmnfKQgsJcuxeJsFa8Xjh7Pj1YURQykL",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:36:00Z",
+    "last_utc": "2026-12-03T12:36:51Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "3yePYqsTpriSTf6BsCrW3sKhpJqPM938PSMCXsbM34iK",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:36:35Z",
+    "last_utc": "2026-12-03T12:36:46Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "4rBSqptMZjcD6TtGuUUS9zAdhQD92LByGG4ivBGqvgov",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:36:20Z",
+    "last_utc": "2026-12-03T12:36:43Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "QWN73pPLuiLjSmD7cpWWqWPnkDBWtdTz8ndNzZi5p12",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:36:07Z",
+    "last_utc": "2026-12-03T12:36:33Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "FafhxpK9PjtbB1VdVPawnrLwjBPSjFFsyohb42f9AwrV",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:36:18Z",
+    "last_utc": "2026-12-03T12:36:29Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "3RyVu3SdYwoE6ZV72DueDDnTVTf7XXBU3k4zL4stADwc",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:36:24Z",
+    "last_utc": "2026-12-03T12:36:28Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "G9UmYybdpsqAoZCmPwmVMbtkbqPQEDYD5D2iZMR64mG4",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:36:03Z",
+    "last_utc": "2026-12-03T12:36:15Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "6m7HUmaJLp4mWvLe5pbDZquENocvE59UfuLBetD56j1A",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:35:21Z",
+    "last_utc": "2026-12-03T12:36:06Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "7jiiJ6kmPeDjZy2Vh37YocAjgfirffEeuVoNST6B5ucQ",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:35:46Z",
+    "last_utc": "2026-12-03T12:36:06Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "7KRct2ybREqf4xUCq6L4zKQQJEVQ32bC9vkyAfzXUrs2",
+    "identity": "pokemon_species_unknown",
+    "rewards": 2,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:32:02Z",
+    "last_utc": "2026-12-03T12:36:06Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "Gr7T41fAfSANW8oUYuddBKdG8Yk7qxeH1kro8AtSNC3C",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:35:45Z",
+    "last_utc": "2026-12-03T12:36:00Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "CHz3Y6BnttbjdkoyTcxK4uQBvFSr5D4MkdCDUZ2KnNPr",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:34:55Z",
+    "last_utc": "2026-12-03T12:35:54Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "9Juug9vhHwqn63ZVNhRq59pu2GtexctY4k4gsjmXiQz9",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:35:46Z",
+    "last_utc": "2026-12-03T12:35:50Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "CkbGYQTBYitfVmxHif4LTosuJ33oY8GZYy3oh2EmJw18",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:33:43Z",
+    "last_utc": "2026-12-03T12:35:44Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "5mzkcEGJZ8bt3bWzouuF3KFhvf7KsXHCCkDzZQPKWXmD",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:35:25Z",
+    "last_utc": "2026-12-03T12:35:43Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "FjopGBq43tEFsfipJKBXqDZzshSpP14fYWfgf16oWaLn",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:35:00Z",
+    "last_utc": "2026-12-03T12:35:24Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "7g9dKgEfxqWdN7vBBiG3wNEpBg7WEp3bYgFMvkYazovx",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:35:01Z",
+    "last_utc": "2026-12-03T12:35:23Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "FMe1EkUQHqfgYzCQqucSfZehUrZG7VCP7PN1PNbg5Apd",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:35:07Z",
+    "last_utc": "2026-12-03T12:35:23Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "6yvRkE2M419r9wA3dyAiUpTT8wiM7M6QcNSqFsU5u5Uu",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:35:10Z",
+    "last_utc": "2026-12-03T12:35:23Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "Ho6Nm3TwYsusBhQZBeGcyxHAYGmsHr31AMNRxTmEEF3r",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:32:23Z",
+    "last_utc": "2026-12-03T12:35:09Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "6qrFHr74tqw77zK9Xy8MeyH95kX4f8KZ3ai7FpF2dsBL",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:34:48Z",
+    "last_utc": "2026-12-03T12:35:08Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "EXVWC99kYXJ6ZXdmdfF6oLT6vtiSLpz1SS6ZQjtJQ4e5",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:34:54Z",
+    "last_utc": "2026-12-03T12:34:59Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "8fAjUDnfXK4FFMvZEFdXmTfPYVR8NMFcWBhHVtKBESqT",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:34:41Z",
+    "last_utc": "2026-12-03T12:34:53Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "J7yCgCTkL5nZ8WHnHRRg9uqXyKUzvnwVmdwTozHzre71",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:34:04Z",
+    "last_utc": "2026-12-03T12:34:38Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "GXkMPy6cHQ25BTi6nAN5BusRywWN92yd9xCfHoaxEXFR",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:34:11Z",
+    "last_utc": "2026-12-03T12:34:37Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "HEtVAkLmnypG6MSsxUYh94fuLNfESy5ikYXnovGKNpd2",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:36:50Z",
+    "last_utc": "2026-12-03T12:37:15Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "9HkUzqXBSNEwWb14HPjdhxx5cuSfdJAv1Hdh3Upj1V15",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:34:11Z",
+    "last_utc": "2026-12-03T12:34:37Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "9j5sdFsgviq68vEuSqFeumo2y8LBwD2dJgnJC41pfG6q",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:33:25Z",
+    "last_utc": "2026-12-03T12:34:10Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "CrP7vpkQx93mVwCadrMrgviX6GvZ7RTLDpaxBdmjpwtS",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:33:25Z",
+    "last_utc": "2026-12-03T12:34:10Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "2bn5ZPAQhCTNFZFHZhVpM9xdexcxvbDL65MecRtpAVry",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:32:48Z",
+    "last_utc": "2026-12-03T12:33:19Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "FBvMZ4GBpwcdLEK717BEAgv2KKLDXtXPrx8ctfSbv5Lh",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:32:53Z",
+    "last_utc": "2026-12-03T12:33:16Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "5sbV2PwmLdLsvMaJtbmGGCe7kpk4DB5CrGbUZbRWjLxK",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:32:55Z",
+    "last_utc": "2026-12-03T12:33:07Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "CWcXbiEAiRAcu4i1FW3w8WnQdQcQrzxkQF7HVBC5SScS",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:32:42Z",
+    "last_utc": "2026-12-03T12:33:02Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "AzwWKmSCN5igCtPaMdvFmHj4ycNMyP3qtHpZrogsWVhN",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:32:29Z",
+    "last_utc": "2026-12-03T12:32:48Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "9TMxbKvwQ21cNb6SMAnFS2ZTKSXeoj1zRkEWpLqw54PU",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:32:28Z",
+    "last_utc": "2026-12-03T12:32:45Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "BPgEPa5NyFGyjUhTgny5VF1fHJyVAgTVjwKSPRVQf5UP",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:31:43Z",
+    "last_utc": "2026-12-03T12:32:41Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "2AAe2peR7jCwxMYoRwBPd3Gy1G8JPceCQ3YBUXvcHFmq",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:31:59Z",
+    "last_utc": "2026-12-03T12:32:40Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "9GrMxiCL9UECBJuaCHyeernktPJof4yJMVaVyqP5sckQ",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:32:32Z",
+    "last_utc": "2026-12-03T12:32:38Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "B3q4g9YEaCnQ49p5tuj2AyZrhn8dk2qsieMH2aU7S1tj",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:32:23Z",
+    "last_utc": "2026-12-03T12:32:28Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "J8NEJ8wEqgWj3df1vPRgk5Gogq9i8N1JhLTWT2GUVnLt",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:32:10Z",
+    "last_utc": "2026-12-03T12:32:16Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "F4azQr4JnGP41BrHRgffEsmCZC9onr3MwCVWEMVwao8X",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:33:37Z",
+    "last_utc": "2026-12-03T12:33:45Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "HD6L4jbmEFQm9zZMzPJAnqgSwcswU3BpVfwFdX9Qws6e",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:31:59Z",
+    "last_utc": "2026-12-03T12:32:04Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "3rkawD5tzXU2vZXRiWQuUYYKEF5xJjtev8ufViUgGzap",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:31:41Z",
+    "last_utc": "2026-12-03T12:31:45Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "8tKMVgkNSPwKGfVF2BEsRsZyTSjNYv6PM2sR78bZnifb",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:29:08Z",
+    "last_utc": "2026-12-03T12:31:42Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "EoZJ9KTaQj74H3FRVgm31SKWSQpXB57mN9wCJQbfJwBM",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:30:57Z",
+    "last_utc": "2026-12-03T12:31:10Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "Gf5gCrKkCJQZCqQe1MFTbqiYoGtBVmr3DKgmdcqiW81L",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:30:37Z",
+    "last_utc": "2026-12-03T12:31:09Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "E5RXRumHUMsuZSguwbXU7dTyMfHyemkACHjkcZKjRTij",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:30:58Z",
+    "last_utc": "2026-12-03T12:31:04Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "AdmAq6Jue2YPAodZDuXKskNnKMyxaL8WGbWwaAv4fL6d",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:30:18Z",
+    "last_utc": "2026-12-03T12:30:25Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "EQUAu83QJcK7n8L7EHuWGJ21uL778iCSnPysaMM7tQX9",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:29:53Z",
+    "last_utc": "2026-12-03T12:30:20Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "77YBR3kB8PTiFhdaubVELz3LM5dpdz9uj5nNBsjQvrY9",
+    "identity": "pokemon_species_unknown",
+    "rewards": 0,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:28:31Z",
+    "last_utc": "2026-12-03T12:28:31Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "4gofrCVcrdPht5Xxec7J4vSdArWbxbx58bx6p5NydM31",
+    "identity": "pokemon_species_unknown",
+    "rewards": 0,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:28:27Z",
+    "last_utc": "2026-12-03T12:28:27Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "MQ5NJCgkJfZVCRRBdc3qekW8RVqMtFefYiwcqYGdyvC",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:28:02Z",
+    "last_utc": "2026-12-03T12:28:06Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "Esfdwrh1aYH5sUcmGge9dRGgyxCC1BH6n2GMpErKNBnu",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:27:37Z",
+    "last_utc": "2026-12-03T12:27:57Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "6djfjsF3c7tCyEknJwUKY8BwdZLb3ZV5ii6cVnyfBg6S",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:27:27Z",
+    "last_utc": "2026-12-03T12:27:47Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "CzgiVc7wYP833P8XNEDtHywcftA452S9TEX5BmrroTvD",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:27:40Z",
+    "last_utc": "2026-12-03T12:27:44Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "DMviqvCW6vDZDNNdrR3R3TAPnr1nB8vxJ2D3wuLJQ4HQ",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:27:27Z",
+    "last_utc": "2026-12-03T12:27:37Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "E3kWQd8iNcKpwoNSDWpJcJC5BTdw3pPG8Mu2qvjCLfHD",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:26:27Z",
+    "last_utc": "2026-12-03T12:27:08Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "2rzVdh321fR9TXRvhVVEx1iEqLpimNn4AN7ukUigM7vp",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:26:27Z",
+    "last_utc": "2026-12-03T12:26:56Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "HgSG65ghdx9AntqzZMTSkP8y3t7w6hpWBUxD7YYRhNbg",
+    "identity": "pokemon_species_unknown",
+    "rewards": 2,
+    "closed_cycles": 2,
+    "first_utc": "2026-12-03T12:24:25Z",
+    "last_utc": "2026-12-03T12:26:39Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "Da4umFQpCn6NdQbj823PmkezSp9HSgLwRUUf7JhktVbN",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:25:26Z",
+    "last_utc": "2026-12-03T12:25:57Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "QL5DeDvv4NegZJ5sD26tHaqpHQQACQ64Kd67y7repzA",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:25:41Z",
+    "last_utc": "2026-12-03T12:25:48Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "9wnwx9znDzA8Jg2fjopVBTbHfeZNRUxnWjjw3eX2FBMt",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:25:26Z",
+    "last_utc": "2026-12-03T12:25:46Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "AXudfrc87koBS1XHxpgCqaAFhe5r55k4KaeDUJmB8DA6",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:25:15Z",
+    "last_utc": "2026-12-03T12:25:38Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "5PJMp1ur4LUDjjhHegPkp3Ks2dPxLLCrBC918C8mxYK4",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:25:32Z",
+    "last_utc": "2026-12-03T12:25:37Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "5VrhdJNWBMTBnMhG5xFa6hZw2red1JMh4DRvnXWgSGnx",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:25:26Z",
+    "last_utc": "2026-12-03T12:25:36Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "EaynDrisyGycEby53W4XnpBpwwwuapkUdegfu1twH8Y9",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:25:23Z",
+    "last_utc": "2026-12-03T12:25:29Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "52YeYzGh4kpbucCRBhcthJh2wHHwdoGETxt8TLZW9zq",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:25:09Z",
+    "last_utc": "2026-12-03T12:25:16Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "E2RhmF1gmGc2YrBpSFVwQVPDmo4wG1FyEaRsnENSZgcV",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:24:47Z",
+    "last_utc": "2026-12-03T12:24:52Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "8FaJMA3unuLQ1voNPhp6EV83sU4ASS9TYCXV3pEfgh9x",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:24:18Z",
+    "last_utc": "2026-12-03T12:24:43Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "8PzAbQwWmErXXe5EEzxcS7YWwPvDW6zAydBpvoYKPu6y",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 1,
+    "first_utc": "2026-12-03T12:24:03Z",
+    "last_utc": "2026-12-03T12:24:33Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "GfL3Swzts68BrtKBoX1U3kByU9XDMcPb5Y2gjcQk7zHb",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:36:51Z",
+    "last_utc": "2026-12-03T12:36:51Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "373q18QKhLD4Z1VDNQpN95Wc3c2yWu6zHqLi3xRAUhpf",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:35:46Z",
+    "last_utc": "2026-12-03T12:35:46Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "DZGxxaSQQnrwDurPDkXuWF2hKdyMCnVVk15Fty8pbZ69",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:34:17Z",
+    "last_utc": "2026-12-03T12:34:17Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "EXSYUmUZYiA2VbfkKVnpAibPWww9ZTfXMBYLtoSeQvsr",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:30:43Z",
+    "last_utc": "2026-12-03T12:30:43Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "5hCG1zTxag1ATVrazanterPPjMP3kcZVYNpGgn3tMo16",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:23:50Z",
+    "last_utc": "2026-12-03T12:23:50Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "87Mzsmo2awM4szEpY1JCHExLm57ggqxjrRRicWttfKoW",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:38:30Z",
+    "last_utc": "2026-12-03T12:38:30Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "48qCgGAiuUbo6tMyyPRP4phuVfnCZdNUGozWGpbjS7Gq",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:35:33Z",
+    "last_utc": "2026-12-03T12:35:33Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "3LK5nMM7RkJpX9qKEMWytbZbrFrDTTB8Y8KXChFWcAJG",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:38:18Z",
+    "last_utc": "2026-12-03T12:38:18Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "9Vtc8mo82fm53hMcCfuNqRxg51NSSSsE1DfkmyR2UDte",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:38:18Z",
+    "last_utc": "2026-12-03T12:38:18Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "FnkcvGC4wAMvBRuBDw4LC4nTFdm64whrhr5PkEakuasA",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:38:18Z",
+    "last_utc": "2026-12-03T12:38:18Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "Hg34vvzzthg4pG1q23LwvZ4pHRRsnpDWt2CJBHM98wD7",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:38:18Z",
+    "last_utc": "2026-12-03T12:38:18Z",
+    "window_id": "sink-900s-1796300615"
+  },
+  {
+    "mint": "HBiE5eYWc3Eh75JQed8BmrhttmePjvTNanv8hR3PtSGN",
+    "identity": "pokemon_species_unknown",
+    "rewards": 1,
+    "closed_cycles": 0,
+    "first_utc": "2026-12-03T12:38:18Z",
+    "last_utc": "2026-12-03T12:38:18Z",
+    "window_id": "sink-900s-1796300615"
+  }
+]
