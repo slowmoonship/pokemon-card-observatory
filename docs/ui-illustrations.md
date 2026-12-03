@@ -13,7 +13,18 @@
 
 ## 呆河马同人插画待审核
 
-六项内置工具请求均在输出审核阶段被拒，未取得素材。`web/illustrations.js` 对应场景键，页面与分享图会读取其中相应 WebP。审核通过后，在 `web/assets/` 放入选定文件并逐个加入 `scripts/prepare.py` 白名单。内置路径遇到工具拦截时，技能提供需要 `OPENAI_API_KEY` 的 CLI 路径，须由用户明确选择。也可使用经许可的委托插画。
+本轮未收到已审核的角色插画。优先准备 `pond` 和 `desk`，其余四项可在后续补充。现有四幅背景继续使用，`fishing` 与 `sleep` 保持文字状态。以下文件均保存至 `release-v03/web/assets/`，使用 WebP。保留可供审核的原稿、作者署名和明确允许网站及分享图公开使用的许可记录。
+
+| 优先级 | 场景键 / 目标文件名 | 交付尺寸 | 裁切要求 |
+| --- | --- | --- | --- |
+| 本轮审核 | `pond` / `slowbro-pond.webp` | 1600 × 1000，8:5 | 池塘与研究所完整场景。角色居中偏右，脸和尾部贝壳保留在中央横带，检查首页超宽裁切和分享图方形裁切。 |
+| 本轮审核 | `desk` / `slowbro-desk.webp` | 1440 × 960，3:2 | 书桌完整场景。角色眼睛、脸和读资料的动作放在中央横带。 |
+| 后续 | `fishing` / `slowbro-fishing.webp` | 640 × 640，1:1 | 小尺寸下依然能辨认角色和钓竿。 |
+| 后续 | `sleep` / `slowbro-sleep.webp` | 640 × 640，1:1 | 小尺寸下依然能辨认睡姿。 |
+| 后续 | `album` / `slowbro-album.webp` | 1440 × 960，3:2 | 角色和打开的收藏册都位于中央横带。 |
+| 后续 | `archive` / `slowbro-archive.webp` | 1440 × 960，3:2 | 角色和整理中的资料夹都位于中央横带。 |
+
+审核通过后，在 `web/illustrations.js` 将对应键的值改为文件名，并在 `scripts/prepare.py` 的 `PUBLIC_FILES` 增加准确的 `assets/<文件名>`。保留现有四个 WebP。文件名映射同时驱动页面和分享图。用 `python3 -B -m unittest discover -s tests` 和 `python3 -B scripts/prepare.py --out <新的空目录>` 验证公开构建，再复查首页、市场观察和抽卡经济在 1440px、390px 的裁切与三个分享比例。角色辨识度和公开授权确认后，才将 PR 标记为可审核。
 
 **所有场景共用 Prompt**
 
