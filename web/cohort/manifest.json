@@ -1,0 +1,66 @@
+{
+  "schema_version": "0.4.1",
+  "generated_at": "2026-12-03T09:11:49Z",
+  "license": "CC-BY-4.0",
+  "dictionary": "v041/DATA-DICTIONARY.md",
+  "quality": "v041/QUALITY.md",
+  "coverage": "v041/COVERAGE.md",
+  "license_path": "v041/LICENSE.md",
+  "checksums": "v041/SHA256SUMS",
+  "datasets": [
+    {
+      "key": "verified_gacha_payments",
+      "rows": 42,
+      "files": {
+        "csv": "v041/verified_gacha_payments.csv",
+        "parquet": "v041/verified_gacha_payments.parquet",
+        "json": "v041/verified_gacha_payments.json"
+      }
+    },
+    {
+      "key": "verified_card_rewards",
+      "rows": 42,
+      "files": {
+        "csv": "v041/verified_card_rewards.csv",
+        "parquet": "v041/verified_card_rewards.parquet",
+        "json": "v041/verified_card_rewards.json"
+      }
+    },
+    {
+      "key": "verified_buybacks",
+      "rows": 38,
+      "files": {
+        "csv": "v041/verified_buybacks.csv",
+        "parquet": "v041/verified_buybacks.parquet",
+        "json": "v041/verified_buybacks.json"
+      }
+    },
+    {
+      "key": "verified_nft_cycles",
+      "rows": 38,
+      "files": {
+        "csv": "v041/verified_nft_cycles.csv",
+        "parquet": "v041/verified_nft_cycles.parquet",
+        "json": "v041/verified_nft_cycles.json"
+      }
+    },
+    {
+      "key": "daily_verified_activity",
+      "rows": 3,
+      "files": {
+        "csv": "v041/daily_verified_activity.csv",
+        "parquet": "v041/daily_verified_activity.parquet",
+        "json": "v041/daily_verified_activity.json"
+      }
+    },
+    {
+      "key": "tracked_nft_registry",
+      "rows": 19,
+      "files": {
+        "csv": "v041/tracked_nft_registry.csv",
+        "parquet": "v041/tracked_nft_registry.parquet",
+        "json": "v041/tracked_nft_registry.json"
+      }
+    }
+  ]
+}

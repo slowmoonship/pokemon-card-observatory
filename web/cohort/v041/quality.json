@@ -1,0 +1,250 @@
+{
+  "schema_version": "0.4.1",
+  "source": "Solana mainnet, finalized",
+  "publication_state": "cleared_public_chain_projection",
+  "verified_rows": {
+    "verified_gacha_payments": 42,
+    "verified_card_rewards": 42,
+    "verified_buybacks": 38,
+    "verified_nft_cycles": 38,
+    "tracked_nft_registry": 19,
+    "daily_verified_activity": 3
+  },
+  "evidence_time_utc": [
+    "2026-12-01 22:47:54+00:00",
+    "2026-12-03 05:05:05+00:00"
+  ],
+  "coverage_by_dataset": {
+    "verified_gacha_payments": [
+      "2026-12-01T22:47:54+00:00",
+      "2026-12-03T05:03:58+00:00"
+    ],
+    "verified_card_rewards": [
+      "2026-12-01T22:47:55+00:00",
+      "2026-12-03T05:03:59+00:00"
+    ],
+    "verified_buybacks": [
+      "2026-12-01T22:48:29+00:00",
+      "2026-12-03T05:05:05+00:00"
+    ],
+    "verified_nft_cycles": [
+      "2026-12-01T22:47:54+00:00",
+      "2026-12-03T05:05:05+00:00"
+    ],
+    "tracked_nft_registry": [
+      "2026-12-01T22:47:55+00:00",
+      "2026-12-03T05:03:59+00:00"
+    ],
+    "daily_verified_activity": [
+      "2026-12-01",
+      "2026-12-03"
+    ]
+  },
+  "checks": {
+    "verified_gacha_payments_duplicate_keys": 0,
+    "verified_gacha_payments_future_events": 0,
+    "verified_card_rewards_duplicate_keys": 0,
+    "verified_card_rewards_future_events": 0,
+    "verified_buybacks_duplicate_keys": 0,
+    "verified_buybacks_future_events": 0,
+    "global_event_signature_reuse": 0,
+    "invalid_payment_or_payout": 0,
+    "invalid_cycle_timing": 0,
+    "orphan_or_mismatched_cycle": 0,
+    "orphan_reward": 0
+  },
+  "unmatched_return_observation_count": 4,
+  "profile": {
+    "parsed_send_count": 48,
+    "linked_reward_count": 42,
+    "send_without_linked_payment": 6,
+    "repeated_linked_rewards": 23,
+    "linked_reward_histogram": {
+      "0": 31,
+      "1": 10,
+      "2": 2,
+      "3": 2,
+      "4": 3,
+      "5": 2
+    },
+    "truncated_initial_pages": 4,
+    "pending_open_count": 6,
+    "index_status_counts": {
+      "complete": 50
+    },
+    "index_checked_first": "2026-12-03T08:55:28Z",
+    "index_checked_last": "2026-12-03T09:08:23Z",
+    "hold_seconds": {
+      "n": 38,
+      "min": 3,
+      "p50": 19.0,
+      "p90": 85,
+      "max": 115,
+      "condition": "matched_buyback_only"
+    },
+    "recovery_by_price": [
+      {
+        "paid_atoms": 25000000,
+        "closed_cycles": 10,
+        "direct_cycles": 10,
+        "direct_recovery_median": 0.8160000000000001,
+        "direct_paid_atoms": 250000000,
+        "direct_recovered_atoms": 221000000,
+        "linked_payments": 11
+      },
+      {
+        "paid_atoms": 50000000,
+        "closed_cycles": 17,
+        "direct_cycles": 17,
+        "direct_recovery_median": 0.68,
+        "direct_paid_atoms": 850000000,
+        "direct_recovered_atoms": 615390000,
+        "linked_payments": 19
+      },
+      {
+        "paid_atoms": 100000000,
+        "closed_cycles": 5,
+        "direct_cycles": 5,
+        "direct_recovery_median": 1.152,
+        "direct_paid_atoms": 500000000,
+        "direct_recovered_atoms": 803700000,
+        "linked_payments": 6
+      },
+      {
+        "paid_atoms": 250000000,
+        "closed_cycles": 3,
+        "direct_cycles": 3,
+        "direct_recovery_median": 0.756,
+        "direct_paid_atoms": 750000000,
+        "direct_recovered_atoms": 562500000,
+        "linked_payments": 3
+      },
+      {
+        "paid_atoms": 500000000,
+        "closed_cycles": 1,
+        "direct_cycles": 1,
+        "direct_recovery_median": 1.566,
+        "direct_paid_atoms": 500000000,
+        "direct_recovered_atoms": 783000000,
+        "linked_payments": 1
+      },
+      {
+        "paid_atoms": 5000000000,
+        "closed_cycles": 2,
+        "direct_cycles": 2,
+        "direct_recovery_median": 0.6324,
+        "direct_paid_atoms": 10000000000,
+        "direct_recovered_atoms": 6324000000,
+        "linked_payments": 2
+      }
+    ],
+    "payment_counts_by_atoms": {
+      "25000000": 11,
+      "50000000": 19,
+      "100000000": 6,
+      "250000000": 3,
+      "500000000": 1,
+      "5000000000": 2
+    },
+    "observed_week": {
+      "start": "2026-11-30",
+      "end": "2026-12-06",
+      "days": [
+        {
+          "day": "2026-12-01",
+          "payments": 9,
+          "rewards": 9,
+          "buybacks": 8
+        },
+        {
+          "day": "2026-12-02",
+          "payments": 28,
+          "rewards": 28,
+          "buybacks": 26
+        },
+        {
+          "day": "2026-12-03",
+          "payments": 5,
+          "rewards": 5,
+          "buybacks": 4
+        }
+      ]
+    },
+    "journey_example": {
+      "paid_atoms": 50000000,
+      "recovered_atoms": 34000000,
+      "issue_seconds": 1,
+      "hold_seconds": 19,
+      "paid_utc": "2026-12-02T00:32:42+00:00",
+      "issued_utc": "2026-12-02T00:32:43+00:00",
+      "returned_utc": "2026-12-02T00:33:02+00:00"
+    }
+  },
+  "protocol": {
+    "name": "v041-uniform-page",
+    "cohort": 50,
+    "page_limit": 12,
+    "opened_at": "2026-12-03T08:54:54Z",
+    "method": "One finalized 12-signature page per mint, newest first, applied to frozen queue positions 1-50."
+  },
+  "request_attempts_total": 260,
+  "overlap_with_v04_pilot": {
+    "verified_gacha_payments": {
+      "pilot": 32,
+      "cohort": 42,
+      "shared": 26
+    },
+    "verified_card_rewards": {
+      "pilot": 32,
+      "cohort": 42,
+      "shared": 26
+    },
+    "verified_buybacks": {
+      "pilot": 29,
+      "cohort": 38,
+      "shared": 24
+    },
+    "queue_prefix_mints": 10
+  },
+  "withheld": [
+    "winner API responses",
+    "hint prices",
+    "wallets",
+    "memo text",
+    "card titles",
+    "reference valuations"
+  ],
+  "account_discovery": {
+    "checked_at": "2026-12-03T09:09:09Z",
+    "index_window": [
+      "2026-12-03T09:05:32Z",
+      "2026-12-03T09:11:08Z"
+    ],
+    "candidate_and_confirmed_counts": {
+      "confirmed": 74,
+      "signal_memo_role": 83,
+      "signal_sink_usdc": 71,
+      "signal_core_transfer": 45,
+      "candidate_unconfirmed": 9,
+      "budget_stopped": 1
+    },
+    "confirmed_roles": {
+      "open": 29,
+      "buyback": 33,
+      "send": 12
+    },
+    "confirmed_mint_count": 31,
+    "confirmed_mints_also_in_frozen_50": 0,
+    "confirmed_mints_outside_frozen_50": 31,
+    "frozen_50_absent_from_this_account_window": 50,
+    "completeness": "not_platform_complete",
+    "scope": {
+      "sink_pages": 3,
+      "sink_page_size": 20,
+      "inventory_pages": 2,
+      "inventory_account_limit": 3,
+      "request_attempts": 90
+    },
+    "method": "Candidate signals come from memo role text, a Core transfer in the studied collection, sink USDC movement, or the documented buyback program. A business event is confirmed only when the existing V0.4 parser accepts the transaction. No winner-feed API is used."
+  }
+}

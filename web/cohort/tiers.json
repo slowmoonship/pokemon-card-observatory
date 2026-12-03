@@ -1,0 +1,59 @@
+{
+  "schema_version": "0.4.1",
+  "rows": [
+    {
+      "paid_atoms": 25000000,
+      "closed_cycles": 10,
+      "direct_cycles": 10,
+      "direct_recovery_median": 0.8160000000000001,
+      "direct_paid_atoms": 250000000,
+      "direct_recovered_atoms": 221000000,
+      "linked_payments": 11
+    },
+    {
+      "paid_atoms": 50000000,
+      "closed_cycles": 17,
+      "direct_cycles": 17,
+      "direct_recovery_median": 0.68,
+      "direct_paid_atoms": 850000000,
+      "direct_recovered_atoms": 615390000,
+      "linked_payments": 19
+    },
+    {
+      "paid_atoms": 100000000,
+      "closed_cycles": 5,
+      "direct_cycles": 5,
+      "direct_recovery_median": 1.152,
+      "direct_paid_atoms": 500000000,
+      "direct_recovered_atoms": 803700000,
+      "linked_payments": 6
+    },
+    {
+      "paid_atoms": 250000000,
+      "closed_cycles": 3,
+      "direct_cycles": 3,
+      "direct_recovery_median": 0.756,
+      "direct_paid_atoms": 750000000,
+      "direct_recovered_atoms": 562500000,
+      "linked_payments": 3
+    },
+    {
+      "paid_atoms": 500000000,
+      "closed_cycles": 1,
+      "direct_cycles": 1,
+      "direct_recovery_median": 1.566,
+      "direct_paid_atoms": 500000000,
+      "direct_recovered_atoms": 783000000,
+      "linked_payments": 1
+    },
+    {
+      "paid_atoms": 5000000000,
+      "closed_cycles": 2,
+      "direct_cycles": 2,
+      "direct_recovery_median": 0.6324,
+      "direct_paid_atoms": 10000000000,
+      "direct_recovered_atoms": 6324000000,
+      "linked_payments": 2
+    }
+  ]
+}
