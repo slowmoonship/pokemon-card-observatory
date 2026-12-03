@@ -46,8 +46,8 @@ h3 { font-size: 1.09rem; }
 .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); line-height: 1.13; }
 .brand strong { display: block; font-size: 1rem; }
 .brand small { display: block; margin-top: 5px; color: var(--muted); font-size: .72rem; letter-spacing: .11em; }
-.lab-mark { display: grid; place-items: center; flex: none; width: 43px; height: 43px; border: 1px solid #daacb5; border-radius: 14px; background: var(--pink); color: var(--leaf); }
-.lab-mark svg { width: 30px; height: 30px; }
+.lab-mark { display: grid; place-items: center; flex: none; width: 43px; height: 43px; border: 1px solid #daacb5; border-radius: 14px; background: var(--pink); color: var(--leaf); overflow: hidden; }
+.lab-mark img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
 nav { display: flex; gap: 5px; align-items: center; }
 nav a { display: block; padding: 8px 11px; border-radius: 9px; text-decoration: none; color: var(--muted); font-size: .88rem; font-weight: 700; white-space: nowrap; }
 nav a[aria-current], nav a:hover { background: var(--green); color: var(--ink); }
@@ -68,7 +68,8 @@ nav a[aria-current], nav a:hover { background: var(--green); color: var(--ink); 
 .eyebrow { display: flex; align-items: center; gap: 8px; color: var(--leaf); font-size: .75rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; margin-bottom: 8px; }
 .eyebrow .icon { font-size: 1.17rem; }
 .banner-media { position: relative; margin: 0; align-self: stretch; min-height: 100%; }
-.banner-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 52%; }
+.banner-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 46%; }
+.banner.home .banner-media img { object-position: 78% 68%; }
 .banner-media .illustration { height: 100%; }
 .banner-media:empty { display: none; }
 .banner:not(:has(.banner-media img)) { grid-template-columns: 1fr; }
@@ -131,6 +132,7 @@ nav a[aria-current], nav a:hover { background: var(--green); color: var(--ink); 
 .dex-panel { padding: 24px; }
 .species { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
 .specimen { background: var(--white); border: 1px solid var(--line); border-top: 5px solid var(--type-color, #dce1d1); border-radius: 12px; padding: 12px; }
+.species-art { width: 100%; height: 104px; object-fit: contain; margin-bottom: 8px; }
 .specimen .number { display: block; color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
 .specimen h3 { margin-bottom: 4px; }
 .specimen p { font-size: .77rem; color: var(--muted); }
