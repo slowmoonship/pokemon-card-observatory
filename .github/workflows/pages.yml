@@ -10,7 +10,8 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    - cron: '8-59/15 * * * *'
+      timezone: 'Etc/UTC'
 
 concurrency:
   group: public-pages
