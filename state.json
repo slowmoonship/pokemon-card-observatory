@@ -253,13 +253,55 @@
         "slot": 476519786,
         "atoms": 47600000
       }
+    },
+    {
+      "payment": {
+        "signature": "64iBcKqasntHVvp7yP4fYgBhPFrTHJE5xmvyV91uoxDhB9uHK4RqBwSfbgNxXbYGqf1cckbgLnG3oSEfJ1yQKQgy",
+        "timestamp": 1796243709,
+        "slot": 476704677,
+        "atoms": 100000000,
+        "funding": "direct"
+      },
+      "award": {
+        "signature": "G6iFxruVjWC4h8wQrdMYDPVj5HiMGFtGdpaYJgGheTSbhZjKPgNN4bZgAwuQCnBvUcWBvzYbcBhJKNVUTJK2zKA",
+        "timestamp": 1796243710,
+        "slot": 476704681,
+        "atoms": null
+      },
+      "buyback": {
+        "signature": "3sBRXAMAMwc7zqdmXsakfFLYnGhFCLAownmk7iTbWugYHHmRNTmwFso26VLZzaYWu7eAuXAdLYquue9HJjidLwRk",
+        "timestamp": 1796243718,
+        "slot": 476704719,
+        "atoms": 50400000
+      }
+    },
+    {
+      "payment": {
+        "signature": "47gd6GDaQwcg6Yqgp2BhnujiaZtZp4cmdMnhfoxFBv4G4jwYKPTWCQbZDhu1rAbUY5BdE877MPcPskkD7J7vvXnD",
+        "timestamp": 1796248452,
+        "slot": 476726702,
+        "atoms": 25000000,
+        "funding": "direct"
+      },
+      "award": {
+        "signature": "3Hu6pXzb3sjFFM2NL5Lp8XprWttD1iCDocaYLumhAtc6sKZ41my4D5ZMfJ9swdq8s5beb5aLcWXYU8UVqjzAE54H",
+        "timestamp": 1796248452,
+        "slot": 476726706,
+        "atoms": null
+      },
+      "buyback": {
+        "signature": "32sca9PJ2tPCMw3zPiGpdnDM8WZopxf2yP7XfbVMjk83SXf5g9e2FjpTHaEfrrdmEetYyXEj4u6SvP76wQvyHP5k",
+        "timestamp": 1796248466,
+        "slot": 476726769,
+        "atoms": 47600000
+      }
     }
   ],
-  "checkpoint": "2YfKG9sjcLkZs1Kd6S8wjw4aobtfX38cy4HwF6db4Q5tgcDhJfnZzFYQ1piCJJMwD3q2vymyNUnJkQaLZfkckuim",
+  "checkpoint": "32sca9PJ2tPCMw3zPiGpdnDM8WZopxf2yP7XfbVMjk83SXf5g9e2FjpTHaEfrrdmEetYyXEj4u6SvP76wQvyHP5k",
   "pending": [],
   "poll_started": 1796115042,
-  "last_success": "2026-12-02T11:45:04Z",
-  "last_attempt": "2026-12-02T11:45:04Z",
+  "last_success": "2026-12-03T00:32:10Z",
+  "last_attempt": "2026-12-03T00:32:10Z",
   "status": "checked",
-  "requests": 1
+  "requests": 9
 }
