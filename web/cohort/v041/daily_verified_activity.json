@@ -1,0 +1,5 @@
+[
+	{"day":"2026-12-01","linked_payments":9,"linked_rewards":9,"matched_returns":8,"closed_cycles_by_award_day":8,"linked_paid_atoms":625000000,"closed_recovered_atoms":333200000},
+	{"day":"2026-12-02","linked_payments":28,"linked_rewards":28,"matched_returns":26,"closed_cycles_by_award_day":26,"linked_paid_atoms":11800000000,"closed_recovered_atoms":8490090000},
+	{"day":"2026-12-03","linked_payments":5,"linked_rewards":5,"matched_returns":4,"closed_cycles_by_award_day":4,"linked_paid_atoms":650000000,"closed_recovered_atoms":486300000}
+]

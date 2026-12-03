@@ -1,0 +1,26 @@
+name: Verify public release candidate
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  public-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test evidence and publication controls
+        run: python3 -B -m unittest discover -s tests
+      - name: Build from the audited seed
+        run: python3 -B scripts/prepare.py --out _site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-release-candidate
+          path: _site/
+          if-no-files-found: error

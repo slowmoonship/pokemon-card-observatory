@@ -1,0 +1,4 @@
+day,linked_payments,linked_rewards,matched_returns,closed_cycles_by_award_day,linked_paid_atoms,closed_recovered_atoms
+2026-12-01,9,9,8,8,625000000,333200000
+2026-12-02,28,28,26,26,11800000000,8490090000
+2026-12-03,5,5,4,4,650000000,486300000
