@@ -1,0 +1,108 @@
+{
+  "schema_version": "0.5.0",
+  "dictionary": "DATA-DICTIONARY.md",
+  "quality": "QUALITY.md",
+  "coverage": "COVERAGE.md",
+  "license_path": "LICENSE.md",
+  "checksums": "SHA256SUMS",
+  "datasets": [
+    {
+      "key": "verified_gacha_payments",
+      "rows": 168,
+      "files": {
+        "csv": "verified_gacha_payments.csv",
+        "json": "verified_gacha_payments.json",
+        "parquet": "verified_gacha_payments.parquet"
+      }
+    },
+    {
+      "key": "verified_card_rewards",
+      "rows": 94,
+      "files": {
+        "csv": "verified_card_rewards.csv",
+        "json": "verified_card_rewards.json",
+        "parquet": "verified_card_rewards.parquet"
+      }
+    },
+    {
+      "key": "verified_buybacks",
+      "rows": 84,
+      "files": {
+        "csv": "verified_buybacks.csv",
+        "json": "verified_buybacks.json",
+        "parquet": "verified_buybacks.parquet"
+      }
+    },
+    {
+      "key": "verified_nft_cycles",
+      "rows": 59,
+      "files": {
+        "csv": "verified_nft_cycles.csv",
+        "json": "verified_nft_cycles.json",
+        "parquet": "verified_nft_cycles.parquet"
+      }
+    },
+    {
+      "key": "daily_verified_activity",
+      "rows": 1,
+      "files": {
+        "csv": "daily_verified_activity.csv",
+        "json": "daily_verified_activity.json",
+        "parquet": "daily_verified_activity.parquet"
+      }
+    },
+    {
+      "key": "tracked_nft_registry",
+      "rows": 93,
+      "files": {
+        "csv": "tracked_nft_registry.csv",
+        "json": "tracked_nft_registry.json",
+        "parquet": "tracked_nft_registry.parquet"
+      }
+    },
+    {
+      "key": "account_registry",
+      "rows": 13,
+      "files": {
+        "csv": "account_registry.csv",
+        "json": "account_registry.json",
+        "parquet": "account_registry.parquet"
+      }
+    },
+    {
+      "key": "coverage_windows",
+      "rows": 1,
+      "files": {
+        "csv": "coverage_windows.csv",
+        "json": "coverage_windows.json",
+        "parquet": "coverage_windows.parquet"
+      }
+    },
+    {
+      "key": "collection_runs",
+      "rows": 1,
+      "files": {
+        "csv": "collection_runs.csv",
+        "json": "collection_runs.json",
+        "parquet": "collection_runs.parquet"
+      }
+    },
+    {
+      "key": "unmatched_events",
+      "rows": 169,
+      "files": {
+        "csv": "unmatched_events.csv",
+        "json": "unmatched_events.json",
+        "parquet": "unmatched_events.parquet"
+      }
+    },
+    {
+      "key": "unknown_ip_events",
+      "rows": 0,
+      "files": {
+        "csv": "unknown_ip_events.csv",
+        "json": "unknown_ip_events.json"
+      }
+    }
+  ]
+}

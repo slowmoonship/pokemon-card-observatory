@@ -1,0 +1,75 @@
+{
+  "schema_version": "0.5.0",
+  "window_id": "sink-900s-1796300615",
+  "start_utc": "2026-12-03T12:23:35Z",
+  "end_utc": "2026-12-03T12:38:35Z",
+  "earliest_observed_utc": "2026-12-03T12:23:49Z",
+  "latest_observed_utc": "2026-12-03T12:38:34Z",
+  "complete": true,
+  "gap": false,
+  "pages": 42,
+  "requests": 603,
+  "timeouts": 25,
+  "rate_limits": 0,
+  "missing_transactions": 0,
+  "indexed_signatures": 449,
+  "payments": 168,
+  "rewards": 94,
+  "buybacks": 84,
+  "closed_cycles": 59,
+  "direct_cycles": 59,
+  "paid_atoms": 3699000000,
+  "recovered_atoms": 5686470000,
+  "sum_recovery": 1.537299,
+  "median_recovery": 0.93,
+  "distinct_mints": 93,
+  "unknown_ip": 0,
+  "unconfirmed": 87,
+  "unconfirmed_reasons": {
+    "core_transfer_not_one": 86,
+    "account_or_amount_check_failed": 1
+  },
+  "unmatched_events": 169,
+  "unmatched_reasons": {
+    "exact_memo_lacks_one_open_one_send_and_one_buyback": 115,
+    "exact_memo_failed_account_or_time_checks": 54
+  },
+  "inventories": 7,
+  "hold_seconds": {
+    "n": 59,
+    "min": 4,
+    "median": 15,
+    "p90": 45,
+    "max": 166,
+    "condition": "matched_buyback_in_this_window_only"
+  },
+  "tiers": [
+    {
+      "usdc_atoms": 25000000,
+      "cycles": 18,
+      "median_recovery": 0.952
+    },
+    {
+      "usdc_atoms": 50000000,
+      "cycles": 17,
+      "median_recovery": 0.612
+    },
+    {
+      "usdc_atoms": 99000000,
+      "cycles": 1,
+      "median_recovery": 0.509091
+    },
+    {
+      "usdc_atoms": 100000000,
+      "cycles": 23,
+      "median_recovery": 1.2276
+    }
+  ],
+  "rule_version": "v05-account-window-1",
+  "statements": {
+    "scope_zh": "这是付款代币账户及其已观察到的库存对手方上的一个 15 分钟最终确认窗口，不是平台总交易量，也不能与冻结的 50 枚样本或持续更新的单枚案例相加。",
+    "scope_en": "This is one 15-minute finalized window on the payment token account and the inventory counterparties observed in that window. It is not platform volume, and it is not added to the frozen 50-NFT sample or the live single-NFT case.",
+    "recovery_zh": "现金回收率只在本窗口已经配成闭环的直接付款上计算。合计回收率受大额回购影响，中位数单独列出。它不是全体抽卡玩家的回本概率。",
+    "recovery_en": "Cash recovery uses only direct payments that already formed a closed cycle inside this window. The summed ratio is pulled by large buybacks, so the median is reported separately. It is not the chance that every player breaks even."
+  }
+}

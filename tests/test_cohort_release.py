@@ -49,6 +49,14 @@ class CohortReleaseTests(unittest.TestCase):
             self.assertTrue((destination / "cohort.js").is_file())
             self.assertFalse(list(destination.rglob("*private*")))
             self.assertFalse(list(destination.rglob("*.duckdb")))
+            window = json.loads((destination / "activity/overview.json").read_text(encoding="utf8"))
+            self.assertEqual(window["schema_version"], "0.5.0")
+            self.assertEqual(window["closed_cycles"], 59)
+            self.assertEqual(window["payments"], 168)
+            self.assertTrue(window["complete"])
+            nfts = (destination / "activity/nfts.json").read_text(encoding="utf8")
+            self.assertNotIn('"player"', nfts)
+            self.assertNotIn('"memo"', nfts)
 
 
 if __name__ == "__main__":

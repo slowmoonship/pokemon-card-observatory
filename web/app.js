@@ -2,7 +2,7 @@ import { poster, posterOptions } from "./social.js";
 import { profiles } from "./species.js";
 import { illustrations } from "./illustrations.js";
 import { datasets, saveLifecycleCsv } from "./datasets.js";
-import { cohortArchive, cohortEconomics, cohortHome, cohortLife, cohortSelector } from "./cohort.js";
+import { activityArchive, activityEconomics, activityHome, activityLife, activityMarket, cohortArchive, cohortEconomics, cohortHome, cohortLife, cohortSelector } from "./cohort.js";
 
 const contractNames = ["overview", "daily_market_metrics", "machine_metrics", "latest_events",
   "species_market_metrics", "card_lifecycle_metrics", "data_status"];
@@ -38,6 +38,7 @@ let archiveOnly = false;
 let contracts;
 let model;
 let cohort = null;
+let activity = null;
 let selectedNft = "featured";
 let loadFailed = false;
 const main = document.querySelector("#main");
@@ -136,7 +137,7 @@ function viewApi() {
 }
 
 function home() {
-  if (cohort) return cohortHome(viewApi(), model, cohort);
+  if (cohort) return cohortHome(viewApi(), model, cohort) + activityHome(viewApi(), activity);
   const overview = model.overview;
   const latest = model.card_lifecycle_metrics.cycles.at(-1);
   return `${title("home", "pond", "leaf", t("A SlowMoonShip field station", "SlowMoonShip 的卡牌观察站"),
@@ -199,6 +200,7 @@ function market() {
       </section>
       <section class="panel"><h3>${t("Latest verified events", "最新已核验事件")}</h3>${events(5)}</section>
     </div>
+    ${activityMarket(viewApi(), activity)}
     ${note(t("Platform-wide volume, winners, and inventory are outside the monitored scope.", "全平台交易量、获奖及库存情况超出本研究的监测范围。"))}`;
 }
 
@@ -303,7 +305,8 @@ function economics() {
       <p class="sub">${t("Buyback payout minus direct payment. Bar length shows the size of each difference.", "回购到账减去直接付款。条形长度表示差额大小，标签保留正负号。")}</p>
       ${chart(diffs, t("Realized USDC difference", "已实现 USDC 差额"), "pink")}
       ${note(t("Population break-even probability is unavailable. Matched cycles come from one tracked NFT and are a non-random sample.",
-        "总体回本概率暂缺。已配对循环来自同一枚追踪 NFT，样本未经随机抽取。"))}</section>`;
+        "总体回本概率暂缺。已配对循环来自同一枚追踪 NFT，样本未经随机抽取。"))}</section>
+    ${activityEconomics(viewApi(), activity)}`;
 }
 
 function lifecycleNode(kind, data, extra = "") {
@@ -315,7 +318,7 @@ function lifecycleNode(kind, data, extra = "") {
 }
 
 function lifecycle() {
-  const picked = cohortLife(cohort, selectedNft);
+  const picked = activityLife(activity, selectedNft) || cohortLife(cohort, selectedNft);
   const life = picked || model.card_lifecycle_metrics;
   const archive = new Set(life.archive_awards || []);
   const cycles = life.cycles.map((cycle, index) => ({cycle, index}))
@@ -339,8 +342,10 @@ function lifecycle() {
       </aside>
       <section>
         ${heading(t("Verified travel log", "已核验旅行记录"), t("Open a node to see its timestamp and transaction proof.", "展开节点可查看 UTC 时间与链上交易证据。"))}
-        ${cohort ? cohortSelector(viewApi(), cohort, selectedNft) : ""}
-        ${picked ? note(picked.truncated_page
+        ${cohort ? cohortSelector(viewApi(), cohort, selectedNft, activity) : ""}
+        ${picked?.window ? note(t("This journal is one 15-minute account window. The species is not identified. It is not part of the frozen 50-NFT sample.",
+          "这本笔记来自 15 分钟账户窗口。物种尚未确定。它不属于冻结的 50 枚样本。")) : ""}
+        ${picked && !picked.window ? note(picked.truncated_page
           ? t("This journal is one 12-signature page. Earlier history can be missing.", "这份记录只有最近 12 条签名。更早的历史可能不在页内。")
           : t("This journal uses the same page rule as the rest of the fifty-NFT sample.", "这份记录使用与另外 49 枚相同的签名页规则。")) : ""}
         ${picked ? "" : `<div class="labels" aria-label="${t("Select travel log scope", "选择旅行记录范围")}">
@@ -399,7 +404,8 @@ function downloads() {
       ${note(t("The public evidence covers a bounded sample. Check the methodology before reusing it.",
         "公开证据只覆盖限定样本，复用前请查阅统计口径。"))}
     </section>
-    ${cohort ? cohortArchive(viewApi(), cohort) : ""}`;
+    ${cohort ? cohortArchive(viewApi(), cohort) : ""}
+    ${activityArchive(viewApi(), activity)}`;
 }
 
 function openExport() {
@@ -523,6 +529,20 @@ try {
   } catch (error) {
     console.error("Cohort snapshot unavailable", error);
     cohort = null;
+  }
+  try {
+    const names = ["overview", "nfts", "manifest"];
+    const activityEntries = await Promise.all(names.map(async (name) => {
+      const response = await fetch(`./activity/${name}.json`, {cache: "no-cache"});
+      if (!response.ok) throw new Error("Activity data unavailable: " + name);
+      const body = await response.json();
+      if (body.schema_version !== "0.5.0") throw new Error("Unsupported activity data: " + name);
+      return [name, body];
+    }));
+    activity = Object.fromEntries(activityEntries);
+  } catch (error) {
+    console.error("Activity window unavailable", error);
+    activity = null;
   }
   render();
 } catch (error) {

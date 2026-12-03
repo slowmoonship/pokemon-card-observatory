@@ -1,0 +1,12 @@
+[
+  {
+    "day": "2026-12-03",
+    "payments": 168,
+    "rewards": 94,
+    "buybacks": 84,
+    "closed_cycles": 59,
+    "paid_atoms": 12223000000,
+    "recovered_atoms": 6571420000,
+    "window_id": "sink-900s-1796300615"
+  }
+]
