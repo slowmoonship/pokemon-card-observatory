@@ -4,10 +4,16 @@ from pathlib import Path
 import shutil
 from ledger import CONTRACTS, ROOT, export, load, validate
 
+SPECIES_ART = (
+    25, 6, 151, 150, 133, 134, 135, 136, 196, 197, 470, 471, 700, 249, 250, 384, 382, 383, 94, 129, 130,
+)
 PUBLIC_FILES = (
     "index.html", "methodology.html", "styles.css", "app.js", "social.js", "datasets.js",
     "species.js", "illustrations.js", "cohort.js", "assets/research-pond.webp",
     "assets/study-room.webp", "assets/collection-room.webp", "assets/archive-room.webp",
+    "assets/slowbro-pond.webp", "assets/slowbro-desk.webp", "assets/slowbro-album.webp",
+    "assets/slowbro-fishing.webp", "assets/slowbro-sleep.webp", "assets/slowbro-mark.webp",
+    *(f"assets/species/{species_id}.webp" for species_id in SPECIES_ART),
 )
 COHORT_SUFFIXES = {".json", ".csv", ".md", ".txt", ".parquet"}
 

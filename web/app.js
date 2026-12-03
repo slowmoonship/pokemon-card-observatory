@@ -215,6 +215,7 @@ const gen = (row) => t("Gen. ", "第 ") + row.generation.split("-").at(-1).toUpp
 function speciesCard(row) {
   const [ja, ...types] = profiles[row.id] || [];
   return `<article class="specimen ${types.length ? "type-" + types[0] : ""}">
+    <img class="species-art" src="./assets/species/${row.id}.webp" alt="${txt(t(row.en, row.zh))}">
     <span class="number">#${String(row.id).padStart(3, "0")} · ${txt(gen(row))}</span>
     <h3>${txt(t(row.en, row.zh))}</h3>
     <p>${txt(t(row.zh, row.en))}${ja ? ` · <span lang="ja">${txt(ja)}</span>` : ""}</p>
@@ -238,7 +239,7 @@ function rankings() {
   return `${title("dex", "album", "book", t("The lab’s species registry", "研究所物种档案"), t("Pokémon Pokédex", "宝可梦图鉴"),
     t(`A field guide to ${rows.length} focus species, including the Eevee family.`, `翻阅 ${rows.length} 种重点研究物种的档案，包括伊布家族。`))}
     ${status()}
-    <section class="panel dex-panel">${heading(t("Field guide", "物种档案"), t("PokéAPI reference · research selection", "参考资料来自 PokéAPI · 研究名单"), true)}
+    <section class="panel dex-panel">${heading(t("Field guide", "物种档案"), t("Names and types from PokéAPI. Portraits are original fan illustrations.", "名称和属性来自 PokéAPI。头像是为本站绘制的原创粉丝插画。"), true)}
       <div class="labels">${filters.map(([key, label]) => `<button type="button" class="button" data-filter="${key}" aria-pressed="${filter === key}">${label}</button>`).join("")}</div>
       <p class="sub" aria-live="polite">${t(`${chosen.length} species`, `${chosen.length} 种物种`)}</p>
       <div class="species section">${chosen.map(speciesCard).join("")}</div>
@@ -319,7 +320,7 @@ function lifecycle() {
   const archive = new Set(life.archive_awards || []);
   const cycles = life.cycles.map((cycle, index) => ({cycle, index}))
     .filter(({cycle}) => picked || !archiveOnly || archive.has(cycle.award.signature));
-  return `${title("", "pond", "route", t("A specimen’s travel journal", "一张卡牌的旅行日志"), t("Card journeys", "卡牌循环"),
+  return `${title("", "desk", "route", t("A specimen’s travel journal", "一张卡牌的旅行日志"), t("Card journeys", "卡牌循环"),
     t("Follow one tracked NFT through verified payments, awards, and returns.", "沿着已核验的付款、发卡与回购记录，追踪同一枚 NFT 的往返旅程。"))}
     ${status()}
     <div class="journal">
@@ -457,7 +458,7 @@ function render() {
   document.querySelector("#lang").textContent = t("中文", "English");
   document.querySelector("#footer").innerHTML = `<strong>SlowMoonShip</strong>
     <p>${t("An unofficial, noncommercial fan research project. Pokémon and related marks belong to Nintendo, The Pokémon Company, Creatures, and GAME FREAK.", "非官方、非商业的爱好者研究项目。Pokémon 及相关标识归 Nintendo、The Pokémon Company、Creatures 与 GAME FREAK 所有。")}</p>
-    <p>${t("Slowbro character art is not published yet. The scenery was made for this station.", "呆河马角色插画尚未公开。场景画面是为本观察站绘制的。")}</p>
+    <p>${t("Slowbro and the species portraits are original fan illustrations made for this station, not official artwork.", "呆河马和物种头像是为本站绘制的原创粉丝插画，不是官方美术。")}</p>
     <p><a href="./methodology.html">${t("Methods and limits", "方法与边界")}</a>
     · <a href="./data/data_status.json">${t("Data status", "数据状态")}</a></p>`;
   if (model && !loadFailed) {

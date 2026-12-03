@@ -1,9 +1,9 @@
-// Keep existing backgrounds until the reviewed artwork is listed in prepare.py.
+// Original fan illustrations made for this station. See docs/ui-illustrations.md.
 export const illustrations = {
-  pond: "research-pond.webp",
-  desk: "study-room.webp",
-  fishing: null,
-  sleep: null,
-  album: "collection-room.webp",
+  pond: "slowbro-pond.webp",
+  desk: "slowbro-desk.webp",
+  fishing: "slowbro-fishing.webp",
+  sleep: "slowbro-sleep.webp",
+  album: "slowbro-album.webp",
   archive: "archive-room.webp",
 };

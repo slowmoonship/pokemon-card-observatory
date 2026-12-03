@@ -11,7 +11,7 @@ export const posterOptions = [
 ];
 
 const dimensions = {"16:9": [1600, 900], "1:1": [1200, 1200], "4:5": [1080, 1350]};
-const artFor = {lifecycle: "pond", finding: "pond", family: "album", species: "album", recovery: "desk", daily: "desk", price: "desk"};
+const artFor = {lifecycle: "desk", finding: "pond", family: "album", species: "album", recovery: "desk", daily: "desk", price: "desk"};
 const typeLabel = {
   normal: ["Normal", "一般"], water: ["Water", "水"], electric: ["Electric", "电"], fire: ["Fire", "火"],
   psychic: ["Psychic", "超能力"], dark: ["Dark", "恶"], grass: ["Grass", "草"], ice: ["Ice", "冰"], fairy: ["Fairy", "妖精"],
