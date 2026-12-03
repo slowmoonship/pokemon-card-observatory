@@ -257,6 +257,7 @@ export function activityArchive(api, activity) {
         "来自一个最终确认账户窗口的链上事实。受限平台元数据没有放进来。"))}
     <div class="catalog">${cards}</div>
     <div class="actions section">
+      ${api.external("https://github.com/slowmoonship/pokemon-card-observatory/releases/tag/v0.5.0-window15m", api.t("Window release v0.5.0-window15m", "窗口版本 v0.5.0-window15m"))}
       ${api.external("./activity/" + manifest.dictionary, api.t("Data dictionary", "数据字典"))}
       ${api.external("./activity/" + manifest.quality, api.t("Quality report", "质量报告"))}
       ${api.external("./activity/" + manifest.coverage, api.t("Time coverage", "时间覆盖"))}
