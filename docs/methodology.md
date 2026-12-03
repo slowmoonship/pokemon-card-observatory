@@ -15,11 +15,11 @@ Sources for independent decoding are the [Solana RPC and finality reference](htt
 | Material | Release decision |
 | --- | --- |
 | Independently obtained on-chain facts | Narrow normalized projection cleared for this release. No provider response or vendor dataset redistribution. Facts and creative database content are distinct. [U.S. Copyright Office](https://www.copyright.gov/help/faq/faq-protect.html) |
-| Original aggregates of the independently verified facts | Cleared within the defined cohort. Opening payment and payout sums cover one NFT and mix direct and routed funding. |
+| Original aggregates of the independently verified facts | Cleared within the defined cohort. The browser-generated cycle CSV projects the same approved on-chain facts as the public lifecycle JSON. Opening payment and payout sums cover one NFT and mix direct and routed funding. |
 | Collector Crypt API, asset titles, estimates and feed figures | Withheld. The public build and jobs do not contact the vendor API. [Collector Crypt Terms of Service](https://collectorcrypt.com/terms-of-service) |
-| PokéAPI focus-species names and classifications | Small attributed subset used for the research registry. The release includes the BSD-3-Clause notice. [PokéAPI CSV repository](https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv) |
+| PokéAPI focus-species names and classifications | Small attributed subset used for the research registry. The display adds attributed Japanese names and default-form species types for the same registry. The release includes the BSD-3-Clause notice. [PokéAPI CSV repository](https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv) |
 | TCGdex or other third-party card master data | Withheld in this release, including scans, illustrations, grades and card-to-species joins. [TCGdex project license](https://github.com/tcgdex/cards-database/blob/master/LICENSE) |
-| Pokémon brand and card images, cert numbers | Excluded. The hero is original studio-style art generated for SlowMoonShip. |
+| Pokémon brand and card images, cert numbers | Excluded. The field-station scenery was generated for SlowMoonShip. See [illustration provenance and briefs](ui-illustrations.md). |
 
 ## Automation and recovery
 

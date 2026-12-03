@@ -27,6 +27,6 @@ GitHub Actions builds the Pages artifact directly. The public `obs-state` branch
 
 ## Attribution and disclaimer
 
-Pokémon names are used to identify the subject of the research. Pokémon and related marks belong to their respective owners. SlowMoonShip is independent and unaffiliated with Nintendo, The Pokémon Company, Collector Crypt or their partners. The hero is original AI-generated artwork. Species reference fields are attributed to [PokéAPI](https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv). [BSD-3-Clause notice](docs/POKEAPI-LICENSE.md).
+Pokémon names are used to identify the subject of the research. Pokémon and related marks belong to their respective owners. SlowMoonShip is independent and unaffiliated with Nintendo, The Pokémon Company, Collector Crypt or their partners. The field-station scenery is original AI-generated artwork. [Illustration provenance and briefs](docs/ui-illustrations.md). Species reference fields are attributed to [PokéAPI](https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv). [BSD-3-Clause notice](docs/POKEAPI-LICENSE.md).
 
 The site is for research. A matched case study cannot estimate a player’s odds or represent platform market prices. This website does not sell packs, connect wallets or execute transactions.

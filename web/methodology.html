@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data dictionary | Pokémon Card Observatory</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main class="shell main">
+  <a href="./?view=archive">← Data archive / 数据档案室</a>
+  <section class="section panel">
+    <h1>Data dictionary <span lang="zh-Hans">数据字典</span></h1>
+    <p class="sub">The seven JSON files use schema <code>0.2.0</code>. The observation window is expressed in UTC. Solana event timestamps are Unix seconds. Amounts in USDC atoms are millionths of one USDC.</p>
+    <p class="sub" lang="zh-Hans">七个 JSON 文件均使用 <code>0.2.0</code> 契约。证据窗口以 UTC 表示；Solana 事件时间戳以 Unix 秒表示。USDC 原子单位为百万分之一 USDC。</p>
+    <p class="sub"><a href="https://github.com/slowmoonship/pokemon-card-observatory/blob/main/docs/methodology.md">Full collection and publication methodology / 完整采集与公开口径</a></p>
+  </section>
+  <section class="section panel" id="verified-card-cycles">
+    <h2>Verified card cycles <span lang="zh-Hans">已核验卡牌循环</span></h2>
+    <dl class="metadata">
+      <dt><code>mint</code></dt><dd>Tracked Solana Core NFT address / 追踪 NFT 地址</dd>
+      <dt><code>cycles</code></dt><dd>Each verified cycle groups a payment, card award, and settled buyback / 每项包含付款、发卡和已结算回购</dd>
+      <dt><code>timestamp</code>, <code>slot</code>, <code>signature</code></dt><dd>UTC Unix seconds, finalized slot and transaction identifier / UTC Unix 秒、最终确认区块槽位与交易签名</dd>
+      <dt><code>atoms</code>, <code>funding</code></dt><dd>Payment or payout in integer USDC atoms. Payment funding is direct or routed / 整数 USDC 原子单位。付款分为直接支付和中转入金</dd>
+      <dt><code>archive_awards</code></dt><dd>Award identifiers for the original five cycles / 原始五轮发卡签名</dd>
+      <dt>CSV</dt><dd>One row per cycle, with three UTC event times and signatures, opening and buyback USDC atoms, and funding kind. Its columns project the same public facts as JSON. / 每轮一行，包含三个 UTC 事件时间与签名、两笔金额和入金类别，字段取自同一公开契约。</dd>
+    </dl>
+  </section>
+  <section class="section panel" id="focus-species-registry">
+    <h2>Focus-species registry <span lang="zh-Hans">重点物种名录</span></h2>
+    <dl class="metadata">
+      <dt><code>id</code>, <code>en</code>, <code>zh</code></dt><dd>National Pokédex number and English and Chinese species names / 全国图鉴编号及中英文名称</dd>
+      <dt><code>generation</code>, <code>group</code>, <code>eevee_family</code></dt><dd>Debut generation, research classification, and Eevee family membership / 首次出现世代、研究分类与伊布家族标识</dd>
+      <dt><code>asset_counts</code>, <code>insured_values</code>, <code>sale_prices</code>, <code>coverage</code></dt><dd>Currently unpublished metrics / 当前未公开的指标</dd>
+      <dt>Display fields / 页面字段</dt><dd>Japanese names and default-form types come from PokéAPI. The contract stays at version <code>0.2.0</code>. / 日文名和默认形态属性来自 PokéAPI，作为页面参考字段。 <a href="./POKEAPI-LICENSE.md">BSD-3-Clause</a></dd>
+    </dl>
+  </section>
+  <section class="section panel" id="daily-activity-and-price-tiers">
+    <h2>Activity and price tiers <span lang="zh-Hans">活动与金额档位</span></h2>
+    <dl class="metadata">
+      <dt><code>date</code>, <code>cycles</code></dt><dd>UTC award date and count of matched cycles observed for that date / 发卡 UTC 日及当日已配对循环数</dd>
+      <dt><code>price_atoms</code>, <code>cycles</code></dt><dd>Observed opening price in USDC atoms and its matched cycle count / 开包付款档位及该档位配对数</dd>
+      <dt><code>paid_atoms</code>, <code>recovered_atoms</code></dt><dd>Sum of linked payments and settled buybacks in the tier, including routed funding / 该档位付款及回购到账合计，包含中转入金</dd>
+    </dl>
+  </section>
+  <section class="section panel" id="current-events-overview-and-freshness">
+    <h2>Events, overview, and freshness <span lang="zh-Hans">事件、概况与新鲜度</span></h2>
+    <dl class="metadata">
+      <dt><code>latest_events</code></dt><dd>Latest verified payment, award, and buyback entries with transaction identifiers / 最近已核验付款、发卡与回购事件及交易签名</dd>
+      <dt><code>matched_24h</code>, <code>market_total_24h</code></dt><dd>The scoped count requires a successful check with sufficient coverage. The platform total stays unavailable. / 样本 24 小时计数要求检查成功且覆盖充足。全平台计数未公开。</dd>
+      <dt><code>recent_collection_time</code>, <code>last_attempt</code></dt><dd>Last successful source check and latest attempt / 最近成功检查与最近一次尝试</dd>
+      <dt><code>observed_from</code>, <code>recent_valid_data_time</code></dt><dd>First observed payment and most recent verified event / 首笔观测付款与最近已核验事件</dd>
+      <dt><code>health</code></dt><dd>Historical archive, checked source, or retained after a failed check. The interface also signals delay after 45 minutes without a successful check. / 历史档案、来源已检查或检查失败后保留快照。成功检查超过 45 分钟，页面另行标注延迟。</dd>
+    </dl>
+  </section>
+</main>
+</body>
+</html>

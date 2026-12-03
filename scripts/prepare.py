@@ -4,7 +4,11 @@ from pathlib import Path
 import shutil
 from ledger import CONTRACTS, ROOT, export, load, validate
 
-PUBLIC_FILES = ("index.html", "styles.css", "app.js", "social.js", "assets/collector-slab.webp")
+PUBLIC_FILES = (
+    "index.html", "methodology.html", "styles.css", "app.js", "social.js", "datasets.js",
+    "species.js", "illustrations.js", "assets/research-pond.webp",
+    "assets/study-room.webp", "assets/collection-room.webp", "assets/archive-room.webp",
+)
 
 
 def prepare(state_file, destination):
