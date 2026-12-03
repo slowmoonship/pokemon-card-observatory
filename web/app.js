@@ -2,6 +2,7 @@ import { poster, posterOptions } from "./social.js";
 import { profiles } from "./species.js";
 import { illustrations } from "./illustrations.js";
 import { datasets, saveLifecycleCsv } from "./datasets.js";
+import { cohortArchive, cohortEconomics, cohortHome, cohortLife, cohortSelector } from "./cohort.js";
 
 const contractNames = ["overview", "daily_market_metrics", "machine_metrics", "latest_events",
   "species_market_metrics", "card_lifecycle_metrics", "data_status"];
@@ -36,6 +37,8 @@ let filter = "all";
 let archiveOnly = false;
 let contracts;
 let model;
+let cohort = null;
+let selectedNft = "featured";
 let loadFailed = false;
 const main = document.querySelector("#main");
 const dialog = document.querySelector("#export-dialog");
@@ -125,7 +128,15 @@ function events(limit) {
     empty(t("No verified events yet.", "暂无已核验事件。"));
 }
 
+function viewApi() {
+  return {
+    t, txt, stat, heading, note, chart, time, money, icon, url, external, status, title, badge, language, utc,
+    mintLink: (mint) => external(`https://explorer.solana.com/address/${encodeURIComponent(mint)}`, `${mint.slice(0, 9)}…${mint.slice(-5)}`),
+  };
+}
+
 function home() {
+  if (cohort) return cohortHome(viewApi(), model, cohort);
   const overview = model.overview;
   const latest = model.card_lifecycle_metrics.cycles.at(-1);
   return `${title("home", "pond", "leaf", t("A SlowMoonShip field station", "SlowMoonShip 的卡牌观察站"),
@@ -250,6 +261,7 @@ function priceRows() {
 }
 
 function economics() {
+  const sample = cohort ? cohortEconomics(viewApi(), cohort) : "";
   const life = model.card_lifecycle_metrics;
   const direct = life.cycles.flatMap((row, index) => row.payment.funding === "direct" ? [{row, index}] : []);
   const paid = direct.reduce((sum, {row}) => sum + row.payment.atoms, 0);
@@ -264,8 +276,10 @@ function economics() {
   });
   const atBreakEven = direct.filter(({row}) => row.buyback.atoms >= row.payment.atoms).length;
   return `${title("economy", "desk", "card", t("Card collection notebook", "卡牌收藏笔记"), t("Pack economics", "抽卡经济"),
-    t("Follow opening payments and settled buybacks across the tracked card’s verified cycles.", "查看这张追踪卡牌每轮已核验的开包付款与已结算回购。"))}
+    t("Follow opening payments and settled buybacks. The fifty-NFT sample is separate from the original card.", "查看开包付款和已结算回购。五十枚样本与原来的那张卡分开计算。"))}
     ${status()}
+    ${sample}
+    ${cohort ? heading(t("Featured single NFT", "特色案例 · 原单枚 NFT"), t("The figures below still describe only the original tracked NFT.", "下面的图仍然只描述原来那枚追踪 NFT。")) : ""}
     <section class="panel">${heading(t("Confirmed cash recovery", "已确认现金回收"),
       t("Direct payments only. Values are before fees.", "只统计直接支付，金额未扣除费用。"), true)}
       <div class="stat-grid">${stat(t("Direct samples", "直接支付样本"), direct.length, t(`of ${life.cycles.length} matched cycles`, `共 ${life.cycles.length} 轮已配对`))}
@@ -298,10 +312,11 @@ function lifecycleNode(kind, data, extra = "") {
 }
 
 function lifecycle() {
-  const life = model.card_lifecycle_metrics;
-  const archive = new Set(life.archive_awards);
+  const picked = cohortLife(cohort, selectedNft);
+  const life = picked || model.card_lifecycle_metrics;
+  const archive = new Set(life.archive_awards || []);
   const cycles = life.cycles.map((cycle, index) => ({cycle, index}))
-    .filter(({cycle}) => !archiveOnly || archive.has(cycle.award.signature));
+    .filter(({cycle}) => picked || !archiveOnly || archive.has(cycle.award.signature));
   return `${title("", "pond", "route", t("A specimen’s travel journal", "一张卡牌的旅行日志"), t("Card journeys", "卡牌循环"),
     t("Follow one tracked NFT through verified payments, awards, and returns.", "沿着已核验的付款、发卡与回购记录，追踪同一枚 NFT 的往返旅程。"))}
     ${status()}
@@ -317,14 +332,19 @@ function lifecycle() {
         ${note(t("Amounts include routed funding. Gaps measure time between recorded events. Inventory movements require separate evidence.",
           "合计金额包含中转入金。间隔按两笔已记录事件计算，库存变动需有独立证据。"))}
         <p class="sub">${t("Tracked mint", "追踪 mint")} · ${external(`https://explorer.solana.com/address/${encodeURIComponent(life.mint)}`, `${life.mint.slice(0, 9)}…${life.mint.slice(-5)}`)}</p>
-        ${shareButton()}
+        ${picked ? "" : shareButton()}
       </aside>
       <section>
         ${heading(t("Verified travel log", "已核验旅行记录"), t("Open a node to see its timestamp and transaction proof.", "展开节点可查看 UTC 时间与链上交易证据。"))}
-        <div class="labels" aria-label="${t("Select travel log scope", "选择旅行记录范围")}">
+        ${cohort ? cohortSelector(viewApi(), cohort, selectedNft) : ""}
+        ${picked ? note(picked.truncated_page
+          ? t("This journal is one 12-signature page. Earlier history can be missing.", "这份记录只有最近 12 条签名。更早的历史可能不在页内。")
+          : t("This journal uses the same page rule as the rest of the fifty-NFT sample.", "这份记录使用与另外 49 枚相同的签名页规则。")) : ""}
+        ${picked ? "" : `<div class="labels" aria-label="${t("Select travel log scope", "选择旅行记录范围")}">
           <button type="button" class="button" data-archive="all" aria-pressed="${!archiveOnly}">${t("All verified cycles", "所有已核验循环")}</button>
           <button type="button" class="button" data-archive="seed" aria-pressed="${archiveOnly}">${t("Original five cycles", "最初五轮")}</button>
-        </div>
+        </div>`}
+        ${life.cycles.length ? "" : empty(t("No matched cycle was found in this signature page.", "这页签名里没有配到完整循环。"))}
         <ol class="timeline">${cycles.map(({cycle, index}, position) => {
           const next = cycles[position + 1];
           const holding = duration(cycle.buyback.timestamp - cycle.award.timestamp);
@@ -369,13 +389,14 @@ function downloads() {
     }).join("")}</div></section>
     <section class="section panel"><h2>${t("Publication status", "公开状态")}</h2>
       <dl class="metadata">
-        <dt>Parquet / Notebook</dt><dd>${t("Pending preparation and review.", "待制作与审核。")}</dd>
+        <dt>Parquet / Notebook</dt><dd>${cohort ? t("The reviewed 50-NFT tables include Parquet. The seven live JSON contracts above stay separate.", "已审核的 50 枚样本表包含 Parquet。上面七份实时 JSON 仍单独发布。") : t("Pending preparation and review.", "待制作与审核。")}</dd>
         <dt>${t("Vendor data", "供应商数据")}</dt><dd>${t("Restricted. Vendor records, estimates, and third-party card images are withheld.", "受限。供应商记录、估值与第三方卡图暂不公开。")}</dd>
         <dt>${t("Species metrics", "物种市场指标")}</dt><dd>${t("Pending publishable card-to-species evidence.", "等待具备公开资格的卡牌与物种映射证据。")}</dd>
       </dl>
       ${note(t("The public evidence covers a bounded sample. Check the methodology before reusing it.",
         "公开证据只覆盖限定样本，复用前请查阅统计口径。"))}
-    </section>`;
+    </section>
+    ${cohort ? cohortArchive(viewApi(), cohort) : ""}`;
 }
 
 function openExport() {
@@ -451,6 +472,13 @@ document.querySelector("#lang").addEventListener("click", () => {
   history.replaceState(null, "", `?view=${view}&lang=${language}`);
   render();
 });
+main.addEventListener("change", (event) => {
+  if (!event.target.matches("[data-nft]")) return;
+  selectedNft = event.target.value;
+  render();
+  const picker = main.querySelector("[data-nft]");
+  if (picker) picker.focus();
+});
 main.addEventListener("click", (event) => {
   if (event.target.closest("[data-export]") && model) openExport();
   if (event.target.closest("[data-csv]")) saveLifecycleCsv(model.card_lifecycle_metrics);
@@ -478,6 +506,20 @@ try {
   }));
   contracts = Object.fromEntries(entries);
   model = Object.fromEntries(entries.map(([name, contract]) => [name, contract.data]));
+  try {
+    const names = ["overview", "nfts", "tiers", "activity", "manifest"];
+    const cohortEntries = await Promise.all(names.map(async (name) => {
+      const response = await fetch(`./cohort/${name}.json`, {cache: "no-cache"});
+      if (!response.ok) throw new Error("Cohort data unavailable: " + name);
+      const body = await response.json();
+      if (body.schema_version !== "0.4.1") throw new Error("Unsupported cohort data: " + name);
+      return [name, body];
+    }));
+    cohort = Object.fromEntries(cohortEntries);
+  } catch (error) {
+    console.error("Cohort snapshot unavailable", error);
+    cohort = null;
+  }
   render();
 } catch (error) {
   console.error("Snapshot rendering failed", error);

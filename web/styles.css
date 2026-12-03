@@ -52,6 +52,7 @@ nav { display: flex; gap: 5px; align-items: center; }
 nav a { display: block; padding: 8px 11px; border-radius: 9px; text-decoration: none; color: var(--muted); font-size: .88rem; font-weight: 700; white-space: nowrap; }
 nav a[aria-current], nav a:hover { background: var(--green); color: var(--ink); }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 7px 13px; border-radius: 9px; border: 1px solid #bdc9b9; background: var(--paper); color: var(--leaf); font-size: .86rem; font-weight: 750; text-decoration: none; }
+.nft-select { display: block; width: min(100%, 440px); margin: 8px 0 14px; min-height: 40px; border-radius: 9px; border: 1px solid #bdc9b9; background: var(--paper); color: var(--ink); padding: 7px 12px; }
 .button:hover { background: var(--green); color: var(--ink); }
 .button[aria-pressed="true"], .primary { background: var(--leaf); color: #fffdf4; border-color: var(--leaf); }
 .primary:hover { background: #254533; color: #fffdf4; }
