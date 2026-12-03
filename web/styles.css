@@ -95,6 +95,13 @@ nav a[aria-current], nav a:hover { background: var(--green); color: var(--ink); 
 .note { margin-top: 16px; }
 .feature { padding: 25px; }
 .feature h2 { text-wrap: balance; }
+.specimen-plate { background: linear-gradient(90deg, #f3c9d4 0 10px, var(--paper) 10px); border-color: #e7c9d2; }
+.live-case { background: linear-gradient(90deg, #c9dfc4 0 10px, var(--paper) 10px); }
+.hold-callout { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--yellow); color: var(--ink); }
+.hold-callout b { font-family: var(--display); font-size: 1.8rem; line-height: 1; letter-spacing: -.03em; }
+.hold-callout small { color: var(--muted); }
+.specimen { position: relative; }
+.specimen::before { content: ""; position: absolute; top: 10px; right: 10px; width: 10px; height: 10px; border: 2px solid #d7c7b4; border-radius: 50%; background: #fffdf8; }
 .feature .heading > .button { flex: none; }
 .stat-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 9px; margin-top: 17px; }
 .stat { padding: 11px 12px; border-radius: 10px; background: var(--green); color: var(--ink); min-width: 0; }

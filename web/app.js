@@ -180,8 +180,10 @@ function market() {
   }));
   const daily = model.daily_market_metrics.map((row) => ({label: row.date, value: row.cycles}));
   return `${title("", "desk", "chart", t("Observation notebook", "观察手记"), t("Market notes", "市场观察"),
-    t("A record of observed activity and verified events for the tracked specimen.", "记录追踪样本的活动与已核验事件。"))}
+    t("A record of observed activity and verified events for the tracked specimen.", "记录持续观察样本的活动与已核验事件。"))}
     ${status()}
+    ${cohort ? note(t("This page follows the continuously updated single-NFT case. The frozen 50-NFT sample is a separate notebook and is not market volume.",
+      "这一页只跟踪持续更新的那枚 NFT。冻结的 50 枚研究样本记在另一本笔记里，这里的数字不是整个市场的交易量。")) : ""}
     <section class="section panel">${heading(t("Activity by UTC day", "按 UTC 日观察的活动"),
       t("Matched awards for one tracked NFT. The chart shows days with observations.", "统计单枚追踪 NFT 的已配对发卡，仅显示有观测的日期。"), true)}
       ${chart(daily, t("Daily observed awards", "每日已观察发卡"))}
@@ -454,7 +456,8 @@ function render() {
     `<a href="${url(key)}" ${key === view ? 'aria-current="page"' : ""}>${t(en, zh)}</a>`).join("");
   document.querySelector("#lang").textContent = t("中文", "English");
   document.querySelector("#footer").innerHTML = `<strong>SlowMoonShip</strong>
-    <p>${t("Independent fan research. Pokémon and its marks belong to their respective owners.", "独立爱好者研究。宝可梦及相关商标归各权利人所有。")}</p>
+    <p>${t("An unofficial, noncommercial fan research project. Pokémon and related marks belong to Nintendo, The Pokémon Company, Creatures, and GAME FREAK.", "非官方、非商业的爱好者研究项目。Pokémon 及相关标识归 Nintendo、The Pokémon Company、Creatures 与 GAME FREAK 所有。")}</p>
+    <p>${t("Slowbro character art is not published yet. The scenery was made for this station.", "呆河马角色插画尚未公开。场景画面是为本观察站绘制的。")}</p>
     <p><a href="./methodology.html">${t("Methods and limits", "方法与边界")}</a>
     · <a href="./data/data_status.json">${t("Data status", "数据状态")}</a></p>`;
   if (model && !loadFailed) {

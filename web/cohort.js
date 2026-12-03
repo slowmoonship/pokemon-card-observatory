@@ -11,36 +11,47 @@ function moneyLabel(atoms) {
   return `${(atoms / 1e6).toLocaleString(undefined, {maximumFractionDigits: 6})} USDC`;
 }
 
+function smallSampleNote(api, rows) {
+  const tiny = rows.filter((row) => row.direct_cycles > 0 && row.direct_cycles < 3);
+  if (!tiny.length) return "";
+  const labels = tiny.map((row) => `${moneyLabel(row.paid_atoms)} · n=${row.direct_cycles}`).join(api.language === "zh" ? "、" : ", ");
+  return api.note(api.t(
+    `Tiers with one or two direct buybacks (${labels}) only describe this page. They are not a usual recovery rate.`,
+    `只有 1 笔或 2 笔直接回购的档位（${labels}）只说明这一页里的记录，不能当成通常的回收率。`,
+  ));
+}
+
 export function cohortHome(api, model, cohort) {
   const sample = cohort.overview;
   const hold = sample.hold_seconds;
   const featured = model.card_lifecycle_metrics;
   const holdValue = hold && hold.n ? String(hold.p50) : "—";
-  return `${api.title("home", "pond", "leaf", api.t("A bounded field sample", "一份有边界的实地样本"),
-    api.t("Fifty tracked card NFTs", "五十枚被追踪的卡牌 NFT"),
-    api.t("Each NFT contributes its newest finalized signature page. The original single-NFT journal stays below.",
-      "每枚 NFT 贡献最近一页最终确认签名。原来的单枚 NFT 记录仍留在下面。"))}
+  return `${api.title("home", "pond", "leaf", api.t("SlowMoonShip field station", "SlowMoonShip 的卡牌观察站"),
+    api.t("Slowbro’s Card Lab", "呆河马的卡牌研究所"),
+    api.t("A small Pokémon card field station. The frozen sample and the live card are kept in separate notebooks.",
+      "一座小小的宝可梦卡牌观察站。冻结研究样本和持续观察的那张卡，记在两本不同的笔记里。"))}
     ${api.status()}
-    <section class="panel feature">
-      ${api.badge("book", api.t("Multi-NFT sample", "多枚 NFT 样本"))}
-      ${api.heading(api.t(`${sample.tracked_nfts} independently tracked NFTs`, `当前独立追踪 ${sample.tracked_nfts} 枚 NFT`),
-        api.t("Newest 12 finalized signatures per NFT. Not a market census.", "每枚 NFT 只取最近 12 条最终确认签名。这不是全市场统计。"))}
+    <section class="panel feature specimen-plate">
+      ${api.badge("book", api.t("Frozen research sample", "冻结研究样本"))}
+      ${api.heading(api.t("Fifty-NFT signature pages", "五十枚 NFT 的签名页"),
+        api.t(`Snapshot ${api.utc(sample.generated_at)}. One newest page of 12 finalized signatures per NFT. Not a live market total.`,
+          `快照 ${api.utc(sample.generated_at)}。每枚只取最近 12 条最终确认签名。这不是实时市场合计。`))}
       <div class="stat-grid">
-        ${api.stat(api.t("Tracked NFTs", "独立追踪 NFT"), sample.tracked_nfts)}
-        ${api.stat(api.t("Verified payments", "已核验付款"), sample.linked_payments)}
-        ${api.stat(api.t("Verified buybacks", "已核验回购"), sample.matched_buybacks)}
-        ${api.stat(api.t("Verified cycles", "已核验循环"), sample.closed_cycles)}
-        ${api.stat(api.t("Conditional hold", "条件性持有时间"), holdValue, hold && hold.n ? api.t(`seconds · median · n=${hold.n}`, `秒 · 中位数 · n=${hold.n}`) : "")}
-        ${api.stat(api.t("Sample snapshot", "样本快照时间"), api.utc(sample.generated_at))}
+        ${api.stat(api.t("Frozen queue", "冻结队列"), sample.tracked_nfts, api.t("NFTs", "枚 NFT"))}
+        ${api.stat(api.t("Linked payments", "已链接付款"), sample.linked_payments)}
+        ${api.stat(api.t("Linked awards", "已链接发卡"), sample.linked_rewards)}
+        ${api.stat(api.t("Closed buyback loops", "完整回购闭环"), sample.closed_cycles)}
       </div>
+      <p class="hold-callout"><span>${api.t("Conditional hold, matched buybacks only", "条件性持有时间 · 只含已配对回购")}</span>
+        <b>${api.txt(holdValue)}</b><small>${hold && hold.n ? api.t(`seconds · median · n=${hold.n}`, `秒 · 中位数 · n=${hold.n}`) : ""}</small></p>
       ${api.note(api.language === "zh" ? sample.statements.hold_zh : sample.statements.hold_en)}
       ${api.note(api.language === "zh" ? sample.statements.coverage_zh : sample.statements.coverage_en)}
     </section>
-    <section class="section panel">
-      ${api.badge("route", api.t("Featured case", "特色案例"))}
+    <section class="section panel live-case">
+      ${api.badge("route", api.t("Continuously observed case", "持续更新的链上观察案例"))}
       ${api.heading(api.t(`The original NFT, ${model.overview.cycles} verified journeys`, `原来的那枚 NFT，${model.overview.cycles} 轮已核验循环`),
-        api.t("This case remains the single-NFT journal. It is not one of the new page-scan totals above.",
-          "这仍是原来的单枚 NFT 记录，没有并进上面的签名页合计。"))}
+        api.t("This journal keeps updating with the public site. Its events are not added to the frozen sample above, even where the same NFT appears in both.",
+          "这本笔记随公开站继续更新。即使同一枚 NFT 也出现在冻结样本里，两边的事件也不相加。"))}
       <div class="stat-grid">
         ${api.stat(api.t("Verified cycles", "已核验循环"), model.overview.cycles)}
         ${api.stat(api.t("Linked payments", "累计关联付款"), api.money(model.overview.paid_atoms), "USDC")}
@@ -79,6 +90,7 @@ export function cohortEconomics(api, cohort) {
           <p class="sub">${api.t("Line at 100%. Fees are not deducted.", "标线为 100%。未扣除费用。")}</p>
           ${api.chart(recovery, api.t("Median direct cash recovery", "直接付款回收率中位数"), "blue", "%", 100)}</div>
       </div>
+      ${smallSampleNote(api, cohort.tiers.rows)}
       ${api.note(api.language === "zh" ? sample.statements.hold_zh : sample.statements.hold_en)}
     </section>`;
 }
@@ -124,6 +136,7 @@ export function cohortArchive(api, cohort) {
         "六张投影同时提供 CSV、Parquet 和 JSON。候选价、钱包、memo 和估值不在文件里。"))}
     <div class="catalog">${cards}</div>
     <div class="actions section">
+      ${api.external("https://github.com/slowmoonship/pokemon-card-observatory/releases/tag/v0.4.1-cohort50", api.t("Frozen release v0.4.1-cohort50", "冻结版本 v0.4.1-cohort50"))}
       ${api.external("./cohort/" + manifest.dictionary, api.t("Data dictionary", "数据字典"))}
       ${api.external("./cohort/" + manifest.quality, api.t("Quality report", "质量报告"))}
       ${api.external("./cohort/" + manifest.coverage, api.t("Time coverage", "时间覆盖"))}
