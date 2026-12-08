@@ -1,3 +1,4 @@
+import { collectionLink, loadCollection, renderCollection } from "./collection.js";
 import { poster, posterOptions } from "./social.js";
 import { profiles } from "./species.js";
 import { illustrations } from "./illustrations.js";
@@ -8,8 +9,9 @@ const contractNames = ["overview", "daily_market_metrics", "machine_metrics", "l
   "species_market_metrics", "card_lifecycle_metrics", "data_status"];
 const views = {
   home: ["Home", "首页", "home"],
-  market: ["Market notes", "市场观察", "chart"],
   rankings: ["Pokédex", "宝可梦图鉴", "book"],
+  pools: ["Historical pools", "历史卡池", "card"],
+  market: ["Market notes", "市场观察", "chart"],
   gacha: ["Pack economics", "抽卡经济", "card"],
   lifecycle: ["Card journeys", "卡牌循环", "route"],
   archive: ["Data archive", "数据下载", "archive"],
@@ -29,11 +31,15 @@ const symbols = {
 };
 const icon = (key) => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${symbols[key]}</svg>`;
 const params = new URLSearchParams(location.search);
-const view = Object.hasOwn(views, params.get("view")) ? params.get("view") : "home";
+const collectionRoutes = ["habitat", "card", "pools"];
+const requestedView = params.get("view");
+const view = Object.hasOwn(views, requestedView) || collectionRoutes.includes(requestedView) ? requestedView : "home";
 const languages = ["en", "zh"];
 const storedLanguage = localStorage.getItem("pco-language");
 let language = languages.find((lang) => lang === params.get("lang") || !params.has("lang") && lang === storedLanguage) || "en";
 let filter = "all";
+let collection;
+let collectionFailed = false;
 let archiveOnly = false;
 let contracts;
 let model;
@@ -113,9 +119,9 @@ function status() {
     </div></div></details>`;
 }
 
-function chart(rows, description, color = "", unit = "", reference = 0) {
+function chart(rows, description, color = "", unit = "", reference = 0, scale = 1) {
   if (!rows.length) return empty(t("No verified observations yet.", "暂无已核验观察记录。"));
-  const max = Math.max(...rows.map((row) => Math.abs(row.value)), reference, 1);
+  const max = Math.max(...rows.map((row) => Math.abs(row.value)), reference, scale);
   return `<div class="data-chart" role="img" aria-label="${txt(`${description}. ${rows.map((r) => `${r.label}: ${r.display ?? r.value}${unit}`).join(", ")}`)}">
     ${rows.map((row) => `<div class="bar-row"><span>${txt(row.label)}</span>
     <div class="bar-track ${color}" ${reference ? `style="--reference: ${100 * reference / max}%"` : ""}><i class="${row.value < 0 ? "negative" : ""}" style="width:${100 * Math.abs(row.value) / max}%"></i></div>
@@ -136,11 +142,29 @@ function viewApi() {
   };
 }
 
-function home() {
-  if (cohort) return cohortHome(viewApi(), model, cohort) + activityHome(viewApi(), activity);
+function collectionHome() {
+  if (!collection) return "";
+  const focus = collection.catalogue.species.filter(({id}) => id !== 80);
+  return `${title("home", "pond", "book", t("Slowbro’s Card Lab", "呆河马的卡牌研究所"),
+    t("Pokémon card collection archive", "宝可梦卡牌收藏档案"),
+    t("Start with a Pokémon. Compare its card versions and discover where they appeared.",
+      "从喜欢的宝可梦出发，认识不同卡牌版本，看看它们曾在哪些卡池出现。"))}
+    <div class="section collection-grid">${focus.map(({id,names}) => `<a class="collection-feature panel"
+      href="${collectionLink("habitat", language, {dex:id})}">
+      <span class="collection-index">#${String(id).padStart(3, "0")}</span>
+      <strong>${txt(st(names))}</strong><span aria-hidden="true"> →</span></a>`).join("")}</div>
+    <div class="labels section"><a class="button primary" href="${url("rankings")}">${t("Open Pokédex", "翻开图鉴")}</a>
+      <a class="button" href="${url("pools")}">${t("Browse historical pools", "浏览历史卡池")}</a>
+      <a class="button" href="${collectionLink("habitat", language, {dex:80})}">${t("Slowbro’s record", "呆河马档案")}</a></div>`;
+}
+
+function home(includeBanner = true) {
+  const api = viewApi();
+  if (!includeBanner) api.title = () => "";
+  if (cohort) return cohortHome(api, model, cohort) + activityHome(api, activity);
   const overview = model.overview;
   const latest = model.card_lifecycle_metrics.cycles.at(-1);
-  return `${title("home", "pond", "leaf", t("A SlowMoonShip field station", "SlowMoonShip 的卡牌观察站"),
+  return `${api.title("home", "pond", "leaf", t("A SlowMoonShip field station", "SlowMoonShip 的卡牌观察站"),
     t("Slowbro’s Card Lab", "呆河马的卡牌研究所"),
     t("A little field station for Pokémon cards. Browse the Pokédex, open the research notebook, and follow a card on its travels.", "欢迎来到宝可梦卡牌观察站。翻开图鉴，读读研究手记，一起追踪一张卡牌的旅程。"))}
   ${status()}
@@ -216,10 +240,14 @@ const gen = (row) => t("Gen. ", "第 ") + row.generation.split("-").at(-1).toUpp
 
 function speciesCard(row) {
   const [ja, ...types] = profiles[row.id] || [];
+  const profile = collection?.catalogue.species.find(({id}) => id === row.id);
+  const name = txt(t(row.en, row.zh));
+  const label = profile ? t("Card collection archive", "卡牌收藏档案") : t("Research pending", "待研究");
   return `<article class="specimen ${types.length ? "type-" + types[0] : ""}">
     <img class="species-art" src="./assets/species/${row.id}.webp" alt="${txt(t(row.en, row.zh))}">
     <span class="number">#${String(row.id).padStart(3, "0")} · ${txt(gen(row))}</span>
-    <h3>${txt(t(row.en, row.zh))}</h3>
+    <h3>${profile ? `<a href="${collectionLink("habitat",language,{dex:row.id})}">${name}</a>` : name}</h3>
+    <p class="collection-species-status">${label}</p>
     <p>${txt(t(row.zh, row.en))}${ja ? ` · <span lang="ja">${txt(ja)}</span>` : ""}</p>
     <div class="tags">${types.map((key) => `<span class="tag type-${key}">${st(typeNames[key])}</span>`).join("")}
     <span class="tag">${st(groupNames[row.group])}</span></div></article>`;
@@ -245,6 +273,7 @@ function rankings() {
       <div class="labels">${filters.map(([key, label]) => `<button type="button" class="button" data-filter="${key}" aria-pressed="${filter === key}">${label}</button>`).join("")}</div>
       <p class="sub" aria-live="polite">${t(`${chosen.length} species`, `${chosen.length} 种物种`)}</p>
       <div class="species section">${chosen.map(speciesCard).join("")}</div>
+      ${collection && ["all", "initial"].includes(filter) ? `<div class="labels section"><a class="button" href="${collectionLink("habitat", language, {dex:80})}">${t("Slowbro’s record", "呆河马档案")}</a></div>` : ""}
     </section>
     <section class="section panel">${heading(t("Eevee family study", "伊布家族专题"),
       t("Compare Eevee and its eight evolutions by type and generation.", "并列比较伊布及八种进化型的属性和世代。"))}
@@ -460,14 +489,22 @@ function render() {
   const nav = document.querySelector("#nav");
   nav.setAttribute("aria-label", t("Main navigation", "主导航"));
   nav.innerHTML = Object.entries(views).map(([key, [en, zh]]) =>
-    `<a href="${url(key)}" ${key === view ? 'aria-current="page"' : ""}>${t(en, zh)}</a>`).join("");
+    `<a href="${url(key)}" ${key === (["habitat","card"].includes(view) ? "rankings" : view) ? 'aria-current="page"' : ""}>${t(en, zh)}</a>`).join("");
   document.querySelector("#lang").textContent = t("中文", "English");
   document.querySelector("#footer").innerHTML = `<strong>SlowMoonShip</strong>
     <p>${t("An unofficial, noncommercial fan research project. Pokémon and related marks belong to Nintendo, The Pokémon Company, Creatures, and GAME FREAK.", "非官方、非商业的爱好者研究项目。Pokémon 及相关标识归 Nintendo、The Pokémon Company、Creatures 与 GAME FREAK 所有。")}</p>
     <p>${t("Slowbro and the species portraits are original fan illustrations made for this station, not official artwork.", "呆河马和物种头像是为本站绘制的原创粉丝插画，不是官方美术。")}</p>
     <p><a href="./methodology.html">${t("Methods and limits", "方法与边界")}</a>
     · <a href="./data/data_status.json">${t("Data status", "数据状态")}</a></p>`;
-  if (model && !loadFailed) {
+  if (collectionRoutes.includes(view)) {
+    main.innerHTML = collection ? renderCollection(viewApi(), collection, view, params) :
+      `<p class="panel" role="${collectionFailed ? "alert" : "status"}">${collectionFailed ?
+        t("Collection archive unavailable.", "暂时无法读取收藏档案。") :
+        t("Opening the collection archive…", "正在打开收藏档案…")}</p>`;
+  } else if (view === "home" && collection) {
+    const earlier = model && !loadFailed ? `<section class="section collection-legacy" aria-label="${t("Earlier research journals", "既有研究手记")}">${home(false)}</section>` : "";
+    main.innerHTML = collectionHome() + earlier;
+  } else if (model && !loadFailed) {
     main.innerHTML = {home, market, rankings, gacha: economics, lifecycle, archive: downloads}[view]();
   } else {
     main.innerHTML = `<div class="panel" role="${loadFailed ? "alert" : "status"}">${art("fishing")}${loadFailed ?
@@ -479,7 +516,9 @@ function render() {
 document.querySelector("#lang").addEventListener("click", () => {
   language = t("zh", "en");
   localStorage.setItem("pco-language", language);
-  history.replaceState(null, "", `?view=${view}&lang=${language}`);
+  params.set("view", view);
+  params.set("lang", language);
+  history.replaceState(null, "", `?${params}`);
   render();
 });
 main.addEventListener("change", (event) => {
@@ -506,6 +545,14 @@ main.addEventListener("click", (event) => {
   }
 });
 render();
+loadCollection().then((value) => {
+  collection = value;
+  if (["home", "rankings", ...collectionRoutes].includes(view)) render();
+}).catch((error) => {
+  collectionFailed = true;
+  console.error("Collection catalogue unavailable", error);
+  if (collectionRoutes.includes(view)) render();
+});
 try {
   const entries = await Promise.all(contractNames.map(async (name) => {
     const response = await fetch(`./data/${name}.json`, {cache: "no-cache"});

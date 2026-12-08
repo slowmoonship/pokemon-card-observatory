@@ -2,6 +2,10 @@
 import argparse
 from pathlib import Path
 import shutil
+from collections import Counter
+from datetime import date, datetime
+import re
+from urllib.parse import urlsplit
 from ledger import CONTRACTS, ROOT, export, load, validate
 
 SPECIES_ART = (
@@ -9,13 +13,75 @@ SPECIES_ART = (
 )
 PUBLIC_FILES = (
     "index.html", "methodology.html", "styles.css", "app.js", "social.js", "datasets.js",
-    "species.js", "illustrations.js", "cohort.js", "assets/research-pond.webp",
+    "species.js", "illustrations.js", "cohort.js", "collection.js", "collection-catalogue.json",
+    "assets/research-pond.webp",
     "assets/study-room.webp", "assets/collection-room.webp", "assets/archive-room.webp",
     "assets/slowbro-pond.webp", "assets/slowbro-desk.webp", "assets/slowbro-album.webp",
     "assets/slowbro-fishing.webp", "assets/slowbro-sleep.webp", "assets/slowbro-mark.webp",
     *(f"assets/species/{species_id}.webp" for species_id in SPECIES_ART),
 )
 COHORT_SUFFIXES = {".json", ".csv", ".md", ".txt", ".parquet"}
+
+
+COLLECTION_SOURCE_PATHS = {
+    "www.pokemon-card.com": ("/card-search/", "/info/", "/products/", "/ex/"),
+    "www.pokemon.co.jp": ("/ex/sv/",),
+    "assets.pokemon.com": ("/assets/cms2/pdf/trading-card-game/checklist/",),
+    "www.pokemon.com": ("/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/",),
+    "www.fanaticscollect.com": ("/weekly/",),
+}
+
+
+def validate_collection(catalogue):
+    """Allow only the reviewed editorial schema and approved publication granularity."""
+    def require(condition):
+        if not condition:
+            raise ValueError("collection catalogue exceeds the reviewed publication schema")
+
+    def text(value):
+        return isinstance(value, str) and bool(value.strip()) and not re.search(r"/cert/|https?://|\d{8,}", value)
+
+    def pair(value):
+        return isinstance(value, list) and len(value) == 2 and all(map(text, value))
+
+    require(set(catalogue) == {"species", "cards", "pools"})
+    require([row["id"] for row in catalogue["species"]] == [25, 150, 6, 80])
+    for row in catalogue["species"]:
+        require(set(row) == {"id", "names", "ja", "type", "story"})
+        require(text(row["ja"]) and all(pair(row[key]) for key in ("names", "type", "story")))
+
+    pool_sizes = {156: 308, 157: 383, 158: 287}
+    require([row["id"] for row in catalogue["pools"]] == list(pool_sizes))
+    for row in catalogue["pools"]:
+        require(set(row) == {"id", "slots", "formed", "root", "pairedArPercent", "upperTierPercent"})
+        require(row["slots"] == pool_sizes[row["id"]] and datetime.fromisoformat(row["formed"]).utcoffset() is not None)
+        require(re.fullmatch(r"0x[0-9a-f]{64}", row["root"]))
+        for percent in [row["pairedArPercent"], *row["upperTierPercent"]]:
+            require(type(percent) is int and 0 <= percent <= 100)
+        require(len(row["upperTierPercent"]) == 2)
+
+    fields = {"id", "dex", "names", "ja", "language", "series", "code", "number", "year",
+              "form", "rarity", "story", "sources", "seenIn"}
+    require(Counter(card["dex"] for card in catalogue["cards"]) == {25: 4, 150: 2, 6: 3})
+    require(len({card["id"] for card in catalogue["cards"]}) == len(catalogue["cards"]))
+    for card in catalogue["cards"]:
+        require(fields <= set(card) <= fields | {"related", "date"})
+        require(re.fullmatch(r"[a-z0-9-]+", card["id"]) and card["language"] in {"en", "ja"})
+        require(all(pair(card[key]) for key in ("names", "series", "form", "story")))
+        require(all(text(card[key]) for key in ("code", "number")))
+        require(all(card[key] is None or text(card[key]) for key in ("ja", "rarity")))
+        require(type(card["year"]) is int and 1996 <= card["year"] <= 2100)
+        if "date" in card:
+            require(date.fromisoformat(card["date"]).year == card["year"])
+        if "related" in card:
+            require(card["related"] == [["Zekrom", "捷克罗姆", 644]] and card["id"] == "pikachu-zekrom")
+        require(0 < len(card["seenIn"]) <= 3 and set(card["seenIn"]) <= set(pool_sizes))
+        require(card["sources"])
+        for en, zh, href in card["sources"]:
+            url = urlsplit(href)
+            paths = COLLECTION_SOURCE_PATHS.get(url.netloc, ())
+            require(text(en) and text(zh) and url.scheme == "https" and url.path.startswith(paths))
+            require(not url.query and not url.fragment and not re.search(r"/cert/|\.(?:jpg|png|webp)$", url.path))
 
 
 def copy_tree(source_name, destination):
@@ -49,6 +115,7 @@ def prepare(state_file, destination):
     for row in species:
         if set(row) != keys or row["group"] not in {"ordinary","legendary","mythical"}:
             raise ValueError("unexpected species payload")
+    validate_collection(load(ROOT / "web/collection-catalogue.json"))
     for name in PUBLIC_FILES:
         path = destination / name
         path.parent.mkdir(parents=True, exist_ok=True)
