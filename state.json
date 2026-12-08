@@ -447,8 +447,8 @@
   "checkpoint": "3NUax6BMwFFcwcgRieQkotsBJzGaY9j2mGUs3KPdVVhZ5X19DJgps6NNodntZdQiLpyY6nBxdsRLcvag35FCmhAN",
   "pending": [],
   "poll_started": 1796115042,
-  "last_success": "2026-12-08T07:56:51Z",
-  "last_attempt": "2026-12-08T07:56:51Z",
+  "last_success": "2026-12-08T12:45:19Z",
+  "last_attempt": "2026-12-08T12:45:19Z",
   "status": "checked",
-  "requests": 5
+  "requests": 1
 }
