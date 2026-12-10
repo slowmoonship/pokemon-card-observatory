@@ -484,13 +484,34 @@
         "slot": 479278471,
         "atoms": 50400000
       }
+    },
+    {
+      "payment": {
+        "signature": "5aq85XZkpUq37ru9HiXd65NM8PyszsKPFo3zuHiRGQYkmD8ysgtTyVVuFX39HQhZVKwLCBHryETrY5gneN2XHKjw",
+        "timestamp": 1796905816,
+        "slot": 479800083,
+        "atoms": 25000000,
+        "funding": "direct"
+      },
+      "award": {
+        "signature": "4CiXKVVncMuqVdV5XUzdwWLvFkk8qvdfo3e1TP5H2hFtC92sohBZrbMte6xQkjHiWHZwZv9Zv3QhL2XUPgWdVwub",
+        "timestamp": 1796905817,
+        "slot": 479800086,
+        "atoms": null
+      },
+      "buyback": {
+        "signature": "4Kg5N1bV6NTvd1JfNNaWfFmRfL9tdSKzVm8sU6xxBRsgj5U1GjKFXoCV9AU6Hk1zELWTzFJRbdoEhSRt4zGY5LHC",
+        "timestamp": 1796905837,
+        "slot": 479800181,
+        "atoms": 47600000
+      }
     }
   ],
-  "checkpoint": "Et573h4LtEsjBUZ6cLN5G9KR7tYfGH58uYFsU9ayu9XiGcJtLmL3yLoBLSUDjBH3bmDTkekQEDSfrm6R94q9AMT",
+  "checkpoint": "4Kg5N1bV6NTvd1JfNNaWfFmRfL9tdSKzVm8sU6xxBRsgj5U1GjKFXoCV9AU6Hk1zELWTzFJRbdoEhSRt4zGY5LHC",
   "pending": [],
   "poll_started": 1796115042,
-  "last_success": "2026-12-10T12:13:03Z",
-  "last_attempt": "2026-12-10T12:13:03Z",
+  "last_success": "2026-12-10T13:13:22Z",
+  "last_attempt": "2026-12-10T13:13:22Z",
   "status": "checked",
-  "requests": 1
+  "requests": 5
 }
