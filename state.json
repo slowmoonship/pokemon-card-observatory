@@ -510,8 +510,8 @@
   "checkpoint": "4Kg5N1bV6NTvd1JfNNaWfFmRfL9tdSKzVm8sU6xxBRsgj5U1GjKFXoCV9AU6Hk1zELWTzFJRbdoEhSRt4zGY5LHC",
   "pending": [],
   "poll_started": 1796115042,
-  "last_success": "2026-12-10T13:13:22Z",
-  "last_attempt": "2026-12-10T13:13:22Z",
+  "last_success": "2026-12-10T14:13:08Z",
+  "last_attempt": "2026-12-10T14:13:08Z",
   "status": "checked",
-  "requests": 5
+  "requests": 1
 }
