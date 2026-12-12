@@ -1,0 +1,1720 @@
+{
+  "windows": {
+    "156": {
+      "identified": 265,
+      "unknown": 43,
+      "fixedK": 1025,
+      "observedK": 118,
+      "fixedPdi": 88.57,
+      "observedPdi": 38.95,
+      "effectiveSpecies": 27.12,
+      "top10Share": 0.44717,
+      "species": [
+        {
+          "id": 25,
+          "names": [
+            "Pikachu",
+            "皮卡丘"
+          ],
+          "count": 32,
+          "assets": 32,
+          "versions": 15,
+          "share": 0.1169811,
+          "appearance": 0.1038961
+        },
+        {
+          "id": 919,
+          "names": [
+            "Nymble",
+            "豆蟋蟀"
+          ],
+          "count": 27,
+          "assets": 27,
+          "versions": 1,
+          "share": 0.1018868,
+          "appearance": 0.0876623
+        },
+        {
+          "id": 442,
+          "names": [
+            "Spiritomb",
+            "花岩怪"
+          ],
+          "count": 19,
+          "assets": 19,
+          "versions": 1,
+          "share": 0.0716981,
+          "appearance": 0.0616883
+        },
+        {
+          "id": 6,
+          "names": [
+            "Charizard",
+            "喷火龙"
+          ],
+          "count": 12,
+          "assets": 12,
+          "versions": 8,
+          "share": 0.0433962,
+          "appearance": 0.038961
+        },
+        {
+          "id": 133,
+          "names": [
+            "Eevee",
+            "伊布"
+          ],
+          "count": 8,
+          "assets": 8,
+          "versions": 6,
+          "share": 0.0301887,
+          "appearance": 0.025974
+        },
+        {
+          "id": 150,
+          "names": [
+            "Mewtwo",
+            "超梦"
+          ],
+          "count": 6,
+          "assets": 6,
+          "versions": 4,
+          "share": 0.0226415,
+          "appearance": 0.0194805
+        },
+        {
+          "id": 94,
+          "names": [
+            "Gengar",
+            "耿鬼"
+          ],
+          "count": 5,
+          "assets": 5,
+          "versions": 4,
+          "share": 0.0188679,
+          "appearance": 0.0162338
+        },
+        {
+          "id": 471,
+          "names": [
+            "Glaceon",
+            "冰伊布"
+          ],
+          "count": 4,
+          "assets": 4,
+          "versions": 2,
+          "share": 0.0150943,
+          "appearance": 0.012987
+        },
+        {
+          "id": 643,
+          "names": [
+            "Reshiram",
+            "莱希拉姆"
+          ],
+          "count": 4,
+          "assets": 4,
+          "versions": 3,
+          "share": 0.009434,
+          "appearance": 0.012987
+        },
+        {
+          "id": 644,
+          "names": [
+            "Zekrom",
+            "捷克罗姆"
+          ],
+          "count": 4,
+          "assets": 4,
+          "versions": 3,
+          "share": 0.0075472,
+          "appearance": 0.012987
+        },
+        {
+          "id": 845,
+          "names": [
+            "Cramorant",
+            "古月鸟"
+          ],
+          "count": 4,
+          "assets": 4,
+          "versions": 1,
+          "share": 0.0150943,
+          "appearance": 0.012987
+        },
+        {
+          "id": 136,
+          "names": [
+            "Flareon",
+            "火伊布"
+          ],
+          "count": 3,
+          "assets": 3,
+          "versions": 2,
+          "share": 0.0113208,
+          "appearance": 0.0097403
+        },
+        {
+          "id": 1,
+          "names": [
+            "Bulbasaur",
+            "妙蛙种子"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 0,
+          "share": 0.0037736,
+          "appearance": 0.0032468
+        },
+        {
+          "id": 2,
+          "names": [
+            "Ivysaur",
+            "妙蛙草"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0037736,
+          "appearance": 0.0032468
+        },
+        {
+          "id": 3,
+          "names": [
+            "Venusaur",
+            "妙蛙花"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 0,
+          "share": 0.0037736,
+          "appearance": 0.0032468
+        },
+        {
+          "id": 4,
+          "names": [
+            "Charmander",
+            "小火龙"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0037736,
+          "appearance": 0.0032468
+        },
+        {
+          "id": 5,
+          "names": [
+            "Charmeleon",
+            "火恐龙"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0037736,
+          "appearance": 0.0032468
+        },
+        {
+          "id": 8,
+          "names": [
+            "Wartortle",
+            "卡咪龟"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 0,
+          "share": 0.0037736,
+          "appearance": 0.0032468
+        },
+        {
+          "id": 15,
+          "names": [
+            "Beedrill",
+            "大针蜂"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0037736,
+          "appearance": 0.0032468
+        },
+        {
+          "id": 16,
+          "names": [
+            "Pidgey",
+            "波波"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0037736,
+          "appearance": 0.0032468
+        },
+        {
+          "id": 34,
+          "names": [
+            "Nidoking",
+            "尼多王"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0037736,
+          "appearance": 0.0032468
+        },
+        {
+          "id": 38,
+          "names": [
+            "Ninetales",
+            "九尾"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0037736,
+          "appearance": 0.0032468
+        }
+      ],
+      "relativeValuePercent": [
+        48,
+        14,
+        29,
+        9
+      ],
+      "cards": []
+    },
+    "157": {
+      "identified": 333,
+      "unknown": 50,
+      "fixedK": 1025,
+      "observedK": 115,
+      "fixedPdi": 88.87,
+      "observedPdi": 40.06,
+      "effectiveSpecies": 24.28,
+      "top10Share": 0.44895,
+      "species": [
+        {
+          "id": 25,
+          "names": [
+            "Pikachu",
+            "皮卡丘"
+          ],
+          "count": 44,
+          "assets": 44,
+          "versions": 16,
+          "share": 0.1291291,
+          "appearance": 0.1148825
+        },
+        {
+          "id": 919,
+          "names": [
+            "Nymble",
+            "豆蟋蟀"
+          ],
+          "count": 36,
+          "assets": 36,
+          "versions": 1,
+          "share": 0.1081081,
+          "appearance": 0.0939948
+        },
+        {
+          "id": 442,
+          "names": [
+            "Spiritomb",
+            "花岩怪"
+          ],
+          "count": 26,
+          "assets": 26,
+          "versions": 1,
+          "share": 0.0780781,
+          "appearance": 0.0678851
+        },
+        {
+          "id": 6,
+          "names": [
+            "Charizard",
+            "喷火龙"
+          ],
+          "count": 13,
+          "assets": 13,
+          "versions": 7,
+          "share": 0.036036,
+          "appearance": 0.0339426
+        },
+        {
+          "id": 150,
+          "names": [
+            "Mewtwo",
+            "超梦"
+          ],
+          "count": 7,
+          "assets": 7,
+          "versions": 5,
+          "share": 0.021021,
+          "appearance": 0.0182768
+        },
+        {
+          "id": 248,
+          "names": [
+            "Tyranitar",
+            "班基拉斯"
+          ],
+          "count": 6,
+          "assets": 6,
+          "versions": 2,
+          "share": 0.018018,
+          "appearance": 0.0156658
+        },
+        {
+          "id": 643,
+          "names": [
+            "Reshiram",
+            "莱希拉姆"
+          ],
+          "count": 6,
+          "assets": 6,
+          "versions": 4,
+          "share": 0.0135135,
+          "appearance": 0.0156658
+        },
+        {
+          "id": 644,
+          "names": [
+            "Zekrom",
+            "捷克罗姆"
+          ],
+          "count": 6,
+          "assets": 6,
+          "versions": 4,
+          "share": 0.0135135,
+          "appearance": 0.0156658
+        },
+        {
+          "id": 94,
+          "names": [
+            "Gengar",
+            "耿鬼"
+          ],
+          "count": 5,
+          "assets": 5,
+          "versions": 3,
+          "share": 0.0135135,
+          "appearance": 0.0130548
+        },
+        {
+          "id": 845,
+          "names": [
+            "Cramorant",
+            "古月鸟"
+          ],
+          "count": 5,
+          "assets": 5,
+          "versions": 1,
+          "share": 0.015015,
+          "appearance": 0.0130548
+        },
+        {
+          "id": 937,
+          "names": [
+            "Ceruledge",
+            "苍炎刃鬼"
+          ],
+          "count": 5,
+          "assets": 5,
+          "versions": 1,
+          "share": 0.015015,
+          "appearance": 0.0130548
+        },
+        {
+          "id": 1005,
+          "names": [
+            "Roaring Moon",
+            "轰鸣月"
+          ],
+          "count": 5,
+          "assets": 5,
+          "versions": 0,
+          "share": 0.015015,
+          "appearance": 0.0130548
+        },
+        {
+          "id": 491,
+          "names": [
+            "Darkrai",
+            "达克莱伊"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 0,
+          "share": 0.0015015,
+          "appearance": 0.002611
+        },
+        {
+          "id": 2,
+          "names": [
+            "Ivysaur",
+            "妙蛙草"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.003003,
+          "appearance": 0.002611
+        },
+        {
+          "id": 5,
+          "names": [
+            "Charmeleon",
+            "火恐龙"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.003003,
+          "appearance": 0.002611
+        },
+        {
+          "id": 7,
+          "names": [
+            "Squirtle",
+            "杰尼龟"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.003003,
+          "appearance": 0.002611
+        },
+        {
+          "id": 8,
+          "names": [
+            "Wartortle",
+            "卡咪龟"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.003003,
+          "appearance": 0.002611
+        },
+        {
+          "id": 26,
+          "names": [
+            "Raichu",
+            "雷丘"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.003003,
+          "appearance": 0.002611
+        },
+        {
+          "id": 34,
+          "names": [
+            "Nidoking",
+            "尼多王"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.003003,
+          "appearance": 0.002611
+        },
+        {
+          "id": 37,
+          "names": [
+            "Vulpix",
+            "六尾"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.003003,
+          "appearance": 0.002611
+        },
+        {
+          "id": 65,
+          "names": [
+            "Alakazam",
+            "胡地"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.003003,
+          "appearance": 0.002611
+        },
+        {
+          "id": 87,
+          "names": [
+            "Dewgong",
+            "白海狮"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.003003,
+          "appearance": 0.002611
+        }
+      ],
+      "relativeValuePercent": [
+        55,
+        9,
+        29,
+        7
+      ],
+      "cards": []
+    },
+    "158": {
+      "identified": 263,
+      "unknown": 24,
+      "fixedK": 1025,
+      "observedK": 63,
+      "fixedPdi": 93.95,
+      "observedPdi": 60.38,
+      "effectiveSpecies": 7.14,
+      "top10Share": 0.74335,
+      "species": [
+        {
+          "id": 919,
+          "names": [
+            "Nymble",
+            "豆蟋蟀"
+          ],
+          "count": 76,
+          "assets": 76,
+          "versions": 1,
+          "share": 0.2889734,
+          "appearance": 0.2648084
+        },
+        {
+          "id": 442,
+          "names": [
+            "Spiritomb",
+            "花岩怪"
+          ],
+          "count": 54,
+          "assets": 54,
+          "versions": 1,
+          "share": 0.2053232,
+          "appearance": 0.1881533
+        },
+        {
+          "id": 25,
+          "names": [
+            "Pikachu",
+            "皮卡丘"
+          ],
+          "count": 24,
+          "assets": 24,
+          "versions": 11,
+          "share": 0.0893536,
+          "appearance": 0.0836237
+        },
+        {
+          "id": 6,
+          "names": [
+            "Charizard",
+            "喷火龙"
+          ],
+          "count": 13,
+          "assets": 13,
+          "versions": 5,
+          "share": 0.0494297,
+          "appearance": 0.0452962
+        },
+        {
+          "id": 151,
+          "names": [
+            "Mew",
+            "梦幻"
+          ],
+          "count": 8,
+          "assets": 8,
+          "versions": 6,
+          "share": 0.0247148,
+          "appearance": 0.0278746
+        },
+        {
+          "id": 937,
+          "names": [
+            "Ceruledge",
+            "苍炎刃鬼"
+          ],
+          "count": 8,
+          "assets": 8,
+          "versions": 1,
+          "share": 0.0304183,
+          "appearance": 0.0278746
+        },
+        {
+          "id": 150,
+          "names": [
+            "Mewtwo",
+            "超梦"
+          ],
+          "count": 6,
+          "assets": 6,
+          "versions": 5,
+          "share": 0.0171103,
+          "appearance": 0.0209059
+        },
+        {
+          "id": 647,
+          "names": [
+            "Keldeo",
+            "凯路迪欧"
+          ],
+          "count": 4,
+          "assets": 4,
+          "versions": 1,
+          "share": 0.0152091,
+          "appearance": 0.0139373
+        },
+        {
+          "id": 143,
+          "names": [
+            "Snorlax",
+            "卡比兽"
+          ],
+          "count": 3,
+          "assets": 3,
+          "versions": 2,
+          "share": 0.0114068,
+          "appearance": 0.010453
+        },
+        {
+          "id": 183,
+          "names": [
+            "Marill",
+            "玛力露"
+          ],
+          "count": 3,
+          "assets": 3,
+          "versions": 1,
+          "share": 0.0114068,
+          "appearance": 0.010453
+        },
+        {
+          "id": 380,
+          "names": [
+            "Latias",
+            "拉帝亚斯"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0019011,
+          "appearance": 0.0034843
+        },
+        {
+          "id": 381,
+          "names": [
+            "Latios",
+            "拉帝欧斯"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0019011,
+          "appearance": 0.0034843
+        },
+        {
+          "id": 445,
+          "names": [
+            "Garchomp",
+            "烈咬陆鲨"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0019011,
+          "appearance": 0.0034843
+        },
+        {
+          "id": 487,
+          "names": [
+            "Giratina",
+            "骑拉帝纳"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0019011,
+          "appearance": 0.0034843
+        },
+        {
+          "id": 644,
+          "names": [
+            "Zekrom",
+            "捷克罗姆"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0019011,
+          "appearance": 0.0034843
+        },
+        {
+          "id": 7,
+          "names": [
+            "Squirtle",
+            "杰尼龟"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 0,
+          "share": 0.0038023,
+          "appearance": 0.0034843
+        },
+        {
+          "id": 22,
+          "names": [
+            "Fearow",
+            "大嘴雀"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 0,
+          "share": 0.0038023,
+          "appearance": 0.0034843
+        },
+        {
+          "id": 29,
+          "names": [
+            "Nidoran♀",
+            "尼多兰"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 0,
+          "share": 0.0038023,
+          "appearance": 0.0034843
+        },
+        {
+          "id": 34,
+          "names": [
+            "Nidoking",
+            "尼多王"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0038023,
+          "appearance": 0.0034843
+        },
+        {
+          "id": 45,
+          "names": [
+            "Vileplume",
+            "霸王花"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0038023,
+          "appearance": 0.0034843
+        }
+      ],
+      "relativeValuePercent": [
+        65,
+        0,
+        28,
+        8
+      ],
+      "cards": []
+    },
+    "all": {
+      "identified": 861,
+      "unknown": 117,
+      "fixedK": 1025,
+      "observedK": 166,
+      "fixedPdi": 84.04,
+      "observedPdi": 51.38,
+      "effectiveSpecies": 17.3,
+      "top10Share": 0.52555,
+      "species": [
+        {
+          "id": 919,
+          "names": [
+            "Nymble",
+            "豆蟋蟀"
+          ],
+          "count": 139,
+          "assets": 131,
+          "versions": 1,
+          "share": 0.1614402,
+          "appearance": 0.1421268
+        },
+        {
+          "id": 25,
+          "names": [
+            "Pikachu",
+            "皮卡丘"
+          ],
+          "count": 100,
+          "assets": 96,
+          "versions": 20,
+          "share": 0.1132404,
+          "appearance": 0.1022495
+        },
+        {
+          "id": 442,
+          "names": [
+            "Spiritomb",
+            "花岩怪"
+          ],
+          "count": 99,
+          "assets": 92,
+          "versions": 1,
+          "share": 0.1149826,
+          "appearance": 0.101227
+        },
+        {
+          "id": 6,
+          "names": [
+            "Charizard",
+            "喷火龙"
+          ],
+          "count": 38,
+          "assets": 37,
+          "versions": 12,
+          "share": 0.0423926,
+          "appearance": 0.0388548
+        },
+        {
+          "id": 150,
+          "names": [
+            "Mewtwo",
+            "超梦"
+          ],
+          "count": 19,
+          "assets": 19,
+          "versions": 10,
+          "share": 0.0203252,
+          "appearance": 0.0194274
+        },
+        {
+          "id": 937,
+          "names": [
+            "Ceruledge",
+            "苍炎刃鬼"
+          ],
+          "count": 16,
+          "assets": 15,
+          "versions": 1,
+          "share": 0.018583,
+          "appearance": 0.0163599
+        },
+        {
+          "id": 151,
+          "names": [
+            "Mew",
+            "梦幻"
+          ],
+          "count": 14,
+          "assets": 14,
+          "versions": 7,
+          "share": 0.014518,
+          "appearance": 0.0143149
+        },
+        {
+          "id": 94,
+          "names": [
+            "Gengar",
+            "耿鬼"
+          ],
+          "count": 12,
+          "assets": 11,
+          "versions": 5,
+          "share": 0.0133566,
+          "appearance": 0.0122699
+        },
+        {
+          "id": 133,
+          "names": [
+            "Eevee",
+            "伊布"
+          ],
+          "count": 12,
+          "assets": 12,
+          "versions": 7,
+          "share": 0.0139373,
+          "appearance": 0.0122699
+        },
+        {
+          "id": 248,
+          "names": [
+            "Tyranitar",
+            "班基拉斯"
+          ],
+          "count": 11,
+          "assets": 10,
+          "versions": 2,
+          "share": 0.0127758,
+          "appearance": 0.0112474
+        },
+        {
+          "id": 380,
+          "names": [
+            "Latias",
+            "拉帝亚斯"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0005807,
+          "appearance": 0.0010225
+        },
+        {
+          "id": 381,
+          "names": [
+            "Latios",
+            "拉帝欧斯"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0005807,
+          "appearance": 0.0010225
+        },
+        {
+          "id": 445,
+          "names": [
+            "Garchomp",
+            "烈咬陆鲨"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0005807,
+          "appearance": 0.0010225
+        },
+        {
+          "id": 491,
+          "names": [
+            "Darkrai",
+            "达克莱伊"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 0,
+          "share": 0.0005807,
+          "appearance": 0.0010225
+        },
+        {
+          "id": 3,
+          "names": [
+            "Venusaur",
+            "妙蛙花"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 0,
+          "share": 0.0011614,
+          "appearance": 0.0010225
+        },
+        {
+          "id": 15,
+          "names": [
+            "Beedrill",
+            "大针蜂"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0011614,
+          "appearance": 0.0010225
+        },
+        {
+          "id": 16,
+          "names": [
+            "Pidgey",
+            "波波"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0011614,
+          "appearance": 0.0010225
+        },
+        {
+          "id": 22,
+          "names": [
+            "Fearow",
+            "大嘴雀"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 0,
+          "share": 0.0011614,
+          "appearance": 0.0010225
+        },
+        {
+          "id": 26,
+          "names": [
+            "Raichu",
+            "雷丘"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0011614,
+          "appearance": 0.0010225
+        },
+        {
+          "id": 29,
+          "names": [
+            "Nidoran♀",
+            "尼多兰"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 0,
+          "share": 0.0011614,
+          "appearance": 0.0010225
+        }
+      ],
+      "relativeValuePercent": [
+        56,
+        8,
+        28,
+        8
+      ],
+      "cards": [
+        {
+          "name": "マメバッタ",
+          "names": {
+            "ja": "マメバッタ"
+          },
+          "series": "インフェルノX",
+          "number": "082/080",
+          "language": "ja",
+          "year": 2025,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Nymble",
+              "豆蟋蟀"
+            ]
+          ],
+          "count": 139,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48488/",
+          "key": 0,
+          "share": 0.1421268
+        },
+        {
+          "name": "ミカルゲ",
+          "names": {
+            "ja": "ミカルゲ"
+          },
+          "series": "メガブレイブ",
+          "number": "071/063",
+          "language": "ja",
+          "year": 2025,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Spiritomb",
+              "花岩怪"
+            ]
+          ],
+          "count": 99,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48428/",
+          "key": 1,
+          "share": 0.101227
+        },
+        {
+          "name": "ピカチュウ",
+          "names": {
+            "ja": "ピカチュウ"
+          },
+          "series": "メガ プロモカード",
+          "number": "020",
+          "language": "ja",
+          "year": null,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Pikachu",
+              "皮卡丘"
+            ]
+          ],
+          "count": 20,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48258/regu/all",
+          "key": 2,
+          "share": 0.0204499
+        },
+        {
+          "name": "ソウブレイズ",
+          "names": {
+            "ja": "ソウブレイズ"
+          },
+          "series": "超電ブレイカー",
+          "number": "109/106",
+          "language": "ja",
+          "year": 2024,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Ceruledge",
+              "苍炎刃鬼"
+            ]
+          ],
+          "count": 16,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46632/",
+          "key": 3,
+          "share": 0.0163599
+        },
+        {
+          "name": "ピカチュウ",
+          "names": {
+            "ja": "ピカチュウ",
+            "th": "วาไนเดอร์",
+            "zh-tw": "皮卡丘"
+          },
+          "series": "スカーレット&バイオレット プロモカード",
+          "number": "001",
+          "language": "ja",
+          "year": null,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Pikachu",
+              "皮卡丘"
+            ]
+          ],
+          "count": 12,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/42261",
+          "key": 4,
+          "share": 0.0122699
+        },
+        {
+          "name": "メガリザードンXex",
+          "names": {
+            "ja": "メガリザードンXex"
+          },
+          "series": "MEGAドリームex",
+          "number": "223/193",
+          "language": "ja",
+          "year": 2025,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Charizard",
+              "喷火龙"
+            ]
+          ],
+          "count": 10,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49983/",
+          "key": 5,
+          "share": 0.0102249
+        },
+        {
+          "name": "ケルディオ",
+          "names": {
+            "ja": "ケルディオ",
+            "zh-tw": "凱路迪歐"
+          },
+          "series": "VSTARユニバース",
+          "number": "179/172",
+          "language": "ja",
+          "year": 2022,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Keldeo",
+              "凯路迪欧"
+            ]
+          ],
+          "count": 10,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/42829/",
+          "key": 6,
+          "share": 0.0102249
+        },
+        {
+          "name": "ウッウ",
+          "names": {
+            "ja": "ウッウ"
+          },
+          "series": "クリムゾンヘイズ",
+          "number": "072/066",
+          "language": "ja",
+          "year": 2024,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Cramorant",
+              "古月鸟"
+            ]
+          ],
+          "count": 9,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/45667/",
+          "key": 7,
+          "share": 0.0092025
+        },
+        {
+          "name": "バンギラス",
+          "names": {
+            "ja": "バンギラス"
+          },
+          "series": "クレイバースト",
+          "number": "079/071",
+          "language": "ja",
+          "year": 2023,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Tyranitar",
+              "班基拉斯"
+            ]
+          ],
+          "count": 9,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/43647/",
+          "key": 8,
+          "share": 0.0092025
+        },
+        {
+          "name": "メグロコ",
+          "names": {
+            "ja": "メグロコ"
+          },
+          "series": "スカーレットex",
+          "number": "087/078",
+          "language": "ja",
+          "year": 2023,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Sandile",
+              "黑眼鳄"
+            ]
+          ],
+          "count": 7,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/43047/",
+          "key": 9,
+          "share": 0.0071575
+        },
+        {
+          "name": "スイクンV",
+          "names": {
+            "ja": "スイクンV",
+            "zh-tw": "水君V"
+          },
+          "series": "VSTARユニバース",
+          "number": "215/172",
+          "language": "ja",
+          "year": 2022,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Suicune",
+              "水君"
+            ]
+          ],
+          "count": 1,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/42865/",
+          "key": 10,
+          "share": 0.0010225
+        },
+        {
+          "name": "スリープ",
+          "names": {
+            "ja": "スリープ"
+          },
+          "series": "バイオレットex",
+          "number": "086/078",
+          "language": "ja",
+          "year": 2023,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Drowzee",
+              "催眠貘"
+            ]
+          ],
+          "count": 1,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/43073/",
+          "key": 11,
+          "share": 0.0010225
+        },
+        {
+          "name": "リザードンex",
+          "names": {
+            "ja": "リザードンex",
+            "th": "ลิซาร์ดอนex",
+            "zh-tw": "噴火龍ex"
+          },
+          "series": "ポケモンカード151",
+          "number": "185/165",
+          "language": "ja",
+          "year": 2023,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Charizard",
+              "喷火龙"
+            ]
+          ],
+          "count": 1,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/43970/",
+          "key": 12,
+          "share": 0.0010225
+        },
+        {
+          "name": "Houndour",
+          "names": {
+            "en": "Houndour"
+          },
+          "series": "Obsidian Flames",
+          "number": "204/197",
+          "language": "en",
+          "year": 2023,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Houndour",
+              "戴鲁比"
+            ]
+          ],
+          "count": 1,
+          "rarity": null,
+          "source": "https://www.tcgdex.net/database/sv-scarlet-violet/sv03-obsidian-flames/204-houndour",
+          "key": 13,
+          "share": 0.0010225
+        },
+        {
+          "name": "サザンドラex",
+          "names": {
+            "ja": "サザンドラex"
+          },
+          "series": "ホワイトフレア",
+          "number": "171/086",
+          "language": "ja",
+          "year": 2025,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Hydreigon",
+              "三首恶龙"
+            ]
+          ],
+          "count": 1,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48083/",
+          "key": 14,
+          "share": 0.0010225
+        },
+        {
+          "name": "ヒビキのバクフーン",
+          "names": {
+            "ja": "ヒビキのバクフーン",
+            "zh-cn": "<阿響的>火爆獸",
+            "zh-tw": "<阿響的>火爆獸"
+          },
+          "series": "熱風のアリーナ",
+          "number": "070/063",
+          "language": "ja",
+          "year": 2025,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Typhlosion",
+              "火暴兽"
+            ]
+          ],
+          "count": 1,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/47371/",
+          "key": 15,
+          "share": 0.0010225
+        },
+        {
+          "name": "Pikachu & Zekrom-GX",
+          "names": {
+            "en": "Pikachu & Zekrom-GX"
+          },
+          "series": "Team Up",
+          "number": "162/181",
+          "language": "en",
+          "year": 2019,
+          "grade": "PSA 9 Mint",
+          "species": [
+            [
+              "Pikachu",
+              "皮卡丘"
+            ],
+            [
+              "Zekrom",
+              "捷克罗姆"
+            ]
+          ],
+          "count": 1,
+          "rarity": null,
+          "source": "https://www.tcgdex.net/database/sm-sun-moon/sm9-team-up/162-pikachu-zekrom-gx",
+          "key": 16,
+          "share": 0.0010225
+        },
+        {
+          "name": "グラードン",
+          "names": {
+            "ja": "グラードン",
+            "th": "กราดอน",
+            "zh-tw": "固拉多"
+          },
+          "series": "レイジングサーフ",
+          "number": "069/062",
+          "language": "ja",
+          "year": 2023,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Groudon",
+              "固拉多"
+            ]
+          ],
+          "count": 1,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/44385/",
+          "key": 17,
+          "share": 0.0010225
+        },
+        {
+          "name": "ヒスイ ゾロアークVSTAR",
+          "names": {
+            "ja": "ヒスイ ゾロアークVSTAR",
+            "zh-tw": "洗翠 索羅亞克VSTAR"
+          },
+          "series": "VSTARユニバース",
+          "number": "234/172",
+          "language": "ja",
+          "year": 2022,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Zoroark",
+              "索罗亚克"
+            ]
+          ],
+          "count": 1,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/42884/",
+          "key": 18,
+          "share": 0.0010225
+        },
+        {
+          "name": "キュウコンex",
+          "names": {
+            "ja": "キュウコンex",
+            "th": "คิวคอนex",
+            "zh-tw": "九尾ex"
+          },
+          "series": "ポケモンカード151",
+          "number": "188/165",
+          "language": "ja",
+          "year": 2023,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Ninetales",
+              "九尾"
+            ]
+          ],
+          "count": 1,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/43973/",
+          "key": 19,
+          "share": 0.0010225
+        }
+      ]
+    }
+  },
+  "days": [
+    {
+      "date": "2026-12-04",
+      "draws": 841,
+      "transactions": 686,
+      "gasWei": "8444288233314710",
+      "mint": 188,
+      "burn": 21,
+      "firstBlock": 137281299,
+      "lastBlock": 137471266,
+      "batches": {
+        "1": 630,
+        "3": 14,
+        "4": 11,
+        "2": 18,
+        "10": 4,
+        "5": 6,
+        "7": 1,
+        "6": 2
+      },
+      "openSupply": 27471,
+      "closeSupply": 27638,
+      "unitUSDT": 128
+    },
+    {
+      "date": "2026-12-05",
+      "draws": 748,
+      "transactions": 489,
+      "gasWei": "5805379616609616",
+      "mint": 644,
+      "burn": 3,
+      "firstBlock": 137471267,
+      "lastBlock": 137663164,
+      "batches": {
+        "1": 414,
+        "3": 13,
+        "5": 27,
+        "2": 12,
+        "8": 6,
+        "6": 3,
+        "10": 1,
+        "9": 1,
+        "7": 1,
+        "4": 11
+      },
+      "openSupply": 27638,
+      "closeSupply": 28279,
+      "unitUSDT": 128
+    },
+    {
+      "date": "2026-12-06",
+      "draws": 626,
+      "transactions": 419,
+      "gasWei": "5092216747737770",
+      "mint": 0,
+      "burn": 0,
+      "firstBlock": 137663165,
+      "lastBlock": 137855100,
+      "batches": {
+        "1": 355,
+        "7": 2,
+        "2": 22,
+        "4": 3,
+        "9": 1,
+        "8": 2,
+        "6": 1,
+        "10": 5,
+        "5": 18,
+        "3": 10
+      },
+      "openSupply": 28279,
+      "closeSupply": 28279,
+      "unitUSDT": 128
+    },
+    {
+      "date": "2026-12-07",
+      "draws": 569,
+      "transactions": 369,
+      "gasWei": "4381232095004538",
+      "mint": 2741,
+      "burn": 1,
+      "firstBlock": 137855101,
+      "lastBlock": 138047026,
+      "batches": {
+        "5": 16,
+        "6": 3,
+        "1": 304,
+        "3": 12,
+        "2": 18,
+        "4": 8,
+        "7": 4,
+        "8": 1,
+        "9": 3
+      },
+      "openSupply": 28279,
+      "closeSupply": 31019,
+      "unitUSDT": 128
+    },
+    {
+      "date": "2026-12-08",
+      "draws": 407,
+      "transactions": 324,
+      "gasWei": "3896553279545706",
+      "mint": 590,
+      "burn": 28,
+      "firstBlock": 138047027,
+      "lastBlock": 138238898,
+      "batches": {
+        "1": 295,
+        "10": 2,
+        "3": 2,
+        "9": 2,
+        "8": 2,
+        "2": 18,
+        "7": 1,
+        "4": 1,
+        "5": 1
+      },
+      "openSupply": 31019,
+      "closeSupply": 31581,
+      "unitUSDT": 128
+    },
+    {
+      "date": "2026-12-09",
+      "draws": 421,
+      "transactions": 307,
+      "gasWei": "3688411197316292",
+      "mint": 0,
+      "burn": 16,
+      "firstBlock": 138238899,
+      "lastBlock": 138430779,
+      "batches": {
+        "1": 284,
+        "3": 3,
+        "2": 9,
+        "10": 11
+      },
+      "openSupply": 31581,
+      "closeSupply": 31565,
+      "unitUSDT": 128
+    },
+    {
+      "date": "2026-12-10",
+      "draws": 672,
+      "transactions": 499,
+      "gasWei": "6661318056597618",
+      "mint": 7,
+      "burn": 23,
+      "firstBlock": 138430780,
+      "lastBlock": 138622651,
+      "batches": {
+        "1": 473,
+        "10": 17,
+        "9": 1,
+        "2": 5,
+        "3": 2,
+        "4": 1
+      },
+      "openSupply": 31565,
+      "closeSupply": 31549,
+      "unitUSDT": 128
+    }
+  ],
+  "ownership": {
+    "height": 138929728,
+    "time": "2026-12-12T14:25:35+00:00",
+    "supply": 31816,
+    "largestContractBalance": 26701,
+    "holders": 10,
+    "sample": 941,
+    "largest": 929,
+    "contractHeld": 931,
+    "noCodeHeld": 10
+  }
+}

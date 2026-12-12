@@ -1,5 +1,6 @@
 """Build Pages exclusively from reviewed static files and validated public facts."""
 import argparse
+import hashlib
 from pathlib import Path
 import shutil
 from collections import Counter
@@ -12,7 +13,7 @@ SPECIES_ART = (
     25, 6, 151, 150, 133, 134, 135, 136, 196, 197, 470, 471, 700, 249, 250, 384, 382, 383, 94, 129, 130,
 )
 PUBLIC_FILES = (
-    "index.html", "archive.html", "binance.css", "binance.js", "methodology.html", "styles.css", "app.js", "social.js", "datasets.js",
+    "index.html", "archive.html", "binance.css", "binance.js", "binance-statistics.json", "methodology.html", "styles.css", "app.js", "social.js", "datasets.js",
     "species.js", "illustrations.js", "cohort.js", "collection.js", "collection-catalogue.json",
     "assets/research-pond.webp",
     "assets/study-room.webp", "assets/collection-room.webp", "assets/archive-room.webp",
@@ -116,6 +117,10 @@ def prepare(state_file, destination):
         if set(row) != keys or row["group"] not in {"ordinary","legendary","mythical"}:
             raise ValueError("unexpected species payload")
     validate_collection(load(ROOT / "web/collection-catalogue.json"))
+    # Approval covers this projection only. Any change requires a fresh field review.
+    digest = hashlib.sha256((ROOT / "web/binance-statistics.json").read_bytes()).hexdigest()
+    if digest != "5aa7c5b530d8d7b2baab9d82a82f4903dfdfcbe694a49d9968dc9cc243de1f81":
+        raise ValueError("unreviewed Binance statistics")
     for name in PUBLIC_FILES:
         path = destination / name
         path.parent.mkdir(parents=True, exist_ok=True)

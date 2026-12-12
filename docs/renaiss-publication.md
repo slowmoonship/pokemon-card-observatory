@@ -1,5 +1,25 @@
 # Renaiss player research · publication scope
 
+## Binance V1 review · 2026-12-12
+
+This editorial assessment replaces the narrower R5 selection below for the three new views. It covers the existing manually archived sold-out Sets 156–158 and separately collected public chain observations. It records what the project proposes to release for review. No platform or publisher endorsement or new license has been obtained.
+
+| Field | Candidate scope | Basis and limits |
+|---|---|---|
+| Historical species counts and shares | Top ten by appearances, ten highest and ten lowest positive fractional shares, by Set and pooled. Include names, Pokédex ID, distinct NFT and edition counts, and the two denominators. | Our classification and fractional allocation. Only selected rows, excluding asset identifiers and draw order. Shares can reveal small counts. |
+| Card frequency and rank | Pooled top and bottom ten. Edition name, language, series, year, number, species, historical grade label, rarity where verified, count, share and text source link. | Limited factual comparisons of identified editions. Single-Set grade tables and full cross-tabs would reveal more of the lineup and remain private. |
+| PDI, concentration and effective species | Both PDI ranges, identified and unknown slots, K, zero-count species, top-ten share, effective species. | Original calculations. The uniform reference carries no claim about expected platform rules. |
+| Reference values | Four rounded percentages relative to the window mean. | These disclose distribution shape and approximate counts without a currency scale or an edition-to-price mapping. Exact values, extrema, percentiles, monetary histograms and value rankings remain private pending approval. |
+| Probability research | Original formulas, rounded single-Set A/S hit probabilities for 10 and 100 draws, earlier paired AR observations. | No ordered draws, precise payouts, 1000-draw crossover assumptions or financial predictions. |
+| Chain observations | Contract and pack identifiers, time and block bounds, daily transaction, batch and draw counts, historical unit debit, gas, NFT mints, burns, supply and sample holder aggregates. | Independent public chain measurements. No holder lists, provider responses or raw user-level data. Roles, redemptions and net settlement remain unresolved. |
+| Scans and photographs | Text links only. | No public embedding, cached copies, redistribution, or social image reuse has been cleared for these candidates. |
+
+[Renaiss Terms §§4.2, 4.6 and 10](https://www.renaiss.xyz/terms) restrict platform use, prohibit unapproved automated extraction and reserve intellectual property. We distinguish original calculations and limited factual reporting from copying the underlying compilation. This distinction does not grant collection rights. Seek written confirmation separately for retention, low-frequency archival, broader derived rankings, frozen amounts, downloads and licensed images. No polling or new Fair bulk download is enabled.
+
+[TCGdex terms](https://www.tcgdex.net/terms-and-conditions) describe site content under CC BY-SA 4.0 and separately identify the Pokémon Company as licensor for card information and images. The [database repository license](https://github.com/tcgdex/cards-database#licenses) does not resolve downstream artwork rights. The [Japanese policy](https://www.pokemon-card.com/policy.html) calls for text links. The [English terms](https://www.pokemon.com/us/terms-of-use/) provide no confirmed basis here for hosting scans. Historical mirrors and slab photos require separate clearance. A working image URL and noncommercial use alone provide no evidence of that clearance.
+
+## Historical R5 decision · retained for comparison
+
 Reviewed on 2026-12-08 for the player-facing candidate. This is an editorial release of selected facts and original research. The historical scope is the three sold-out Binance Wallet × Renaiss sets 156–158, observed on December 6, 2026 UTC.
 
 | Decision | Candidate display | Basis |
