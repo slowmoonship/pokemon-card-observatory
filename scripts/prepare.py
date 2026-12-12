@@ -1,21 +1,88 @@
 """Build Pages exclusively from reviewed static files and validated public facts."""
 import argparse
+import hashlib
 from pathlib import Path
 import shutil
+from collections import Counter
+from datetime import date, datetime
+import re
+from urllib.parse import urlsplit
 from ledger import CONTRACTS, ROOT, export, load, validate
 
 SPECIES_ART = (
     25, 6, 151, 150, 133, 134, 135, 136, 196, 197, 470, 471, 700, 249, 250, 384, 382, 383, 94, 129, 130,
 )
 PUBLIC_FILES = (
-    "index.html", "methodology.html", "styles.css", "app.js", "social.js", "datasets.js",
-    "species.js", "illustrations.js", "cohort.js", "assets/research-pond.webp",
+    "index.html", "archive.html", "binance.css", "binance.js", "binance-statistics.json", "methodology.html", "styles.css", "app.js", "social.js", "datasets.js",
+    "species.js", "illustrations.js", "cohort.js", "collection.js", "collection-catalogue.json",
+    "assets/research-pond.webp",
     "assets/study-room.webp", "assets/collection-room.webp", "assets/archive-room.webp",
     "assets/slowbro-pond.webp", "assets/slowbro-desk.webp", "assets/slowbro-album.webp",
     "assets/slowbro-fishing.webp", "assets/slowbro-sleep.webp", "assets/slowbro-mark.webp",
     *(f"assets/species/{species_id}.webp" for species_id in SPECIES_ART),
 )
 COHORT_SUFFIXES = {".json", ".csv", ".md", ".txt", ".parquet"}
+
+
+COLLECTION_SOURCE_PATHS = {
+    "www.pokemon-card.com": ("/card-search/", "/info/", "/products/", "/ex/"),
+    "www.pokemon.co.jp": ("/ex/sv/",),
+    "assets.pokemon.com": ("/assets/cms2/pdf/trading-card-game/checklist/",),
+    "www.pokemon.com": ("/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/",),
+    "www.fanaticscollect.com": ("/weekly/",),
+}
+
+
+def validate_collection(catalogue):
+    """Allow only the reviewed editorial schema and approved publication granularity."""
+    def require(condition):
+        if not condition:
+            raise ValueError("collection catalogue exceeds the reviewed publication schema")
+
+    def text(value):
+        return isinstance(value, str) and bool(value.strip()) and not re.search(r"/cert/|https?://|\d{8,}", value)
+
+    def pair(value):
+        return isinstance(value, list) and len(value) == 2 and all(map(text, value))
+
+    require(set(catalogue) == {"species", "cards", "pools"})
+    require([row["id"] for row in catalogue["species"]] == [25, 150, 6, 80])
+    for row in catalogue["species"]:
+        require(set(row) == {"id", "names", "ja", "type", "story"})
+        require(text(row["ja"]) and all(pair(row[key]) for key in ("names", "type", "story")))
+
+    pool_sizes = {156: 308, 157: 383, 158: 287}
+    require([row["id"] for row in catalogue["pools"]] == list(pool_sizes))
+    for row in catalogue["pools"]:
+        require(set(row) == {"id", "slots", "formed", "root", "pairedArPercent", "upperTierPercent"})
+        require(row["slots"] == pool_sizes[row["id"]] and datetime.fromisoformat(row["formed"]).utcoffset() is not None)
+        require(re.fullmatch(r"0x[0-9a-f]{64}", row["root"]))
+        for percent in [row["pairedArPercent"], *row["upperTierPercent"]]:
+            require(type(percent) is int and 0 <= percent <= 100)
+        require(len(row["upperTierPercent"]) == 2)
+
+    fields = {"id", "dex", "names", "ja", "language", "series", "code", "number", "year",
+              "form", "rarity", "story", "sources", "seenIn"}
+    require(Counter(card["dex"] for card in catalogue["cards"]) == {25: 4, 150: 2, 6: 3})
+    require(len({card["id"] for card in catalogue["cards"]}) == len(catalogue["cards"]))
+    for card in catalogue["cards"]:
+        require(fields <= set(card) <= fields | {"related", "date"})
+        require(re.fullmatch(r"[a-z0-9-]+", card["id"]) and card["language"] in {"en", "ja"})
+        require(all(pair(card[key]) for key in ("names", "series", "form", "story")))
+        require(all(text(card[key]) for key in ("code", "number")))
+        require(all(card[key] is None or text(card[key]) for key in ("ja", "rarity")))
+        require(type(card["year"]) is int and 1996 <= card["year"] <= 2100)
+        if "date" in card:
+            require(date.fromisoformat(card["date"]).year == card["year"])
+        if "related" in card:
+            require(card["related"] == [["Zekrom", "捷克罗姆", 644]] and card["id"] == "pikachu-zekrom")
+        require(0 < len(card["seenIn"]) <= 3 and set(card["seenIn"]) <= set(pool_sizes))
+        require(card["sources"])
+        for en, zh, href in card["sources"]:
+            url = urlsplit(href)
+            paths = COLLECTION_SOURCE_PATHS.get(url.netloc, ())
+            require(text(en) and text(zh) and url.scheme == "https" and url.path.startswith(paths))
+            require(not url.query and not url.fragment and not re.search(r"/cert/|\.(?:jpg|png|webp)$", url.path))
 
 
 def copy_tree(source_name, destination):
@@ -49,14 +116,21 @@ def prepare(state_file, destination):
     for row in species:
         if set(row) != keys or row["group"] not in {"ordinary","legendary","mythical"}:
             raise ValueError("unexpected species payload")
+    validate_collection(load(ROOT / "web/collection-catalogue.json"))
+    # Approval covers this projection only. Any change requires a fresh field review.
+    digest = hashlib.sha256((ROOT / "web/binance-statistics.json").read_bytes()).hexdigest()
+    if digest != "5aa7c5b530d8d7b2baab9d82a82f4903dfdfcbe694a49d9968dc9cc243de1f81":
+        raise ValueError("unreviewed Binance statistics")
     for name in PUBLIC_FILES:
         path = destination / name
         path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / "web" / name, path)
     export(state, destination / "data", species)
     shutil.copyfile(ROOT / "docs/POKEAPI-LICENSE.md", destination / "POKEAPI-LICENSE.md")
+    shutil.copyfile(ROOT / "docs/binance-v1.md", destination / "BINANCE-METHODS.md")
+    shutil.copyfile(ROOT / "docs/renaiss-publication.md", destination / "renaiss-publication.md")
     copied = copy_cohort(destination)
-    allowed = {*PUBLIC_FILES, "POKEAPI-LICENSE.md", *copied} | {f"data/{key}.json" for key in CONTRACTS}
+    allowed = {*PUBLIC_FILES, "POKEAPI-LICENSE.md", "BINANCE-METHODS.md", "renaiss-publication.md", *copied} | {f"data/{key}.json" for key in CONTRACTS}
     if {p.relative_to(destination).as_posix() for p in destination.rglob("*") if p.is_file()} != allowed:
         raise ValueError("unexpected deployment artifact")
 
