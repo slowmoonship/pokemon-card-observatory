@@ -12,7 +12,7 @@ SPECIES_ART = (
     25, 6, 151, 150, 133, 134, 135, 136, 196, 197, 470, 471, 700, 249, 250, 384, 382, 383, 94, 129, 130,
 )
 PUBLIC_FILES = (
-    "index.html", "methodology.html", "styles.css", "app.js", "social.js", "datasets.js",
+    "index.html", "archive.html", "binance.css", "binance.js", "methodology.html", "styles.css", "app.js", "social.js", "datasets.js",
     "species.js", "illustrations.js", "cohort.js", "collection.js", "collection-catalogue.json",
     "assets/research-pond.webp",
     "assets/study-room.webp", "assets/collection-room.webp", "assets/archive-room.webp",
@@ -122,8 +122,10 @@ def prepare(state_file, destination):
         shutil.copyfile(ROOT / "web" / name, path)
     export(state, destination / "data", species)
     shutil.copyfile(ROOT / "docs/POKEAPI-LICENSE.md", destination / "POKEAPI-LICENSE.md")
+    shutil.copyfile(ROOT / "docs/binance-v1.md", destination / "BINANCE-METHODS.md")
+    shutil.copyfile(ROOT / "docs/renaiss-publication.md", destination / "renaiss-publication.md")
     copied = copy_cohort(destination)
-    allowed = {*PUBLIC_FILES, "POKEAPI-LICENSE.md", *copied} | {f"data/{key}.json" for key in CONTRACTS}
+    allowed = {*PUBLIC_FILES, "POKEAPI-LICENSE.md", "BINANCE-METHODS.md", "renaiss-publication.md", *copied} | {f"data/{key}.json" for key in CONTRACTS}
     if {p.relative_to(destination).as_posix() for p in destination.rglob("*") if p.is_file()} != allowed:
         raise ValueError("unexpected deployment artifact")
 

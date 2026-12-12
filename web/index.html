@@ -1,29 +1,31 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="SlowMoonShip’s independent Pokémon card field station. Explore a species registry and follow verified card journeys.">
 <meta name="theme-color" content="#f8f5eb">
-<title>Pokémon Card Observatory | SlowMoonShip</title>
+<meta name="description" content="呆河马的卡牌研究所 · Binance Wallet × Renaiss Pokémon card statistics">
+<title>呆河马的卡牌研究所 · Pokémon Card Observatory</title>
 <link rel="stylesheet" href="./styles.css">
-<script type="module" src="./app.js"></script>
+<link rel="stylesheet" href="./binance.css">
+<script type="module" src="./binance.js"></script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
+<body class="observatory">
+<a class="skip" id="skip" href="#main">跳至正文</a>
 <header class="header">
   <div class="shell head">
-    <a class="brand" href="./">
-      <span class="lab-mark"><img src="./assets/slowbro-mark.webp" alt=""></span>
-      <span><strong>Pokémon Card Observatory</strong><small>SlowMoonShip</small></span>
+    <a class="brand" id="brand" href="./">
+      <span class="lab-mark"><img src="./assets/slowbro-mark.webp" alt="" width="43" height="43"></span>
+      <span><strong id="site-name">呆河马的卡牌研究所</strong><small>Binance Wallet × Renaiss</small></span>
     </a>
-    <nav id="nav" aria-label="Main navigation"></nav>
-    <button class="button language" id="lang" type="button">中文</button>
+    <nav id="binance-nav" aria-label="主要导航">
+      <a href="./">卡包</a><a href="?view=pokemon">宝可梦</a><a href="?view=global">全局统计</a>
+    </nav>
+    <div class="head-meta"><time id="data-date"></time><a class="button language" id="language" href="?lang=en" lang="en">English</a></div>
   </div>
 </header>
-<main class="shell main" id="main" tabindex="-1"><p role="status" class="panel">Loading verified observations…</p></main>
-<footer class="footer"><div class="shell footer-inner" id="footer"></div></footer>
-<dialog id="export-dialog" aria-labelledby="export-title"></dialog>
-<noscript><p>JavaScript is required to read the current data. See the <a href="./data/overview.json">public data</a>.</p></noscript>
+<main class="shell dashboard" id="main" tabindex="-1"><p role="status">读取历史统计…</p></main>
+<footer class="footer"><div class="shell observatory-footer" id="binance-footer"><a href="./archive.html">历史档案</a></div></footer>
+<noscript><p>此统计页面需要 JavaScript。<a href="./methodology.html">Methodology</a></p></noscript>
 </body>
 </html>
