@@ -57,7 +57,7 @@ def describe(values):
     }
 
 
-def experiment(values, upper, draws, seed, trials=20000):
+def experiment(values, upper, draws, seed, trials=20000, threshold=None):
     if len(values) < draws:
         return None
     size = len(values)
@@ -76,6 +76,8 @@ def experiment(values, upper, draws, seed, trials=20000):
         "mean": mean, "sd": sqrt(variance),
         "quantiles": {q: quantile(totals, q) for q in (5, 25, 50, 75, 95)},
         "histogram": histogram(totals, edges), "trials": trials,
+        **({"thresholdShare": sum(x >= draws * threshold for x in totals) / trials}
+           if threshold is not None else {}),
         "upperHit": 1 - comb(size - upper, draws) / comb(size, draws),
     }
 
@@ -145,7 +147,7 @@ def count_cards(rows, mapping, registry, printings, image_links):
     return result
 
 
-def analyze(database, image_links):
+def analyze(database, image_links, threshold=None, title_mapping=None):
     uri = database.resolve().as_uri() + "?mode=ro"
     catalogue = json.loads((ROOT / "web/collection-catalogue.json").read_text())
     public_pools = {pool["id"]: pool for pool in catalogue["pools"]}
@@ -171,6 +173,12 @@ def analyze(database, image_links):
             WHERE machine_id=? AND set_id IN ({placeholders})
         """, scope):
             mapping[(row["set_id"], row["asset_id"])].add(row["dex"])
+
+    if title_mapping:
+        for row in rows:
+            entry = mapping[(row["set_id"], row["asset_id"])]
+            if not entry:
+                entry.update(title_mapping(row["source_title"], registry))
 
     # Numeric group keys contain no asset or certificate identifier.
     groups = {}
@@ -207,7 +215,7 @@ def analyze(database, image_links):
             **species_distribution(selected, mapping, registry),
             "cards": count_cards(selected, mapping, registry, printings, image_links),
             "values": describe(values),
-            "experiments": {n: experiment(values, upper, n, 20261208 + set_id * 1000 + n)
+            "experiments": {n: experiment(values, upper, n, 20261208 + set_id * 1000 + n, threshold=threshold)
                             for n in (10, 100)} if set_id != "all" and len(values) == len(selected) else {},
         }
     return {"windows": windows}

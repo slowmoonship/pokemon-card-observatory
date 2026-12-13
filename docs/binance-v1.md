@@ -24,14 +24,14 @@ Ubuntu 工作树有既有未跟踪研究文件。候选基于 PR #6 的 `fda399d
 | 卡包 · Pokémon Distribution Imbalance Index | 对分摊后概率应用归一化总变差。固定 K = SQLite 全国图鉴登记范围，未见物种补零；观察范围 K = 当前窗口中 p>0 的物种。K<2 或无映射返回为空。另报 Top 10 占比、覆盖数量、有效物种数 1/Σp²。 | 公开两个 PDI 和集中度。多 Set 按识别卡位数合并，资产重复入池保留两次抽取机会。未知卡位排除并展示数量；固定范围、零产出数和分母随结果记录。均匀为玩家比较基准。 |
 | 卡包 · Card frequency | 具体目录版别 × 已确认实体印次标签 × 评级机构/分数/等级；带未核印次标明目录级聚合。出现次数 / 全部卡位。 | 公开合并范围最高与最低非零各十项，卡号与评级同列。未配对资产保留在分母。单池卡版频次表留在本地。 |
 | 卡包、宝可梦 · Reference value | SQLite 冻结 USD 参考值，中位聚合上述卡组并保留 min–max；均值、P10／25／50／75／90／95 使用线性插值经验分位。直方图覆盖全部有值卡位。物种独立展示最高卡位值或相关卡位值中位数，同版同级成交单列。 | 金额与价值榜仅本地。公开四档相对分布。公开同版同级成交价格尚无合格来源；评级标签非独立证书核验。参考值、成交、挂牌及回购各自独立。 |
-| 卡包 · Book break-even / Cash break-even / Expected cash recovery | 分别为 P(参考值 ≥ 实际总成本)、P(净到账 ≥ 实际总成本)、E(净到账)/实际总成本。已回购人群的条件比例使用闭环样本分母。 | 本地与公开暂缺可靠成本、费用和到账闭环；各项为空。 |
+| 卡包 · Book break-even / Cash break-even / Expected cash recovery | 分别为 P(参考值 ≥ 实际总成本)、P(净到账 ≥ 实际总成本)、E(净到账)/实际总成本。已回购人群的条件比例使用闭环样本分母。 | 本机按每抽本金与冻结值作名义平价情景。参考值缺时间戳，现金指标未知。 |
 | 卡包 · 10 / 100 / 1000 draws | 单 Set 均匀不放回。均值 nμ，方差 nσ²(N−n)/(N−1)，固定种子模拟总值中位数及中央 50%／90% 区间，超几何解析计算至少一次 A/S。 | 精确价值仅本地；公开为 R5 已核准的取整 A/S 概率；总投入和现金分布证据不足。1000 须具备跨 Set 顺序、补池、续抽及成本证据。 |
 | 宝可梦 · Verified output / NFT count / Editions | 去重见证键 (machine, checkout)。含物种的已重放抽取次数与占比；NFT 按 (chain, contract, token) 跨 Set 去重；牌版按稳定 printing ID 去重。 | 公开各窗口出现前十及上榜物种详情。完整榜单留在本地。多物种出现概率可相加超过 100%。 |
 | 宝可梦 · Collecting demand and supply / Redemptions | 同版同级价格、成交频次、评级存量、发行与销毁、角色钱包持有、库存和履约时间序列。兑换比例分母为同窗口符合资格的独立 NFT；仅已确认完成的订单进入分子。 | 需要连续覆盖、独立成交、身份和订单；缺失时不展示涨跌或兑换排名。 |
-| 全局 · Verified draws | 现有三 Set 根匹配及复算抽取见证；按机器和 checkout 去重；发卡、付款和批量订单分别关联。日、周、月以独立事件时间分箱。 | 公开七日付费抽取、每日付款笔数及三个 Set 见证数。抽取窗口和历史样本有重叠。 |
+| 全局 · Verified draws | 现有三 Set 根匹配及复算抽取见证；按机器和 checkout 去重；发卡、付款和批量订单分别关联。日、周、月以独立事件时间分箱。 | 公开十日付费抽取、每日付款笔数及三个 Set 见证数。抽取窗口和历史样本有重叠。 |
 | 全局 · Verified fees today | 分 UTC 日、币种和实际付款方汇总网络 Gas、平台明确费用、抽卡服务费、兑换费。Gas = gasUsed × effectiveGasPrice。 | 公开窗口付款交易 Gas。今日、最终承担人和其他费项待核。 |
 | 全局 · Issuance / Active supply / Player-held NFTs | 地址角色及状态快照按资产键去重；按块高对账发行、销毁、活动、库存、托管、非平台已知账户、未知。 | 公开同块合约总量和样本地址特征。Wallet 持有要求同块 ownerOf 与地址角色齐备。 |
-| 全局 · Burns / Confirmed physical redemptions | Burn 使用 NFT Transfer 至零地址，事件键为 chain+tx+log。完成兑换须有独立订单证据及可绑定 NFT，区分撤销、失败、锁定、发货与签收。 | 公开合约七日发行、销毁和总量变化。Binance 实体兑换未知。 |
+| 全局 · Burns / Confirmed physical redemptions | Burn 使用 NFT Transfer 至零地址，事件键为 chain+tx+log。完成兑换须有独立订单证据及可绑定 NFT，区分撤销、失败、锁定、发货与签收。 | 公开合约十日发行、销毁和总量变化。Binance 实体兑换未知。 |
 
 分摊后，PDI = 100 × 0.5 × Σ|pᵢ − 1/K| ÷ (1 − 1/K)。合并 978 个卡位中识别 861 个，余下 117 个未进入物种分摊。固定范围 1,025 种时为 84.04，已观察 166 种时为 51.38。前十种共占约 52.56%，有效物种数 17.3。PDI 不作公平性评价。物种并列按图鉴编号，卡牌并列按冻结目录分组顺序。
 
@@ -57,7 +57,7 @@ Ubuntu 工作树有既有未跟踪研究文件。候选基于 PR #6 的 `fda399d
 
 机器 BW × Renaiss 128 的 ID 为 `0x3ae077b5fe295582972b50943e3efd4f3110d01b1aa1ec9032e56a2579b02611`。[单次付款](https://bscscan.com/tx/0x4725f008d234398a08131c5a225bd4500c76e29d1a93823338f979592d89f79c) · [十连付款，编号 50446–50455](https://bscscan.com/tx/0x78dd379d4a0ff3f56b08543189bbd33ea8227bd800ea5a36b11db37dcd12b483) · [Fair 编号语义](https://github.com/Renaiss-Protocol/renaiss-fair/blob/2693a0a178b1d48a1946f4699c0d969c71bf90b4/apps/web/lib/api/renaiss/verify/get-rip.ts) · [更早的合约销毁样本，排除在本窗口外](https://bscscan.com/tx/0x8faa62ce46b2758b29560d43de310abe5e9da0178f29fe2d45abd0c360de1b17)
 
-## 七日质量报告
+## 第二轮七日基线
 
 2026-12-04 00:00 至 12-11 00:00 UTC，含起点、不含终点。第一行是首个连续 24 小时。前四个统计列只涵盖该机器，最后三列涵盖整个 NFT 合约。
 
@@ -76,27 +76,46 @@ Ubuntu 工作树有既有未跟踪研究文件。候选基于 PR #6 的 `fda399d
 
 首日扣款 107648 USDT，七日扣款 548352 USDT。按编号及区块哈希，Set 156、157、158 分别匹配 308、383、287 条见证，合计 978 条，均包含在 4284 次中。三个 Set 每次历史扣款均为 128 USDT。其余编号只有付款口径。未推断在售目录、其他机器或全平台规模。
 
-2026-12-12 14:25:35 UTC 在块 138929728 读取到合约有效量 31816。历史样本 941 枚独立 NFT 均查到持有人，共 10 个地址。931 枚由有代码地址持有，10 枚由无代码地址持有。单一地址最多持有样本 929 枚，该地址的全合约余额为 26701。代理余额为零。合约代码和高余额不足以确认平台库存或玩家身份。
+## 第三轮 · 2026-12-13
 
-[币安说明](https://www.binance.com/en/support/faq/detail/af510e3b056d47df8eaf78de98d0abbb)描述 72 小时 Community Offer 窗口，按固定 BBBV 乘随时间变化的阶梯比例报价，接受报价环节免 Gas。不能用报价替代实际净到账。在块 137374611–137382611 抽查代理出款候选，未找到可复核的卡位、报价和到账关联键。开包费用、历史费率、参考 USD 与扣款 USDT 换算、实际结算均有缺口。回本概率和期望回收率留空。
+[首个 Set 根](https://bscscan.com/tx/0x9b8d8bb070dae598c8ff5540c46113ff3c85adcec0765b95e4cd07e5d29d3619) 见于 2026-11-24 19:31:54 UTC。[首笔成功付款](https://bscscan.com/tx/0xfcd422e7d53b96d64628b9debf8a8eb8deed2d0e183065706b1e325c8836910d) 位于块 135519662，19:34:16 UTC。当天五笔均实扣 128 USDT，早于[上线公告](https://www.binance.com/en/support/announcement/detail/2b449d3743ee48e7b7a60d987a6a22d4)，是否测试未知。代理部署于 109761507。未找到独立 Pack 创建事件。20 个日界及首根首笔的实现槽一致，日内升级与完整历史仍待核。
 
-## 数据与更新
+nextCheckoutIdPerPack 以 UTC 午夜前最后块为准。首笔编号 1，初始值 0 要按 1 处理。至 12-12 末指针 55384，累计增加 55383 个编号。号码增量包含付款窗口，不可相加。11-25 至 12-02 未纳入逐日付款表，历史数据源限流。未知是否有后续退款、失败尝试或每个编号均有发卡。仅以本机器成功 Checkout 为起点对同笔 USDT 转账，不覆盖所有入账。
 
-公开构建锁定审核后的 binance-statistics.json 摘要，保留 R5 档案。研究库、原始日志、卡图清单、精确金额与本地预览分离。站点显示各自的归档和快照时间。历史 Set 待采集权限明确后按获准批次复核根、见证和跨池资产。禁止未经许可的 Fair 轮询。后续链上窗口从 138622652 接续，复查上一日末块哈希，出现重组时回退重算。按已确认块更新持有状态。金额与素材分别按结算凭据和权利证明复审。Actions 只验证和打包候选。
+| UTC | 区块 | 付款 | 批量 | 抽取 | Gas wei | 发行 | 销毁 | 期末供应 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 12-03 | 137090207–137281298 | 874 | 119 | 1312 | 10335575103586724 | 0 | 0 | 27471 |
+| 12-11 | 138622652–138814494 | 373 | 21 | 427 | 4459338640824420 | 267 | 0 | 31816 |
+| 12-12 | 138814495–139006290 | 336 | 28 | 533 | 4154423409538816 | 0 | 0 | 31816 |
+| 12-03 至 12-12 | 连续十日 | 4676 | 506 | 6556 | 56918736380076210 | 4437 | 92 | 31816 |
 
-## 复现
+十日计 1127 个独立扣款账户，100 个交易发起方，两个集合无交集。每笔付款有一个 Checkout。按逐日首笔、最大批次与末笔抽查回执。839168 USDT 为扣款本金。网络 Gas 只计一次，均摊分母为实际付费抽数。按[官方活动](https://www.binance.com/en/support/announcement/detail/90c242c3c6ae43aa923ddb6ab370868f)，12-04 06:00 UTC 起至 2027-01-31 06:00 UTC 符合条件的币安钱包开包免用户 Gas。不能凭机器 ID 认定每笔交易的最终承担方。本机另用 [Coinbase Exchange](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles) BNB-USD 每日 UTC 收盘价估算网络费用。
 
-使用 Python 3 从仓库根目录运行。SQLite 与输出目录均应由操作者本地控制。替换命令中的绝对路径。
+共享 ERC-721 按 tokenByIndex 枚举，块 139006290 同块读取 31816 个 ownerOf，按 1337 个地址复查 balanceOf。按 inventory() 与 nftAddress() 交叉识别库存合约 26663 枚，兑换合约 54 枚，5099 枚未归类。仅 Set 156–158 样本含 941 枚，其中 929 枚在库存，5 枚在兑换合约，7 枚未归类。5 枚申请的申请人均与原付款人不同。窗口内未见重铸，部署以来总发行、迁移与重复使用仍未知。
+
+共享合约十日内 41 笔 RedemptionRequested 涉及 142 枚。按订单键及 Token ID 关联，89 枚已调拨，1 枚取消，52 枚窗口内未见结果。另有 3 枚调拨及 1 枚取消的申请在窗口内未匹配。92 枚 Burn 各有独立 VaultDispatchedForRedemptionV2 记录。费用按 RedemptionFeeCollected 与同笔 USDT 转账核对，共 859840000000000000021 最小单位，其中 21 笔仅为一个最小单位。无物流签收证据。[官方兑换说明](https://www.binance.com/en/support/faq/detail/5e588783e64b47f387903d14485a7376)
+
+[报价说明](https://www.binance.com/en/support/faq/detail/af510e3b056d47df8eaf78de98d0abbb) 规定 72 小时要约。共享代理在 137374611–137382611 的 595 笔 BuybackSuccess 按交易、收款方、币种及金额匹配 32550.129 USDT。604 个标识中没有直接匹配活跃 NFT 或十日变动 Token ID 的记录，缺 BW 订单映射。例见[多标识出款](https://bscscan.com/tx/0xc1637481e039fba14454c302582d1e170ce4a45364d4eb80ade3a9addc0d6ce6)。现金回本与条件比例均未知。
+
+## 手动更新与复现
+
+Python 3，在线归档另需 requests。输出置于仓库外。更新时保留原始起点并推进末日。归档使用 64 块确认、末块哈希校验、分页缓存、重组重新定位、独立 RPC 抽样与每日对账。重复执行写入差分。原始响应只保存在本机。核对新增窗口的资产、计数器和字段后才可单独调整公开摘要。公开构建锁定内容哈希，Actions 按提交一次性生成独立候选。失败保留前一版本。
 
 ```sh
-python3 -B -m unittest discover -s tests
-python3 -B scripts/prepare.py --out /tmp/binance-public-preview
-python3 -m http.server 8768 --bind 127.0.0.1 --directory /tmp/binance-public-preview
-
 umask 077
-python3 -B scripts/binance_analysis.py /path/to/catalogue.sqlite /tmp/binance-analysis/binance-research.json
-python3 -B scripts/preview_binance.py /tmp/binance-analysis/binance-research.json /tmp/binance-local-preview
-python3 -m http.server 8769 --bind 127.0.0.1 --directory /tmp/binance-local-preview
+python3 -B -m unittest discover -s tests
+python3 scripts/bw_archive.py "$CACHE" 2026-12-03 2026-12-12 --catalogue "$DB" --online
+python3 scripts/bw_counters.py "$CACHE/summary.json" 2026-11-24
+python3 scripts/bw_fx.py "$CACHE/summary.json" "$CACHE/fx.json"
+python3 scripts/bw_projection.py "$CACHE/summary.json" "$CACHE/review.json"
+python3 scripts/bw_assets.py --help
+python3 scripts/prepare.py --out "$OUT/public"
+python3 scripts/bw_cards.py "$DB" "$BASELINE" "$OUT/cards" --latest "$SNAPSHOT"
+python3 scripts/bw_private.py "$OUT/cards" "$ASSETS" "$CACHE/fx.json" "$OUT/combined"
+python3 scripts/preview_binance.py "$OUT/combined/binance-research.json" "$OUT/local"
+python3 scripts/bw_preview.py start public "$OUT"
 ```
 
-本地分析可选用 `--image-registry` 注入已核对的目录来源页。预览端口仅绑定回环。PR 的 Actions 产物 `public-release-candidate` 仅包含可公开的构建。
+CACHE 为私有归档目录，DB 为 SQLite，BASELINE 为原七日归档及身份资料目录，ASSETS 为同一窗口已核验的事件索引、角色与回执目录，SNAPSHOT 为已确认的持有快照，OUT 为新目录。启动命令在前台运行。public 对应 8792，local 对应 8793。用同目录同角色的 status 和 stop 检查及停止。只绑定回环。
+
+建议批准后每日 02:00 UTC 更新前一完整日链上事件和资产状态，每周核对同块持有。页面落后两个完整日提示陈旧。历史 Set、身份及卡样仅按授权批次复核。价格与评级按来源许可和时间戳独立入库。本轮保留 Collector Crypt 原机制，不启用新增生产调度。

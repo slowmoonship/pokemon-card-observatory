@@ -1,6 +1,6 @@
 # Renaiss player research · publication scope
 
-## Binance V1 review · 2026-12-12
+## Binance V1 review · 2026-12-13
 
 This editorial assessment replaces the narrower R5 selection below for the three new views. It covers the existing manually archived sold-out Sets 156–158 and separately collected public chain observations. It records what the project proposes to release for review. No platform or publisher endorsement or new license has been obtained.
 
@@ -11,7 +11,7 @@ This editorial assessment replaces the narrower R5 selection below for the three
 | PDI, concentration and effective species | Both PDI ranges, identified and unknown slots, K, zero-count species, top-ten share, effective species. | Original calculations. The uniform reference carries no claim about expected platform rules. |
 | Reference values | Four rounded percentages relative to the window mean. | These disclose distribution shape and approximate counts without a currency scale or an edition-to-price mapping. Exact values, extrema, percentiles, monetary histograms and value rankings remain private pending approval. |
 | Probability research | Original formulas, rounded single-Set A/S hit probabilities for 10 and 100 draws, earlier paired AR observations. | No ordered draws, precise payouts, 1000-draw crossover assumptions or financial predictions. |
-| Chain observations | Contract and pack identifiers, time and block bounds, daily transaction, batch and draw counts, historical unit debit, gas, NFT mints, burns, supply and sample holder aggregates. | Independent public chain measurements. No holder lists, provider responses or raw user-level data. Roles, redemptions and net settlement remain unresolved. |
+| Chain observations | Contract and pack identifiers, time and block bounds, daily transaction, batch and draw counts, historical unit debit, gas, NFT mints, burns, supply and sample holder aggregates. | Independent public chain measurements. No holder lists, provider responses or raw user-level data. Includes daily payer counts, debits, machine ID deltas, aggregate inventory and vault balances, shared redemption requests, dispatches, cancellations, fee totals and a bounded cross-channel payout sample. Excludes wallet addresses, order IDs, player attributions, delivery or BW cash recovery claims. |
 | Scans and photographs | Text links only. | No public embedding, cached copies, redistribution, or social image reuse has been cleared for these candidates. |
 
 [Renaiss Terms §§4.2, 4.6 and 10](https://www.renaiss.xyz/terms) restrict platform use, prohibit unapproved automated extraction and reserve intellectual property. We distinguish original calculations and limited factual reporting from copying the underlying compilation. This distinction does not grant collection rights. Seek written confirmation separately for retention, low-frequency archival, broader derived rankings, frozen amounts, downloads and licensed images. No polling or new Fair bulk download is enabled.

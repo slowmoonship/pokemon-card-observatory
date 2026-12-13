@@ -1545,6 +1545,36 @@
   },
   "days": [
     {
+      "date": "2026-12-03",
+      "draws": 1312,
+      "transactions": 874,
+      "gasWei": "10335575103586724",
+      "mint": 0,
+      "burn": 0,
+      "firstBlock": 137090207,
+      "lastBlock": 137281298,
+      "batches": {
+        "1": 755,
+        "5": 26,
+        "3": 28,
+        "2": 30,
+        "4": 4,
+        "10": 16,
+        "8": 4,
+        "6": 6,
+        "7": 3,
+        "9": 2
+      },
+      "openSupply": 27471,
+      "closeSupply": 27471,
+      "unitUSDT": 128,
+      "buyers": 245,
+      "checkouts": 874,
+      "debitUSDT": 167936,
+      "dispatch": 0,
+      "requests": 1
+    },
+    {
       "date": "2026-12-04",
       "draws": 841,
       "transactions": 686,
@@ -1565,7 +1595,12 @@
       },
       "openSupply": 27471,
       "closeSupply": 27638,
-      "unitUSDT": 128
+      "unitUSDT": 128,
+      "buyers": 181,
+      "checkouts": 686,
+      "debitUSDT": 107648,
+      "dispatch": 21,
+      "requests": 18
     },
     {
       "date": "2026-12-05",
@@ -1590,7 +1625,12 @@
       },
       "openSupply": 27638,
       "closeSupply": 28279,
-      "unitUSDT": 128
+      "unitUSDT": 128,
+      "buyers": 135,
+      "checkouts": 489,
+      "debitUSDT": 95744,
+      "dispatch": 3,
+      "requests": 14
     },
     {
       "date": "2026-12-06",
@@ -1615,7 +1655,12 @@
       },
       "openSupply": 28279,
       "closeSupply": 28279,
-      "unitUSDT": 128
+      "unitUSDT": 128,
+      "buyers": 135,
+      "checkouts": 419,
+      "debitUSDT": 80128,
+      "dispatch": 0,
+      "requests": 8
     },
     {
       "date": "2026-12-07",
@@ -1639,7 +1684,12 @@
       },
       "openSupply": 28279,
       "closeSupply": 31019,
-      "unitUSDT": 128
+      "unitUSDT": 128,
+      "buyers": 111,
+      "checkouts": 369,
+      "debitUSDT": 72832,
+      "dispatch": 1,
+      "requests": 10
     },
     {
       "date": "2026-12-08",
@@ -1663,7 +1713,12 @@
       },
       "openSupply": 31019,
       "closeSupply": 31581,
-      "unitUSDT": 128
+      "unitUSDT": 128,
+      "buyers": 117,
+      "checkouts": 324,
+      "debitUSDT": 52096,
+      "dispatch": 28,
+      "requests": 3
     },
     {
       "date": "2026-12-09",
@@ -1682,7 +1737,12 @@
       },
       "openSupply": 31581,
       "closeSupply": 31565,
-      "unitUSDT": 128
+      "unitUSDT": 128,
+      "buyers": 76,
+      "checkouts": 307,
+      "debitUSDT": 53888,
+      "dispatch": 16,
+      "requests": 36
     },
     {
       "date": "2026-12-10",
@@ -1703,18 +1763,170 @@
       },
       "openSupply": 31565,
       "closeSupply": 31549,
-      "unitUSDT": 128
+      "unitUSDT": 128,
+      "buyers": 127,
+      "checkouts": 499,
+      "debitUSDT": 86016,
+      "dispatch": 23,
+      "requests": 3
+    },
+    {
+      "date": "2026-12-11",
+      "draws": 427,
+      "transactions": 373,
+      "gasWei": "4459338640824420",
+      "mint": 267,
+      "burn": 0,
+      "firstBlock": 138622652,
+      "lastBlock": 138814494,
+      "batches": {
+        "1": 352,
+        "4": 4,
+        "2": 9,
+        "10": 2,
+        "6": 1,
+        "3": 5
+      },
+      "openSupply": 31549,
+      "closeSupply": 31816,
+      "unitUSDT": 128,
+      "buyers": 122,
+      "checkouts": 373,
+      "debitUSDT": 54656,
+      "dispatch": 0,
+      "requests": 2
+    },
+    {
+      "date": "2026-12-12",
+      "draws": 533,
+      "transactions": 336,
+      "gasWei": "4154423409538816",
+      "mint": 0,
+      "burn": 0,
+      "firstBlock": 138814495,
+      "lastBlock": 139006290,
+      "batches": {
+        "1": 308,
+        "10": 16,
+        "3": 3,
+        "8": 3,
+        "7": 4,
+        "2": 2
+      },
+      "openSupply": 31816,
+      "closeSupply": 31816,
+      "unitUSDT": 128,
+      "buyers": 99,
+      "checkouts": 336,
+      "debitUSDT": 68224,
+      "dispatch": 0,
+      "requests": 47
     }
   ],
   "ownership": {
-    "height": 138929728,
-    "time": "2026-12-12T14:25:35+00:00",
+    "height": 139006290,
+    "time": "2026-12-12T23:59:59+00:00",
     "supply": 31816,
-    "largestContractBalance": 26701,
-    "holders": 10,
+    "inventory": 26663,
     "sample": 941,
-    "largest": 929,
-    "contractHeld": 931,
-    "noCodeHeld": 10
+    "holders": 9,
+    "sampleInventory": 929,
+    "sampleVault": 5,
+    "vaultAssets": 54,
+    "sharedHolders": 1337
+  },
+  "counters": [
+    {
+      "date": "2026-11-24",
+      "delta": 5
+    },
+    {
+      "date": "2026-11-25",
+      "delta": 8988
+    },
+    {
+      "date": "2026-11-26",
+      "delta": 17895
+    },
+    {
+      "date": "2026-11-27",
+      "delta": 9032
+    },
+    {
+      "date": "2026-11-28",
+      "delta": 4390
+    },
+    {
+      "date": "2026-11-29",
+      "delta": 3022
+    },
+    {
+      "date": "2026-11-30",
+      "delta": 2462
+    },
+    {
+      "date": "2026-12-01",
+      "delta": 1475
+    },
+    {
+      "date": "2026-12-02",
+      "delta": 1558
+    },
+    {
+      "date": "2026-12-03",
+      "delta": 1312
+    },
+    {
+      "date": "2026-12-04",
+      "delta": 841
+    },
+    {
+      "date": "2026-12-05",
+      "delta": 748
+    },
+    {
+      "date": "2026-12-06",
+      "delta": 626
+    },
+    {
+      "date": "2026-12-07",
+      "delta": 569
+    },
+    {
+      "date": "2026-12-08",
+      "delta": 407
+    },
+    {
+      "date": "2026-12-09",
+      "delta": 421
+    },
+    {
+      "date": "2026-12-10",
+      "delta": 672
+    },
+    {
+      "date": "2026-12-11",
+      "delta": 427
+    },
+    {
+      "date": "2026-12-12",
+      "delta": 533
+    }
+  ],
+  "redemption": {
+    "feeWei": "859840000000000000021",
+    "matchedCancel": 1,
+    "matchedDispatch": 89,
+    "pendingInWindow": 52,
+    "requestTransactions": 41,
+    "requests": 142,
+    "singleWeiFees": 21
+  },
+  "sharedBuybacks": {
+    "firstBlock": 137374611,
+    "lastBlock": 137382611,
+    "transactions": 595,
+    "milliUSDT": 32550129,
+    "multi": 2
   }
 }

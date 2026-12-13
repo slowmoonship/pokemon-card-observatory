@@ -1,0 +1,73 @@
+"""Produce a reviewable public aggregate candidate outside the checkout."""
+import argparse
+from datetime import date, timedelta
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+FIELDS = "date draws transactions gasWei mint burn firstBlock lastBlock batches openSupply closeSupply unitUSDT buyers checkouts debitUSDT".split()
+
+
+def checked_int(value):
+    if type(value) is not int or value < 0:
+        raise ValueError("expected unsigned integer")
+    return value
+
+
+def project(days):
+    output = []
+    for d in days:
+        day = date.fromisoformat(d["date"])
+        if day.isoformat() != d["date"]:
+            raise ValueError("noncanonical date")
+        row = {k: checked_int(d[k]) for k in FIELDS if k not in ("date","gasWei","batches","unitUSDT","debitUSDT")}
+        if not str(d["gasWei"]).isdecimal():
+            raise ValueError("invalid gas")
+        sizes = {str(checked_int(int(k))): checked_int(v) for k,v in d["batches"].items()}
+        if "0" in sizes or len(sizes)!=len(d["batches"]) or sum(sizes.values()) != row["transactions"]:
+            raise ValueError("unexpected payment distribution")
+        if (row["firstBlock"] > row["lastBlock"] or not 0 < row["buyers"] <= row["transactions"]
+            or row["checkouts"] != row["transactions"] or row["draws"] != sum(int(n)*v for n,v in sizes.items())
+            or int(d["usdtWei"]) != row["draws"] * 128 * 10**18
+            or d["unitPrices"] != {str(128*10**18):row["draws"]}
+            or d.get("unmatchedCheckouts") != 0 or d.get("unmatchedTransfers") != 0
+            or row["closeSupply"] - row["openSupply"] != row["mint"] - row["burn"]):
+            raise ValueError("incomplete reconciliation")
+        if output:
+            prior = output[-1]
+            if (date.fromisoformat(prior["date"]) + timedelta(days=1) != day
+                or prior["lastBlock"]+1 != row["firstBlock"] or prior["closeSupply"] != row["openSupply"]):
+                raise ValueError("discontinuous archive")
+        row.update(date=day.isoformat(),gasWei=str(int(d["gasWei"])),batches=sizes,
+                   unitUSDT=128,debitUSDT=int(d["usdtWei"])//10**18)
+        output.append({key: row[key] for key in FIELDS})
+    if not output:
+        raise ValueError("empty window")
+    return output
+
+
+def candidate(source, archive):
+    days = project(archive)
+    by_date = {d["date"]:d for d in days}
+    for old in source["days"]:
+        if any(by_date.get(old["date"],{}).get(k) != v for k,v in old.items() if k in FIELDS):
+            raise ValueError("previously reviewed data missing or changed")
+        for key in ("dispatch", "requests"):
+            if key in old:
+                by_date[old["date"]][key] = checked_int(old[key])
+    # New dates still require independent asset and counter review. Never update the build digest here.
+    return {**source, "days":days}
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("summary",type=Path)
+    p.add_argument("destination",type=Path)
+    args = p.parse_args()
+    if args.destination.resolve().is_relative_to(ROOT):
+        p.error("stage outside the checkout")
+    source = json.loads((ROOT/"web/binance-statistics.json").read_text())
+    output = candidate(source,json.loads(args.summary.read_text())["days"])
+    temp = args.destination.with_suffix(".part")
+    temp.write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n")
+    temp.replace(args.destination)

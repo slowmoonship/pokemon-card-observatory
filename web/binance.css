@@ -65,3 +65,7 @@
   .metric-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .metric-grid > div { padding: 9px 10px; }
 }
+.daily-scroll { overflow-x: auto; }
+.daily-scroll table { width: 100%; font-size: .82rem; border-collapse: collapse; white-space: nowrap; }
+.daily-scroll :is(th,td) { padding: 8px; text-align: end; border-bottom: 1px solid var(--line); }
+.daily-scroll th:first-child { text-align: start; }

@@ -15,9 +15,13 @@ def preview(research, destination):
     destination.mkdir(mode=0o700, parents=True, exist_ok=False)
     prepare(ROOT / "config/seed.json", destination)
     shutil.copyfile(research, destination / research.name)
+    for suffix in ("js", "css"):
+        addon = Path(__file__).with_name(f"bw_faces.{suffix}")
+        shutil.copyfile(addon, destination / addon.name)
     index = destination / "index.html"
-    index.write_text(index.read_text().replace('<body class="observatory">',
-                                               '<body class="observatory" data-research="local">'))
+    markup = index.read_text().replace("</head>", '<link rel="stylesheet" href="./bw_faces.css">\n</head>')
+    index.write_text(markup.replace('<body class="observatory">',
+                                    '<body class="observatory" data-research="local">'))
 
 
 if __name__ == "__main__":

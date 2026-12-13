@@ -16,7 +16,7 @@ class BinanceSnapshotTest(unittest.TestCase):
 
     def test_utc_coverage_batches_and_gas(self):
         days = self.data["days"]
-        self.assertEqual([d["date"] for d in days], [f"2026-12-{i:02}" for i in range(4, 11)])
+        self.assertEqual([d["date"] for d in days], [f"2026-12-{i:02}" for i in range(3, 13)])
         for before, after in zip(days, days[1:]):
             self.assertEqual(before["lastBlock"] + 1, after["firstBlock"])
             self.assertEqual(before["closeSupply"], after["openSupply"])
@@ -25,22 +25,24 @@ class BinanceSnapshotTest(unittest.TestCase):
             self.assertEqual(sum(int(n) * k for n, k in d["batches"].items()), d["draws"])
             self.assertEqual(d["unitUSDT"], 128)
             self.assertGreater(int(d["gasWei"]), 0)
-        self.assertEqual(sum(d["transactions"] for d in days), 3093)
-        self.assertEqual(sum(d["draws"] for d in days), 4284)
-        self.assertEqual(sum(int(d["gasWei"]) for d in days), 37969399226126250)
+        self.assertEqual(sum(d["transactions"] for d in days), 4676)
+        self.assertEqual(sum(d["draws"] for d in days), 6556)
+        self.assertEqual(sum(int(d["gasWei"]) for d in days), 56918736380076210)
 
     def test_supply_and_sample_have_separate_denominators(self):
         for d in self.data["days"]:
             self.assertEqual(d["closeSupply"] - d["openSupply"], d["mint"] - d["burn"])
             self.assertNotIn("redemptions", d)
         snapshot = self.data["ownership"]
-        self.assertEqual(snapshot["contractHeld"] + snapshot["noCodeHeld"], snapshot["sample"])
+        self.assertLessEqual(snapshot["sampleInventory"],snapshot["sample"])
+        self.assertEqual(snapshot["height"],self.data["days"][-1]["lastBlock"])
+        self.assertEqual(snapshot["supply"],self.data["days"][-1]["closeSupply"])
         self.assertLess(snapshot["sample"], self.totals["all"])
-        self.assertLess(snapshot["largest"], snapshot["largestContractBalance"])
-        self.assertLess(snapshot["largestContractBalance"], snapshot["supply"])
+        self.assertLess(snapshot["sampleInventory"], snapshot["inventory"])
+        self.assertLess(snapshot["inventory"], snapshot["supply"])
 
     def test_public_species_and_rounded_bands(self):
-        self.assertEqual(set(self.data), {"days", "windows", "ownership"})
+        self.assertEqual(set(self.data), {"days", "windows", "ownership", "counters", "sharedBuybacks", "redemption"})
         self.assertEqual(self.data["windows"].keys(), self.totals.keys())
         for key, w in self.data["windows"].items():
             self.assertEqual(w["identified"] + w["unknown"], self.totals[key])
