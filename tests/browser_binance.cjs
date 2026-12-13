@@ -64,6 +64,7 @@ async function verify() {
         await page.locator("#draw-study").getByText("95%", { exact: true }).waitFor();
         if (local) {
           assert(await page.locator("#draw-study .metric-grid dd").first().isVisible());
+          assert.match(await page.locator("#draw-study").innerText(), lang === "zh" ? /仅计抽样误差/ : /simulation error only/);
           const anchor = page.locator(".rank-panel ol .rank-row a").first();
           assert(await anchor.getAttribute("href"));
         }
@@ -85,6 +86,7 @@ async function verify() {
           await page.locator("#card-sort").waitFor();
         }
         await page.evaluate(() => scrollTo(0, 0));
+        assert.equal(await page.getByText(lang === "zh" ? "重复抽到的 NFT" : "NFTs drawn repeatedly").count(), local ? 1 : 0);
         await check("pokemon");
         await page.locator("#binance-nav a").nth(2).click();
         await page.getByRole("heading", { level: 1, name: lang === "zh" ? "全局统计" : "Global stats" }).waitFor();
@@ -95,6 +97,16 @@ async function verify() {
         assert.equal(await page.locator(".daily-scroll tbody tr").first().locator("td").nth(4).textContent(), stats.days[0].debitUSDT.toLocaleString("en-US"));
         assert.equal(await page.locator(".chart").first().locator("li").count(), stats.days.length);
         await page.getByText("941", {exact:true}).first().waitFor();
+        if (local) {
+          const data = await (await page.request.get(base + "/binance-research.json")).json();
+          if (data.history) {
+            const {draws, missing, delta} = data.history.total;
+            assert.equal(draws + missing, delta);
+            await page.locator(".metric-grid dd").getByText(draws.toLocaleString("en-US"), {exact:true}).waitFor();
+          }
+        } else {
+          assert.equal(await page.getByText(lang==="zh" ? "历史已核付费抽取" : "Verified paid draws", {exact:true}).count(),0);
+        }
         await check("global");
         await page.locator("#language").click();
         await page.getByRole("heading", { level: 1, name: lang === "en" ? "全局统计" : "Global stats" }).waitFor();

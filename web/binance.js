@@ -150,6 +150,11 @@ function study(pools, window, price) {
     if (window.book) body += metrics([
       [tr("账面达标概率 · 情景", "Book break-even · scenario"), pct(window.book.probabilities[draws]), tr("总参考值 ≥ 扣款本金", "Total reference ≥ principal")],
       [tr("平均参考值 / 本金", "Mean reference / principal"), pct(window.book.ratio)]]);
+    if (experiment?.mc95) body += metrics([
+      [tr("模拟概率的 95% 区间", "95% simulation interval for probability"), experiment.mc95.map(pct).join(" – "),
+        tr(`${num(experiment.trials)} 次模拟，仅计抽样误差`, `${num(experiment.trials)} trials · simulation error only`)],
+      [tr("未达标时平均账面差额", "Mean shortfall below principal"), usd(experiment.meanShortfall)],
+      [tr("总参考值标准差", "Total reference SD"), usd(experiment.sd), tr("有限总体解析值", "Finite-population formula")]]);
     body += experiment ? metrics([[tr("总参考值均值", "Mean total reference value"), usd(experiment.mean)],
         [tr("中位数", "Median"), usd(experiment.quantiles[50])],
         [tr("50% 预测区间", "50% prediction interval"), [25, 75].map(n => usd(experiment.quantiles[n])).join(" – ")],
@@ -209,6 +214,7 @@ function pack(catalogue, pools, window, price) {
           + chart(window.relativeValuePercent.map((value, i) => [["< 0.75×", "0.75–<1×", "1–<1.5×", "≥ 1.5×"][i], value]), value => `${value}%`, 100))
     + section(tr("回本与现金回收", "Break-even and cash recovery"),
       metrics([[tr("账面回本概率", "Book break-even"), window.book ? pct(window.book.probabilities[1]) : null, book], [tr("现金回本概率", "Cash break-even"), null, cash],
+        ...(window.book?.meanShortfall != null ? [[tr("单抽未达标时平均账面差额", "Mean shortfall on below-cost draws"), usd(window.book.meanShortfall)]] : []),
         [tr("期望现金回收率", "Expected cash recovery"), null, tr("需要净到账和成本", "Net settlement and cost needed")]])
       + note(tr("前两项是抽到足以覆盖成本的概率。期望现金回收率用平均净到账除以实际成本。", "Break-even is the chance of covering cost. Expected cash recovery divides average net settlement by actual cost.")))
     + study(pools, window, price) + `<details class="details-block"><summary>${tr("机器与历史 Set 证据", "Machine and historical Set evidence")}</summary>
@@ -243,6 +249,9 @@ function pokemon(catalogue, pools, window) {
       [tr("已识别卡版", "Identified editions"), row && num(row.versions)],
       ...(row?.held != null ? [[tr("快照中仍持有", "Held at snapshot"), num(row.held), tr("全部地址 · 含未归类", "All addresses, including unknown")]] : []),
       ...(row?.requested != null ? [[tr("申请涉及 NFT", "NFTs requested"), num(row.requested), "12/03 – 12/12 UTC"]] : []),
+      ...(row?.inventory != null ? [
+        [tr("库存持有比例", "Inventory share"), pct(row.inventory / row.assets), `${row.inventory} / ${row.assets} NFT · 2026-12-12 UTC`],
+        [tr("申请后链上调拨", "Dispatched on chain"), num(row.dispatch), "12/03 – 12/12 UTC"]] : []),
       [tr("已确认回购", "Verified buybacks"), null, tr("到账关联待核", "Settlement link pending")],
       [tr("玩家持有", "Player-held"), null, tr("缺少地址归因", "Address coverage needed")],
       [tr("已确认兑换", "Confirmed redemptions"), null, tr("缺少履约证据", "Fulfillment evidence needed")],
@@ -266,13 +275,24 @@ function pokemon(catalogue, pools, window) {
       + (window.values && occurrence.length > 10 ? `<details class="details-block"><summary>${tr("展开完整产出榜", "Expand full appearance ranking")}</summary>
         <div>${list(tr("完整产出榜", "Full appearance ranking"), occurrence, renderOccurrence)}</div></details>` : ""))
     + (window.requested ? section(tr("历史资产 · 兑换申请榜", "Historical assets · Redemption requests"),
-      note(tr(`12 月 3–12 日 UTC，共 ${window.requested} / ${window.assets} 枚独立 NFT 有申请。联名卡分列，申请人可能已变更，签收待核。`,
-        `Dec 3–12 UTC · ${window.requested} of ${window.assets} distinct NFTs had requests. Shared cards count for each species. Applicants may differ from payers. Delivery unverified.`))
-      + chart(rowsSorted(species.filter(r=>r.requested),r=>r.requested).map(r => [text(pair(r.names)),r.requested]))) : "")
+      note(tr(`12 月 3–12 日 UTC，共 ${window.requested} / ${window.assets} 枚独立 NFT 有申请。占比按该物种独立 NFT 计算。联名卡分列，申请人可能已变更，签收待核。`,
+        `Dec 3–12 UTC · ${window.requested} of ${window.assets} distinct NFTs had requests. Shares use distinct NFTs per species. Shared cards count for each species. Applicants may differ from payers. Delivery unverified.`))
+      + chart(rowsSorted(species.filter(r=>r.requested),r=>r.requested).map(r => [text(pair(r.names)),r.requested,pct(r.requested/r.assets)]))) : "")
     + section(tr("持有与收藏趋势", "Holdings and collecting trends"), metrics([
+      ...(window.repeatTokens != null ? [
+        [tr("重复抽到的 NFT", "NFTs drawn repeatedly"), num(window.repeatTokens)],
+        [tr("多物种卡位", "Multi-species slots"), num(window.multiSlots)],
+        [tr("已验证库存回流比例", "Verified return share"), null, tr("缺少外部分发与回流闭环", "External delivery and return evidence needed")]] : []),
       [tr("回购榜", "Buyback ranks"), null, tr("待关联 NFT 与净到账", "NFT and payout links needed")],
       [tr("兑换榜", "Redemption ranks"), null, tr("待核验订单完成", "Completed orders needed")],
       [tr("同版同级价格变化", "Same-edition price change"), null, tr("可比成交稀疏，池内印次待核", "Sparse comparables · pool variants unverified")]]))
+    + (window.comparables || []).map(series => section(tr("独立成交 · 日版 CP6 #11 初版全息 PSA 10", "Independent sales · Japanese CP6 #11 First Edition holo PSA 10"),
+        chart(series.sales.map(s=>[sourceLink(s.url, text(s.date)), s.minor]), usd)
+        + note(tr("Fanatics Collect 拍卖。池内同编号卡的印次待核，成交样本不足以判定趋势。",
+                  "Fanatics Collect auctions. The pack copy’s printing is unverified. Too few sales to establish a trend.")))).join("")
+    + (window.repeatTokens != null ? section(tr("库存持有 · 按独立 NFT 数排序", "Inventory holdings by distinct NFT count"),
+        note(tr("取 12 月 12 日 UTC 末快照。库存持有无法单独证明回流或现金回购。点击产出榜物种查看详情。", "At the end of Dec 12 UTC. Inventory alone cannot establish a return or a buyback. Select a species in the appearance ranking for details."))
+        + chart(rowsSorted(species, r=>r.assets).slice(0,10).map(r=>[text(pair(r.names)),r.inventory/r.assets,`${r.inventory}/${r.assets}`]),pct,1)) : "")
     + section(tr("已核验卡版档案", "Verified card profiles"), `<div class="controls">${focus}</div>`) + detail;
 }
 
@@ -286,7 +306,7 @@ function dailyLedger(days) {
       .map(v => `<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`;
 }
 
-function globalStats(pools, {days, ownership, counters, sharedBuybacks: buys, redemption: vault}, fx) {
+function globalStats(pools, {days, ownership, counters, sharedBuybacks: buys, redemption: vault}, fx, flows, history) {
   const sample = pools.reduce((sum, pool) => sum + pool.slots, 0);
   const range = `${days[0].date} – ${days.at(-1).date} UTC`;
   const count = days.reduce((sum, day) => sum + day.draws, 0);
@@ -296,6 +316,7 @@ function globalStats(pools, {days, ownership, counters, sharedBuybacks: buys, re
   const gas = day => Number(day.gasWei) / 1e18;
   const inventory = ownership.time.slice(0, 16).replace("T", " ") + " UTC";
   const debits = days.reduce((sum,d) => sum + d.debitUSDT, 0);
+  const totalIds = counters.reduce((n,d) => n + d.delta,0);
   const stale = Date.now() - Date.parse(days.at(-1).date) >= 3 * 86400000;
   const converted = fx?.length === days.length && fx.every((d,i) => d.date === days[i].date && d.gasUSD != null);
   return title(tr("全局统计", "Global stats"), `BW × Renaiss 128 · ${range}`)
@@ -312,8 +333,16 @@ function globalStats(pools, {days, ownership, counters, sharedBuybacks: buys, re
       + chart(days.map(day => [day.date, day.draws, num(day.transactions) + tr(" 笔", " tx")]))
       + note(tr(`其中 ${num(sample)} 次与已售罄 Set 156–158 的抽取见证逐条匹配。其他编号只计入付款口径。`,
         `${num(sample)} of these draws match replayed witnesses from sold-out Sets 156–158. Other IDs have payment evidence only.`)))
-    + `<details class="details-block"><summary>${tr("历史机器编号增量", "Historical machine ID increments")} · ${num(counters.reduce((n,d) => n + d.delta,0))}</summary>
+    + (history ? metrics([
+        [tr("历史已核付费抽取", "Verified paid draws"), num(history.total.draws), pct(history.total.draws/totalIds)],
+        [tr("已核付款", "Verified payments"), num(history.total.transactions), num(Number(history.total.usdtWei)/1e18) + " USDT"],
+        [tr("尚缺付款证据的编号", "IDs without payment evidence"), num(history.total.missing)]
+      ]) + note(tr("截至 12 月 12 日 UTC，含上方十日及下列早期样本。首日 5 抽早于公告，业务性质未知。部分日期仅为下限。",
+        "Through Dec 12 UTC, including the ten days above and early samples below. Five pre-announcement draws have uncertain purpose. Partial dates are lower bounds."))
+      + chart(history.partial.map(d=>[text(d.date), d.draws, pct(d.draws/d.delta)])) : "")
+    + `<details class="details-block"><summary>${tr("历史机器编号增量", "Historical machine ID increments")} · ${num(totalIds)}</summary>
         ${note(tr("首日含上线公告前的 5 个编号。按每日链上计数器差值统计，与上方已核验付款重叠。不可据此推算扣款。", "Includes five IDs before the announcement. Counter changes overlap the verified window. They do not establish historical debits."))}
+        ${note(tr(`完整付款窗口覆盖编号增量的 ${pct(count/totalIds)}，窗口外 ${num(totalIds-count)} 个编号单独统计。`, `The complete payment window covers ${pct(count/totalIds)} of ID growth. ${num(totalIds-count)} IDs outside the window are counted separately.`))}
         ${chart(counters.map(d => [d.date, d.delta]))}</details>`
     + section(tr("每日实际扣款", "Daily debits"),
       chart(days.map(day => [day.date, day.debitUSDT]), amount => num(amount) + " USDT")
@@ -334,6 +363,7 @@ function globalStats(pools, {days, ownership, counters, sharedBuybacks: buys, re
       + metrics([[tr("独立 NFT", "Distinct NFTs"), num(ownership.sample)],
         [tr("持有地址", "Holder addresses"), num(ownership.holders)],
         [tr("库存合约", "Inventory contract"), num(ownership.sampleInventory)],
+        [tr("库存持有比例", "Inventory share"), pct(ownership.sampleInventory/ownership.sample), tr("无法据此确认回流", "Return history unverified")],
         [tr("兑换合约", "Redemption contract"), num(ownership.sampleVault)],
         [tr("其他未归类", "Other unclassified"), num(ownership.sample - ownership.sampleInventory - ownership.sampleVault)]])
       + note(tr("库存按机器指定的合约地址识别。其余地址尚不能归为玩家或托管方。", "Inventory uses the contract designated by the machine. Player and custody roles remain unresolved.")))
@@ -347,6 +377,9 @@ function globalStats(pools, {days, ownership, counters, sharedBuybacks: buys, re
         [tr("持有地址","Holder addresses"),num(ownership.sharedHolders)],
         [tr("窗口内发行","Window mints"),num(days.reduce((a,d)=>a+d.mint,0))],
         [tr("窗口内销毁","Window burns"),num(days.reduce((a,d)=>a+d.burn,0))]])
+      + (flows ? note(tr(
+        `未归类持仓前十地址共持有 ${num(flows.unknownTop10)} 枚，其中 ${num(flows.codedTop10)} 枚所在地址有代码。窗口内 ${num(flows.sharedExits)} 枚独立 NFT 离开库存，其中 ${num(flows.sharedReturns)} 枚随后转回。涵盖多个渠道，无法据此确认玩家回购。`,
+        `The ten largest unclassified holders held ${num(flows.unknownTop10)} NFTs, including ${num(flows.codedTop10)} at addresses with code. Of ${num(flows.sharedExits)} distinct NFTs leaving inventory, ${num(flows.sharedReturns)} returned within the window. These cross-channel transfers cannot establish player buybacks.`)) : "")
       + paired(list(tr("新增发行", "Minted"), days, day => `<li class="rank-row"><span></span><span>${day.date}</span>${track(day.mint / Math.max(1, ...days.map(d => d.mint)))}<strong>${num(day.mint)}</strong></li>`),
         list(tr("销毁", "Burned"), days, day => `<li class="rank-row"><span></span><span>${day.date}</span>${track(day.burn / Math.max(1, ...days.map(d => d.burn)))}<strong>${num(day.burn)}</strong></li>`))
     )
@@ -401,7 +434,7 @@ async function render() {
     <a href="./methodology.html">${tr("历史数据方法", "Archive methodology")}</a>
     <a href="./BINANCE-METHODS.md">${tr("Binance 指标口径", "Binance metric definitions")}</a>
     <a href="${text(archive("archive"))}">${tr("历史数据下载", "Archive data downloads")}</a>`;
-  const renderer = {pack, pokemon, global: () => globalStats(catalogue.pools, statistics, research.fx)};
+  const renderer = {pack, pokemon, global: () => globalStats(catalogue.pools, statistics, research.fx, research.flows, research.history)};
   main.innerHTML = (privatePreview ? note(tr("本地研究预览 · 含待审字段", "Local research preview · contains fields awaiting clearance"), "accent-note") : "")
     + renderer[view](catalogue, pools, window, statistics.days[0].unitUSDT);
   if (privatePreview && window?.cards?.length && view !== "global") {

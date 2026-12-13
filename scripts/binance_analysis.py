@@ -57,6 +57,19 @@ def describe(values):
     }
 
 
+def book_risk(totals, principal):
+    """Conditional shortfall in cents and 95% Wilson interval for simulation error only."""
+    losses = [principal - total for total in totals if total < principal]
+    n = len(totals)
+    p = (n - len(losses)) / n
+    z = 1.959963984540054
+    center = n*p + z*z/2
+    radius = z*sqrt(n*p*(1-p) + z*z/4)
+    return {"thresholdShare": p,
+            "meanShortfall": statistics.mean(losses) if losses else None,
+            "mc95": [max(0, (center-radius)/(n+z*z)), min(1, (center+radius)/(n+z*z))]}
+
+
 def experiment(values, upper, draws, seed, trials=20000, threshold=None):
     if len(values) < draws:
         return None
@@ -76,7 +89,7 @@ def experiment(values, upper, draws, seed, trials=20000, threshold=None):
         "mean": mean, "sd": sqrt(variance),
         "quantiles": {q: quantile(totals, q) for q in (5, 25, 50, 75, 95)},
         "histogram": histogram(totals, edges), "trials": trials,
-        **({"thresholdShare": sum(x >= draws * threshold for x in totals) / trials}
+        **(book_risk(totals, draws * threshold)
            if threshold is not None else {}),
         "upperHit": 1 - comb(size - upper, draws) / comb(size, draws),
     }

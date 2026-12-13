@@ -45,6 +45,14 @@ class BinanceMetricsTest(unittest.TestCase):
         self.assertEqual(counts["quantiles"][50], 5000)
         self.assertEqual(sum(row["count"] for row in counts["histogram"]), 3)
 
+    def test_conditional_book_loss_and_monte_carlo_error(self):
+        from binance_analysis import book_risk
+        risk = book_risk([50, 80, 100, 110], 100)
+        self.assertEqual((risk["meanShortfall"], risk["thresholdShare"]), (35, 0.5))
+        self.assertAlmostEqual(risk["mc95"][0], 0.150039, places=5)
+        self.assertIsNone(book_risk([100], 100)["meanShortfall"])
+        self.assertGreater(book_risk([50]*100, 100)["mc95"][1], 0)
+
     def test_public_builder_keeps_research_out_and_archive_in(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)
