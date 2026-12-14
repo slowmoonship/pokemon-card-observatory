@@ -301,10 +301,11 @@ def main(root, counters, logs, receipts, repair=0, check=False):
                                    missingShards=len(list(index(root,edges)))))
     elapsed=time.monotonic()-started
     new=len(draws)-before['paid'] if 'paid' in before else None
-    print(dict(verified=len(draws),pending=len(pending),added=new,
+    import json
+    print(json.dumps(dict(verified=len(draws),pending=len(pending),added=new,
                cachedTransactions=hits,indexedTransactions=indexed,
                hitRate=hits/indexed if indexed else None,seconds=elapsed,
-               secondsPerThousand=1000*elapsed/new if new and new>0 else None))
+               secondsPerThousand=1000*elapsed/new if new and new>0 else None)))
 
 
 if __name__=='__main__':
