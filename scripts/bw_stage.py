@@ -39,6 +39,9 @@ def stage(old,root):
         require(not h['missing'] and all(h[k]==d[k] for k in ('date','draws','transactions','debitUSDT','gasWei')),
                 'window disagrees with payments')
     output['lifecycle']={k:checked_int(assets['bw'][k]) for k in ('exits','returns','requests','dispatch')}
+    output['lifecycle']['burned']=checked_int(assets['bw'].get('burned',0))
+    require(output['lifecycle']['burned']<=output['lifecycle']['dispatch']<=output['lifecycle']['requests'],
+            'unmatched burn')
     require(output['lifecycle']['returns']<=output['lifecycle']['exits']<=output['ownership']['sample']
             and assets['bw']['inventory']==output['ownership']['sampleInventory'],'sample mismatch')
     put(root/'candidate.json',output)

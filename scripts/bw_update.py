@@ -11,7 +11,7 @@ import time
 from bw_archive import put, read, require
 from bw_backfill import main as fill
 from bw_flows import main as flows
-from bw_private import attach
+from bw_private import attach, update_assets
 from bw_projection import ROOT
 from bw_reconcile import reconcile
 
@@ -59,6 +59,8 @@ def run(old,root,catalogue,logs,receipts,repair,check,mode="historical-backfill"
         reconcile(old,root,catalogue)
         flows(old,root)
         data=attach(old/'cards',old/'assets',old/'fx.json',root/'assets.json',root/'history.json')
+        if (root/'daily/rollforward.json').exists():
+            update_assets(data,old,root/'daily')
         name=snapshot(root,data)
         usage=resource.getrusage(resource.RUSAGE_SELF)
         print(json.dumps(dict(snapshot=name,seconds=time.monotonic()-started,

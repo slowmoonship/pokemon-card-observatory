@@ -96,3 +96,12 @@ class Refresh(unittest.TestCase):
             put(root/'logs-gap-1-125.gz',[dict(blockNumber='0x2',transactionHash='tx')])
             report=diagnostics(root,[dict(block=0),dict(block=501)],[dict(missing=2)])[0]
             self.assertEqual((report['unqueried'],report['falseEmpty'],report['missing']),(1,1,2))
+
+    def test_burn_is_not_an_unknown_holder(self):
+        data=read(Path(__file__).resolve().parents[1]/'web/binance-statistics.json')
+        o=data['ownership']
+        life=data['lifecycle']
+        self.assertEqual(life,dict(burned=1,dispatch=1,requests=5,returns=0,exits=14))
+        self.assertEqual(o['sample']-o['sampleInventory']-o['sampleVault']-life['burned'],9)
+        self.assertEqual(o['height'],139198140)
+        self.assertEqual(o['supply'],32105)

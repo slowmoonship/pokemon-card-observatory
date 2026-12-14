@@ -119,3 +119,11 @@ python3 scripts/bw_preview.py start public "$OUT"
 CACHE 为私有归档目录，DB 为 SQLite，BASELINE 为原七日归档及身份资料目录，ASSETS 为同一窗口已核验的事件索引、角色与回执目录，SNAPSHOT 为已确认的持有快照，OUT 为新目录。启动命令在前台运行。public 对应 8792，local 对应 8793。用同目录同角色的 status 和 stop 检查及停止。只绑定回环。
 
 建议批准后每日 02:00 UTC 更新前一完整日链上事件和资产状态，每周核对同块持有。页面落后两个完整日提示陈旧。历史 Set、身份及卡样仅按授权批次复核。价格与评级按来源许可和时间戳独立入库。本轮保留 Collector Crypt 原机制，不启用新增生产调度。
+
+## 2026-12-13 UTC 增量复核 · Updated coverage
+
+12 月 13 日区块 139006291–139198140，新增 213 笔付款，含 52 笔批量、469 抽、60032 USDT、2721028529058262 wei 网络 Gas。连续完整窗口为 12 月 3–13 日。日末指针 55853。全期 55852 个编号中 23064 个已核验付款，公告前 5 笔单列。11 月 25 日至 12 月 2 日仍有缺号。付款只说明链上扣款，不能直接推导平台收入。
+
+以前一日全量枚举为起点重放转移，发行 292 枚、销毁 3 枚，核对总供应 32105 与库存 26892。941 枚历史样本中库存 927、兑换合约 4、其他持有 9、同订单调拨销毁 1。观察到离库的 14 枚中未见回流。共享窗口 145 枚申请，92 枚匹配调拨，1 枚取消，52 枚未见结果。链上调拨无法证明实物送达。
+
+The complete payment window runs from Dec 3 through Dec 13 UTC. Earlier dates have partial evidence. Five pre-announcement payments are reported separately. Ownership uses the previous enumeration plus transfer replay and balance checks. Dispatch requires both an order and a token match. Delivery remains unverified.

@@ -16,7 +16,7 @@ class BinanceSnapshotTest(unittest.TestCase):
 
     def test_utc_coverage_batches_and_gas(self):
         days = self.data["days"]
-        self.assertEqual([d["date"] for d in days], [f"2026-12-{i:02}" for i in range(3, 13)])
+        self.assertEqual([d["date"] for d in days], [f"2026-12-{i:02}" for i in range(3, 14)])
         for before, after in zip(days, days[1:]):
             self.assertEqual(before["lastBlock"] + 1, after["firstBlock"])
             self.assertEqual(before["closeSupply"], after["openSupply"])
@@ -25,9 +25,9 @@ class BinanceSnapshotTest(unittest.TestCase):
             self.assertEqual(sum(int(n) * k for n, k in d["batches"].items()), d["draws"])
             self.assertEqual(d["unitUSDT"], 128)
             self.assertGreater(int(d["gasWei"]), 0)
-        self.assertEqual(sum(d["transactions"] for d in days), 4676)
-        self.assertEqual(sum(d["draws"] for d in days), 6556)
-        self.assertEqual(sum(int(d["gasWei"]) for d in days), 56918736380076210)
+        self.assertEqual(sum(d["transactions"] for d in days), 4889)
+        self.assertEqual(sum(d["draws"] for d in days), 7025)
+        self.assertEqual(sum(int(d["gasWei"]) for d in days), 59639764909134472)
 
     def test_supply_and_sample_have_separate_denominators(self):
         for d in self.data["days"]:

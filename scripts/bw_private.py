@@ -89,6 +89,45 @@ def attach(cards, assets, fx, flows=None, history=None):
     return data
 
 
+def update_assets(data, old, daily):
+    """Update private species counts only after order and custody reconciliation."""
+    extension=read(daily/'rollforward.json')
+    report=extension['report']
+    total=data['history']['total']
+    for day in read(daily/'complete.json')['days']:
+        for key in ('draws','transactions','checkouts','batchTransactions'):
+            total[key]+=day[key]
+        for key in ('gasWei','usdtWei'):
+            total[key]=str(int(total[key])+int(day[key]))
+        total['delta']+=day['draws']
+    require(total['delta']==total['draws']+total['missing'],'extended coverage mismatch')
+    block=extension['ownership']['height']
+    snap=read(daily/'owners.json')
+    require(int(snap['number'],16)==block,'owner date mismatch')
+    owners=snap['owners']
+    stock=read(old/'assets/balance.json')['owner']
+    draws=read(old/'cards/draws.json')
+    orders=read(daily/'orders.json')
+    requested={o['token'] for o in orders if 'requested' in o}
+    dispatched={o['token'] for o in orders if 'requested' in o and 'dispatched' in o}
+    for key,window in data['windows'].items():
+        sample=[d for d in draws if key=='all' or key==str(d['set_id'])]
+        tokens={d['token_id'] for d in sample}
+        require(len(tokens)==window['assets'],'sample mismatch')
+        window.update(ownerBlock=block,requested=len(tokens & requested),
+                      asOf=extension['ownership']['time'][:10])
+        for species in window['species']:
+            ids={d['token_id'] for d in sample if species['id'] in d['dex']}
+            require(len(ids)==species['assets'],'species assets')
+            species.update(held=sum(t in owners for t in ids),requested=len(ids & requested),
+                           dispatch=len(ids & dispatched),inventory=sum(owners.get(t)==stock for t in ids))
+    data['flows']={k:report[k] for k in ('sharedExits','sharedReturns')}
+    roles=daily/'roles.json'
+    if roles.exists() and read(roles)['height']==block:
+        for k in ('unknownTop10','codedTop10'):
+            data['flows'][k]=read(roles)[k]
+
+
 if __name__=="__main__":
     os.umask(0o077)
     parser=argparse.ArgumentParser(description=__doc__)

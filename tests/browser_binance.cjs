@@ -37,7 +37,7 @@ async function verify() {
           assert.equal(await page.locator("h1").count(), 1);
           assert.equal(await page.locator("#binance-nav a").count(), 3);
           assert.equal(await page.locator("#binance-nav [aria-current=page]").count(), 1);
-          assert.equal(await page.locator("#data-date").getAttribute("datetime"), view === "global" ? "2026-12-12" : "2026-12-06");
+          assert.equal(await page.locator("#data-date").getAttribute("datetime"), view === "global" ? "2026-12-13" : "2026-12-06");
           assert.equal(await page.locator(".banner").count(), 0);
           assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), view);
           if (output) {
@@ -87,6 +87,7 @@ async function verify() {
         }
         await page.evaluate(() => scrollTo(0, 0));
         assert.equal(await page.getByText(lang === "zh" ? "重复抽到的 NFT" : "NFTs drawn repeatedly").count(), local ? 1 : 0);
+        if (local) await page.getByText(lang==="zh" ? "同订单链上调拨榜" : "Matched on-chain dispatches",{exact:true}).waitFor();
         await check("pokemon");
         await page.locator("#binance-nav a").nth(2).click();
         await page.getByRole("heading", { level: 1, name: lang === "zh" ? "全局统计" : "Global stats" }).waitFor();

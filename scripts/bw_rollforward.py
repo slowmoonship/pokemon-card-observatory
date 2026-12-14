@@ -38,7 +38,7 @@ def advance(old, daily):
     sample={d['token_id'] for d in draws}
     counts=assets.inventory(snap,roles,balance,sample)
     holders=Counter(owners.values())
-    chain.require(counts['sampleActive']==len(sample),'burned sample requires review')
+    retired=sample-owners.keys()
     index=chain.read(base/'index.json')
     for key in ('days','events'):
         index[key].extend(delta[key])
@@ -50,11 +50,15 @@ def advance(old, daily):
             h=row['header']
             times[h['hash']]=h['timestamp']
     orders=flows.redemption(index['events'],receipts,times)
+    dispatched={o['token'] for o in orders if 'requested' in o and 'dispatched' in o}
+    burns={e['token'] for e in delta['events'] if e['kind']=='burn' and e['dispatchOrder']}
+    chain.require(retired<=burns & dispatched,'unexplained missing sample')
     names={s['id']:s['names'] for s in chain.read(old/'cards/binance-research.json')['windows']['all']['species']}
     report=flows.aggregate(draws,index['events'],orders,owners,balance['owner'],times,names)
+    report['bw']['burned']=len(retired)
     ownership=dict(height=counts['block'],time=datetime.fromtimestamp(times[snap['hash']],timezone.utc).isoformat(),
                    supply=len(owners),inventory=counts['inventory'],sample=len(sample),holders=counts['sampleHolders'],
-                   sampleInventory=counts['sampleInventory'],sampleVault=sum(owners[t]==assets.VAULT for t in sample),
+                   sampleInventory=counts['sampleInventory'],sampleVault=sum(owners.get(t)==assets.VAULT for t in sample),
                    vaultAssets=holders[assets.VAULT],sharedHolders=len(holders))
     chain.put(daily/'owners.json',snap)
     chain.put(daily/'orders.json',orders)

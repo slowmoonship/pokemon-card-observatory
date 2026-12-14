@@ -223,6 +223,8 @@ function pack(catalogue, pools, window, price) {
 }
 
 function pokemon(catalogue, pools, window) {
+  const cutoff = text(window.asOf || "2026-12-12");
+  const period = "2026-12-03 – " + cutoff + " UTC";
   const species = window?.species || [];
   const occurrence = rowsSorted(species, r => r.count);
   const mode = valueMode === "median" ? 50 : "max";
@@ -248,10 +250,10 @@ function pokemon(catalogue, pools, window) {
       [tr("独立 NFT", "Distinct NFTs"), row && num(row.assets)],
       [tr("已识别卡版", "Identified editions"), row && num(row.versions)],
       ...(row?.held != null ? [[tr("快照中仍持有", "Held at snapshot"), num(row.held), tr("全部地址 · 含未归类", "All addresses, including unknown")]] : []),
-      ...(row?.requested != null ? [[tr("申请涉及 NFT", "NFTs requested"), num(row.requested), "12/03 – 12/12 UTC"]] : []),
+      ...(row?.requested != null ? [[tr("申请涉及 NFT", "NFTs requested"), num(row.requested), period]] : []),
       ...(row?.inventory != null ? [
-        [tr("库存持有比例", "Inventory share"), pct(row.inventory / row.assets), `${row.inventory} / ${row.assets} NFT · 2026-12-12 UTC`],
-        [tr("申请后链上调拨", "Dispatched on chain"), num(row.dispatch), "12/03 – 12/12 UTC"]] : []),
+        [tr("库存持有比例", "Inventory share"), pct(row.inventory / row.assets), `${row.inventory} / ${row.assets} NFT · ${cutoff} UTC`],
+        [tr("申请后链上调拨", "Dispatched on chain"), num(row.dispatch), period]] : []),
       [tr("已确认回购", "Verified buybacks"), null, tr("到账关联待核", "Settlement link pending")],
       [tr("玩家持有", "Player-held"), null, tr("缺少地址归因", "Address coverage needed")],
       [tr("已确认兑换", "Confirmed redemptions"), null, tr("缺少履约证据", "Fulfillment evidence needed")],
@@ -275,9 +277,12 @@ function pokemon(catalogue, pools, window) {
       + (window.values && occurrence.length > 10 ? `<details class="details-block"><summary>${tr("展开完整产出榜", "Expand full appearance ranking")}</summary>
         <div>${list(tr("完整产出榜", "Full appearance ranking"), occurrence, renderOccurrence)}</div></details>` : ""))
     + (window.requested ? section(tr("历史资产 · 兑换申请榜", "Historical assets · Redemption requests"),
-      note(tr(`12 月 3–12 日 UTC，共 ${window.requested} / ${window.assets} 枚独立 NFT 有申请。占比按该物种独立 NFT 计算。联名卡分列，申请人可能已变更，签收待核。`,
-        `Dec 3–12 UTC · ${window.requested} of ${window.assets} distinct NFTs had requests. Shares use distinct NFTs per species. Shared cards count for each species. Applicants may differ from payers. Delivery unverified.`))
+      note(tr(`${period}，共 ${window.requested} / ${window.assets} 枚独立 NFT 有申请。占比按该物种独立 NFT 计算。联名卡分列，申请人可能已变更，签收待核。`,
+        `${period} · ${window.requested} of ${window.assets} distinct NFTs had requests. Shares use distinct NFTs per species. Shared cards count for each species. Applicants may differ from payers. Delivery unverified.`))
       + chart(rowsSorted(species.filter(r=>r.requested),r=>r.requested).map(r => [text(pair(r.names)),r.requested,pct(r.requested/r.assets)]))) : "")
+    + (species.some(r=>r.dispatch) ? section(tr("同订单链上调拨榜", "Matched on-chain dispatches"),
+      note(period + tr(" · 按订单与 NFT 匹配，未确认实物签收。", " · Matched by order and NFT. Physical receipt unverified."))
+      + chart(rowsSorted(species.filter(r=>r.dispatch),r=>r.dispatch).map(r=>[text(pair(r.names)),r.dispatch]))) : "")
     + section(tr("持有与收藏趋势", "Holdings and collecting trends"), metrics([
       ...(window.repeatTokens != null ? [
         [tr("重复抽到的 NFT", "NFTs drawn repeatedly"), num(window.repeatTokens)],
@@ -291,7 +296,7 @@ function pokemon(catalogue, pools, window) {
         + note(tr("Fanatics Collect 拍卖。池内同编号卡的印次待核，成交样本不足以判定趋势。",
                   "Fanatics Collect auctions. The pack copy’s printing is unverified. Too few sales to establish a trend.")))).join("")
     + (window.repeatTokens != null ? section(tr("库存持有 · 按独立 NFT 数排序", "Inventory holdings by distinct NFT count"),
-        note(tr("取 12 月 12 日 UTC 末快照。库存持有无法单独证明回流或现金回购。点击产出榜物种查看详情。", "At the end of Dec 12 UTC. Inventory alone cannot establish a return or a buyback. Select a species in the appearance ranking for details."))
+        note(cutoff + tr(" UTC 末快照。库存持有无法单独证明回流或现金回购。点击产出榜物种查看详情。", " UTC close. Inventory alone cannot establish a return or a buyback. Select a species in the appearance ranking for details."))
         + chart(rowsSorted(species, r=>r.assets).slice(0,10).map(r=>[text(pair(r.names)),r.inventory/r.assets,`${r.inventory}/${r.assets}`]),pct,1)) : "")
     + section(tr("已核验卡版档案", "Verified card profiles"), `<div class="controls">${focus}</div>`) + detail;
 }
@@ -384,7 +389,8 @@ function globalStats(pools, {days, ownership, counters, sharedBuybacks: buys, re
         [tr("库存持有比例", "Inventory share"), pct(ownership.sampleInventory/ownership.sample), tr("快照持仓", "Snapshot balance")],
         [tr("观察离库后已回流", "Observed returns after exit"), lifecycle.exits ? pct(lifecycle.returns/lifecycle.exits) : null, lifecycle.returns+" / "+lifecycle.exits+tr(" · 不证明回购", " · no buyback inference")],
         [tr("兑换合约", "Redemption contract"), num(ownership.sampleVault)],
-        [tr("其他未归类", "Other unclassified"), num(ownership.sample - ownership.sampleInventory - ownership.sampleVault)]])
+        [tr("调拨销毁", "Dispatch burns"), num(lifecycle.burned)],
+        [tr("其他未归类", "Other unclassified"), num(ownership.sample - lifecycle.burned - ownership.sampleInventory - ownership.sampleVault)]])
       + note(tr("库存按机器指定的合约地址识别。其余地址尚不能归为玩家或托管方。", "Inventory uses the contract designated by the machine. Player and custody roles remain unresolved.")))
     + section(tr("NFT 合约的发行与销毁", "Issuance and burns across the NFT contract"),
       note(tr(`合约覆盖多个渠道。窗口供应量从 ${num(days[0].openSupply)} 变为 ${num(days.at(-1).closeSupply)}，每日变动均与发行减销毁一致。${inventory} 快照总供应量为 ${num(ownership.supply)}，以下按 UTC 日统计零地址转移。`,
@@ -396,7 +402,7 @@ function globalStats(pools, {days, ownership, counters, sharedBuybacks: buys, re
         [tr("持有地址","Holder addresses"),num(ownership.sharedHolders)],
         [tr("窗口内发行","Window mints"),num(days.reduce((a,d)=>a+d.mint,0))],
         [tr("窗口内销毁","Window burns"),num(days.reduce((a,d)=>a+d.burn,0))]])
-      + (flows ? note(tr(
+      + (flows?.unknownTop10 != null ? note(tr(
         `未归类持仓前十地址共持有 ${num(flows.unknownTop10)} 枚，其中 ${num(flows.codedTop10)} 枚所在地址有代码。窗口内 ${num(flows.sharedExits)} 枚独立 NFT 离开库存，其中 ${num(flows.sharedReturns)} 枚随后转回。涵盖多个渠道，无法据此确认玩家回购。`,
         `The ten largest unclassified holders held ${num(flows.unknownTop10)} NFTs, including ${num(flows.codedTop10)} at addresses with code. Of ${num(flows.sharedExits)} distinct NFTs leaving inventory, ${num(flows.sharedReturns)} returned within the window. These cross-channel transfers cannot establish player buybacks.`)) : "")
       + paired(list(tr("新增发行", "Minted"), days, day => `<li class="rank-row"><span></span><span>${day.date}</span>${track(day.mint / Math.max(1, ...days.map(d => d.mint)))}<strong>${num(day.mint)}</strong></li>`),

@@ -40,9 +40,9 @@ class Projection(unittest.TestCase):
             bad[0][key] = val
             with self.assertRaises(ValueError):
                 project(bad)
-        self.assertEqual(sum(x["delta"] for x in data["counters"]),55383)
-        self.assertEqual(sum(x["requests"] for x in rows),142)
-        self.assertEqual(sum(x["dispatch"] for x in rows),92)
+        self.assertEqual(sum(x["delta"] for x in data["counters"]),55852)
+        self.assertEqual(sum(x["requests"] for x in rows),145)
+        self.assertEqual(sum(x["dispatch"] for x in rows),95)
         v = data["redemption"]
         self.assertEqual(v["requests"],v["matchedDispatch"]+v["matchedCancel"]+v["pendingInWindow"])
         self.assertTrue(all(set(x)=={"date","delta"} for x in data["counters"]))

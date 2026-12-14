@@ -1821,19 +1821,47 @@
       "debitUSDT": 68224,
       "dispatch": 0,
       "requests": 47
+    },
+    {
+      "date": "2026-12-13",
+      "draws": 469,
+      "transactions": 213,
+      "gasWei": "2721028529058262",
+      "mint": 292,
+      "burn": 3,
+      "firstBlock": 139006291,
+      "lastBlock": 139198140,
+      "batches": {
+        "1": 161,
+        "10": 15,
+        "3": 2,
+        "4": 15,
+        "9": 1,
+        "8": 1,
+        "2": 5,
+        "5": 13
+      },
+      "openSupply": 31816,
+      "closeSupply": 32105,
+      "unitUSDT": 128,
+      "buyers": 78,
+      "checkouts": 213,
+      "debitUSDT": 60032,
+      "dispatch": 3,
+      "requests": 3
     }
   ],
   "ownership": {
-    "height": 139006290,
-    "time": "2026-12-12T23:59:59+00:00",
-    "supply": 31816,
-    "inventory": 26663,
+    "height": 139198140,
+    "supply": 32105,
+    "inventory": 26892,
     "sample": 941,
-    "holders": 9,
-    "sampleInventory": 929,
-    "sampleVault": 5,
+    "holders": 10,
+    "sampleInventory": 927,
+    "sampleVault": 4,
     "vaultAssets": 54,
-    "sharedHolders": 1337
+    "sharedHolders": 1369,
+    "time": "2026-12-13T23:59:59+00:00"
   },
   "counters": [
     {
@@ -1911,16 +1939,20 @@
     {
       "date": "2026-12-12",
       "delta": 533
+    },
+    {
+      "date": "2026-12-13",
+      "delta": 469
     }
   ],
   "redemption": {
-    "feeWei": "859840000000000000021",
     "matchedCancel": 1,
-    "matchedDispatch": 89,
+    "matchedDispatch": 92,
     "pendingInWindow": 52,
-    "requestTransactions": 41,
-    "requests": 142,
-    "singleWeiFees": 21
+    "requestTransactions": 44,
+    "requests": 145,
+    "singleWeiFees": 21,
+    "feeWei": "886540000000000000021"
   },
   "sharedBuybacks": {
     "firstBlock": 137374611,
@@ -2071,13 +2103,23 @@
         "batches": 28,
         "gasWei": "4154423409538816",
         "debitUSDT": 68224
+      },
+      {
+        "date": "2026-12-13",
+        "missing": 0,
+        "draws": 469,
+        "transactions": 213,
+        "batches": 52,
+        "gasWei": "2721028529058262",
+        "debitUSDT": 60032
       }
     ]
   },
   "lifecycle": {
-    "exits": 12,
+    "exits": 14,
     "returns": 0,
     "requests": 5,
-    "dispatch": 0
+    "dispatch": 1,
+    "burned": 1
   }
 }
