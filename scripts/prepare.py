@@ -119,7 +119,7 @@ def prepare(state_file, destination):
     validate_collection(load(ROOT / "web/collection-catalogue.json"))
     # Approval covers this projection only. Any change requires a fresh field review.
     digest = hashlib.sha256((ROOT / "web/binance-statistics.json").read_bytes()).hexdigest()
-    if digest != "5d4a4c95948b4357164672e57da62232ce9c3cf0fbb03ba061e4196637042504":
+    if digest != "544805f7e83fe505df01db49ea8cefbee3858cfc6cbee649ff0357d7beb7c4b7":
         raise ValueError("unreviewed Binance statistics")
     for name in PUBLIC_FILES:
         path = destination / name

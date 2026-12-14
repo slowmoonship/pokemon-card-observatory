@@ -14,7 +14,7 @@
           "id": 25,
           "names": [
             "Pikachu",
-            "皮卡丘"
+            "\u76ae\u5361\u4e18"
           ],
           "count": 32,
           "assets": 32,
@@ -26,7 +26,7 @@
           "id": 919,
           "names": [
             "Nymble",
-            "豆蟋蟀"
+            "\u8c46\u87cb\u87c0"
           ],
           "count": 27,
           "assets": 27,
@@ -38,7 +38,7 @@
           "id": 442,
           "names": [
             "Spiritomb",
-            "花岩怪"
+            "\u82b1\u5ca9\u602a"
           ],
           "count": 19,
           "assets": 19,
@@ -50,7 +50,7 @@
           "id": 6,
           "names": [
             "Charizard",
-            "喷火龙"
+            "\u55b7\u706b\u9f99"
           ],
           "count": 12,
           "assets": 12,
@@ -62,7 +62,7 @@
           "id": 133,
           "names": [
             "Eevee",
-            "伊布"
+            "\u4f0a\u5e03"
           ],
           "count": 8,
           "assets": 8,
@@ -74,7 +74,7 @@
           "id": 150,
           "names": [
             "Mewtwo",
-            "超梦"
+            "\u8d85\u68a6"
           ],
           "count": 6,
           "assets": 6,
@@ -86,7 +86,7 @@
           "id": 94,
           "names": [
             "Gengar",
-            "耿鬼"
+            "\u803f\u9b3c"
           ],
           "count": 5,
           "assets": 5,
@@ -98,7 +98,7 @@
           "id": 471,
           "names": [
             "Glaceon",
-            "冰伊布"
+            "\u51b0\u4f0a\u5e03"
           ],
           "count": 4,
           "assets": 4,
@@ -110,7 +110,7 @@
           "id": 643,
           "names": [
             "Reshiram",
-            "莱希拉姆"
+            "\u83b1\u5e0c\u62c9\u59c6"
           ],
           "count": 4,
           "assets": 4,
@@ -122,7 +122,7 @@
           "id": 644,
           "names": [
             "Zekrom",
-            "捷克罗姆"
+            "\u6377\u514b\u7f57\u59c6"
           ],
           "count": 4,
           "assets": 4,
@@ -134,7 +134,7 @@
           "id": 845,
           "names": [
             "Cramorant",
-            "古月鸟"
+            "\u53e4\u6708\u9e1f"
           ],
           "count": 4,
           "assets": 4,
@@ -146,7 +146,7 @@
           "id": 136,
           "names": [
             "Flareon",
-            "火伊布"
+            "\u706b\u4f0a\u5e03"
           ],
           "count": 3,
           "assets": 3,
@@ -158,7 +158,7 @@
           "id": 1,
           "names": [
             "Bulbasaur",
-            "妙蛙种子"
+            "\u5999\u86d9\u79cd\u5b50"
           ],
           "count": 1,
           "assets": 1,
@@ -170,7 +170,7 @@
           "id": 2,
           "names": [
             "Ivysaur",
-            "妙蛙草"
+            "\u5999\u86d9\u8349"
           ],
           "count": 1,
           "assets": 1,
@@ -182,7 +182,7 @@
           "id": 3,
           "names": [
             "Venusaur",
-            "妙蛙花"
+            "\u5999\u86d9\u82b1"
           ],
           "count": 1,
           "assets": 1,
@@ -194,7 +194,7 @@
           "id": 4,
           "names": [
             "Charmander",
-            "小火龙"
+            "\u5c0f\u706b\u9f99"
           ],
           "count": 1,
           "assets": 1,
@@ -206,7 +206,7 @@
           "id": 5,
           "names": [
             "Charmeleon",
-            "火恐龙"
+            "\u706b\u6050\u9f99"
           ],
           "count": 1,
           "assets": 1,
@@ -218,7 +218,7 @@
           "id": 8,
           "names": [
             "Wartortle",
-            "卡咪龟"
+            "\u5361\u54aa\u9f9f"
           ],
           "count": 1,
           "assets": 1,
@@ -230,7 +230,7 @@
           "id": 15,
           "names": [
             "Beedrill",
-            "大针蜂"
+            "\u5927\u9488\u8702"
           ],
           "count": 1,
           "assets": 1,
@@ -242,7 +242,7 @@
           "id": 16,
           "names": [
             "Pidgey",
-            "波波"
+            "\u6ce2\u6ce2"
           ],
           "count": 1,
           "assets": 1,
@@ -254,7 +254,7 @@
           "id": 34,
           "names": [
             "Nidoking",
-            "尼多王"
+            "\u5c3c\u591a\u738b"
           ],
           "count": 1,
           "assets": 1,
@@ -266,7 +266,7 @@
           "id": 38,
           "names": [
             "Ninetales",
-            "九尾"
+            "\u4e5d\u5c3e"
           ],
           "count": 1,
           "assets": 1,
@@ -297,7 +297,7 @@
           "id": 25,
           "names": [
             "Pikachu",
-            "皮卡丘"
+            "\u76ae\u5361\u4e18"
           ],
           "count": 44,
           "assets": 44,
@@ -309,7 +309,7 @@
           "id": 919,
           "names": [
             "Nymble",
-            "豆蟋蟀"
+            "\u8c46\u87cb\u87c0"
           ],
           "count": 36,
           "assets": 36,
@@ -321,7 +321,7 @@
           "id": 442,
           "names": [
             "Spiritomb",
-            "花岩怪"
+            "\u82b1\u5ca9\u602a"
           ],
           "count": 26,
           "assets": 26,
@@ -333,7 +333,7 @@
           "id": 6,
           "names": [
             "Charizard",
-            "喷火龙"
+            "\u55b7\u706b\u9f99"
           ],
           "count": 13,
           "assets": 13,
@@ -345,7 +345,7 @@
           "id": 150,
           "names": [
             "Mewtwo",
-            "超梦"
+            "\u8d85\u68a6"
           ],
           "count": 7,
           "assets": 7,
@@ -357,7 +357,7 @@
           "id": 248,
           "names": [
             "Tyranitar",
-            "班基拉斯"
+            "\u73ed\u57fa\u62c9\u65af"
           ],
           "count": 6,
           "assets": 6,
@@ -369,7 +369,7 @@
           "id": 643,
           "names": [
             "Reshiram",
-            "莱希拉姆"
+            "\u83b1\u5e0c\u62c9\u59c6"
           ],
           "count": 6,
           "assets": 6,
@@ -381,7 +381,7 @@
           "id": 644,
           "names": [
             "Zekrom",
-            "捷克罗姆"
+            "\u6377\u514b\u7f57\u59c6"
           ],
           "count": 6,
           "assets": 6,
@@ -393,7 +393,7 @@
           "id": 94,
           "names": [
             "Gengar",
-            "耿鬼"
+            "\u803f\u9b3c"
           ],
           "count": 5,
           "assets": 5,
@@ -405,7 +405,7 @@
           "id": 845,
           "names": [
             "Cramorant",
-            "古月鸟"
+            "\u53e4\u6708\u9e1f"
           ],
           "count": 5,
           "assets": 5,
@@ -417,7 +417,7 @@
           "id": 937,
           "names": [
             "Ceruledge",
-            "苍炎刃鬼"
+            "\u82cd\u708e\u5203\u9b3c"
           ],
           "count": 5,
           "assets": 5,
@@ -429,7 +429,7 @@
           "id": 1005,
           "names": [
             "Roaring Moon",
-            "轰鸣月"
+            "\u8f70\u9e23\u6708"
           ],
           "count": 5,
           "assets": 5,
@@ -441,7 +441,7 @@
           "id": 491,
           "names": [
             "Darkrai",
-            "达克莱伊"
+            "\u8fbe\u514b\u83b1\u4f0a"
           ],
           "count": 1,
           "assets": 1,
@@ -453,7 +453,7 @@
           "id": 2,
           "names": [
             "Ivysaur",
-            "妙蛙草"
+            "\u5999\u86d9\u8349"
           ],
           "count": 1,
           "assets": 1,
@@ -465,7 +465,7 @@
           "id": 5,
           "names": [
             "Charmeleon",
-            "火恐龙"
+            "\u706b\u6050\u9f99"
           ],
           "count": 1,
           "assets": 1,
@@ -477,7 +477,7 @@
           "id": 7,
           "names": [
             "Squirtle",
-            "杰尼龟"
+            "\u6770\u5c3c\u9f9f"
           ],
           "count": 1,
           "assets": 1,
@@ -489,7 +489,7 @@
           "id": 8,
           "names": [
             "Wartortle",
-            "卡咪龟"
+            "\u5361\u54aa\u9f9f"
           ],
           "count": 1,
           "assets": 1,
@@ -501,7 +501,7 @@
           "id": 26,
           "names": [
             "Raichu",
-            "雷丘"
+            "\u96f7\u4e18"
           ],
           "count": 1,
           "assets": 1,
@@ -513,7 +513,7 @@
           "id": 34,
           "names": [
             "Nidoking",
-            "尼多王"
+            "\u5c3c\u591a\u738b"
           ],
           "count": 1,
           "assets": 1,
@@ -525,7 +525,7 @@
           "id": 37,
           "names": [
             "Vulpix",
-            "六尾"
+            "\u516d\u5c3e"
           ],
           "count": 1,
           "assets": 1,
@@ -537,7 +537,7 @@
           "id": 65,
           "names": [
             "Alakazam",
-            "胡地"
+            "\u80e1\u5730"
           ],
           "count": 1,
           "assets": 1,
@@ -549,7 +549,7 @@
           "id": 87,
           "names": [
             "Dewgong",
-            "白海狮"
+            "\u767d\u6d77\u72ee"
           ],
           "count": 1,
           "assets": 1,
@@ -580,7 +580,7 @@
           "id": 919,
           "names": [
             "Nymble",
-            "豆蟋蟀"
+            "\u8c46\u87cb\u87c0"
           ],
           "count": 76,
           "assets": 76,
@@ -592,7 +592,7 @@
           "id": 442,
           "names": [
             "Spiritomb",
-            "花岩怪"
+            "\u82b1\u5ca9\u602a"
           ],
           "count": 54,
           "assets": 54,
@@ -604,7 +604,7 @@
           "id": 25,
           "names": [
             "Pikachu",
-            "皮卡丘"
+            "\u76ae\u5361\u4e18"
           ],
           "count": 24,
           "assets": 24,
@@ -616,7 +616,7 @@
           "id": 6,
           "names": [
             "Charizard",
-            "喷火龙"
+            "\u55b7\u706b\u9f99"
           ],
           "count": 13,
           "assets": 13,
@@ -628,7 +628,7 @@
           "id": 151,
           "names": [
             "Mew",
-            "梦幻"
+            "\u68a6\u5e7b"
           ],
           "count": 8,
           "assets": 8,
@@ -640,7 +640,7 @@
           "id": 937,
           "names": [
             "Ceruledge",
-            "苍炎刃鬼"
+            "\u82cd\u708e\u5203\u9b3c"
           ],
           "count": 8,
           "assets": 8,
@@ -652,7 +652,7 @@
           "id": 150,
           "names": [
             "Mewtwo",
-            "超梦"
+            "\u8d85\u68a6"
           ],
           "count": 6,
           "assets": 6,
@@ -664,7 +664,7 @@
           "id": 647,
           "names": [
             "Keldeo",
-            "凯路迪欧"
+            "\u51ef\u8def\u8fea\u6b27"
           ],
           "count": 4,
           "assets": 4,
@@ -676,7 +676,7 @@
           "id": 143,
           "names": [
             "Snorlax",
-            "卡比兽"
+            "\u5361\u6bd4\u517d"
           ],
           "count": 3,
           "assets": 3,
@@ -688,7 +688,7 @@
           "id": 183,
           "names": [
             "Marill",
-            "玛力露"
+            "\u739b\u529b\u9732"
           ],
           "count": 3,
           "assets": 3,
@@ -700,7 +700,7 @@
           "id": 380,
           "names": [
             "Latias",
-            "拉帝亚斯"
+            "\u62c9\u5e1d\u4e9a\u65af"
           ],
           "count": 1,
           "assets": 1,
@@ -712,7 +712,7 @@
           "id": 381,
           "names": [
             "Latios",
-            "拉帝欧斯"
+            "\u62c9\u5e1d\u6b27\u65af"
           ],
           "count": 1,
           "assets": 1,
@@ -724,7 +724,7 @@
           "id": 445,
           "names": [
             "Garchomp",
-            "烈咬陆鲨"
+            "\u70c8\u54ac\u9646\u9ca8"
           ],
           "count": 1,
           "assets": 1,
@@ -736,7 +736,7 @@
           "id": 487,
           "names": [
             "Giratina",
-            "骑拉帝纳"
+            "\u9a91\u62c9\u5e1d\u7eb3"
           ],
           "count": 1,
           "assets": 1,
@@ -748,7 +748,7 @@
           "id": 644,
           "names": [
             "Zekrom",
-            "捷克罗姆"
+            "\u6377\u514b\u7f57\u59c6"
           ],
           "count": 1,
           "assets": 1,
@@ -760,7 +760,7 @@
           "id": 7,
           "names": [
             "Squirtle",
-            "杰尼龟"
+            "\u6770\u5c3c\u9f9f"
           ],
           "count": 1,
           "assets": 1,
@@ -772,7 +772,7 @@
           "id": 22,
           "names": [
             "Fearow",
-            "大嘴雀"
+            "\u5927\u5634\u96c0"
           ],
           "count": 1,
           "assets": 1,
@@ -783,8 +783,8 @@
         {
           "id": 29,
           "names": [
-            "Nidoran♀",
-            "尼多兰"
+            "Nidoran\u2640",
+            "\u5c3c\u591a\u5170"
           ],
           "count": 1,
           "assets": 1,
@@ -796,7 +796,7 @@
           "id": 34,
           "names": [
             "Nidoking",
-            "尼多王"
+            "\u5c3c\u591a\u738b"
           ],
           "count": 1,
           "assets": 1,
@@ -808,7 +808,7 @@
           "id": 45,
           "names": [
             "Vileplume",
-            "霸王花"
+            "\u9738\u738b\u82b1"
           ],
           "count": 1,
           "assets": 1,
@@ -839,7 +839,7 @@
           "id": 919,
           "names": [
             "Nymble",
-            "豆蟋蟀"
+            "\u8c46\u87cb\u87c0"
           ],
           "count": 139,
           "assets": 131,
@@ -851,7 +851,7 @@
           "id": 25,
           "names": [
             "Pikachu",
-            "皮卡丘"
+            "\u76ae\u5361\u4e18"
           ],
           "count": 100,
           "assets": 96,
@@ -863,7 +863,7 @@
           "id": 442,
           "names": [
             "Spiritomb",
-            "花岩怪"
+            "\u82b1\u5ca9\u602a"
           ],
           "count": 99,
           "assets": 92,
@@ -875,7 +875,7 @@
           "id": 6,
           "names": [
             "Charizard",
-            "喷火龙"
+            "\u55b7\u706b\u9f99"
           ],
           "count": 38,
           "assets": 37,
@@ -887,7 +887,7 @@
           "id": 150,
           "names": [
             "Mewtwo",
-            "超梦"
+            "\u8d85\u68a6"
           ],
           "count": 19,
           "assets": 19,
@@ -899,7 +899,7 @@
           "id": 937,
           "names": [
             "Ceruledge",
-            "苍炎刃鬼"
+            "\u82cd\u708e\u5203\u9b3c"
           ],
           "count": 16,
           "assets": 15,
@@ -911,7 +911,7 @@
           "id": 151,
           "names": [
             "Mew",
-            "梦幻"
+            "\u68a6\u5e7b"
           ],
           "count": 14,
           "assets": 14,
@@ -923,7 +923,7 @@
           "id": 94,
           "names": [
             "Gengar",
-            "耿鬼"
+            "\u803f\u9b3c"
           ],
           "count": 12,
           "assets": 11,
@@ -935,7 +935,7 @@
           "id": 133,
           "names": [
             "Eevee",
-            "伊布"
+            "\u4f0a\u5e03"
           ],
           "count": 12,
           "assets": 12,
@@ -947,7 +947,7 @@
           "id": 248,
           "names": [
             "Tyranitar",
-            "班基拉斯"
+            "\u73ed\u57fa\u62c9\u65af"
           ],
           "count": 11,
           "assets": 10,
@@ -959,7 +959,7 @@
           "id": 380,
           "names": [
             "Latias",
-            "拉帝亚斯"
+            "\u62c9\u5e1d\u4e9a\u65af"
           ],
           "count": 1,
           "assets": 1,
@@ -971,7 +971,7 @@
           "id": 381,
           "names": [
             "Latios",
-            "拉帝欧斯"
+            "\u62c9\u5e1d\u6b27\u65af"
           ],
           "count": 1,
           "assets": 1,
@@ -983,7 +983,7 @@
           "id": 445,
           "names": [
             "Garchomp",
-            "烈咬陆鲨"
+            "\u70c8\u54ac\u9646\u9ca8"
           ],
           "count": 1,
           "assets": 1,
@@ -995,7 +995,7 @@
           "id": 491,
           "names": [
             "Darkrai",
-            "达克莱伊"
+            "\u8fbe\u514b\u83b1\u4f0a"
           ],
           "count": 1,
           "assets": 1,
@@ -1007,7 +1007,7 @@
           "id": 3,
           "names": [
             "Venusaur",
-            "妙蛙花"
+            "\u5999\u86d9\u82b1"
           ],
           "count": 1,
           "assets": 1,
@@ -1019,7 +1019,7 @@
           "id": 15,
           "names": [
             "Beedrill",
-            "大针蜂"
+            "\u5927\u9488\u8702"
           ],
           "count": 1,
           "assets": 1,
@@ -1031,7 +1031,7 @@
           "id": 16,
           "names": [
             "Pidgey",
-            "波波"
+            "\u6ce2\u6ce2"
           ],
           "count": 1,
           "assets": 1,
@@ -1043,7 +1043,7 @@
           "id": 22,
           "names": [
             "Fearow",
-            "大嘴雀"
+            "\u5927\u5634\u96c0"
           ],
           "count": 1,
           "assets": 1,
@@ -1055,7 +1055,7 @@
           "id": 26,
           "names": [
             "Raichu",
-            "雷丘"
+            "\u96f7\u4e18"
           ],
           "count": 1,
           "assets": 1,
@@ -1066,8 +1066,8 @@
         {
           "id": 29,
           "names": [
-            "Nidoran♀",
-            "尼多兰"
+            "Nidoran\u2640",
+            "\u5c3c\u591a\u5170"
           ],
           "count": 1,
           "assets": 1,
@@ -1084,11 +1084,11 @@
       ],
       "cards": [
         {
-          "name": "マメバッタ",
+          "name": "\u30de\u30e1\u30d0\u30c3\u30bf",
           "names": {
-            "ja": "マメバッタ"
+            "ja": "\u30de\u30e1\u30d0\u30c3\u30bf"
           },
-          "series": "インフェルノX",
+          "series": "\u30a4\u30f3\u30d5\u30a7\u30eb\u30ceX",
           "number": "082/080",
           "language": "ja",
           "year": 2025,
@@ -1096,7 +1096,7 @@
           "species": [
             [
               "Nymble",
-              "豆蟋蟀"
+              "\u8c46\u87cb\u87c0"
             ]
           ],
           "count": 139,
@@ -1106,11 +1106,11 @@
           "share": 0.1421268
         },
         {
-          "name": "ミカルゲ",
+          "name": "\u30df\u30ab\u30eb\u30b2",
           "names": {
-            "ja": "ミカルゲ"
+            "ja": "\u30df\u30ab\u30eb\u30b2"
           },
-          "series": "メガブレイブ",
+          "series": "\u30e1\u30ac\u30d6\u30ec\u30a4\u30d6",
           "number": "071/063",
           "language": "ja",
           "year": 2025,
@@ -1118,7 +1118,7 @@
           "species": [
             [
               "Spiritomb",
-              "花岩怪"
+              "\u82b1\u5ca9\u602a"
             ]
           ],
           "count": 99,
@@ -1128,11 +1128,11 @@
           "share": 0.101227
         },
         {
-          "name": "ピカチュウ",
+          "name": "\u30d4\u30ab\u30c1\u30e5\u30a6",
           "names": {
-            "ja": "ピカチュウ"
+            "ja": "\u30d4\u30ab\u30c1\u30e5\u30a6"
           },
-          "series": "メガ プロモカード",
+          "series": "\u30e1\u30ac \u30d7\u30ed\u30e2\u30ab\u30fc\u30c9",
           "number": "020",
           "language": "ja",
           "year": null,
@@ -1140,7 +1140,7 @@
           "species": [
             [
               "Pikachu",
-              "皮卡丘"
+              "\u76ae\u5361\u4e18"
             ]
           ],
           "count": 20,
@@ -1150,11 +1150,11 @@
           "share": 0.0204499
         },
         {
-          "name": "ソウブレイズ",
+          "name": "\u30bd\u30a6\u30d6\u30ec\u30a4\u30ba",
           "names": {
-            "ja": "ソウブレイズ"
+            "ja": "\u30bd\u30a6\u30d6\u30ec\u30a4\u30ba"
           },
-          "series": "超電ブレイカー",
+          "series": "\u8d85\u96fb\u30d6\u30ec\u30a4\u30ab\u30fc",
           "number": "109/106",
           "language": "ja",
           "year": 2024,
@@ -1162,7 +1162,7 @@
           "species": [
             [
               "Ceruledge",
-              "苍炎刃鬼"
+              "\u82cd\u708e\u5203\u9b3c"
             ]
           ],
           "count": 16,
@@ -1172,13 +1172,13 @@
           "share": 0.0163599
         },
         {
-          "name": "ピカチュウ",
+          "name": "\u30d4\u30ab\u30c1\u30e5\u30a6",
           "names": {
-            "ja": "ピカチュウ",
-            "th": "วาไนเดอร์",
-            "zh-tw": "皮卡丘"
+            "ja": "\u30d4\u30ab\u30c1\u30e5\u30a6",
+            "th": "\u0e27\u0e32\u0e44\u0e19\u0e40\u0e14\u0e2d\u0e23\u0e4c",
+            "zh-tw": "\u76ae\u5361\u4e18"
           },
-          "series": "スカーレット&バイオレット プロモカード",
+          "series": "\u30b9\u30ab\u30fc\u30ec\u30c3\u30c8&\u30d0\u30a4\u30aa\u30ec\u30c3\u30c8 \u30d7\u30ed\u30e2\u30ab\u30fc\u30c9",
           "number": "001",
           "language": "ja",
           "year": null,
@@ -1186,7 +1186,7 @@
           "species": [
             [
               "Pikachu",
-              "皮卡丘"
+              "\u76ae\u5361\u4e18"
             ]
           ],
           "count": 12,
@@ -1196,11 +1196,11 @@
           "share": 0.0122699
         },
         {
-          "name": "メガリザードンXex",
+          "name": "\u30e1\u30ac\u30ea\u30b6\u30fc\u30c9\u30f3Xex",
           "names": {
-            "ja": "メガリザードンXex"
+            "ja": "\u30e1\u30ac\u30ea\u30b6\u30fc\u30c9\u30f3Xex"
           },
-          "series": "MEGAドリームex",
+          "series": "MEGA\u30c9\u30ea\u30fc\u30e0ex",
           "number": "223/193",
           "language": "ja",
           "year": 2025,
@@ -1208,7 +1208,7 @@
           "species": [
             [
               "Charizard",
-              "喷火龙"
+              "\u55b7\u706b\u9f99"
             ]
           ],
           "count": 10,
@@ -1218,12 +1218,12 @@
           "share": 0.0102249
         },
         {
-          "name": "ケルディオ",
+          "name": "\u30b1\u30eb\u30c7\u30a3\u30aa",
           "names": {
-            "ja": "ケルディオ",
-            "zh-tw": "凱路迪歐"
+            "ja": "\u30b1\u30eb\u30c7\u30a3\u30aa",
+            "zh-tw": "\u51f1\u8def\u8fea\u6b50"
           },
-          "series": "VSTARユニバース",
+          "series": "VSTAR\u30e6\u30cb\u30d0\u30fc\u30b9",
           "number": "179/172",
           "language": "ja",
           "year": 2022,
@@ -1231,7 +1231,7 @@
           "species": [
             [
               "Keldeo",
-              "凯路迪欧"
+              "\u51ef\u8def\u8fea\u6b27"
             ]
           ],
           "count": 10,
@@ -1241,11 +1241,11 @@
           "share": 0.0102249
         },
         {
-          "name": "ウッウ",
+          "name": "\u30a6\u30c3\u30a6",
           "names": {
-            "ja": "ウッウ"
+            "ja": "\u30a6\u30c3\u30a6"
           },
-          "series": "クリムゾンヘイズ",
+          "series": "\u30af\u30ea\u30e0\u30be\u30f3\u30d8\u30a4\u30ba",
           "number": "072/066",
           "language": "ja",
           "year": 2024,
@@ -1253,7 +1253,7 @@
           "species": [
             [
               "Cramorant",
-              "古月鸟"
+              "\u53e4\u6708\u9e1f"
             ]
           ],
           "count": 9,
@@ -1263,11 +1263,11 @@
           "share": 0.0092025
         },
         {
-          "name": "バンギラス",
+          "name": "\u30d0\u30f3\u30ae\u30e9\u30b9",
           "names": {
-            "ja": "バンギラス"
+            "ja": "\u30d0\u30f3\u30ae\u30e9\u30b9"
           },
-          "series": "クレイバースト",
+          "series": "\u30af\u30ec\u30a4\u30d0\u30fc\u30b9\u30c8",
           "number": "079/071",
           "language": "ja",
           "year": 2023,
@@ -1275,7 +1275,7 @@
           "species": [
             [
               "Tyranitar",
-              "班基拉斯"
+              "\u73ed\u57fa\u62c9\u65af"
             ]
           ],
           "count": 9,
@@ -1285,11 +1285,11 @@
           "share": 0.0092025
         },
         {
-          "name": "メグロコ",
+          "name": "\u30e1\u30b0\u30ed\u30b3",
           "names": {
-            "ja": "メグロコ"
+            "ja": "\u30e1\u30b0\u30ed\u30b3"
           },
-          "series": "スカーレットex",
+          "series": "\u30b9\u30ab\u30fc\u30ec\u30c3\u30c8ex",
           "number": "087/078",
           "language": "ja",
           "year": 2023,
@@ -1297,7 +1297,7 @@
           "species": [
             [
               "Sandile",
-              "黑眼鳄"
+              "\u9ed1\u773c\u9cc4"
             ]
           ],
           "count": 7,
@@ -1307,12 +1307,12 @@
           "share": 0.0071575
         },
         {
-          "name": "スイクンV",
+          "name": "\u30b9\u30a4\u30af\u30f3V",
           "names": {
-            "ja": "スイクンV",
-            "zh-tw": "水君V"
+            "ja": "\u30b9\u30a4\u30af\u30f3V",
+            "zh-tw": "\u6c34\u541bV"
           },
-          "series": "VSTARユニバース",
+          "series": "VSTAR\u30e6\u30cb\u30d0\u30fc\u30b9",
           "number": "215/172",
           "language": "ja",
           "year": 2022,
@@ -1320,7 +1320,7 @@
           "species": [
             [
               "Suicune",
-              "水君"
+              "\u6c34\u541b"
             ]
           ],
           "count": 1,
@@ -1330,11 +1330,11 @@
           "share": 0.0010225
         },
         {
-          "name": "スリープ",
+          "name": "\u30b9\u30ea\u30fc\u30d7",
           "names": {
-            "ja": "スリープ"
+            "ja": "\u30b9\u30ea\u30fc\u30d7"
           },
-          "series": "バイオレットex",
+          "series": "\u30d0\u30a4\u30aa\u30ec\u30c3\u30c8ex",
           "number": "086/078",
           "language": "ja",
           "year": 2023,
@@ -1342,7 +1342,7 @@
           "species": [
             [
               "Drowzee",
-              "催眠貘"
+              "\u50ac\u7720\u8c98"
             ]
           ],
           "count": 1,
@@ -1352,13 +1352,13 @@
           "share": 0.0010225
         },
         {
-          "name": "リザードンex",
+          "name": "\u30ea\u30b6\u30fc\u30c9\u30f3ex",
           "names": {
-            "ja": "リザードンex",
-            "th": "ลิซาร์ดอนex",
-            "zh-tw": "噴火龍ex"
+            "ja": "\u30ea\u30b6\u30fc\u30c9\u30f3ex",
+            "th": "\u0e25\u0e34\u0e0b\u0e32\u0e23\u0e4c\u0e14\u0e2d\u0e19ex",
+            "zh-tw": "\u5674\u706b\u9f8dex"
           },
-          "series": "ポケモンカード151",
+          "series": "\u30dd\u30b1\u30e2\u30f3\u30ab\u30fc\u30c9151",
           "number": "185/165",
           "language": "ja",
           "year": 2023,
@@ -1366,7 +1366,7 @@
           "species": [
             [
               "Charizard",
-              "喷火龙"
+              "\u55b7\u706b\u9f99"
             ]
           ],
           "count": 1,
@@ -1388,7 +1388,7 @@
           "species": [
             [
               "Houndour",
-              "戴鲁比"
+              "\u6234\u9c81\u6bd4"
             ]
           ],
           "count": 1,
@@ -1398,11 +1398,11 @@
           "share": 0.0010225
         },
         {
-          "name": "サザンドラex",
+          "name": "\u30b5\u30b6\u30f3\u30c9\u30e9ex",
           "names": {
-            "ja": "サザンドラex"
+            "ja": "\u30b5\u30b6\u30f3\u30c9\u30e9ex"
           },
-          "series": "ホワイトフレア",
+          "series": "\u30db\u30ef\u30a4\u30c8\u30d5\u30ec\u30a2",
           "number": "171/086",
           "language": "ja",
           "year": 2025,
@@ -1410,7 +1410,7 @@
           "species": [
             [
               "Hydreigon",
-              "三首恶龙"
+              "\u4e09\u9996\u6076\u9f99"
             ]
           ],
           "count": 1,
@@ -1420,13 +1420,13 @@
           "share": 0.0010225
         },
         {
-          "name": "ヒビキのバクフーン",
+          "name": "\u30d2\u30d3\u30ad\u306e\u30d0\u30af\u30d5\u30fc\u30f3",
           "names": {
-            "ja": "ヒビキのバクフーン",
-            "zh-cn": "<阿響的>火爆獸",
-            "zh-tw": "<阿響的>火爆獸"
+            "ja": "\u30d2\u30d3\u30ad\u306e\u30d0\u30af\u30d5\u30fc\u30f3",
+            "zh-cn": "<\u963f\u97ff\u7684>\u706b\u7206\u7378",
+            "zh-tw": "<\u963f\u97ff\u7684>\u706b\u7206\u7378"
           },
-          "series": "熱風のアリーナ",
+          "series": "\u71b1\u98a8\u306e\u30a2\u30ea\u30fc\u30ca",
           "number": "070/063",
           "language": "ja",
           "year": 2025,
@@ -1434,7 +1434,7 @@
           "species": [
             [
               "Typhlosion",
-              "火暴兽"
+              "\u706b\u66b4\u517d"
             ]
           ],
           "count": 1,
@@ -1456,11 +1456,11 @@
           "species": [
             [
               "Pikachu",
-              "皮卡丘"
+              "\u76ae\u5361\u4e18"
             ],
             [
               "Zekrom",
-              "捷克罗姆"
+              "\u6377\u514b\u7f57\u59c6"
             ]
           ],
           "count": 1,
@@ -1470,13 +1470,13 @@
           "share": 0.0010225
         },
         {
-          "name": "グラードン",
+          "name": "\u30b0\u30e9\u30fc\u30c9\u30f3",
           "names": {
-            "ja": "グラードン",
-            "th": "กราดอน",
-            "zh-tw": "固拉多"
+            "ja": "\u30b0\u30e9\u30fc\u30c9\u30f3",
+            "th": "\u0e01\u0e23\u0e32\u0e14\u0e2d\u0e19",
+            "zh-tw": "\u56fa\u62c9\u591a"
           },
-          "series": "レイジングサーフ",
+          "series": "\u30ec\u30a4\u30b8\u30f3\u30b0\u30b5\u30fc\u30d5",
           "number": "069/062",
           "language": "ja",
           "year": 2023,
@@ -1484,7 +1484,7 @@
           "species": [
             [
               "Groudon",
-              "固拉多"
+              "\u56fa\u62c9\u591a"
             ]
           ],
           "count": 1,
@@ -1494,12 +1494,12 @@
           "share": 0.0010225
         },
         {
-          "name": "ヒスイ ゾロアークVSTAR",
+          "name": "\u30d2\u30b9\u30a4 \u30be\u30ed\u30a2\u30fc\u30afVSTAR",
           "names": {
-            "ja": "ヒスイ ゾロアークVSTAR",
-            "zh-tw": "洗翠 索羅亞克VSTAR"
+            "ja": "\u30d2\u30b9\u30a4 \u30be\u30ed\u30a2\u30fc\u30afVSTAR",
+            "zh-tw": "\u6d17\u7fe0 \u7d22\u7f85\u4e9e\u514bVSTAR"
           },
-          "series": "VSTARユニバース",
+          "series": "VSTAR\u30e6\u30cb\u30d0\u30fc\u30b9",
           "number": "234/172",
           "language": "ja",
           "year": 2022,
@@ -1507,7 +1507,7 @@
           "species": [
             [
               "Zoroark",
-              "索罗亚克"
+              "\u7d22\u7f57\u4e9a\u514b"
             ]
           ],
           "count": 1,
@@ -1517,13 +1517,13 @@
           "share": 0.0010225
         },
         {
-          "name": "キュウコンex",
+          "name": "\u30ad\u30e5\u30a6\u30b3\u30f3ex",
           "names": {
-            "ja": "キュウコンex",
-            "th": "คิวคอนex",
-            "zh-tw": "九尾ex"
+            "ja": "\u30ad\u30e5\u30a6\u30b3\u30f3ex",
+            "th": "\u0e04\u0e34\u0e27\u0e04\u0e2d\u0e19ex",
+            "zh-tw": "\u4e5d\u5c3eex"
           },
-          "series": "ポケモンカード151",
+          "series": "\u30dd\u30b1\u30e2\u30f3\u30ab\u30fc\u30c9151",
           "number": "188/165",
           "language": "ja",
           "year": 2023,
@@ -1531,7 +1531,7 @@
           "species": [
             [
               "Ninetales",
-              "九尾"
+              "\u4e5d\u5c3e"
             ]
           ],
           "count": 1,
@@ -1974,30 +1974,30 @@
     "operations": [
       {
         "date": "2026-11-25",
-        "missing": 1032,
-        "draws": 7956,
-        "transactions": 5590,
-        "batches": 741,
-        "gasWei": "71089452476309072",
-        "debitUSDT": 1018368
+        "missing": 416,
+        "draws": 8572,
+        "transactions": 6015,
+        "batches": 791,
+        "gasWei": "76188972616353484",
+        "debitUSDT": 1097216
       },
       {
         "date": "2026-11-26",
-        "missing": 919,
-        "draws": 16976,
-        "transactions": 12072,
-        "batches": 1512,
-        "gasWei": "159222866257228650",
-        "debitUSDT": 2172928
+        "missing": 477,
+        "draws": 17418,
+        "transactions": 12294,
+        "batches": 1563,
+        "gasWei": "161859513630313512",
+        "debitUSDT": 2229504
       },
       {
         "date": "2026-11-27",
-        "missing": 1604,
-        "draws": 7428,
-        "transactions": 5282,
-        "batches": 660,
-        "gasWei": "67647530587498865",
-        "debitUSDT": 950784
+        "missing": 664,
+        "draws": 8368,
+        "transactions": 5948,
+        "batches": 741,
+        "gasWei": "76277094563712323",
+        "debitUSDT": 1071104
       },
       {
         "date": "2026-11-28",
@@ -2010,39 +2010,39 @@
       },
       {
         "date": "2026-11-29",
-        "missing": 842,
-        "draws": 2180,
-        "transactions": 1677,
-        "batches": 193,
-        "gasWei": "21474489324342022",
-        "debitUSDT": 279040
+        "missing": 165,
+        "draws": 2857,
+        "transactions": 2179,
+        "batches": 243,
+        "gasWei": "27660528069811134",
+        "debitUSDT": 365696
       },
       {
         "date": "2026-11-30",
-        "missing": 73,
-        "draws": 2389,
-        "transactions": 1699,
-        "batches": 155,
-        "gasWei": "20673036988143212",
-        "debitUSDT": 305792
+        "missing": 46,
+        "draws": 2416,
+        "transactions": 1707,
+        "batches": 160,
+        "gasWei": "20770064843618738",
+        "debitUSDT": 309248
       },
       {
         "date": "2026-12-01",
-        "missing": 88,
-        "draws": 1387,
-        "transactions": 1170,
+        "missing": 86,
+        "draws": 1389,
+        "transactions": 1172,
         "batches": 75,
-        "gasWei": "14004895000900622",
-        "debitUSDT": 177536
+        "gasWei": "14028350400900622",
+        "debitUSDT": 177792
       },
       {
         "date": "2026-12-02",
-        "missing": 84,
-        "draws": 1474,
-        "transactions": 1227,
+        "missing": 54,
+        "draws": 1504,
+        "transactions": 1257,
         "batches": 111,
-        "gasWei": "15256540055073268",
-        "debitUSDT": 188672
+        "gasWei": "15615796015073268",
+        "debitUSDT": 192512
       },
       {
         "date": "2026-12-03",
