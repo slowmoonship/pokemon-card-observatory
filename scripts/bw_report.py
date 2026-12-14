@@ -138,6 +138,8 @@ def report(public_path, root):
             require(row["date"] == day["date"] and row["missing"] == day["missing"]
                     and row.get("draws", 0) == (day.get("draws") or 0)
                     and row.get("transactions", 0) == (day.get("transactions") or 0)
+                    and row.get("batches", 0) == (day.get("batchTransactions") or 0)
+                    and int(row.get("gasWei", 0)) == int(day.get("gasWei") or 0)
                     and row.get("debitUSDT", 0) == (day.get("draws") or 0) * 128,
                     f"candidate row {row['date']} differs from verified scope")
         passed("candidate-matches-snapshot")

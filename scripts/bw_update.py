@@ -1,5 +1,6 @@
 """One manual private refresh. No upload, schedule or production publication."""
 import argparse
+from contextlib import contextmanager
 import fcntl
 import hashlib
 import json
@@ -24,7 +25,10 @@ def snapshot(root, data):
     target=directory/name
     if not target.exists():
         temp=target.with_suffix('.partial')
-        temp.write_bytes(raw)
+        with temp.open('wb') as stream:
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
         temp.replace(target)
     require(target.read_bytes()==raw,'snapshot checksum failure')
     pointer=directory/'current.json'
@@ -32,6 +36,15 @@ def snapshot(root, data):
     if current.get('name')!=name:
         put(pointer,dict(name=name,previous=current.get('name')))
     return name
+
+
+@contextmanager
+def daily_reader(root):
+    directory = root/'daily'
+    directory.mkdir(exist_ok=True)
+    with (directory/'update.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        yield
 
 
 def run(old,root,catalogue,logs,receipts,repair,check,mode="historical-backfill",budget=250):
@@ -54,14 +67,21 @@ def run(old,root,catalogue,logs,receipts,repair,check,mode="historical-backfill"
             return
         if mode=='stage':
             from bw_stage import stage
-            return stage(old,root)
+            with daily_reader(root):
+                return stage(old,root)
         fill(root,old/'bw/daily-counter.json',logs,receipts,repair,check)
         reconcile(old,root,catalogue)
         flows(old,root)
         data=attach(old/'cards',old/'assets',old/'fx.json',root/'assets.json',root/'history.json')
-        if (root/'daily/rollforward.json').exists():
-            update_assets(data,old,root/'daily')
-        name=snapshot(root,data)
+        with daily_reader(root):
+            daily = root/'daily'
+            if (daily/'complete.json').exists():
+                last = read(daily/'complete.json')['days'][-1]
+                assets = read(daily/'rollforward.json')['ownership']
+                require(assets['height'] == last['lastBlock'] and
+                        assets['supply'] == last['closeSupply'], 'daily assets incomplete')
+                update_assets(data,old,daily)
+            name=snapshot(root,data)
         usage=resource.getrusage(resource.RUSAGE_SELF)
         print(json.dumps(dict(snapshot=name,seconds=time.monotonic()-started,
                               user=usage.ru_utime,system=usage.ru_stime,peakKiB=usage.ru_maxrss,
@@ -81,6 +101,11 @@ if __name__=='__main__':
     args=p.parse_args()
     try:
         run(**vars(args))
+    except BlockingIOError:
+        import sys
+        print(f'ALERT {args.mode} lock conflict: another update holds the lock. '
+              'Do not retry concurrently.',file=sys.stderr)
+        sys.exit(3)
     except Exception as exc:
         import sys
         print(f'ALERT {args.mode} failed ({type(exc).__name__}). Check private checkpoints before retry.',file=sys.stderr)

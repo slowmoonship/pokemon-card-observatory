@@ -84,6 +84,18 @@ class Consistency(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def test_candidate_gas_and_batch_drift(self):
+        for key in ('gasWei','batches'):
+            candidate = bw_report.read(self.root/'candidate.json')
+            day = candidate['history']['operations'][-1]
+            original = day[key]
+            day[key] = 999
+            put(self.root/'candidate.json', candidate)
+            with self.assertRaisesRegex(ValueError, 'candidate row'):
+                self.figures()
+            day[key] = original
+            put(self.root/'candidate.json', candidate)
+
     def figures(self):
         return bw_report.report(self.root / "public.json", self.root)
 

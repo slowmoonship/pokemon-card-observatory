@@ -30,3 +30,50 @@ python3 scripts/bw_update.py "$E/round3" "$R" "$DB" --mode stage
 stage 仅生成私有目录下的 candidate.json。人工检查与 web/binance-statistics.json 的字段差异、日界、覆盖和生命周期计数后再更新审核摘要。不得上传缓存、持有人、原始订单、卡图、私有估值或授权草稿。未归属的共享代理出款不进入 BW 现金回报。千抽仍需兼容的连续历史输入、跨池规则及当时报价。
 
 GitHub Actions 的 review.yml 只在 PR 复算公开种子、执行测试、验证摘要与构建指定目录。公共 RPC 可以核验近期块头与少量回执。归档可用性、配额及私有快照依赖使完整长期回填不适合当前临时 runner。生产调度、部署及外部告警渠道均未启用。回滚公开候选时使用已核验的上一版 Actions 产物。
+
+## 第八轮增补
+
+三个自动化入口统一为 `scripts/bw_run.sh <daily-update|history-repair|release-candidate>`，`--help` 给出用法；退出码 0 成功、1 管线失败、2 用法错误、3 锁冲突（bw_update.py 对 BlockingIOError 显式退出 3）。各入口日志写入 `round5/automation-<entry>.log`，失败在 stderr 输出 ALERT。RPC 节奏、Retry-After 与错误队列仍由管线自带机制处理，入口不需要逐项人工判断。
+
+浏览器回归入口为 `tests/browser.sh <public|local> <port> [faces-dir]`：套件内部所有操作有界（img.decode 对每图竞速计时、页面默认超时、组合与总看门狗），外层 `setsid` + `timeout --signal=KILL` 兜底，失败清理只杀本套件进程组。故障注入仅限本地模式且只拦截 assets.tcgdex.net：`FAULT_INJECT=stall|slow|abort-all|abort-half`。外部图床降级时，卡图套件可用预取字节确定性复核：`round8/faces_prefetch.py` 低并发抓取并记录每字节来源 URL、状态与 SHA256，`FACES_IMAGE_CACHE=round8/faces-cache node tests/browser_bw_faces.cjs` 按缓存兑现路由；实时路径仍是默认。
+
+独立审计与缺口修复证据在 round8：`audit_independent.py`（第二路径，不引用管线代码，15 项检查）、`rpc_sample.py`（只读公共 RPC 有界抽样）、`gap1126_probe.py` 与 `gap_wide_probe.py`（宽缺口窗口按 125 块有界复查，走管线 batches() 计量）。修复顺序：先离线计算宽窗口，再探查，再 `history-repair` 重建并核对 coverage.json。
+
+## 第九轮操作手册
+
+在仓库根目录运行。需要 Bash、Linux flock、Python 3.11+、requests 和上文所述私有归档。可设置 EVIDENCE_ROOT 指向含 round3 和 round5 的私有父目录，CATALOGUE_DB 指向目录库。勿放入仓库。
+
+```bash
+scripts/bw_run.sh status
+scripts/bw_run.sh daily-update --budget 250
+scripts/bw_run.sh history-repair --logs 10 --repair 10 --receipts 180 --budget 250
+scripts/bw_run.sh release-candidate
+scripts/bw_run.sh audit
+scripts/bw_run.sh preview-public
+scripts/bw_run.sh preview-local
+```
+
+日更独立执行。历史补档按需运行，重复批次的总预算和停滞上限见 `python3 scripts/batch_backfill.py --help`。两条线均可单独接离线 release-candidate。该入口关闭网络预算，重放、生成私有 candidate.json、进行机械对账并独立解码付款。仅当各阶段退出 0 后才可审核。它不会改动公开种子、预览目录或发布站点。更新期间保留历史分片和日界检查点，关机后重跑原命令。锁冲突退出 3，其他异常查看 automation-*.log 和错误队列。日更付款已完成但资产未完成时先恢复 daily-update，历史快照拒绝使用过时资产。
+
+审计默认只读指定快照清单中的证据。首次生成清单冻结已核编号、历史及日更边界、每个证据文件路径与 SHA256。整笔回执与区块内交易字段分开计数。缺乏可重放证据时停止审核。缓存增长由 pending 单独列出候选编号、缺失回执、重复及冲突，结果保存在私有 pending-audit.json。复查旧版时保留原始文件和清单，执行以下命令。
+
+```bash
+R="${EVIDENCE_ROOT:-../binance-v1-evidence}/round5"
+N=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["name"])' "$R/snapshots/current.json")
+python3 scripts/bw_audit.py replay "$R" "$R/snapshots/$N" "$R/snapshots/$N.manifest.gz"
+python3 scripts/bw_audit.py pending "$R" "$R/snapshots/$N" "$R/snapshots/$N.manifest.gz"
+```
+
+公开投影仍需人工审核。逐字段核验后更新公开 JSON 和 prepare.py 摘要，使用全新私有构建目录。预览入口已有服务时查询受管 PID，否则前台启动，需分别在两个终端运行。回滚时选择 previous 对应的研究快照和同版本已审核公开构建，保留原目录，校验摘要后恢复配对构建。禁止用私有构建作为公开根目录。
+
+```bash
+T=$(mktemp -d)
+cp "$R/snapshots/$N" "$T/binance-research.json"
+python3 scripts/prepare.py --out "$T/public"
+python3 scripts/preview_binance.py "$T/binance-research.json" "$T/local"
+python3 -B -m unittest discover -s tests
+tests/browser.sh public 8792
+FACES_IMAGE_CACHE="$R/../round8/faces-cache" tests/browser.sh local 8793 "$T/local"
+```
+
+浏览器测试依赖 Playwright 及 Chromium，可用 PLAYWRIGHT_MODULE 和 CHROMIUM 覆盖路径。主流程指向已启动的端口，卡图专项第三个参数指向独立构建。卡面仅限本地研究，缓存必须提供每个完整 URL 的文件名及 SHA256。抓取脚本属于私有证据，不随仓库发布。
