@@ -1974,45 +1974,75 @@
     "operations": [
       {
         "date": "2026-11-25",
-        "missing": 8988
+        "missing": 1032,
+        "draws": 7956,
+        "transactions": 5590,
+        "batches": 741,
+        "gasWei": "71089452476309072",
+        "debitUSDT": 1018368
       },
       {
         "date": "2026-11-26",
-        "missing": 1962,
-        "draws": 15933,
-        "transactions": 11432,
-        "batches": 1415,
-        "gasWei": "151584787566239416",
-        "debitUSDT": 2039424
+        "missing": 919,
+        "draws": 16976,
+        "transactions": 12072,
+        "batches": 1512,
+        "gasWei": "159222866257228650",
+        "debitUSDT": 2172928
       },
       {
         "date": "2026-11-27",
-        "missing": 9032
+        "missing": 1604,
+        "draws": 7428,
+        "transactions": 5282,
+        "batches": 660,
+        "gasWei": "67647530587498865",
+        "debitUSDT": 950784
       },
       {
         "date": "2026-11-28",
-        "missing": 4390
+        "missing": 63,
+        "draws": 4327,
+        "transactions": 3082,
+        "batches": 425,
+        "gasWei": "37368864867053762",
+        "debitUSDT": 553856
       },
       {
         "date": "2026-11-29",
-        "missing": 3022
+        "missing": 842,
+        "draws": 2180,
+        "transactions": 1677,
+        "batches": 193,
+        "gasWei": "21474489324342022",
+        "debitUSDT": 279040
       },
       {
         "date": "2026-11-30",
-        "missing": 2462
+        "missing": 73,
+        "draws": 2389,
+        "transactions": 1699,
+        "batches": 155,
+        "gasWei": "20673036988143212",
+        "debitUSDT": 305792
       },
       {
         "date": "2026-12-01",
-        "missing": 1475
+        "missing": 88,
+        "draws": 1387,
+        "transactions": 1170,
+        "batches": 75,
+        "gasWei": "14004895000900622",
+        "debitUSDT": 177536
       },
       {
         "date": "2026-12-02",
-        "missing": 1457,
-        "draws": 101,
-        "transactions": 85,
-        "batches": 7,
-        "gasWei": "1008606048690684",
-        "debitUSDT": 12928
+        "missing": 84,
+        "draws": 1474,
+        "transactions": 1227,
+        "batches": 111,
+        "gasWei": "15256540055073268",
+        "debitUSDT": 188672
       },
       {
         "date": "2026-12-03",
