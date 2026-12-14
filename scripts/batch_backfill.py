@@ -206,9 +206,11 @@ def main():
                 print(f"[batch {batch_no}] integrating cached shards (logs=0 repair=0)", flush=True)
                 istart = time.time()
                 before = read_paid(private_root)
+                # Pin() and audit overhead ride on the same meter: receipts + headroom.
+                ibudget = args.receipts + 64
                 rc, iout, ierr, interrupted = run_batch(
-                    resume, base, 0, 0, args.receipts, max(args.receipts, 1))
-                planned_subcalls += max(args.receipts, 1)
+                    resume, base, 0, 0, args.receipts, ibudget)
+                planned_subcalls += ibudget
                 after = read_paid(private_root)
                 added = (after - before) if before is not None and after is not None else 0
                 cycle_added += added
