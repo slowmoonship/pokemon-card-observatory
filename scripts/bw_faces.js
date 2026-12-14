@@ -24,13 +24,24 @@ export function attachFaces(main, cards, tr) {
     face.alt = [label, card.name, card.language.toUpperCase(), card.number].join(" · ");
     face.referrerPolicy = "no-referrer";
     face.loading = "lazy";
+    let timer;
+    const visible = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      visible.disconnect();
+      if (!face.complete) timer = setTimeout(fallback, 15000);
+    });
     const fallback = () => {
+      clearTimeout(timer);
+      visible.disconnect();
+      face.removeAttribute("src");
       button.remove();
       frame.classList.remove("with-face");
       frame.title = tr("卡图加载失败，请查看来源", "Image unavailable. Open the source instead.");
     };
     face.onerror = fallback;
     face.onload = () => {
+      clearTimeout(timer);
+      visible.disconnect();
       if (face.naturalWidth !== 600 || face.naturalHeight !== 825) fallback();
     };
     button.append(face, label);
@@ -46,5 +57,6 @@ export function attachFaces(main, cards, tr) {
     frame.classList.add("with-face");
     frame.prepend(button);
     face.src = card.referenceFace;
+    visible.observe(face);
   }
 }

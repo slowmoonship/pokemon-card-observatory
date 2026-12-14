@@ -177,6 +177,12 @@ def main(root, out):
     result['unknownTop10'] = sum(n for a,n in top)
     result['codedTop10'] = sum(n for a,n in top if read(probe/(a+'.json'))!='0x')
     result['buybackAudit'] = attribution(folder,probe,draws)
+    keys={int(k) for payout in read(folder/'buybacks.json').values() for k in payout['keys']}
+    next_id=read(root/'bw/daily-counter.json')[-1]['next']
+    result['buybackAudit'].update(
+        activeTokenMatches=len(keys.intersection(map(int,snap['owners']))),
+        redemptionOrderMatches=len(keys.intersection(int(o['order'],16) for o in orders)),
+        machineIdMatches=sum(1<=n<next_id for n in keys))
     result['saleSeries'] = sales(root/'cards/history.sqlite')
     save(out/'assets.json',result)
     print({k:v for k,v in result.items() if k not in ('species','editions','saleSeries')})

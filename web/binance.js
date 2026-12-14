@@ -306,7 +306,30 @@ function dailyLedger(days) {
       .map(v => `<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`;
 }
 
-function globalStats(pools, {days, ownership, counters, sharedBuybacks: buys, redemption: vault}, fx, flows, history) {
+function paymentCoverage(history, days, totalIds) {
+  const {operations, preAnnouncement: early} = history;
+  const sum = key => operations.reduce((n,d) => n + (d[key] ?? 0), 0);
+  const paid = sum("draws");
+  const all = paid + early.draws;
+  const missing = sum("missing");
+  const gas = operations.reduce((n,d) => n + BigInt(d.gasWei ?? "0"), 0n);
+  const gaps = operations.filter(d => d.missing);
+  const window = days[0].date + " – " + days.at(-1).date + " UTC";
+  return section(tr("历史付款证据", "Historical payment evidence"),
+    metrics([
+      [tr("累计机器编号增量", "Machine ID growth"), num(totalIds)],
+      [tr("历史已核付费抽取", "Verified paid draws"), num(all), tr("付款证据覆盖率 ", "Payment coverage ") + pct(all / totalIds)],
+      [tr("尚缺付款证据的编号", "IDs without payment evidence"), num(missing)],
+      [tr("运营期已核抽取", "Verified operating draws"), num(paid), num(sum("transactions")) + tr(" 笔付款", " payments")],
+      [tr("运营期已核扣款", "Verified operating debits"), num(sum("debitUSDT")), "USDT"],
+      [tr("运营期网络 Gas", "Operating network gas"), num(Number(gas)/1e18, 8), "BNB"]
+    ]) + note(tr("累计含公告前 5 笔共 640 USDT，用途未知。运营期从 11 月 25 日起单独计算。连续完整窗口为 ",
+      "Totals include five pre-announcement payments of 640 USDT combined, purpose unknown. Operations start Nov 25. Continuous complete window ") + window)
+    + (gaps.length ? note(tr("下列日期只列尚缺证据的编号数，已核数量是下限。", "Bars show missing IDs only. Verified counts are lower bounds."))
+      + chart(gaps.map(d => [d.date, d.missing, d.draws == null ? tr("待核", "Pending") : tr("已核 ", "Verified ") + num(d.draws)])) : ""));
+}
+
+function globalStats(pools, {days, ownership, counters, sharedBuybacks: buys, redemption: vault, history, lifecycle}, fx, flows) {
   const sample = pools.reduce((sum, pool) => sum + pool.slots, 0);
   const range = `${days[0].date} – ${days.at(-1).date} UTC`;
   const count = days.reduce((sum, day) => sum + day.draws, 0);
@@ -317,9 +340,10 @@ function globalStats(pools, {days, ownership, counters, sharedBuybacks: buys, re
   const inventory = ownership.time.slice(0, 16).replace("T", " ") + " UTC";
   const debits = days.reduce((sum,d) => sum + d.debitUSDT, 0);
   const totalIds = counters.reduce((n,d) => n + d.delta,0);
-  const stale = Date.now() - Date.parse(days.at(-1).date) >= 3 * 86400000;
+  const stale = Date.now() - Date.parse(days.at(-1).date) >= 2 * 86400000;
   const converted = fx?.length === days.length && fx.every((d,i) => d.date === days[i].date && d.gasUSD != null);
   return title(tr("全局统计", "Global stats"), `BW × Renaiss 128 · ${range}`)
+    + note(tr("数据更新至 ", "Data through ") + inventory)
     + (stale ? note(tr("归档已滞后，最近完整日期见上方。", "Archive is behind. Last complete day shown above."), "accent-note") : "")
     + metrics([[tr("窗口内付费抽取", "Paid draws in window"), num(count), tr("按链上抽取编号", "By on-chain draw ID")],
       [tr("实际扣款", "Debited"), num(debits), tr("USDT · 付款本金", "USDT · principal")],
@@ -333,13 +357,7 @@ function globalStats(pools, {days, ownership, counters, sharedBuybacks: buys, re
       + chart(days.map(day => [day.date, day.draws, num(day.transactions) + tr(" 笔", " tx")]))
       + note(tr(`其中 ${num(sample)} 次与已售罄 Set 156–158 的抽取见证逐条匹配。其他编号只计入付款口径。`,
         `${num(sample)} of these draws match replayed witnesses from sold-out Sets 156–158. Other IDs have payment evidence only.`)))
-    + (history ? metrics([
-        [tr("历史已核付费抽取", "Verified paid draws"), num(history.total.draws), pct(history.total.draws/totalIds)],
-        [tr("已核付款", "Verified payments"), num(history.total.transactions), num(Number(history.total.usdtWei)/1e18) + " USDT"],
-        [tr("尚缺付款证据的编号", "IDs without payment evidence"), num(history.total.missing)]
-      ]) + note(tr("截至 12 月 12 日 UTC，含上方十日及下列早期样本。首日 5 抽早于公告，业务性质未知。部分日期仅为下限。",
-        "Through Dec 12 UTC, including the ten days above and early samples below. Five pre-announcement draws have uncertain purpose. Partial dates are lower bounds."))
-      + chart(history.partial.map(d=>[text(d.date), d.draws, pct(d.draws/d.delta)])) : "")
+    + paymentCoverage(history, days, totalIds)
     + `<details class="details-block"><summary>${tr("历史机器编号增量", "Historical machine ID increments")} · ${num(totalIds)}</summary>
         ${note(tr("首日含上线公告前的 5 个编号。按每日链上计数器差值统计，与上方已核验付款重叠。不可据此推算扣款。", "Includes five IDs before the announcement. Counter changes overlap the verified window. They do not establish historical debits."))}
         ${note(tr(`完整付款窗口覆盖编号增量的 ${pct(count/totalIds)}，窗口外 ${num(totalIds-count)} 个编号单独统计。`, `The complete payment window covers ${pct(count/totalIds)} of ID growth. ${num(totalIds-count)} IDs outside the window are counted separately.`))}
@@ -363,7 +381,8 @@ function globalStats(pools, {days, ownership, counters, sharedBuybacks: buys, re
       + metrics([[tr("独立 NFT", "Distinct NFTs"), num(ownership.sample)],
         [tr("持有地址", "Holder addresses"), num(ownership.holders)],
         [tr("库存合约", "Inventory contract"), num(ownership.sampleInventory)],
-        [tr("库存持有比例", "Inventory share"), pct(ownership.sampleInventory/ownership.sample), tr("无法据此确认回流", "Return history unverified")],
+        [tr("库存持有比例", "Inventory share"), pct(ownership.sampleInventory/ownership.sample), tr("快照持仓", "Snapshot balance")],
+        [tr("观察离库后已回流", "Observed returns after exit"), lifecycle.exits ? pct(lifecycle.returns/lifecycle.exits) : null, lifecycle.returns+" / "+lifecycle.exits+tr(" · 不证明回购", " · no buyback inference")],
         [tr("兑换合约", "Redemption contract"), num(ownership.sampleVault)],
         [tr("其他未归类", "Other unclassified"), num(ownership.sample - ownership.sampleInventory - ownership.sampleVault)]])
       + note(tr("库存按机器指定的合约地址识别。其余地址尚不能归为玩家或托管方。", "Inventory uses the contract designated by the machine. Player and custody roles remain unresolved.")))
@@ -391,6 +410,7 @@ function globalStats(pools, {days, ownership, counters, sharedBuybacks: buys, re
         [tr("同订单已调拨","Matched dispatches"),num(vault.matchedDispatch)],
         [tr("同订单已取消","Matched cancellations"),num(vault.matchedCancel)],
         [tr("窗口内未见结果","Outcome unobserved"),num(vault.pendingInWindow)],
+        [tr("BW 样本申请", "BW sample requests"),num(lifecycle.requests),tr("同订单调拨 ", "Matched dispatches ")+num(lifecycle.dispatch)],
         [tr("兑换费用合计","Redemption fees"),num(Number(vault.feeWei)/1e18,2),"USDT"]]))
     + section(tr("多渠道回购样本", "Cross-channel buyback sample"),
       note(tr(`区块 ${num(buys.firstBlock)}–${num(buys.lastBlock)} · 共享代理出款，未归属 BW 机器。`,
@@ -434,7 +454,7 @@ async function render() {
     <a href="./methodology.html">${tr("历史数据方法", "Archive methodology")}</a>
     <a href="./BINANCE-METHODS.md">${tr("Binance 指标口径", "Binance metric definitions")}</a>
     <a href="${text(archive("archive"))}">${tr("历史数据下载", "Archive data downloads")}</a>`;
-  const renderer = {pack, pokemon, global: () => globalStats(catalogue.pools, statistics, research.fx, research.flows, research.history)};
+  const renderer = {pack, pokemon, global: () => globalStats(catalogue.pools, statistics, research.fx, research.flows)};
   main.innerHTML = (privatePreview ? note(tr("本地研究预览 · 含待审字段", "Local research preview · contains fields awaiting clearance"), "accent-note") : "")
     + renderer[view](catalogue, pools, window, statistics.days[0].unitUSDT);
   if (privatePreview && window?.cards?.length && view !== "global") {

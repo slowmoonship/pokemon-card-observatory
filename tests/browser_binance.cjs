@@ -97,16 +97,9 @@ async function verify() {
         assert.equal(await page.locator(".daily-scroll tbody tr").first().locator("td").nth(4).textContent(), stats.days[0].debitUSDT.toLocaleString("en-US"));
         assert.equal(await page.locator(".chart").first().locator("li").count(), stats.days.length);
         await page.getByText("941", {exact:true}).first().waitFor();
-        if (local) {
-          const data = await (await page.request.get(base + "/binance-research.json")).json();
-          if (data.history) {
-            const {draws, missing, delta} = data.history.total;
-            assert.equal(draws + missing, delta);
-            await page.locator(".metric-grid dd").getByText(draws.toLocaleString("en-US"), {exact:true}).waitFor();
-          }
-        } else {
-          assert.equal(await page.getByText(lang==="zh" ? "历史已核付费抽取" : "Verified paid draws", {exact:true}).count(),0);
-        }
+        const paid = stats.history.operations.reduce((n,d)=>n+(d.draws||0),stats.history.preAnnouncement.draws);
+        await page.locator(".metric-grid dd").getByText(paid.toLocaleString("en-US"), {exact:true}).waitFor();
+        assert.equal(await page.getByText(lang==="zh" ? "历史已核付费抽取" : "Verified paid draws", {exact:true}).count(),1);
         await check("global");
         await page.locator("#language").click();
         await page.getByRole("heading", { level: 1, name: lang === "en" ? "全局统计" : "Global stats" }).waitFor();

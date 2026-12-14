@@ -46,6 +46,33 @@ def project(days):
     return output
 
 
+
+def payment_history(rows, counters):
+    """Fixed public fields only. An unknown day has no payment amounts."""
+    if not rows or [dict(date=d['date'],delta=d['delta']) for d in rows]!=counters:
+        raise ValueError('counter mismatch')
+    if (rows[0]['date'], rows[0]['delta'], rows[0]['transactions'])!=('2026-11-24',5,5):
+        raise ValueError('pre-announcement mismatch')
+    days=[]
+    for d in rows:
+        draws=checked_int(d.get('draws',0))
+        missing=checked_int(d['missing'])
+        if draws+missing!=checked_int(d['delta']):
+            raise ValueError('coverage mismatch')
+        item=dict(date=date.fromisoformat(d['date']).isoformat(),missing=missing)
+        if draws:
+            tx=checked_int(d['transactions'])
+            multi=checked_int(d['batchTransactions'])
+            gas=checked_int(int(d['gasWei']))
+            if not (0<tx<=draws and multi<=min(tx,draws-tx) and gas and
+                    int(d['usdtWei'])==draws*128*10**18 and d['checkouts']==tx):
+                raise ValueError('unverified payment')
+            item.update(draws=draws,transactions=tx,batches=multi,gasWei=str(gas),debitUSDT=draws*128)
+        days.append(item)
+    if days[0]['missing']:
+        raise ValueError('missing launch evidence')
+    return dict(preAnnouncement=days[0],operations=days[1:])
+
 def candidate(source, archive):
     days = project(archive)
     by_date = {d["date"]:d for d in days}

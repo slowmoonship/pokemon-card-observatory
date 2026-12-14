@@ -42,7 +42,7 @@ class BinanceSnapshotTest(unittest.TestCase):
         self.assertLess(snapshot["inventory"], snapshot["supply"])
 
     def test_public_species_and_rounded_bands(self):
-        self.assertEqual(set(self.data), {"days", "windows", "ownership", "counters", "sharedBuybacks", "redemption"})
+        self.assertEqual(set(self.data), {"days", "windows", "ownership", "counters", "sharedBuybacks", "redemption", "history", "lifecycle"})
         self.assertEqual(self.data["windows"].keys(), self.totals.keys())
         for key, w in self.data["windows"].items():
             self.assertEqual(w["identified"] + w["unknown"], self.totals[key])

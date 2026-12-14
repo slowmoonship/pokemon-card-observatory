@@ -5,6 +5,10 @@ requests. Filters begin with successful machine events. Unmatched counts
 cover only the selected transactions. Never expose raw pages, addresses, receipts or the catalogue.
 """
 import argparse
+if __package__:
+    from .bw_meter import post
+else:
+    from bw_meter import post
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 import gzip
@@ -132,11 +136,13 @@ def request(url, payload):
         retry = 0
         time.sleep(.4)
         try:
-            r = requests.post(url, json=payload, timeout=35)
+            r = post(url, json=payload, timeout=35)
             if r.status_code in (400, 401, 403):
                 raise ValueError(f"{url} {r.status_code}")
             retry = r.headers.get("Retry-After", "")
             retry = int(retry) if retry.isdecimal() else 0
+            if r.status_code in (429, 529):
+                raise RuntimeError(f'{url} paused after HTTP {r.status_code}, Retry-After {retry}')
             r.raise_for_status()
             if url == SQD:
                 rows = [json.loads(line) for line in r.content.splitlines() if line]

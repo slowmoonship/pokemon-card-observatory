@@ -1,5 +1,9 @@
 """Manual private backfill between frozen per-pack UTC counter observations."""
 import argparse
+if __package__:
+    from .bw_meter import post
+else:
+    from bw_meter import post
 import os
 import time
 from collections import Counter
@@ -35,7 +39,7 @@ def batches(root, url, calls, size, budget, interval):
             payload = [dict(jsonrpc='2.0', id=i, method=m, params=p)
                        for i, (_, m, p) in enumerate(group)]
             try:
-                response = session.post(url, json=payload, timeout=60)
+                response = post(url, session=session, json=payload, timeout=60)
             except requests.RequestException:
                 bw.put(root/('error-'+group[0][1]+'.json'),
                        dict(source=url,category='transport',observed=time.time(),
@@ -73,19 +77,33 @@ def batches(root, url, calls, size, budget, interval):
 
 
 def index(root, edges):
-    for a,z in reversed(list(zip(edges,edges[1:]))):
-        start=a['block']+1
-        while (root/f'{start}.gz').exists():
-            last=bw.read(root/f'{start}.gz')[-1]['header']['number']
-            bw.require(start<=last<=z['block'],'bad stream boundary')
-            start=last+1
-        # Keep the original 500-block grid for already indexed shards.
-        start=a['block']+1+((start-a['block']-1)//500)*500
-        for start in range(start,z['block']+1,500):
-            name = f'logs-{start}.gz'
-            if not (root/name).exists():
-                yield name,'eth_getLogs',[dict(address=bw.PROXY, topics=[bw.CHECKOUT,None,bw.PACK],
-                    fromBlock=hex(start),toBlock=hex(min(start+499,z['block'])))]
+    # Prioritize dense days, reserving every fifth request for the oldest gaps.
+    pairs = list(zip(edges,edges[1:]))
+    pairs.sort(key=lambda pair: pair[0]['before'])
+    dense = max(pairs, key=lambda pair: pair[1]['next']-pair[0]['next'])
+    fast = list(shards(root,*dense))
+    rest = [item for pair in pairs if pair != dense for item in shards(root,*pair)]
+    while fast and rest:
+        yield from fast[:4]
+        del fast[:4]
+        yield rest.pop(0)
+    yield from fast
+    yield from rest
+
+
+def shards(root,a,z):
+    start=a['block']+1
+    while (root/f'{start}.gz').exists():
+        last=bw.read(root/f'{start}.gz')[-1]['header']['number']
+        bw.require(start<=last<=z['block'],'bad stream boundary')
+        start=last+1
+    # Keep the original 500-block grid for already indexed shards.
+    start=a['block']+1+((start-a['block']-1)//500)*500
+    for start in range(start,z['block']+1,500):
+        name = f'logs-{start}.gz'
+        if not (root/name).exists():
+            yield name,'eth_getLogs',[dict(address=bw.PROXY, topics=[bw.CHECKOUT,None,bw.PACK],
+                fromBlock=hex(start),toBlock=hex(min(start+499,z['block'])))]
 
 
 def receipt_row(receipt, log):
@@ -200,7 +218,7 @@ def pin(root, edges):
     payload=[dict(jsonrpc='2.0',id=n,method='eth_getBlockByNumber',params=[hex(n),False])
              for n in heights]
     payload.append(dict(jsonrpc='2.0',id=0,method='eth_blockNumber',params=[]))
-    response=requests.post(bw.RPC,json=payload,timeout=40)
+    response=post(bw.RPC,json=payload,timeout=40)
     response.raise_for_status()
     blocks={x['id']:x['result'] for x in response.json()}
     bw.require(int(blocks[0],16)>=max(heights)+bw.DEPTH,'unconfirmed')
@@ -214,28 +232,79 @@ def pin(root, edges):
     bw.put(path,hashes)
 
 
+
+def diagnostics(root, edges, days):
+    """Report only demonstrable omissions. Unknown IDs stay open even after retries."""
+    logs={}
+    for path in root.glob('logs-*.gz'):
+        records=bw.read(path)
+        if not path.stem.split('-')[1].isdigit():
+            continue
+        logs[int(path.stem.split('-')[1])]={l['transactionHash'] for l in records}
+    recovered={}
+    for path in root.glob('logs-*-*.gz'):
+        for log in bw.read(path):
+            height=int(log['blockNumber'],16)
+            for a,z in zip(edges,edges[1:]):
+                if a['block']<height<=z['block']:
+                    first=a['block']+1
+                    start=first+(height-first)//500*500
+                    if start in logs and log['transactionHash'] not in logs[start]:
+                        recovered[start]=not logs[start]
+                    break
+    for a,z,d in zip(edges,edges[1:],days):
+        def inside(n):
+            return a['block']<n<=z['block']
+        d['unqueried']=len(list(shards(root,a,z)))
+        d['emptyShards']=sum(inside(n) and not ids for n,ids in logs.items())
+        d['incompleteShards']=sum(inside(n) for n in recovered)
+        d['falseEmpty']=sum(inside(n) and empty for n,empty in recovered.items())
+        d['repairQueue']=0
+    return days
+
 def main(root, counters, logs, receipts, repair=0, check=False):
     bw.require(not root.resolve().is_relative_to(Path(__file__).resolve().parents[1]),'private root')
     bw.require(min(logs,receipts,repair)>=0,'invalid budget')
     edges=bw.read(counters)[1:10]
     bw.require(edges[0]['next']==6 and edges[-1]['next']==48828,'wrong boundaries')
     root.mkdir(exist_ok=True,parents=True)
+    before=bw.read(root/'coverage.json') if (root/'coverage.json').exists() else {}
+    started=time.monotonic()
     if logs or check or repair or receipts:
         pin(root,edges)
     if logs:
-        batches(root,bw.ARCHIVE,list(index(root,edges)),5,logs,6)
+        error=root/'error-eth_getLogs.json'
+        queue=list(index(root,edges))
+        previous=bw.read(error) if error.exists() else {}
+        failed=set(previous.get('queue',[]))
+        size=2 if previous.get('category')=='transport' and any(x[0] in failed for x in queue) else 5
+        batches(root,bw.ARCHIVE,queue,size,logs,6)
     rows,pending=inputs(root)
     if repair:
         batches(root,bw.ARCHIVE,list(repairs(root,rows,edges)),5,repair,6)
         rows,pending=inputs(root)
+    hits=len(rows)
+    indexed=hits+len(pending)
     if receipts and pending:
-        batches(root,bw.RPC,pending,50,receipts,2)
+        error=root/'error-eth_getTransactionReceipt.json'
+        failed=set(bw.read(error)['queue']) if error.exists() else set()
+        size=10 if any(x[0] in failed for x in pending) else 50
+        batches(root,bw.RPC,pending,size,receipts,2)
         rows,pending=inputs(root)
     days,draws=audit(rows,edges)
+    diagnostics(root,edges,days)
+    for _,_,args in repairs(root,rows,edges):
+        n=int(args[0]['fromBlock'],16)
+        days[next(i for i,e in enumerate(edges[1:]) if n<=e['block'])]['repairQueue']+=1
     bw.put(root/'paid.gz',draws)
     bw.put(root/'coverage.json',dict(days=days,paid=len(draws),pendingReceipts=len(pending),
                                    missingShards=len(list(index(root,edges)))))
-    print(len(draws),len(pending))
+    elapsed=time.monotonic()-started
+    new=len(draws)-before['paid'] if 'paid' in before else None
+    print(dict(verified=len(draws),pending=len(pending),added=new,
+               cachedTransactions=hits,indexedTransactions=indexed,
+               hitRate=hits/indexed if indexed else None,seconds=elapsed,
+               secondsPerThousand=1000*elapsed/new if new and new>0 else None))
 
 
 if __name__=='__main__':
