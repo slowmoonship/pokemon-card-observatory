@@ -122,6 +122,8 @@ async function runCombo(width, lang, tag, browser) {
    *   FAULT_INJECT=abort-half every second external image request aborted
    * Only https://assets.tcgdex.net/ is ever intercepted. */
   const fault = process.env.FAULT_INJECT || "";
+  const cache = process.env.FACES_IMAGE_CACHE;
+  if (local && cache) await page.route("https://assets.tcgdex.net/**", require("./face_cache.cjs")(cache));
   if (fault && local) {
     let seen = 0;
     await page.route("https://assets.tcgdex.net/**", route => {
@@ -129,8 +131,8 @@ async function runCombo(width, lang, tag, browser) {
       if (fault === "stall") return; // never respond: worst-case hang drill
       if (fault === "abort-all") return route.abort();
       if (fault === "abort-half" && seen % 2 === 0) return route.abort();
-      if (fault === "slow") return setTimeout(() => route.continue(), IMAGE_WAIT_MS + 5000);
-      return route.continue();
+      if (fault === "slow") return setTimeout(() => route.fallback().catch(() => {}), IMAGE_WAIT_MS + 500);
+      return route.fallback();
     });
     console.log(`${tag} fault injection active: ${fault}`);
   }
@@ -153,6 +155,7 @@ async function runCombo(width, lang, tag, browser) {
 
   const opening = Date.now();
   try {
+    const stats = await (await page.request.get(base + "/binance-statistics.json")).json();
     await page.goto(`${base}/?lang=${lang}`);
     await page.getByRole("heading", { level: 1, name: "BW × Renaiss 128" }).waitFor();
     const initialMs = Date.now() - opening;
@@ -160,7 +163,7 @@ async function runCombo(width, lang, tag, browser) {
       assert.equal(await page.locator("h1").count(), 1);
       assert.equal(await page.locator("#binance-nav a").count(), 3);
       assert.equal(await page.locator("#binance-nav [aria-current=page]").count(), 1);
-      assert.equal(await page.locator("#data-date").getAttribute("datetime"), view === "global" ? "2026-12-13" : "2026-12-06");
+      assert.equal(await page.locator("#data-date").getAttribute("datetime"), view === "global" ? stats.days.at(-1).date : "2026-12-06");
       assert.equal(await page.locator(".banner").count(), 0);
       assert(await bounded(page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), OP_TIMEOUT_MS, `${tag} ${view} overflow check`), view);
       if (output) {
@@ -170,7 +173,15 @@ async function runCombo(width, lang, tag, browser) {
         await bounded(page.screenshot({ path: path.join(output, `${view}-${lang}-${width}.png`), fullPage: true }), OP_TIMEOUT_MS, `${tag} ${view} screenshot`);
       }
     }
-    if (local) await page.locator(".card-reference").first().waitFor();
+    if (local && fault.startsWith("abort-")) {
+      await page.locator(".card-placeholder").first().waitFor();
+      await page.locator(".card-reference img").evaluateAll(images => images.forEach(i => { i.loading = "eager"; }));
+      const fallback = page.locator(".card-placeholder[title] a");
+      await fallback.first().waitFor();
+      assert.match(await fallback.first().getAttribute("href"), /^https:\/\//);
+      if (fault === "abort-all") await page.locator(".card-reference").first().waitFor({state:"detached"});
+      else await page.locator(".card-reference img").first().waitFor();
+    } else if (local) await page.locator(".card-reference").first().waitFor();
     await check("pack");
     assert.equal(await page.locator(".rank-grid").first().locator("li").count(), 20);
     assert.equal(await page.locator(".rank-grid").nth(1).locator(".card-placeholder a").count(), 20);
@@ -213,7 +224,6 @@ async function runCombo(width, lang, tag, browser) {
     await check("pokemon");
     await page.locator("#binance-nav a").nth(2).click();
     await page.getByRole("heading", { level: 1, name: lang === "zh" ? "全局统计" : "Global stats" }).waitFor();
-    const stats = await (await page.request.get(base + "/binance-statistics.json")).json();
     const count = stats.days.reduce((sum, d) => sum+d.draws,0);
     await page.locator(".metric-grid dd").getByText(count.toLocaleString("en-US"), { exact: true }).waitFor();
     assert.equal(await page.locator(".daily-scroll tbody tr").count(), stats.days.length);
@@ -223,6 +233,7 @@ async function runCombo(width, lang, tag, browser) {
     const paid = stats.history.operations.reduce((n,d)=>n+(d.draws||0),stats.history.preAnnouncement.draws);
     await page.locator(".metric-grid dd").getByText(paid.toLocaleString("en-US"), {exact:true}).waitFor();
     assert.equal(await page.getByText(lang==="zh" ? "历史已核付费抽取" : "Verified paid draws", {exact:true}).count(),1);
+    await page.getByText(`V1-${stats.days.at(-1).date}-${paid}`, {exact:false}).first().waitFor();
     await check("global");
     await page.locator("#language").click();
     await page.getByRole("heading", { level: 1, name: lang === "en" ? "全局统计" : "Global stats" }).waitFor();

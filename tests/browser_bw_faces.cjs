@@ -58,28 +58,8 @@ async function verify() {
         return route.fulfill({ path: path.join(dir, name) });
       });
     }
-    /* Deterministic image mode (opt-in via FACES_IMAGE_CACHE): fulfill
-     * tcgdex image routes from a prefetch cache whose index.json proves
-     * every byte came from the recorded URL with HTTP 200 (see
-     * round8/faces_prefetch.py). Used when the external host is degraded;
-     * the live path above stays the default. */
     const cache = process.env.FACES_IMAGE_CACHE;
-    if (cache) {
-      const crypto = require("node:crypto");
-      const index = JSON.parse(require("node:fs").readFileSync(path.join(cache, "index.json"), "utf8"));
-      await page.route("https://assets.tcgdex.net/**", route => {
-        const url = route.request().url();
-        const entry = index[url];
-        if (entry && (entry.status === "ok" || entry.status === "cached")) {
-          const body = require("node:fs").readFileSync(path.join(cache, path.basename(entry.file)));
-          assert.equal(crypto.createHash("sha256").update(body).digest("hex"), entry.sha256);
-          assert.equal(body.toString("ascii", 8, 12), "WEBP");
-          return route.fulfill({ body, contentType: "image/webp" });
-        }
-        return route.abort();
-      });
-      console.log("image cache mode:", Object.keys(index).length, "prefetched URLs");
-    }
+    if (cache) await page.route("https://assets.tcgdex.net/**", require("./face_cache.cjs")(cache));
     /* Decode each image with a per-image time budget so a stalled external
      * request can no longer hang the evaluation forever. */
     const decodeAll = (imgs, ms) => Promise.all(imgs.map(img => Promise.race([
@@ -103,6 +83,11 @@ async function verify() {
         const result = await bounded(
           faces.evaluateAll(decodeAll, IMAGE_WAIT_MS),
           IMAGE_WAIT_MS + OP_TIMEOUT_MS, `decode pass=${pass} set=${selection}`);
+        const refs = await faces.evaluateAll(images => images.map(img =>
+          [img.closest("[data-key]").dataset.key, img.src, img.naturalWidth, img.naturalHeight,
+            img.getBoundingClientRect().width, img.getBoundingClientRect().height]));
+        assert(refs.every(([, , , , width, height]) => width > 0 && height > 0));
+        console.log("Positions", selection, JSON.stringify(refs));
         const valid = result.filter(u => u && !u.startsWith("TIMEOUT:"));
         if (pass === MAX_PASSES) {
           for (const u of result.filter(u => typeof u === "string" && u.startsWith("TIMEOUT:"))) timedOut.push(u.slice(8));

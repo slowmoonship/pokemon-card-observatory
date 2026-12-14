@@ -348,7 +348,9 @@ function globalStats(pools, {days, ownership, counters, sharedBuybacks: buys, re
   const stale = Date.now() - Date.parse(days.at(-1).date) >= 2 * 86400000;
   const converted = fx?.length === days.length && fx.every((d,i) => d.date === days[i].date && d.gasUSD != null);
   return title(tr("全局统计", "Global stats"), `BW × Renaiss 128 · ${range}`)
-    + note(tr("数据更新至 ", "Data through ") + inventory)
+    + note(tr("数据更新至 ", "Data through ") + inventory
+      + " · " + tr("数据版本 ", "Data version ") + "V1-" + days.at(-1).date + "-"
+      + (totalIds - history.operations.reduce((sum, d) => sum + d.missing, 0)))
     + (stale ? note(tr("归档已滞后，最近完整日期见上方。", "Archive is behind. Last complete day shown above."), "accent-note") : "")
     + metrics([[tr("窗口内付费抽取", "Paid draws in window"), num(count), tr("按链上抽取编号", "By on-chain draw ID")],
       [tr("实际扣款", "Debited"), num(debits), tr("USDT · 付款本金", "USDT · principal")],
