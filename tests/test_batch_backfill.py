@@ -129,13 +129,23 @@ class BatchExecutor(unittest.TestCase):
         self.assertEqual(env.log()[-1]["batch"], 6)
 
     def test_lock_contention_blocks_integration(self):
-        env = self.env([dict(rc=1, category=None)])
-        (Path(self.tmp.name) / "private/error-eth_getLogs.json").write_text(
-            json.dumps(dict(category="transport", queue=[])))
+        env = self.env([dict(rc=1, category="transport")])
         code = env.run("--max-batches", "1", "--max-errors", "1", "--budget", "10",
                        "--integrate-after-error")
         self.assertEqual(code, 2)
         self.assertEqual(len(env.calls()), 1)
+
+    def test_stale_error_files_do_not_misclassify(self):
+        # An error file written before the batch starts must be ignored.
+        env = self.env([dict(rc=1), dict(rc=0, paid=107)])
+        (Path(self.tmp.name) / "private/error-eth_getLogs.json").write_text(
+            json.dumps(dict(category="transport", queue=[])))
+        code = env.run("--max-batches", "1", "--max-errors", "1", "--budget", "10",
+                       "--integrate-after-error")
+        self.assertEqual(code, 0)
+        entries = env.log()
+        self.assertEqual(entries[0]["error"], "local")
+        self.assertEqual(entries[1].get("integration"), True)
 
     def test_ctrl_c_preserves_checkpoint_and_exits_130(self):
         env = self.env([dict(rc=0, paid=101, sleep=30)])

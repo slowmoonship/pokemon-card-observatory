@@ -31,13 +31,15 @@ def read_missing_shards(root):
     return json.loads(checkpoint.read_text())["missingShards"] if checkpoint.exists() else None
 
 
-def classify_error(root, stderr):
-    """Classify the failure from checkpoint error files first, then stderr."""
-    candidates = sorted(root.glob("error-*.json"),
-                        key=lambda p: p.stat().st_mtime, reverse=True)
+def classify_error(root, stderr, since=0):
+    """Classify the failure from fresh checkpoint error files, then stderr.
+
+    Error files written before this batch started are stale and ignored."""
+    candidates = [p for p in root.glob("error-*.json") if p.stat().st_mtime >= since]
     if candidates:
+        newest = max(candidates, key=lambda p: p.stat().st_mtime)
         try:
-            category = json.loads(candidates[0].read_text()).get("category")
+            category = json.loads(newest.read_text()).get("category")
         except (OSError, json.JSONDecodeError):
             category = None
         if category:
@@ -140,10 +142,10 @@ def main():
 
     run_id = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
     batch_no = last_batch_number(log_file)
-    print(f"Batch backfill run {run_id}")
-    print(f"resume={resume}")
-    print(f"per-batch: logs={args.logs} repair={args.repair} receipts={args.receipts} budget={args.budget}")
-    print(f"log={log_file} (continuing at batch {batch_no + 1})")
+    print(f"Batch backfill run {run_id}", flush=True)
+    print(f"resume={resume}", flush=True)
+    print(f"per-batch: logs={args.logs} repair={args.repair} receipts={args.receipts} budget={args.budget}", flush=True)
+    print(f"log={log_file} (continuing at batch {batch_no + 1})", flush=True)
 
     def log(entry):
         entry.update(run=run_id, timestamp=time.time())
@@ -168,12 +170,15 @@ def main():
         if args.max_minutes and time.monotonic() - started > args.max_minutes * 60:
             stopped = "wall-clock limit reached"
             break
+        cycle_added = 0
+        batch_start = time.time()
         before = read_paid(private_root)
         returncode, out, err, interrupted = run_batch(
             resume, base, args.logs, args.repair, args.receipts, args.budget)
         planned_subcalls += args.budget
         after = read_paid(private_root)
         added = (after - before) if before is not None and after is not None else 0
+        cycle_added += added
         metrics = parse_metrics(out)
         entry = dict(batch=batch_no, returncode=returncode, added=added,
                      paid=after, missingShards=read_missing_shards(private_root),
@@ -181,7 +186,7 @@ def main():
                      elapsed=round(metrics.get("seconds", 0), 3))
         if interrupted:
             log(dict(entry, error="interrupted"))
-            print(f"[batch {batch_no}] interrupted by Ctrl-C; checkpoint preserved")
+            print(f"[batch {batch_no}] interrupted by Ctrl-C; checkpoint preserved", flush=True)
             return 130
         if returncode == 0:
             succeeded += 1
@@ -189,57 +194,63 @@ def main():
             total_added += added
             log(dict(entry, error=None))
             print(f"[batch {batch_no}] ok +{added} draws (run total {total_added}, "
-                  f"paid {after}, missing shards {entry['missingShards']})")
-            if added >= args.min_progress:
-                consecutive_no_progress = 0
-            else:
-                consecutive_no_progress += 1
-                if consecutive_no_progress >= args.max_consecutive_no_progress:
-                    stopped = f"{consecutive_no_progress} consecutive batches below {args.min_progress} new draws"
+                  f"paid {after}, missing shards {entry['missingShards']})", flush=True)
+        else:
+            # Failure path: classify, then decide whether integration is safe.
+            failed += 1
+            consecutive_errors += 1
+            category = classify_error(private_root, err, since=batch_start)
+            log(dict(entry, error=category, stderr=err.strip()[-300:]))
+            print(f"[batch {batch_no}] FAILED ({category}); see stderr in log", flush=True)
+            if args.integrate_after_error and category not in NO_INTEGRATE:
+                print(f"[batch {batch_no}] integrating cached shards (logs=0 repair=0)", flush=True)
+                istart = time.time()
+                before = read_paid(private_root)
+                rc, iout, ierr, interrupted = run_batch(
+                    resume, base, 0, 0, args.receipts, max(args.receipts, 1))
+                planned_subcalls += max(args.receipts, 1)
+                after = read_paid(private_root)
+                added = (after - before) if before is not None and after is not None else 0
+                cycle_added += added
+                log(dict(batch=batch_no, returncode=rc, added=added, paid=after,
+                         error=None if rc == 0 else classify_error(private_root, ierr, since=istart),
+                         stderr=ierr.strip()[-300:] if rc else None,
+                         integration=True))
+                if interrupted:
+                    print("interrupted during integration; checkpoint preserved", flush=True)
+                    return 130
+                if rc == 0:
+                    succeeded += 1
+                    consecutive_errors = 0
+                    total_added += added
+                    print(f"[batch {batch_no}] integration ok +{added} draws "
+                          f"(run total {total_added})", flush=True)
+                else:
+                    print(f"[batch {batch_no}] integration FAILED; stopping", flush=True)
+                    stopped = "integration after error failed"
+                    error_stop = True
                     break
-            continue
-        # Failure path: classify, then decide whether integration is safe.
-        failed += 1
-        consecutive_errors += 1
-        category = classify_error(private_root, err)
-        log(dict(entry, error=category))
-        print(f"[batch {batch_no}] FAILED ({category}); see stderr in log")
-        if args.integrate_after_error and category not in NO_INTEGRATE:
-            print(f"[batch {batch_no}] integrating cached shards (logs=0 repair=0)")
-            before = read_paid(private_root)
-            rc, iout, ierr, interrupted = run_batch(
-                resume, base, 0, 0, args.receipts, max(args.receipts, 1))
-            planned_subcalls += max(args.receipts, 1)
-            after = read_paid(private_root)
-            added = (after - before) if before is not None and after is not None else 0
-            log(dict(batch=batch_no, returncode=rc, added=added, paid=after,
-                     error=None if rc == 0 else classify_error(private_root, ierr),
-                     integration=True))
-            if interrupted:
-                print("interrupted during integration; checkpoint preserved")
-                return 130
-            if rc == 0:
-                succeeded += 1
-                consecutive_errors = 0
-                total_added += added
-                print(f"[batch {batch_no}] integration ok +{added} draws (run total {total_added})")
-            else:
-                print(f"[batch {batch_no}] integration FAILED; stopping")
-                stopped = "integration after error failed"
+            elif args.integrate_after_error:
+                print(f"[batch {batch_no}] integration suppressed after {category} failure",
+                      flush=True)
+            if consecutive_errors >= args.max_errors:
+                stopped = f"{consecutive_errors} consecutive errors"
                 error_stop = True
                 break
-        elif args.integrate_after_error:
-            print(f"[batch {batch_no}] integration suppressed after {category} failure")
-        if consecutive_errors >= args.max_errors:
-            stopped = f"{consecutive_errors} consecutive errors"
-            error_stop = True
-            break
+        if cycle_added >= args.min_progress:
+            consecutive_no_progress = 0
+        else:
+            consecutive_no_progress += 1
+            if consecutive_no_progress >= args.max_consecutive_no_progress:
+                stopped = (f"{consecutive_no_progress} consecutive batches "
+                           f"below {args.min_progress} new draws")
+                break
 
     print()
     print(f"run {run_id} summary: ok={succeeded} failed={failed} added={total_added} "
-          f"plannedSubcalls={planned_subcalls}")
+          f"plannedSubcalls={planned_subcalls}", flush=True)
     if stopped:
-        print(f"stopped: {stopped}")
+        print(f"stopped: {stopped}", flush=True)
     if error_stop or (failed and not succeeded):
         return 2
     return 0
