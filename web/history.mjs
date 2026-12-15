@@ -32,14 +32,14 @@ export function timeline(history, tr, num) {
     const label = measure.selectedOptions[0].textContent;
     const value = row => row[key] == null ? null : Number(row[key]) / (key === "gasWei" ? 1e18 : 1);
     const max = Math.max(1e-12, ...rows.map(r => (value(r) ?? 0) + (key === "draws" ? r.missing || 0 : 0)));
-    const unknown = tr("待核", "Unknown");
+    const unknown = tr("待确认", "Unknown");
     plot.replaceChildren();
-    reading.textContent = tr("暂无完整日", "No complete days");
+    reading.textContent = tr("还没有记录完整的日期", "No complete days yet");
     rows.forEach(row => {
       const v = value(row);
       const button = document.createElement("button");
       const info = row.date + " UTC · " + label + " " + (v == null ? unknown : num(v, key === "gasWei" ? 8 : 0))
-        + " · " + tr("未解释编号 ", "Unexplained IDs ") + num(row.missing);
+        + " · " + tr("待确认编号 ", "Unconfirmed IDs: ") + num(row.missing);
       button.setAttribute("aria-label", info);
       const show = () => {
         reading.textContent = info;

@@ -2,11 +2,11 @@ const titles = {
   verified_gacha_payments: ["Verified opening payments", "已核验开包付款"],
   verified_card_rewards: ["Verified card awards", "已核验发卡"],
   verified_buybacks: ["Verified buybacks", "已核验回购"],
-  verified_nft_cycles: ["Verified cash cycles", "已核验现金闭环"],
+  verified_nft_cycles: ["Paid openings with buybacks", "已付款并回购的记录"],
   daily_verified_activity: ["Verified activity by day", "按日汇总的已核验活动"],
   tracked_nft_registry: ["Tracked NFT registry", "有链接发卡的 NFT 名录"],
-  account_registry: ["Account registry", "账户注册表"],
-  coverage_windows: ["Coverage windows", "覆盖窗口"],
+  account_registry: ["Account list", "账户列表"],
+  coverage_windows: ["Dates covered", "记录范围"],
   collection_runs: ["Collection runs", "采集记录"],
   unmatched_events: ["Unmatched events", "未能配对的事件"],
   unknown_ip_events: ["Unknown-IP events", "IP 未确认的事件"],
@@ -33,32 +33,32 @@ export function cohortHome(api, model, cohort) {
   const holdValue = hold && hold.n ? String(hold.p50) : "—";
   return `${api.title("home", "pond", "leaf", api.t("SlowMoonShip field station", "SlowMoonShip 的卡牌观察站"),
     api.t("Slowbro’s Card Lab", "呆河马的卡牌研究所"),
-    api.t("A small Pokémon card field station. The frozen sample, the live card, and the account window stay in separate notebooks.",
-      "一座小小的宝可梦卡牌观察站。冻结样本、持续观察的那张卡，和账户时间窗口，记在三本不同的笔记里。"))}
+    api.t("Explore 50 NFTs, follow one card over time or browse 15 minutes of activity. Each collection is counted separately.",
+      "看看 50 枚 NFT 的故事，跟着一张卡去旅行，或翻翻 15 分钟的活动记录。三组数据分开统计。"))}
     ${api.status()}
     <section class="panel feature specimen-plate">
-      ${api.badge("book", api.t("Frozen research sample", "冻结研究样本"))}
-      ${api.heading(api.t("Fifty-NFT signature pages", "五十枚 NFT 的签名页"),
+      ${api.badge("book", api.t("Past records", "历史记录"))}
+      ${api.heading(api.t("A look at 50 NFTs", "50 枚 NFT 的故事"),
         api.t(`Snapshot ${api.utc(sample.generated_at)}. One newest page of 12 finalized signatures per NFT. Not a live market total.`,
           `快照 ${api.utc(sample.generated_at)}。每枚只取最近 12 条最终确认签名。这不是实时市场合计。`))}
       <div class="stat-grid">
-        ${api.stat(api.t("Frozen queue", "冻结队列"), sample.tracked_nfts, api.t("NFTs", "枚 NFT"))}
-        ${api.stat(api.t("Linked payments", "已链接付款"), sample.linked_payments)}
-        ${api.stat(api.t("Linked awards", "已链接发卡"), sample.linked_rewards)}
-        ${api.stat(api.t("Closed buyback loops", "完整回购闭环"), sample.closed_cycles)}
+        ${api.stat(api.t("NFTs tracked", "追踪数量"), sample.tracked_nfts, api.t("NFTs", "枚 NFT"))}
+        ${api.stat(api.t("Linked payments", "关联付款"), sample.linked_payments)}
+        ${api.stat(api.t("Linked awards", "关联发卡"), sample.linked_rewards)}
+        ${api.stat(api.t("Openings with a buyback", "开包后回购次数"), sample.closed_cycles)}
       </div>
-      <p class="hold-callout"><span>${api.t("Conditional hold, matched buybacks only", "条件性持有时间 · 只含已配对回购")}</span>
+      <p class="hold-callout"><span>${api.t("Time held before buyback", "回购前持有了多久")}</span>
         <b>${api.txt(holdValue)}</b><small>${hold && hold.n ? api.t(`seconds · median · n=${hold.n}`, `秒 · 中位数 · n=${hold.n}`) : ""}</small></p>
       ${api.note(api.language === "zh" ? sample.statements.hold_zh : sample.statements.hold_en)}
       ${api.note(api.language === "zh" ? sample.statements.coverage_zh : sample.statements.coverage_en)}
     </section>
     <section class="section panel live-case">
-      ${api.badge("route", api.t("Continuously observed case", "持续更新的链上观察案例"))}
-      ${api.heading(api.t(`The original NFT, ${model.overview.cycles} verified journeys`, `原来的那枚 NFT，${model.overview.cycles} 轮已核验循环`),
+      ${api.badge("route", api.t("Continuously observed case", "持续追踪"))}
+      ${api.heading(api.t(`The original NFT, ${model.overview.cycles} verified journeys`, `这枚 NFT 的旅程 · ${model.overview.cycles} 次开包和回购`),
         api.t("This journal keeps updating with the public site. Its events are not added to the frozen sample above, even where the same NFT appears in both.",
-          "这本笔记随公开站继续更新。即使同一枚 NFT 也出现在冻结样本里，两边的事件也不相加。"))}
+          "这本笔记随公开站继续更新。即使同一枚 NFT 也出现在这组记录里，两边的事件也不相加。"))}
       <div class="stat-grid">
-        ${api.stat(api.t("Verified cycles", "已核验循环"), model.overview.cycles)}
+        ${api.stat(api.t("Verified cycles", "开包后回购次数"), model.overview.cycles)}
         ${api.stat(api.t("Linked payments", "累计关联付款"), api.money(model.overview.paid_atoms), "USDC")}
         ${api.stat(api.t("Buyback payouts", "累计回购到账"), api.money(model.overview.recovered_atoms), "USDC")}
       </div>
@@ -79,18 +79,18 @@ export function cohortEconomics(api, cohort) {
   const missingPayment = sample.linked_rewards + sample.rewards_missing_payment;
   return `<section class="panel">${api.heading(api.t("Fifty-NFT sample", "五十枚 NFT 样本"),
       api.t("Payments are counted whether or not a buyback was matched. Recovery uses direct payments that already have a buyback.",
-        "付款按已链接发卡计数，不论后来有没有回购。回收率只使用已经回购的直接付款。"))}
+        "付款按关联发卡计数，不论后来有没有回购。回收率只使用已经回购的直接付款。"))}
       <div class="stat-grid">
-        ${api.stat(api.t("Linked payments", "已链接付款"), sample.linked_payments)}
-        ${api.stat(api.t("Linked awards", "已链接发卡"), sample.linked_rewards)}
+        ${api.stat(api.t("Linked payments", "关联付款"), sample.linked_payments)}
+        ${api.stat(api.t("Linked awards", "关联发卡"), sample.linked_rewards)}
         ${api.stat(api.t("Awards missing payment", "发卡缺付款"), missingPayment ? `${sample.rewards_missing_payment} / ${missingPayment}` : "—")}
         ${api.stat(api.t("Awards missing buyback", "发卡缺回购"), sample.linked_rewards ? `${sample.rewards_missing_buyback} / ${sample.linked_rewards}` : "—")}
         ${api.stat(api.t("Repeated linked awards", "重复链接发卡"), sample.repeated_linked_rewards)}
         ${api.stat(api.t("Pages capped at 12", "首页达到 12 条"), `${sample.truncated_initial_pages} / ${sample.tracked_nfts}`)}
       </div>
       <div class="section grid">
-        <div><h3>${api.t("Linked payments by opening amount", "按开包实付统计的已链接付款")}</h3>
-          ${api.chart(payments, api.t("Linked payments by opening amount", "按开包实付统计的已链接付款"))}</div>
+        <div><h3>${api.t("Linked payments by opening amount", "按开包实付统计的关联付款")}</h3>
+          ${api.chart(payments, api.t("Linked payments by opening amount", "按开包实付统计的关联付款"))}</div>
         <div><h3>${api.t("Median cash recovery where a direct buyback exists", "已有直接回购时的回收率中位数")}</h3>
           <p class="sub">${api.t("Line at 100%. Fees are not deducted.", "标线为 100%。未扣除费用。")}</p>
           ${api.chart(recovery, api.t("Median direct cash recovery", "直接付款回收率中位数"), "blue", "%", 100)}</div>
@@ -144,7 +144,7 @@ export function cohortArchive(api, cohort) {
         <a class="button" href="./cohort/${dataset.files.parquet}" download>${api.icon("download")}Parquet</a>
         <a class="button" href="./cohort/${dataset.files.json}" download>${api.icon("download")}JSON</a>
       </div></article>`).join("");
-  return `<section class="section">${api.heading(api.t("Reviewed 50-NFT tables", "已审核的 50 枚样本表"),
+  return `<section class="section">${api.heading(api.t("Records for 50 NFTs", "50 枚 NFT 的记录"),
       api.t("CSV, Parquet and JSON for the same six projections. Hint prices, wallets, memos and valuations are not in the files.",
         "六张投影同时提供 CSV、Parquet 和 JSON。候选价、钱包、memo 和估值不在文件里。"))}
     <div class="catalog">${cards}</div>
@@ -165,17 +165,17 @@ export function activityHome(api, activity) {
   const sample = activity.overview;
   const hold = sample.hold_seconds;
   return `<section class="section panel">
-    ${api.badge("chart", api.t("Account window", "账户时间窗口"))}
-    ${api.heading(api.t("Fifteen finalized minutes", "十五分钟最终确认窗口"),
+    ${api.badge("chart", api.t("Account activity", "账户记录"))}
+    ${api.heading(api.t("15 minutes of activity", "15 分钟里发生了什么？"),
       api.t(`${sample.start_utc} → ${sample.end_utc}. These counts stay in their own notebook.`,
-        `${sample.start_utc} 至 ${sample.end_utc}。这些数字留在自己的笔记里。`))}
+        `${sample.start_utc} 至 ${sample.end_utc}。单独统计这段时间的记录。`))}
     <div class="stat-grid">
       ${api.stat(api.t("Verified payments", "已核验付款"), sample.payments)}
       ${api.stat(api.t("Verified awards", "已核验发卡"), sample.rewards)}
       ${api.stat(api.t("Verified buybacks", "已核验回购"), sample.buybacks)}
-      ${api.stat(api.t("Closed cash cycles", "完整现金闭环"), sample.closed_cycles)}
+      ${api.stat(api.t("Openings with a buyback", "开包后回购次数"), sample.closed_cycles)}
     </div>
-    <p class="hold-callout"><span>${api.t("Conditional hold, matched buybacks in this window", "条件性持有时间 · 只含本窗口已配对回购")}</span>
+    <p class="hold-callout"><span>${api.t("Time held before buyback in this period", "这段时间内回购前的持有时长")}</span>
       <b>${api.txt(hold.median)}</b><small>${api.t(`seconds · median · n=${hold.n}`, `秒 · 中位数 · n=${hold.n}`)}</small></p>
     ${api.note(api.language === "zh" ? sample.statements.scope_zh : sample.statements.scope_en)}
     <a class="feature-link" href="${api.url("market")}">${api.icon("chart")}${api.t("Open this window", "查看这个窗口")} →</a>
@@ -200,10 +200,11 @@ export function activityMarket(api, activity) {
       ${api.stat(api.t("Signature pages", "签名页"), sample.pages)}
       ${api.stat(api.t("Missing transactions", "缺失交易"), sample.missing_transactions)}
     </div>
-    <h3>${api.t("Closed cycles by opening amount", "按开包金额统计的闭环")}</h3>
-    ${api.chart(tiers, api.t("Closed cycles by opening amount", "按开包金额统计的闭环"))}
+    <h3>${api.t("Buybacks by opening price", "各价格的开包和回购次数")}</h3>
+    ${api.chart(tiers, api.t("Buybacks by opening price", "各价格的开包和回购次数"))}
+    <details><summary>${api.t("How we checked these records", "这些记录是怎么核对的？")}</summary>
     ${api.note(api.t(`HTTP attempts ${sample.requests}, timeouts ${sample.timeouts}, HTTP 429 ${sample.rate_limits}. Coverage ${sample.complete ? "complete for the paged accounts" : "incomplete"}.`,
-      `HTTP 尝试 ${sample.requests} 次，超时 ${sample.timeouts} 次，429 为 ${sample.rate_limits} 次。已翻页账户的覆盖${sample.complete ? "完整" : "不完整"}。`))}
+      `HTTP 尝试 ${sample.requests} 次，超时 ${sample.timeouts} 次，429 为 ${sample.rate_limits} 次。已翻页账户的覆盖${sample.complete ? "完整" : "不完整"}。`))}</details>
     ${api.note(api.language === "zh" ? sample.statements.scope_zh : sample.statements.scope_en)}
   </section>`;
 }
@@ -215,11 +216,11 @@ export function activityEconomics(api, activity) {
     label: `${row.usdc_atoms / 1e6} USDC · n=${row.cycles}`,
     value: Math.round(row.median_recovery * 1000) / 10,
   }));
-  return `<section class="section panel">${api.heading(api.t("Fifteen-minute closed cycles", "十五分钟窗口里的闭环"),
+  return `<section class="section panel">${api.heading(api.t("Buybacks over 15 minutes", "15 分钟内的开包和回购"),
       api.t("Median cash recovery where a direct buyback was matched. The summed ratio is shown separately.",
-        "回收率中位数只统计已经配到直接回购的闭环。合计比率另外列出。"))}
+        "回收率中位数只看直接付款后回购的记录。合计比率另外列出。"))}
     <div class="stat-grid">
-      ${api.stat(api.t("Closed direct cycles", "直接付款闭环"), sample.direct_cycles)}
+      ${api.stat(api.t("Closed direct cycles", "直接付款后回购次数"), sample.direct_cycles)}
       ${api.stat(api.t("Median recovery", "回收率中位数"), sample.median_recovery == null ? "—" : `${Math.round(sample.median_recovery * 1000) / 10}%`)}
       ${api.stat(api.t("Summed payout / payment", "回购合计 ÷ 付款合计"), sample.sum_recovery == null ? "—" : `${Math.round(sample.sum_recovery * 1000) / 10}%`)}
       ${api.stat(api.t("Realized difference", "已实现差额"), api.money(sample.recovered_atoms - sample.paid_atoms), "USDC")}
@@ -252,7 +253,7 @@ export function activityArchive(api, activity) {
         ${dataset.files.parquet ? `<a class="button" href="./activity/${dataset.files.parquet}" download>${api.icon("download")}Parquet</a>` : ""}
         <a class="button" href="./activity/${dataset.files.json}" download>${api.icon("download")}JSON</a>
       </div></article>`).join("");
-  return `<section class="section">${api.heading(api.t("Reviewed 15-minute window", "已审核的 15 分钟窗口"),
+  return `<section class="section">${api.heading(api.t("15 minutes of activity", "15 分钟的活动记录"),
       api.t("Chain facts from one finalized account window. Restricted platform metadata is not included.",
         "来自一个最终确认账户窗口的链上事实。受限平台元数据没有放进来。"))}
     <div class="catalog">${cards}</div>
