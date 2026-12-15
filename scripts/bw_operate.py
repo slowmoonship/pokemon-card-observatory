@@ -73,12 +73,15 @@ def worker(command):
 def projection():
     from bw_player import project
     from bw_report import verified_snapshot
+    from bw_stage import generate
     worker('audit')
     name, snap = verified_snapshot(R)
     day = read(R/'daily/complete.json')['days'][-1]
     check(all(w['ownerBlock']==day['lastBlock'] for w in snap['windows'].values()),
           'custody boundary mismatch')
-    data = bundle(read(R/'candidate.json'), project(E,DB))
+    stats = generate(E/'round3',R)
+    check(stats==read(R/'candidate.json'), 'projection differs from audited candidate')
+    data = bundle(stats, project(E,DB))
     m, _ = verify(data)
     check(m['through']==cutoff() and name==read(R/'snapshots/current.json')['name'],
           'snapshot moved')
@@ -123,6 +126,7 @@ def execute(command, boot, now):
         save(retry=until,status='cooldown')
         print('Retry-After',until)
         return SKIP
+    previous = s.copy()
     attempts = s['attempts']+1 if command=='check' else s['attempts']
     save(attempts=attempts,status='running',reason=None,done=False,retry=now+600)
     try:
@@ -145,7 +149,11 @@ def execute(command, boot, now):
             upload()
         check(s['uploaded']==s['version'], 'unpublished snapshot')
         outcome = 'no-new-days' if not changed else 'verified'
-        save(done=s['through']>=target,status=outcome,retry=0,failedDay=None)
+        if command=='publish-data' and s['through']<target and previous.get('status')=='failed':
+            # Rechecking yesterday's upload cannot clear today's collection failure.
+            save(**{k:previous.get(k) for k in ('status','reason','retry','failedDay')})
+        else:
+            save(done=s['through']>=target,status=outcome,retry=0,failedDay=None)
         print(outcome,s['through'],s['remote'])
         return 0
     except Exception as exc:
@@ -153,6 +161,7 @@ def execute(command, boot, now):
         permanent = isinstance(exc,ValueError) or 'checksum' in reason or 'budget' in reason
         wait = 3600 if 'HTTP' in reason else 600
         save(status='upload-failed' if pending.exists() else 'failed',reason=reason,
+             lastFailure=dict(at=time.time(),reason=reason),
              failedDay=str(datetime.fromisoformat(cutoff()).date()+timedelta(days=1))
              if cutoff()<target else cutoff(),retry=max(time.time()+wait, float(cooldown.read_text()) if cooldown.exists() else 0),
              attempts=3 if permanent else s['attempts'])

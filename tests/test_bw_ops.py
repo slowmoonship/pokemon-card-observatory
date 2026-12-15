@@ -82,6 +82,36 @@ class Ops(unittest.TestCase):
         self.assertEqual(ops.execute('check','new',self.now),20)
         ops.worker.assert_not_called()
 
+    def test_old_upload_does_not_clear_new_day_failure(self):
+        ops.worker.side_effect=RuntimeError('HTTP 529')
+        self.assertEqual(ops.execute('check','b',self.now),1)
+        before=read(self.state)
+        self.assertEqual(ops.execute('publish-data','b',self.now),0)
+        after=read(self.state)
+        self.assertEqual(after['uploadedThrough'],'2026-12-13')
+        for k in ('reason','failedDay','retry','status'):
+            self.assertEqual(before[k],after[k])
+
+    def test_code_boundary_and_cache(self):
+        import bw_rollforward as roll
+        daily=self.root/'daily'
+        (self.root/'assets').mkdir()
+        put(self.root/'assets/balance.json',dict(owner='stock'))
+        put(daily/'complete.json',dict(days=[dict(lastBlock=99)],anchor='block'))
+        put(daily/'owners.json',dict(number='0x63',hash='block',
+            owners={'1':'stock','2':'coded','3':'empty'}))
+        with patch.object(roll.chain,'rpc',side_effect=[dict(hash='block'),'0xaa','0x',
+                                                       dict(hash='wrong')]):
+            with self.assertRaises(ValueError):
+                roll.classify(self.root,daily)
+        self.assertFalse((daily/'roles.json').exists())
+        with patch.object(roll.chain,'rpc',side_effect=[dict(hash='block'),'0xaa','0x',
+                                                       dict(hash='block')]) as rpc:
+            roll.classify(self.root,daily)
+            roll.classify(self.root,daily)
+            self.assertEqual(rpc.call_count,4)
+        self.assertEqual(read(daily/'roles.json'),dict(height=99,unknownTop10=2,codedTop10=1))
+
     def test_interrupted_and_stale_lock_state(self):
         put(self.state,dict(boot='b',status='running',attempts=1,done=False,retry=self.now+10))
         self.assertEqual(ops.execute('check','b',self.now),20)

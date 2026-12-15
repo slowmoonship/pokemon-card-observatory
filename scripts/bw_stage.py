@@ -3,7 +3,7 @@ from bw_archive import read, put, require
 from bw_projection import candidate, payment_history, checked_int, ROOT
 
 
-def stage(old,root):
+def generate(old,root):
     source=read(ROOT/'web/binance-statistics.json')
     history=read(root/'history.json')['days']
     days=read(old/'bw/summary.json')['days']
@@ -44,4 +44,8 @@ def stage(old,root):
             'unmatched burn')
     require(output['lifecycle']['returns']<=output['lifecycle']['exits']<=output['ownership']['sample']
             and assets['bw']['inventory']==output['ownership']['sampleInventory'],'sample mismatch')
-    put(root/'candidate.json',output)
+    return output
+
+
+def stage(old,root):
+    put(root/'candidate.json',generate(old,root))
