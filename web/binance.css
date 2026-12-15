@@ -94,3 +94,24 @@
   .observatory .brand small { font-size: .75rem; }
   .metric-grid dd { font-size: 1.24rem; }
 }
+.album,.scenario,.dex-picker { padding:16px; border:1px solid var(--line); border-radius:16px; margin-top:16px; background:var(--paper); }
+.album { display:flex; align-items:center; justify-content:space-around; gap:15px; background:linear-gradient(110deg,#ffebe3,#fcf8e6 50%,#dcefe1); }
+.album h2 { margin:0; }
+.album p,.album a,.scenario a { font-size:.88rem; }
+.album a,.scenario a { color:var(--leaf); font-weight:700; }
+.covers { display:flex; gap:16px; text-align:center; }
+.covers > div { width:clamp(85px,9vw,130px); }
+.covers .card-placeholder { width:100%; aspect-ratio:600/825; overflow:hidden; background:transparent; border:none; padding:0; }
+.covers .card-reference { font-size:0; }
+.covers .card-reference img { margin:0; border-radius:6px; }
+.covers .with-face a { display:none; }
+.covers strong { font-size:.9rem; }
+.scenarios { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr)); gap:10px; }
+.scenario { min-width:0; }
+.scenario summary { margin:12px 0; cursor:pointer; }
+#species-detail .pokemon-avatar { width:90px; height:90px; }
+@media(max-width:850px){
+ .album { display:block; padding:12px; }
+ .covers { margin-top:10px; gap:10px; overflow-x:auto; }
+ .covers > div { flex:none; width:92px; }
+}

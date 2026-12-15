@@ -3,7 +3,7 @@
 This command is offline and keeps outputs separate from the Pages builder.
 """
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from fractions import Fraction
 import json
 from math import comb, sqrt
@@ -225,6 +225,7 @@ def analyze(database, image_links, threshold=None, title_mapping=None):
         values = [row["reference_usd_cents"] for row in selected if row["reference_usd_cents"] is not None]
         upper = sum(row["tier"] in ("A", "S") for row in selected)
         windows[set_id] = {
+            "tiers": dict(sorted(Counter(r["tier"] for r in selected).items())),
             "draws": len(selected), "assets": len(assets), "matchedAssets": len(matched),
             "versions": len({row["printing_id"] for row in selected if row["printing_id"]}),
             **species_distribution(selected, mapping, registry),

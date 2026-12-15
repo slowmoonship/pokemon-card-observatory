@@ -17,7 +17,7 @@ PUBLIC_FILES = (
     "index.html", "archive.html", "binance.css", "binance.js", "history.mjs", "binance-statistics.json", "methodology.html", "styles.css", "app.js", "social.js", "datasets.js",
     "species.js", "illustrations.js", "cohort.js", "collection.js", "collection-catalogue.json",
 )
-PRIVATE_ART = (
+ART = (
     "assets/research-pond.webp",
     "assets/study-room.webp", "assets/collection-room.webp", "assets/archive-room.webp",
     "assets/slowbro-pond.webp", "assets/slowbro-desk.webp", "assets/slowbro-album.webp",
@@ -128,20 +128,50 @@ def prepare(state_file, destination):
         path = destination / name
         path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / "web" / name, path)
-    # The reviewed source is immutable. Publish a strict subset, without
-    # value-derived distributions, portraits, or character artwork.
-    projection = destination / "binance-statistics.json"
-    stats = load(projection)
-    for window in stats["windows"].values():
-        del window["relativeValuePercent"]
-    projection.write_text(json.dumps(stats, ensure_ascii=False, separators=(",", ":")))
-    (destination / "illustrations.js").write_text("export const illustrations = {};\n")
+    player = ROOT/'web/player.json'
+    if hashlib.sha256(player.read_bytes()).hexdigest() != "6c1afec61b28362181f661a86b48372a999f2e0de69c220ac64978313a7922b2":
+        raise ValueError("unexpected player projection")
+    stats = load(destination/'binance-statistics.json')
+    stats.update(load(player))
+    faces = load(ROOT/'config/faces.json')
+    portraits = load(ROOT/'config/portraits.json')
+    extras = set()
+    for folder, records in [('dex', portraits), ('faces', faces)]:
+        for key, entry in records.items():
+            digest = entry['sha256']
+            if not re.fullmatch('[a-f0-9]{64}', digest) or (folder == 'dex' and not key.isdecimal()):
+                raise ValueError('bad artwork id')
+            file = key+'.png' if folder == 'dex' else digest+Path(entry['url']).suffix
+            if Path(file).suffix not in ('.png','.webp','.avif'):
+                raise ValueError('bad artwork type')
+            name = 'assets/'+folder+'/'+file
+            if hashlib.sha256((ROOT/'web'/name).read_bytes()).hexdigest() != digest:
+                raise ValueError('artwork checksum mismatch')
+            extras.add(name)
+            entry['src'] = './'+name
+    stats['portraits'] = {key: entry['src'] for key,entry in portraits.items()}
+    for w in stats['windows'].values():
+        if w['asOf'] != stats['days'][-1]['date']:
+            raise ValueError('stale species snapshot')
+        for card in w['cards']:
+            face = faces.get(card['printing'])
+            if face:
+                card['source'] = card['source'] or face['page']
+                card['face'] = {k: face[k] for k in ('src','page','artist','width','height')}
+    (destination/'binance-statistics.json').write_text(json.dumps(stats, ensure_ascii=False, separators=(",", ":")))
+    for name in (*ART, *extras):
+        (destination/name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT/'web'/name, destination/name)
+    extras.update(ART)
+    for name in ('bw_faces.js','bw_faces.css'):
+        shutil.copyfile(ROOT/'scripts'/name, destination/name)
+        extras.add(name)
     export(state, destination / "data", species)
     shutil.copyfile(ROOT / "docs/POKEAPI-LICENSE.md", destination / "POKEAPI-LICENSE.md")
     shutil.copyfile(ROOT / "docs/binance-v1.md", destination / "BINANCE-METHODS.md")
     shutil.copyfile(ROOT / "docs/renaiss-publication.md", destination / "renaiss-publication.md")
     copied = copy_cohort(destination)
-    allowed = {*PUBLIC_FILES, "POKEAPI-LICENSE.md", "BINANCE-METHODS.md", "renaiss-publication.md", *copied} | {f"data/{key}.json" for key in CONTRACTS}
+    allowed = {*PUBLIC_FILES, *extras, "POKEAPI-LICENSE.md", "BINANCE-METHODS.md", "renaiss-publication.md", *copied} | {f"data/{key}.json" for key in CONTRACTS}
     if {p.relative_to(destination).as_posix() for p in destination.rglob("*") if p.is_file()} != allowed:
         raise ValueError("unexpected deployment artifact")
 

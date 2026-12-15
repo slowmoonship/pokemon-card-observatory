@@ -1,6 +1,27 @@
 # Renaiss player research · publication scope
 
-## Binance V1 review · 2026-12-13
+## PRODUCT-FINAL · 2026-12-15 · current
+
+This independent noncommercial fan site publishes verifiable historical facts, our statistics and individually matched catalogue illustrations. This editorial decision supersedes the older default exclusions below. Attribution records provenance and implies no license or endorsement. Respect source restrictions and access controls. Use the Japanese publisher’s pages as text links only. No raw Fair downloads, private caches, wallets, orders, certificates or provider responses are published by the three views.
+
+| Class | Decision |
+|---|---|
+| A · projection | Recompute Sets 156–158 with scripts/bw_player.py from the verified SQLite catalogue, reviewed registry and private checkpoint. Publish counts, tier distribution, weighted shares, diversity, USD reference summaries and same-Set simulations. |
+| B · interface | Both builds show the full species ranking, value and frequency tables, aggregate requests, dispatches, holdings, two separate Fanatics sales and the historical daily payment ledger. |
+| C · art | Include project fan art, [PokéAPI portraits](https://github.com/PokeAPI/sprites) and matched catalogue faces. Artist, page, URL, dimensions and digest are in config/faces.json. Portrait source and digest are in config/portraits.json. Original art is documented in docs/ui-illustrations.md. |
+| D · missing | Missing editions, exact physical printings, slab photos, closed cash proceeds, delivery, service fees and sufficient sales history remain unknown. No forecast or cross-Set 1,000-draw assumption. |
+| E · alternatives | Use TCGdex, Limitless, Pokémon TCG API, PennySleeve and DexiCards references where matched. Keep the S8a-P 014/025 publisher link without embedding the restricted scan. |
+
+### Public fields
+
+* Chain fields remain digest-pinned in web/binance-statistics.json. The build replaces its legacy windows with web/player.json. History rows include date, missing, draws, transactions, batches, gasWei and debitUSDT. Keep the previous verified cutoff on failed refresh.
+* Windows include draws, assets, matchedAssets, versions, identified, unknown, tiers, fixed and observed K/PDI, effectiveSpecies, top10Share, asOf, requested, multiSlots, repeatTokens, cards, species, values, experiments, book and independent comparison sales (date, minor, url).
+* Values include count, min, max, mean, quantiles, histogram and top8Share. Book includes costCents, ratio, probabilities and meanShortfall. Experiments include trials, mean, sd, quantiles, histogram, thresholdShare, meanShortfall, mc95 and upperHit.
+* Species include id, names, count, share, appearance, assets, versions, values, card group keys, held, requested, dispatch and inventory. Card groups include key, printing, name, names, series, number, language, year, grade, score, variant, rarity, species, count, share, value, range, source and face (src, page, artist, width, height). Portraits map public dex IDs to local images. FX includes date and gasUSD. Flows include unknownTop10, codedTop10, sharedExits and sharedReturns.
+
+Send the page URL and card number or dex ID to [slowmoonship](https://github.com/slowmoonship). Verify the source, remove the entry or replace its file and digest, rebuild and check the affected rank and detail before publication. Report the resolution on the original thread.
+
+## Historical Binance V1 review · 2026-12-13
 
 This editorial assessment replaces the narrower R5 selection below for the three new views. It covers the existing manually archived sold-out Sets 156–158 and separately collected public chain observations. It records what the project proposes to release for review. No platform or publisher endorsement or new license has been obtained.
 

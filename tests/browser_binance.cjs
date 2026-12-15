@@ -69,7 +69,7 @@ async function verify() {
 
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM });
   try {
-    for (const width of [1440, 390]) {
+    for (const width of [1440, 390, 768, 1280]) {
       for (const lang of ["zh", "en"]) {
         const tag = `${width}px-${lang}-${local ? "local" : "public"}`;
         await bounded(runCombo(width, lang, tag, browser), COMBO_TIMEOUT_MS, `combo ${tag}`);
@@ -101,7 +101,7 @@ async function runCombo(width, lang, tag, browser) {
     // placeholder fallback (strictly asserted in browser_bw_faces.cjs), so
     // an unreachable image host must not fail first-party assertions; the
     // failures are still recorded and reported.
-    if (local && request.url().startsWith("https://assets.tcgdex.net/")) {
+    if (fault && request.url().includes("/assets/faces/")) {
       externalImageFailures.push([request.url(), request.failure()?.errorText]);
       return;
     }
@@ -126,7 +126,7 @@ async function runCombo(width, lang, tag, browser) {
   if (local && cache) await page.route("https://assets.tcgdex.net/**", require("./face_cache.cjs")(cache));
   if (fault && local) {
     let seen = 0;
-    await page.route("https://assets.tcgdex.net/**", route => {
+    await page.route("**/assets/faces/**", route => {
       seen += 1;
       if (fault === "stall") return; // never respond: worst-case hang drill
       if (fault === "abort-all") return route.abort();
@@ -187,13 +187,9 @@ async function runCombo(width, lang, tag, browser) {
     assert.equal(await page.locator(".rank-grid").nth(1).locator(".card-placeholder a").count(), 20);
     await page.getByText("128 USDT", {exact:true}).waitFor();
     if (!local) {
-      // The four historical bins remain in the reviewed input only.
-      const source = require("../web/binance-statistics.json");
-      for (const [id,w] of Object.entries(stats.windows)) {
-        assert.equal(source.windows[id].relativeValuePercent.length, 4);
-        assert(!("relativeValuePercent" in w || "values" in w));
-      }
-      assert.equal(await page.locator(".rank-empty,.card-reference").count(),0);
+      assert.equal(stats.windows.all.values.count,978);
+      assert.equal(stats.windows.all.species.length,168);
+      assert.equal(await page.locator(".rank-grid .card-reference").count(),40);
     }
     const counts = await page.locator(".rank-grid").first().locator("ol").evaluateAll(lists =>
       lists.map(list => [...list.querySelectorAll("li")].map(li=>parseInt(li.querySelector("small").textContent))));
@@ -206,7 +202,7 @@ async function runCombo(width, lang, tag, browser) {
     await page.locator("#draw-study").getByText(lang === "zh" ? /不足 1000/ : /fewer than 1,000/).waitFor();
     await page.locator('a[href*="draws=100#"]').click();
     await page.locator("#draw-study").getByText("95%", { exact: true }).waitFor();
-    if (local) {
+    {
       assert(await page.locator("#draw-study .metric-grid dd").first().isVisible());
       assert.match(await page.locator("#draw-study").innerText(), lang === "zh" ? /仅计抽样误差/ : /simulation error only/);
       const anchor = page.locator(".rank-panel ol .rank-row a").first();
@@ -219,24 +215,21 @@ async function runCombo(width, lang, tag, browser) {
     await page.getByRole("heading", { name: heading, exact: true, level: 1 }).waitFor();
     await page.locator("#set-select").selectOption("all");
     await page.waitForURL(/set=all/);
-    if (local) {
+    {
       await page.locator("#value-mode").selectOption("sales");
-      await page.getByText(lang === "zh" ? /暂无可公开的同版/ : /No cleared same-edition/).waitFor();
+      await page.getByText(lang === "zh" ? /暂无足够的同版/ : /Insufficient same-edition/).waitFor();
       await page.locator("#value-mode").selectOption("max");
-    } else {
-      assert.equal(await page.locator("#value-mode,.rank-empty").count(),0);
-      assert.equal(await page.locator(".rank-grid li").count(),stats.windows.all.species.length);
     }
     await page.locator('a[href*="dex=25"]').last().click();
     await page.locator("#species-detail").getByRole("heading", { name: lang === "zh" ? "皮卡丘" : "Pikachu", exact: true }).waitFor();
-    if (local) {
+    {
       await page.locator("#card-sort").selectOption("year");
       await page.waitForURL(/sort=year/);
       await page.locator("#card-sort").waitFor();
     }
     await page.evaluate(() => scrollTo(0, 0));
-    assert.equal(await page.getByText(lang === "zh" ? "重复抽到的 NFT" : "NFTs drawn repeatedly").count(), local ? 1 : 0);
-    if (local) await page.getByText(lang==="zh" ? "同订单链上调拨榜" : "Matched on-chain dispatches",{exact:true}).waitFor();
+    assert.equal(await page.getByText(lang === "zh" ? "重复抽到的 NFT" : "NFTs drawn repeatedly").count(), 1);
+    await page.getByText(lang==="zh" ? "同订单链上调拨榜" : "Matched on-chain dispatches",{exact:true}).waitFor();
     await check("pokemon");
     await page.locator("#binance-nav a").nth(2).click();
     await page.getByRole("heading", { level: 1, name: lang === "zh" ? "全局统计" : "Global stats" }).waitFor();
@@ -251,6 +244,7 @@ async function runCombo(width, lang, tag, browser) {
     assert.equal(await page.getByText(lang==="zh" ? "历史已核付费抽取" : "Verified paid draws", {exact:true}).count(),1);
     await page.getByText(`V1-${stats.days.at(-1).date}-${paid}`, {exact:false}).first().waitFor();
     const records = [stats.history.preAnnouncement,...stats.history.operations];
+    assert.equal(await page.locator("#history-ledger tbody tr").count(), records.length);
     const expected = [paid.toLocaleString("en-US"),
       records.reduce((a,d)=>a+d.debitUSDT,0).toLocaleString("en-US"),
       (100*paid/stats.counters.reduce((a,d)=>a+d.delta,0)).toFixed(3)+"%",

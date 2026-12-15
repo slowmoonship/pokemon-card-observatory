@@ -2,7 +2,7 @@
  * Round-8 hardening: bounded image waits (img.decode raced against a timer),
  * operation timeouts, in-flight request tracking, failure diagnostics with
  * screenshot, a total process watchdog and guaranteed cleanup. Same
- * assertions as before: 29 distinct valid faces, zoom dialog, Escape close
+ * assertions as before: 70 distinct valid faces, zoom dialog, Escape close
  * and the loading-failure fallback link.
  */
 const assert = require("node:assert/strict");
@@ -63,7 +63,7 @@ async function verify() {
     /* Decode each image with a per-image time budget so a stalled external
      * request can no longer hang the evaluation forever. */
     const decodeAll = (imgs, ms) => Promise.all(imgs.map(img => Promise.race([
-      img.decode().then(() => img.naturalWidth === 600 && img.naturalHeight === 825 ? img.src : null, () => null),
+      img.decode().then(() => img.naturalWidth >= 460 && img.naturalHeight >= 640 ? img.src : null, () => null),
       new Promise(resolve => setTimeout(() => resolve("TIMEOUT:" + img.src), ms)),
     ])));
     const unique = new Set();
@@ -73,11 +73,11 @@ async function verify() {
      * Sweep the sets up to MAX_PASSES times, stopping once every expected
      * face validated; bounded overall by the total watchdog. */
     const MAX_PASSES = Number(process.env.FACES_PASSES || 3);
-    for (let pass = 1; pass <= MAX_PASSES && unique.size < 29; pass++) {
+    for (let pass = 1; pass <= MAX_PASSES && unique.size < 70; pass++) {
       let positions = 0;
       for (const selection of ["156", "157", "158", "all"]) {
         await page.goto(base + "/?lang=" + (process.env.FACES_LANG || "zh") + "&set=" + selection);
-        const faces = page.locator(".card-reference img");
+        const faces = page.locator(".rank-grid .card-reference img");
         await faces.first().waitFor({ timeout: 5000 });
         await faces.evaluateAll(images => images.forEach(img => { img.loading = "eager"; }));
         const result = await bounded(
@@ -97,11 +97,11 @@ async function verify() {
         for (const url of valid) unique.add(url);
         console.log("Rendered", selection, JSON.stringify(valid));
       }
-      if (unique.size === 29 || pass === MAX_PASSES) assert.equal(positions, 56);
+      if (unique.size === 70 || pass === MAX_PASSES) assert.equal(positions, 160);
     }
     console.log("Distinct images", unique.size);
     if (timedOut.length) console.log("Timed-out images (not counted):", JSON.stringify(timedOut));
-    const faces = page.locator(".card-reference img");
+    const faces = page.locator(".rank-grid .card-reference img");
     await faces.first().click();
     const dialog = page.locator("dialog.card-zoom");
     await dialog.waitFor();
@@ -112,18 +112,18 @@ async function verify() {
     assert(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth));
     await page.keyboard.press("Escape");
     await dialog.waitFor({ state: "hidden" });
-    const frame = page.locator(".with-face").first();
+    const frame = page.locator(".rank-grid .with-face").first();
     const key = await frame.getAttribute("data-key");
     await page.route("**/forced-missing.webp", route => route.abort());
     await frame.locator("img").evaluate(img => { img.src = "./forced-missing.webp"; });
-    const fallback = page.locator(`.card-placeholder[data-key="${key}"]`).first();
+    const fallback = page.locator(`.rank-grid .card-placeholder[data-key="${key}"]`).first();
     await fallback.locator("button").waitFor({ state: "detached" });
     assert.match(await fallback.locator("a").getAttribute("href"), /^https:\/\//);
     assert.deepEqual(errors, []);
     console.log("zoom, Escape and loading failure recovery passed");
-    /* The 29-image coverage assertion runs last: it depends on the external
+    /* The 70-image coverage assertion runs last: it depends on the external
      * image host, while zoom/fallback above are first-party behaviour. */
-    assert.equal(unique.size, 29);
+    assert.equal(unique.size, 70);
   } catch (error) {
     const report = {
       failing: error instanceof OpTimeout ? error.label : String(error && error.message || error),

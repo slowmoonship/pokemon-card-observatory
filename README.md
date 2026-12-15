@@ -1,14 +1,14 @@
 # Pokémon Card Observatory
 
-A SlowMoonShip research site for Pokémon physical card collectibles and their on-chain activity.
+An independent noncommercial fan observatory maintained by slowmoonship. The three player views cover historical packs, Pokémon and aggregate activity. See [current publication scope](docs/renaiss-publication.md) for editorial decisions, sources and corrections.
 
 [Open the observatory](https://slowmoonship.github.io/pokemon-card-observatory/) · [Data methodology](docs/methodology.md) · [Research graphic exports](reports/social/README.md)
 
-V0.3 follows one independently verified Solana Core NFT. Its historical seed contains five matched opening, award and buyback cycles. The site also includes a 21-species focus registry. The market view reports observed cohort activity. Platform volume, reference valuations and market rankings are unavailable in this release.
+The legacy V0.3 archive follows one independently verified Solana Core NFT. Its historical seed contains five matched opening, award and buyback cycles. The site also includes a 21-species focus registry. The market view reports observed cohort activity. Platform volume, reference valuations and market rankings are unavailable in this release.
 
 ## Run from a clean clone
 
-Python 3.10 or newer is sufficient. The site ships with no bundled third-party card images or frontend dependencies.
+Python 3.10 or newer is sufficient. The release includes selected catalogue references, portraits and their source manifests. No frontend packages are required.
 
 ```bash
 python3 -B -m unittest discover -s tests

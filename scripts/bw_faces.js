@@ -1,6 +1,4 @@
-// Copied exclusively into the owner-only preview. No artwork is stored in either build.
 export function attachFaces(main, cards, tr) {
-  if (document.body.dataset.research !== "local" || !["127.0.0.1", "localhost", "[::1]"].includes(location.hostname)) return;
   const byKey = new Map(cards.map(c => [String(c.key), c]));
   const label = tr("参考卡样", "Reference");
   const dialog = document.createElement("dialog");
@@ -8,14 +6,12 @@ export function attachFaces(main, cards, tr) {
   dialog.setAttribute("aria-labelledby", "card-caption");
   dialog.innerHTML = '<form method="dialog"><button class="button" autofocus></button></form><p id="card-caption"></p><small></small>';
   dialog.querySelector("button").textContent = tr("关闭", "Close");
-  dialog.querySelector("small").textContent = tr(
-    "TCGdex 目录参考卡面 · 实物印次及封装未核 · 仅本机浏览",
-    "TCGdex catalogue reference · physical printing and slab unverified · private viewing only");
   document.body.append(dialog);
   dialog.addEventListener("close", () => dialog.querySelector("img")?.remove());
   for (const frame of main.querySelectorAll(".card-placeholder[data-key]")) {
     const card = byKey.get(frame.dataset.key);
-    if (!card?.referenceFace || !/^https:\/\/assets\.tcgdex\.net\/(ja|en)\/[\w]+\/[\w.]+\/\d+\/high\.webp$/.test(card.referenceFace)) continue;
+    if (!card?.face) continue;
+    const {src, artist, page, width, height} = card.face;
     const button = document.createElement("button");
     button.className = "card-reference";
     button.type = "button";
@@ -42,7 +38,7 @@ export function attachFaces(main, cards, tr) {
     face.onload = () => {
       clearTimeout(timer);
       visible.disconnect();
-      if (face.naturalWidth !== 600 || face.naturalHeight !== 825) fallback();
+      if (face.naturalWidth !== width || face.naturalHeight !== height) fallback();
     };
     button.append(face, label);
     button.onclick = () => {
@@ -52,11 +48,17 @@ export function attachFaces(main, cards, tr) {
       large.onerror = () => dialog.close();
       dialog.querySelector("p").textContent = [face.alt, card.series].join(" · ");
       dialog.querySelector("p").after(large);
+      const credit = document.createElement("a");
+      credit.href = page;
+      credit.target = "_blank";
+      credit.rel = "noopener noreferrer";
+      credit.textContent = [new URL(page).hostname, artist].filter(Boolean).join(" · ") + " ↗";
+      dialog.querySelector("small").replaceChildren(credit, tr(" · 目录参考图，实物印次和封装未核", " · Catalogue image, physical printing and slab unverified"));
       dialog.showModal();
     };
     frame.classList.add("with-face");
     frame.prepend(button);
-    face.src = card.referenceFace;
+    face.src = src;
     visible.observe(face);
   }
 }

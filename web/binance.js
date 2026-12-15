@@ -35,8 +35,8 @@ const main = document.querySelector("main");
 const date = "2026-12-06";
 const machineId = "0x3ae077b5fe295582972b50943e3efd4f3110d01b1aa1ec9032e56a2579b02611";
 const artwork = new Set([6, 25, 94, 129, 130, 133, 134, 135, 136, 150, 151, 196, 197, 249, 250, 382, 383, 384, 470, 471, 700]);
-const publication = tr("精确数据尚未取得公开使用资格。", "Exact figures are awaiting publication clearance.");
-const pendingImage = tr("卡样待授权", "Image pending");
+const publication = tr("当前样本缺少可核验数据。", "No verified observations in this sample.");
+const pendingImage = tr("版别待核", "Edition unresolved");
 const historical = tr("已售罄历史样本，不代表当前在售池 · Set", "Sold-out sample, not the current offering · Sets");
 const editionNote = tr("评级采用档案标签。点击卡样来源查看目录参考图，实物印次待核。并列按固定目录顺序选取。", "Grades use historical labels. Card source links show edition references. Physical print runs are unverified. Ties use fixed catalogue order.");
 
@@ -51,9 +51,10 @@ const chart = (rows, format = num, max = Math.max(1, ...rows.map(row => row[1]))
   return `<ul class="chart">${rows.map(([label, count, annotation]) =>
     `<li><span>${label}</span>${track(count / max)}<strong>${format(count)}${annotation ? ` · ${annotation}` : ""}</strong></li>`).join("")}</ul>`;
 };
+let portraits = {};
 const avatar = id => {
-  const src = id === 80 ? "./assets/slowbro-mark.webp" : artwork.has(id) ? `./assets/species/${id}.webp` : null;
-  return document.body.dataset.research === "local" && src ? `<img class="pokemon-avatar" width="41" height="41" loading="lazy" src="${src}" alt="">`
+  const src = id === 80 ? "./assets/slowbro-mark.webp" : artwork.has(id) ? `./assets/species/${id}.webp` : portraits[id];
+  return src ? `<img class="pokemon-avatar" width="41" height="41" loading="lazy" src="${src}" alt="">`
     : `<span class="pokemon-avatar avatar-fallback" aria-hidden="true">#${num(id)}</span>`;
 };
 const cardThumb = (source, key) => `<span class="card-placeholder"${key == null ? "" : ` data-key="${text(key)}"`}>${sourceLink(source, tr("卡样来源", "Card source")) || pendingImage}</span>`;
@@ -138,7 +139,16 @@ function scopeText(pools) {
   return `${historical} · ${pools.map(pool => pool.id).join(" / ")} · ${tr("归档", "Archived")} ${date} UTC`;
 }
 
-function study(pools, window, price) {
+function scenario(pool, windows) {
+  const w = windows[pool.id];
+  const exp = w.experiments[draws];
+  return `<article class="scenario"><h3>Set ${pool.id} · ${pct(exp.thresholdShare)} ${tr("账面回本","book break-even")}</h3>
+    ${metrics([[tr("平均总参考值","Mean total"),usd(exp.mean)],[tr("未达标平均差额","Mean shortfall"),usd(exp.meanShortfall)]])}
+    <details><summary>${tr("查看价值分布","See distribution")}</summary>${histogram(exp.histogram, exp.trials)}</details>
+    <a href="${text(link("pack",{set:pool.id,draws}))}#draw-study">${tr("查看模拟区间","Simulation intervals")} ↗</a></article>`;
+}
+
+function study(pools, window, price, windows) {
   const costNote = window.book ? tr("假设 1 USDT = 1 USD，仅比较归档参考值与扣款本金，未计费用。参考值时点未核实。", "Assumes 1 USDT = 1 USD. Archived references vs principal only, before fees. Valuation times are unverified.") : tr("选择单个 Set 查看研究范围。", "Select one Set to study a single pool.");
   const cashNote = tr("缺少净回购与到账闭环，现金分布未知。", "Net buyback and settlement evidence is required for cash recovery.");
   const options = `<div class="controls" aria-label="${tr("研究次数", "Draw count")}">${[10, 100, 1000].map(n =>
@@ -150,7 +160,7 @@ function study(pools, window, price) {
     const experiment = window.experiments?.[draws];
     const index = draws === 10 ? 0 : 1;
     body = note(tr(`按历史单价计算，${draws} 次合计扣款 ${num(draws * price)} USDT，额外费用待核。`, `At the historical unit price, ${draws} draws cost ${num(draws * price)} USDT before any additional charges.`));
-    if (window.book) body += metrics([
+    if (experiment && window.book) body += metrics([
       [tr("账面达标概率 · 情景", "Book break-even · scenario"), pct(window.book.probabilities[draws]), tr("总参考值 ≥ 扣款本金", "Total reference ≥ principal")],
       [tr("平均参考值 / 本金", "Mean reference / principal"), pct(window.book.ratio)]]);
     if (experiment?.mc95) body += metrics([
@@ -158,6 +168,7 @@ function study(pools, window, price) {
         tr(`${num(experiment.trials)} 次模拟，仅计抽样误差`, `${num(experiment.trials)} trials · simulation error only`)],
       [tr("未达标时平均账面差额", "Mean shortfall below principal"), usd(experiment.meanShortfall)],
       [tr("总参考值标准差", "Total reference SD"), usd(experiment.sd), tr("有限总体解析值", "Finite-population formula")]]);
+    if (!experiment) body += `<div class="scenarios">${pools.map(pool => scenario(pool, windows)).join("")}</div>`;
     body += experiment ? metrics([[tr("总参考值均值", "Mean total reference value"), usd(experiment.mean)],
         [tr("中位数", "Median"), usd(experiment.quantiles[50])],
         [tr("50% 预测区间", "50% prediction interval"), [25, 75].map(n => usd(experiment.quantiles[n])).join(" – ")],
@@ -170,7 +181,7 @@ function study(pools, window, price) {
     ${options}${body}${note(`${costNote} ${cashNote}`, "accent-note")}</section>`;
 }
 
-function pack(catalogue, pools, window, price) {
+function pack(catalogue, pools, window, price, windows) {
   const sample = pools.reduce((sum, pool) => sum + pool.slots, 0);
   const costs = tr("已核验历史扣款，另计费用待核", "Historical debit before any additional fees");
   const book = window.book ? tr("单抽情景 · 1 USDT 按 1 USD，未计费用，估值时点待核", "Scenario · 1 USDT at 1 USD, before fees, valuation dates unknown")
@@ -196,8 +207,15 @@ function pack(catalogue, pools, window, price) {
     [tr("固定范围零产出", "Zero observed in fixed range"), num(window.fixedK - window.observedK)],
     [tr("有效物种数", "Effective species"), num(window.effectiveSpecies, 1)],
   ]) : note(publication);
-  return title("BW × Renaiss 128", scopeText(pools), setControls(catalogue.pools)) + overview
-    + note(values ? tr("参考值并非现价，估值时点待核。假设 1 USDT 等于 1 USD，额外费用未知，账面达标不代表现金回本。","References are not current prices. Dates and fees are unknown. Assuming 1 USDT equals 1 USD does not establish cash recovery.")
+  const showcase = rowsSorted(cards.filter(c => c.face), c => c.value).slice(0, 5);
+  const album = `<div class="album"><div><h2>${tr("高价值精选","Featured references")}</h2>
+    <p>${tr("点击卡面放大 · 目录参考图","Tap to enlarge · catalogue art")}</p>
+    <a href="#draw-study">${tr("10 抽与 100 抽研究","10 & 100 draws")} ↓</a></div>
+    <div class="covers">${showcase.map(c => `<div>${cardThumb(c.source,c.key)}<strong>${usd(c.value)}</strong></div>`).join("")}</div></div>`;
+  return title("BW × Renaiss 128", scopeText(pools), setControls(catalogue.pools)) + overview + album
+    + metrics([[tr("平均参考值","Mean reference"),usd(values.mean)],[tr("中位参考值","Median reference"),usd(values.quantiles[50])],
+      [tr("均值 / 本金","Mean / cost"),pct(window.book.ratio)],[tr("单抽账面回本","Single draw · book break-even"),pct(window.book.probabilities[1])]])
+    + note(values ? tr("Renaiss Fair 归档参考值并非现价，估值时点待核。假设 1 USDT 等于 1 USD，额外费用未知，账面达标不代表现金回本。","Renaiss Fair archive references are not current prices. Dates and fees are unknown. Assuming 1 USDT equals 1 USD does not establish cash recovery.")
       : tr("参考值、价值排名与账面回本待审，现金回本缺少净到账。","Values, rankings and book estimates await review. Net proceeds are unknown."))
     + (values ? "" : note(tr("公开榜仅在已披露条目中排序。","Public ranks use disclosed entries only.")))
     + section(tr("历史样本出现过哪些宝可梦？", "Which Pokémon appeared in the sample?"),
@@ -211,6 +229,9 @@ function pack(catalogue, pools, window, price) {
       note(editionNote + " " + tr("出现占比以全部卡位为分母，仅已匹配版别参与排名。", "Shares use all slots. Only matched editions enter the rankings.")) + (cards.length ? ranks(tr("最常见卡牌 TOP 10", "Most common cards · Top 10"), tr("最稀有卡牌 TOP 10", "Rarest cards · Top 10"), cards, r => r.count, rankedCard)
         : note(tr("单池的分级频次仍待审核，可在全部 Set 查看合并榜。", "Per-Set grade counts are under review. Select all Sets for pooled rankings.")))
       + `<div class="details-block"><details ${cards.length ? "" : "open"}><summary>${tr("查看已核验代表卡版", "View verified representative editions")}</summary><div>${profiles(catalogue)}</div></details></div>`)
+    + `<details class="details-block"><summary>${tr("全部已识别卡版与评级组","All identified editions and grades")} · ${cards.length}</summary>
+       ${list(tr("按出现次数排序","By frequency"), rowsSorted(cards,c=>c.count), (c,i)=>rankedCard(c,i,true))}</details>`
+    + section(tr("卡池稀有度 · 历史档位","Historical pool tiers"),chart(Object.entries(window.tiers).map(([k,n])=>[k,n,pct(n/sample)])))
     + section(tr("宝可梦产出不平衡指数", "Pokémon Distribution Imbalance Index"),
       note(tr("以等概率为比较基准。0 表示均匀，100 表示全部集中于一个物种，用于衡量集中程度。", "Equal species probability defines the comparison. Zero is uniform and 100 is complete concentration in one species.")) + note(tr("PDI 使用已识别卡位的分摊权重。固定图鉴含零产出，观察范围只计出现过的物种。越高越集中，不能据此判断作弊概率或违规。","PDI uses split weights on identified slots. The fixed range includes unseen species. The observed range excludes them. Higher means more concentrated, without implying cheating odds or a rule violation.")) + pdi)
     + (values ? section(tr("卡牌价值排行", "Card value rankings"),
@@ -225,7 +246,7 @@ function pack(catalogue, pools, window, price) {
         [tr("期望现金回收率", "Expected cash recovery"), null, tr("需要净到账和成本", "Net settlement and cost needed")]])
       + note(tr("前两项是抽到足以覆盖成本的概率。期望现金回收率用平均净到账除以实际成本。", "Break-even is the chance of covering cost. Expected cash recovery divides average net settlement by actual cost.")))
     : "")
-    + study(pools, window, price) + `<details class="details-block"><summary>${tr("机器与历史 Set 证据", "Machine and historical Set evidence")}</summary>
+    + study(pools, window, price, windows) + `<details class="details-block"><summary>${tr("机器与历史 Set 证据", "Machine and historical Set evidence")}</summary>
       <p class="scope" style="overflow-wrap:anywhere">${machineId}</p><p>${pools.map(pool =>
         `<a href="${text(archive("pools", {set: pool.id}))}">Set ${pool.id} ↗</a>`).join(" · ")}</p></details>`;
 }
@@ -264,6 +285,7 @@ function pokemon(catalogue, pools, window) {
       ...(row?.inventory != null ? [
         [tr("库存持有比例", "Inventory share"), pct(row.inventory / row.assets), `${row.inventory} / ${row.assets} NFT · ${cutoff} UTC`],
         [tr("申请后链上调拨", "Dispatched on chain"), num(row.dispatch), period]] : []),
+      ...(row?.values ? valueMetrics(row.values).slice(0,4) : []),
       [tr("已确认回购", "Verified buybacks"), null, tr("到账关联待核", "Settlement link pending")],
       [tr("玩家持有", "Player-held"), null, tr("缺少地址归因", "Address coverage needed")],
       [tr("已确认兑换", "Confirmed redemptions"), null, tr("缺少履约证据", "Fulfillment evidence needed")],
@@ -278,6 +300,8 @@ function pokemon(catalogue, pools, window) {
       <div class="details-block">${profiles(catalogue, dex)}</div></section>`;
   }
   return title(tr("宝可梦", "Pokémon"), scopeText(pools), setControls(catalogue.pools))
+    + `<div class="controls dex-picker"><label for="species-select">${tr("查找宝可梦","Find a Pokémon")}</label>
+       <select id="species-select"><option value="">${tr("选择图鉴编号","Choose Pokédex entry")}</option>${rowsSorted(species,r=>r.id,true).map(r=>`<option value="${r.id}" ${dex===r.id?"selected":""}>#${r.id} ${text(pair(r.names))}</option>`).join("")}</select></div>` + detail
     + section(tr("物种出现与版别证据", "Species appearances and editions"),
       note(tr(`出现比例以全部 ${num(window.identified+window.unknown)} 个卡位为分母。物种记录含标题识别，版别数只计已匹配项。`,
         `Shares use all ${num(window.identified+window.unknown)} slots. Species may be title-based. Only matched editions count.`))
@@ -289,7 +313,7 @@ function pokemon(catalogue, pools, window) {
         !window.values ? list(tr("其他已披露物种","Other disclosed species"),occurrence.slice(10),renderOccurrence)
         : list(mode === 50 ? tr("历史样本参考值中位数","Sample median reference") : tr("历史样本最高参考价值 TOP 10", "Highest historical sample reference · Top 10"), market.slice(0, 10),
           (r, i) => rankedSpecies(mode === 50 ? {...r, values: {median: r.values.quantiles[50]}} : r, i, mode === 50 ? "median" : "max", true),
-          valueMode === "sales" ? tr("暂无可公开的同版同级成交序列。", "No cleared same-edition and same-grade sales series.") : publication))
+          valueMode === "sales" ? tr("暂无足够的同版同级成交序列。", "Insufficient same-edition and same-grade sales series.") : publication))
       + (window.values && occurrence.length > 10 ? `<details class="details-block"><summary>${tr("展开完整产出榜", "Expand full appearance ranking")}</summary>
         <div>${list(tr("完整产出榜", "Full appearance ranking"), occurrence, renderOccurrence)}</div></details>` : ""))
     + (window.requested ? section(tr("历史资产 · 兑换申请榜", "Historical assets · Redemption requests"),
@@ -315,7 +339,7 @@ function pokemon(catalogue, pools, window) {
     + (window.repeatTokens != null ? section(tr("库存持有 · 按独立 NFT 数排序", "Inventory holdings by distinct NFT count"),
         note(cutoff + tr(" UTC 末快照。库存持有无法单独证明回流或现金回购。点击产出榜物种查看详情。", " UTC close. Inventory alone cannot establish a return or a buyback. Select a species in the appearance ranking for details."))
         + chart(rowsSorted(species, r=>r.assets).slice(0,10).map(r=>[text(pair(r.names)),r.inventory/r.assets,`${r.inventory}/${r.assets}`]),pct,1)) : "")
-    + section(tr("已核验卡版档案", "Verified card profiles"), `<div class="controls">${focus}</div>`) + detail;
+    + section(tr("已核验卡版档案", "Verified card profiles"), `<div class="controls">${focus}</div>`);
 }
 
 function dailyLedger(days) {
@@ -345,6 +369,10 @@ function paymentCoverage(history, days, totalIds) {
       [tr("运营期已核扣款", "Verified operating debits"), num(sum("debitUSDT")), "USDT"],
       [tr("运营期网络 Gas", "Operating network gas"), num(Number(gas)/1e18, 8), "BNB"]
     ]) + note(tr("连续完整窗口 ", "Continuous complete window ") + window)
+    + `<details class="details-block"><summary>${tr("全历史逐日付款与批量交易","Historical daily payments and batches")}</summary>
+       <div class="table-wrap"><table class="evidence-table" id="history-ledger"><thead><tr>
+       <th>UTC</th><th>${tr("已核抽取","Draws")}</th><th>${tr("付款","Payments")}</th><th>${tr("批量","Batches")}</th><th>USDT</th><th>${tr("缺口","Missing")}</th>
+       </tr></thead><tbody>${[history.preAnnouncement,...operations].map(d=>`<tr><th>${d.date}</th>${[d.draws,d.transactions,d.batches,d.debitUSDT,d.missing].map(n=>`<td>${num(n)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`
     + (gaps.length ? note(tr("下列日期只列尚缺证据的编号数，已核数量是下限。", "Bars show missing IDs only. Verified counts are lower bounds."))
       + chart(gaps.map(d => [d.date, d.missing, d.draws == null ? tr("待核", "Pending") : tr("已核 ", "Verified ") + num(d.draws)])) : ""));
 }
@@ -491,8 +519,11 @@ async function render() {
     privatePreview ? getJSON("./binance-research.json") : null
   ]);
   if (catalogue.pools.some(pool => String(pool.id) === selectedParam)) selected = selectedParam;
-  const research = local ?? statistics;
-  const window = research?.windows[selected];
+  portraits = statistics.portraits;
+  const research = local ? {...statistics, fx:local.fx, flows:local.flows} : statistics;
+  if (local && local.windows[selected].asOf !== statistics.windows[selected].asOf) throw Error("Snapshot mismatch");
+  const projected = statistics.windows[selected];
+  const window = local ? {...projected,...local.windows[selected],cards:projected.cards} : projected;
   const pools = catalogue.pools.filter(pool => selected === "all" || String(pool.id) === selected);
   const sharedNav = selected !== "all" ? {set: selected} : {};
   document.querySelector("#binance-nav").innerHTML = Object.entries(views).map(([id, names]) =>
@@ -512,16 +543,19 @@ async function render() {
   document.querySelector("#binance-footer").innerHTML = `<a href="${text(archive("home"))}">${tr("历史档案", "Research archive")}</a>
     <a href="./methodology.html">${tr("历史数据方法", "Archive methodology")}</a>
     <a href="./BINANCE-METHODS.md">${tr("Binance 指标口径", "Binance metric definitions")}</a>
-    <a href="${text(archive("archive"))}">${tr("历史数据下载", "Archive data downloads")}</a>`;
+    <a href="${text(archive("archive"))}">${tr("历史数据下载", "Archive data downloads")}</a>
+    <p>${tr("本站由宝可梦爱好者独立维护，是非商业粉丝项目，旨在分享卡牌收藏乐趣及历史数据观察。本站与 Pokémon、Nintendo、Binance Wallet、Renaiss 不存在官方隶属关系。相关作品及素材权利归各自权利人所有。如有疑问，请联系", "An independent, noncommercial fan project sharing the joy of Pokémon card collecting and historical observations. Unaffiliated with Pokémon, Nintendo, Binance Wallet or Renaiss. All works belong to their respective rights holders. For review or removal, contact")}
+    <a href="https://github.com/slowmoonship">slowmoonship</a> · ${tr("本站呆河马与物种同人插画 · 图鉴","Original fan art · Pokédex")}
+    <a href="https://github.com/PokeAPI/sprites">PokéAPI / The Pokémon Company</a> · ${tr("卡面来源与画师见放大图","Card sources and illustrator credits in zoom")} · TCGdex / Limitless / Pokémon TCG API / PennySleeve / DexiCards</p>`;
   const renderer = {pack, pokemon, global: () => globalStats(catalogue.pools, statistics, research.fx, research.flows)};
-  main.innerHTML = (privatePreview ? note(tr("本地研究预览 · 含待审字段", "Local research preview · contains fields awaiting clearance"), "accent-note") : "")
-    + renderer[view](catalogue, pools, window, statistics.days[0].unitUSDT);
+  main.innerHTML = (privatePreview ? note(tr("本地研究预览 · 与公开版共享统计", "Local research preview · shared statistics"), "accent-note") : "")
+    + renderer[view](catalogue, pools, window, statistics.days[0].unitUSDT, statistics.windows);
   if (view === "global") timeline(statistics.history, tr, num);
-  if (privatePreview && window?.cards?.length && view !== "global") {
+  if (window?.cards?.length && view !== "global") {
     const {attachFaces} = await import("./bw_faces.js");
     attachFaces(main, window.cards, tr);
   }
-  for (const [id, key, anchor] of [["set-select", "set", ""], ["value-mode", "value", ""], ["card-sort", "sort", "#species-detail"]]) {
+  for (const [id, key, anchor] of [["species-select","dex","#species-detail"],["set-select", "set", ""], ["value-mode", "value", ""], ["card-sort", "sort", "#species-detail"]]) {
     document.querySelector("#" + id)?.addEventListener("change", event => {
       const next = new URLSearchParams(params);
       next.set("view", view);
