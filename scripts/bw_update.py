@@ -78,7 +78,7 @@ def run(old,root,catalogue,logs,receipts,repair,check,mode="historical-backfill"
             from bw_daily import refresh
             refresh(old,directory)
             if (directory/'complete.json').exists():
-                from bw_rollforward import advance
+                from bw_rollforward import advance, classify
                 latest=read(directory/'complete.json')['days'][-1]
                 target=directory/'rollforward.json'
                 if not target.exists() or read(target)['ownership']['height']!=latest['lastBlock']:
@@ -90,6 +90,7 @@ def run(old,root,catalogue,logs,receipts,repair,check,mode="historical-backfill"
                 assets = read(target)['ownership']
                 if assets['height'] != latest['lastBlock'] or assets['supply'] != latest['closeSupply']:
                     raise SystemExit(4)
+                classify(old,directory)
             return
         if mode=='audit':
             with daily_reader(root):

@@ -108,7 +108,7 @@ def copy_cohort(destination):
     return [*copy_tree("cohort", destination), *copy_tree("activity", destination)]
 
 
-def prepare(state_file, destination):
+def prepare(state_file, destination, binance_ref=None):
     if destination.exists() and any(destination.iterdir()):
         raise ValueError("Pages output must be a fresh directory")
     state = validate(load(state_file), load(ROOT / "config/cohort.json"))
@@ -132,7 +132,12 @@ def prepare(state_file, destination):
     if hashlib.sha256(player.read_bytes()).hexdigest() != "6c1afec61b28362181f661a86b48372a999f2e0de69c220ac64978313a7922b2":
         raise ValueError("unexpected player projection")
     stats = load(destination/'binance-statistics.json')
-    stats.update(load(player))
+    projection = load(player)
+    if binance_ref:
+        from bw_public import from_git, verify
+        manifest, (stats, projection) = verify(from_git(binance_ref))
+        print("Verified Binance", manifest["through"], manifest["version"])
+    stats.update(projection)
     faces = load(ROOT/'config/faces.json')
     portraits = load(ROOT/'config/portraits.json')
     extras = set()
@@ -180,5 +185,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--state", type=Path, default=ROOT / "config/seed.json")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--binance-ref")
     options = parser.parse_args()
-    prepare(options.state, options.out)
+    prepare(options.state, options.out, options.binance_ref)

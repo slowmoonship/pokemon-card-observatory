@@ -36,6 +36,11 @@ def meter(root, limit):
             if retry:
                 delay=int(retry) if retry.isdecimal() else parsedate_to_datetime(retry).timestamp()-time.time()
                 entry['retryAfter']=retry
+                # Retain the server's deadline even if killed during the wait.
+                if root.name == 'daily':
+                    tmp = root/'retry-until.tmp'
+                    tmp.write_text(str(time.time()+max(0,delay)))
+                    tmp.replace(root/'retry-until')
                 time.sleep(max(0,delay))
             if response.ok:
                 if isinstance(payload,dict) and payload.get('type')=='evm':

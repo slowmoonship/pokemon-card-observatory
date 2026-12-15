@@ -20,6 +20,16 @@ jobs:
       - run: node tests/history.mjs
       - name: Build from the audited seed
         run: python3 -B scripts/prepare.py --out _site
+      - name: Read the public data branch without deployment permissions
+        uses: actions/checkout@v4
+        with:
+          ref: binance-state
+          path: .review-binance
+          persist-credentials: false
+      - name: Verify the data branch and build a second complete site
+        run: |
+          git fetch --no-tags ./.review-binance HEAD
+          python3 -B scripts/prepare.py --binance-ref "$(git rev-parse FETCH_HEAD)" --out _daily
       - uses: actions/upload-artifact@v4
         with:
           name: public-release-candidate

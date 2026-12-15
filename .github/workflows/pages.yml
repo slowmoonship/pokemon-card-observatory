@@ -1,8 +1,6 @@
 name: Refresh verified cohort and deploy Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       simulate_failure:
@@ -10,7 +8,7 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: '8-59/15 * * * *'
+    - cron: '0 2 * * *'
       timezone: 'Etc/UTC'
 
 concurrency:
@@ -21,12 +19,19 @@ permissions: {}
 
 jobs:
   prepare:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Pin Binance data for this build
+        run: |
+          git fetch --no-tags origin refs/heads/binance-state
+          git rev-parse FETCH_HEAD > "$RUNNER_TEMP/binance-sha"
       - name: Restore verified public state
         run: |
           ref=refs/heads/obs-state
@@ -51,7 +56,8 @@ jobs:
       - name: Verify and build public artifact
         run: |
           python3 -B -m unittest discover -s tests
-          python3 -B scripts/prepare.py --state "$RUNNER_TEMP/state.json" --out _site
+          node tests/history.mjs
+          python3 -B scripts/prepare.py --binance-ref "$(cat "$RUNNER_TEMP/binance-sha")" --state "$RUNNER_TEMP/state.json" --out _site
       - name: Persist validated checkpoint
         env:
           GIT_AUTHOR_NAME: github-actions[bot]

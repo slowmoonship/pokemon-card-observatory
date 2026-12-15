@@ -63,3 +63,30 @@ def advance(old, daily):
     chain.put(daily/'owners.json',snap)
     chain.put(daily/'orders.json',orders)
     chain.put(daily/'rollforward.json',dict(ownership=ownership,vault=vault,report=report))
+
+
+def classify(old, daily):
+    """Repeat the reviewed top-ten code check at the new custody boundary."""
+    checkpoint = chain.read(daily/'complete.json')
+    height = checkpoint['days'][-1]['lastBlock']
+    path = daily/'roles.json'
+    if path.exists() and chain.read(path)['height'] == height:
+        return
+    snap = chain.read(daily/'owners.json')
+    chain.require(int(snap['number'],16)==height and snap['hash']==checkpoint['anchor'],
+                  'wrong custody boundary')
+    stock = chain.read(old/'assets/balance.json')['owner']
+    top = Counter(a for a in snap['owners'].values() if a not in (stock,assets.VAULT)).most_common(10)
+    def boundary():
+        block = chain.rpc('eth_getBlockByNumber',[hex(height),False],chain.ARCHIVE)
+        chain.require(block['hash']==snap['hash'], 'code snapshot boundary')
+    boundary()
+    coded = 0
+    for address,count in top:
+        code = chain.rpc('eth_getCode',[address,hex(height)],chain.ARCHIVE)
+        chain.require(isinstance(code,str) and code.startswith('0x') and
+                      len(bytes.fromhex(code[2:]))*2==len(code)-2, 'invalid code response')
+        if code!='0x':
+            coded += count
+    boundary()
+    chain.put(path, dict(height=height, unknownTop10=sum(n for a,n in top), codedTop10=coded))
