@@ -1,0 +1,525 @@
+{
+  "species": [
+    {
+      "id": 25,
+      "names": [
+        "Pikachu",
+        "皮卡丘"
+      ],
+      "ja": "ピカチュウ",
+      "type": [
+        "Electric",
+        "电"
+      ],
+      "story": [
+        "A game bonus, an artist collaboration and a TAG TEAM card explain why searching for Pikachu alone finds very different collectibles.",
+        "游戏特典、艺术家联名和双角色 TAG TEAM 卡说明，只搜「皮卡丘」会找到很不一样的收藏品。"
+      ]
+    },
+    {
+      "id": 150,
+      "names": [
+        "Mewtwo",
+        "超梦"
+      ],
+      "ja": "ミュウツー",
+      "type": [
+        "Psychic",
+        "超能力"
+      ],
+      "story": [
+        "Compare the Japanese 151 illustration card with the theatrical Armored Mewtwo promo. The distribution method, artwork and recorded auction prices differ.",
+        "对照日版 151 插画卡与影院装甲超梦赠卡，可以看到发行渠道、插画和历史拍卖价格的差异。"
+      ]
+    },
+    {
+      "id": 6,
+      "names": [
+        "Charizard",
+        "喷火龙"
+      ],
+      "ja": "リザードン",
+      "type": [
+        "Fire / Flying",
+        "火／飞行"
+      ],
+      "story": [
+        "The V and VSTAR cards have adjacent numbers in VSTAR Universe. The anniversary holo is a separate release where the first-edition mark matters.",
+        "VSTAR Universe 的 V 和 VSTAR 卡号相邻。20 周年闪卡属于另一套发行，核对时还要看首印标记。"
+      ]
+    },
+    {
+      "id": 80,
+      "names": [
+        "Slowbro",
+        "呆河马"
+      ],
+      "ja": "ヤドラン",
+      "type": [
+        "Water / Psychic",
+        "水／超能力"
+      ],
+      "story": [
+        "Slowbro is our mascot. We found no Slowbro in the reviewed titles and species mapping for Sets 156–158.",
+        "呆河马是研究所的吉祥物。在 Set 156–158 已核对的标题和物种映射中，尚未发现呆河马。"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "pikachu-mega",
+      "dex": 25,
+      "names": [
+        "Pikachu",
+        "皮卡丘"
+      ],
+      "ja": "ピカチュウ",
+      "language": "ja",
+      "series": [
+        "MEGA promos",
+        "MEGA 促销卡"
+      ],
+      "code": "M-P",
+      "number": "020/M-P",
+      "year": 2025,
+      "form": [
+        "McDonald’s Happy Set promo",
+        "麦当劳快乐儿童餐促销卡"
+      ],
+      "rarity": null,
+      "story": [
+        "Yuu Nishida illustrated this Japanese promo for the 2025 McDonald’s Happy Set. Check the M-P series mark to distinguish it from other Pikachu promos.",
+        "Yuu Nishida 为 2025 年日本麦当劳快乐儿童餐促销绘制了这张卡。核对 M-P 系列标记可区分其他皮卡丘促销卡。"
+      ],
+      "sources": [
+        [
+          "Publisher catalogue",
+          "发行方卡页",
+          "https://www.pokemon-card.com/card-search/details.php/card/48258/regu/all"
+        ]
+      ],
+      "seenIn": [
+        156,
+        157,
+        158
+      ]
+    },
+    {
+      "id": "pikachu-game",
+      "dex": 25,
+      "names": [
+        "Pikachu",
+        "皮卡丘"
+      ],
+      "ja": "ピカチュウ",
+      "language": "ja",
+      "series": [
+        "Scarlet & Violet promos",
+        "朱＆紫促销卡"
+      ],
+      "code": "SV-P",
+      "number": "001/SV-P",
+      "year": 2022,
+      "form": [
+        "Game purchase bonus",
+        "游戏早期购买特典"
+      ],
+      "rarity": null,
+      "story": [
+        "This card accompanied early purchases of the Japanese physical Pokémon Scarlet or Violet games. The three Paldea starters appear in the artwork. The catalogue title is Pikachu.",
+        "这张卡是日版《宝可梦 朱／紫》实体游戏的早期购买特典。帕底亚的三只最初伙伴出现在插画中，目录牌名是皮卡丘。"
+      ],
+      "sources": [
+        [
+          "Publisher catalogue",
+          "发行方卡页",
+          "https://www.pokemon-card.com/card-search/details.php/card/42261"
+        ],
+        [
+          "Game release announcement",
+          "游戏发行公告",
+          "https://www.pokemon.co.jp/ex/sv/ja/lineup/220803_01/"
+        ]
+      ],
+      "seenIn": [
+        156,
+        157,
+        158
+      ]
+    },
+    {
+      "id": "pikachu-nagaba",
+      "dex": 25,
+      "names": [
+        "Pikachu · YU NAGABA",
+        "皮卡丘 · 长场雄联名"
+      ],
+      "ja": "ピカチュウ",
+      "language": "ja",
+      "series": [
+        "Sword & Shield promos",
+        "剑＆盾促销卡"
+      ],
+      "code": "S-P",
+      "number": "208/S-P",
+      "year": 2021,
+      "form": [
+        "Artist collaboration promo",
+        "艺术家联名促销"
+      ],
+      "rarity": null,
+      "story": [
+        "The publisher’s 2021 campaign dates this YU NAGABA illustration. The same picture can trade at different prices across grades, grading companies and sale dates.",
+        "发行方的 2021 年活动公告为这张长场雄插画卡确定了发行年份。即使插画相同，评级、评级机构和成交日期也会影响比较。"
+      ],
+      "sources": [
+        [
+          "Publisher catalogue",
+          "发行方卡页",
+          "https://www.pokemon-card.com/card-search/details.php/card/39914"
+        ],
+        [
+          "YU NAGABA campaign",
+          "长场雄联名活动",
+          "https://www.pokemon-card.com/info/2021/20210611_002979.html"
+        ],
+        [
+          "CGC 9 auction result",
+          "CGC 9 拍卖结果",
+          "https://www.fanaticscollect.com/weekly/7ca176e6-5d3a-11f0-8e6b-0a58a9feac02"
+        ],
+        [
+          "PSA 10 auction result",
+          "PSA 10 拍卖结果",
+          "https://www.fanaticscollect.com/weekly/dab3b292-66be-11f1-a15d-0a58a9feac02"
+        ]
+      ],
+      "seenIn": [
+        156,
+        157,
+        158
+      ],
+      "date": "2021-07-22"
+    },
+    {
+      "id": "pikachu-zekrom",
+      "dex": 25,
+      "names": [
+        "Pikachu & Zekrom-GX",
+        "皮卡丘＆捷克罗姆-GX"
+      ],
+      "ja": null,
+      "related": [
+        [
+          "Zekrom",
+          "捷克罗姆",
+          644
+        ]
+      ],
+      "language": "en",
+      "series": [
+        "Sun & Moon—Team Up",
+        "太阳＆月亮 Team Up"
+      ],
+      "code": "Team Up",
+      "number": "162/181",
+      "year": 2019,
+      "form": [
+        "Full-art TAG TEAM GX",
+        "全图 TAG TEAM GX"
+      ],
+      "rarity": "Rare Ultra",
+      "story": [
+        "Two Pokémon share the card title. English Team Up #162 and Japanese Tag Bolt #100 use different printed numbers, even where the artwork is shared.",
+        "两只宝可梦同列牌名。英文 Team Up #162 与日文 Tag Bolt #100 即使使用相同插画，印刷编号也不同。"
+      ],
+      "sources": [
+        [
+          "English Team Up publisher checklist",
+          "英文 Team Up 官方清单",
+          "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/sm9_web_cardlist_en.pdf"
+        ],
+        [
+          "Japanese counterpart",
+          "日版对应牌",
+          "https://www.pokemon-card.com/card-search/details.php/card/36205/regu/XY"
+        ]
+      ],
+      "seenIn": [
+        156
+      ]
+    },
+    {
+      "id": "mewtwo-armored",
+      "dex": 150,
+      "names": [
+        "Armored Mewtwo",
+        "装甲超梦"
+      ],
+      "ja": "アーマードミュウツー",
+      "language": "ja",
+      "series": [
+        "Sun & Moon promos",
+        "太阳＆月亮促销卡"
+      ],
+      "code": "SM-P",
+      "number": "365/SM-P",
+      "year": 2019,
+      "form": [
+        "Full-art foil cinema promo",
+        "影院赠送的全图闪卡"
+      ],
+      "rarity": null,
+      "story": [
+        "Japanese cinemas distributed this card with Mewtwo Strikes Back—Evolution. The announced promotion was for up to three million moviegoers while supplies lasted. That figure describes the offer’s scope. The actual print run and surviving copies are unknown.",
+        "这张卡随《超梦的逆袭 EVOLUTION》在日本影院赠送。公告面向最多 300 万名观众，送完为止。这个数字是活动覆盖上限，实际印量和存世量未知。"
+      ],
+      "sources": [
+        [
+          "Publisher catalogue",
+          "发行方卡页",
+          "https://www.pokemon-card.com/card-search/details.php/card/36987"
+        ],
+        [
+          "Theatrical promotion",
+          "影院赠卡公告",
+          "https://www.pokemon-card.com/info/2019/20190614_001911.html"
+        ],
+        [
+          "Fanatics Collect · June 1, 2026 (PSA 10)",
+          "Fanatics Collect · 2026 年 6 月 1 日（PSA 10）",
+          "https://www.fanaticscollect.com/weekly/f3bdd1ee-4807-11f1-b0f9-0a58a9feac02/2019-pokemon-japanese-sun-moon-promo-strikes-back-full-art-armored-mewtwo-365-psa-10-gem"
+        ],
+        [
+          "Fanatics Collect · July 6, 2026 (PSA 10)",
+          "Fanatics Collect · 2026 年 7 月 6 日（PSA 10）",
+          "https://www.fanaticscollect.com/weekly/6f9a8d08-73fe-11f1-b49a-06f2d2026c55"
+        ]
+      ],
+      "seenIn": [
+        158
+      ],
+      "date": "2019-07-12"
+    },
+    {
+      "id": "mewtwo-151",
+      "dex": 150,
+      "names": [
+        "Mewtwo",
+        "超梦"
+      ],
+      "ja": "ミュウツー",
+      "language": "ja",
+      "series": [
+        "Pokémon Card 151",
+        "宝可梦卡牌 151"
+      ],
+      "code": "SV2a",
+      "number": "183/165",
+      "year": 2023,
+      "form": [
+        "Illustration card",
+        "插画卡"
+      ],
+      "rarity": "AR",
+      "story": [
+        "Bun Toujo illustrated #183 in the Japanese Pokémon Card 151 expansion. The English 151 expansion uses #183 for Charizard ex, so the series name and number alone do not identify the card.",
+        "Bun Toujo 为日版 151 的 #183 绘制插画。英文 151 的 #183 对应喷火龙 ex，仅凭系列名称和编号无法识别这张卡。"
+      ],
+      "sources": [
+        [
+          "Publisher catalogue",
+          "发行方卡页",
+          "https://www.pokemon-card.com/card-search/details.php/card/43968"
+        ],
+        [
+          "151 product",
+          "151 产品页",
+          "https://www.pokemon-card.com/ex/sv2a/"
+        ],
+        [
+          "English 151 publisher checklist",
+          "英文 151 官方清单",
+          "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/mew_web_cardlist_en.pdf"
+        ]
+      ],
+      "seenIn": [
+        156,
+        157
+      ]
+    },
+    {
+      "id": "charizard-v",
+      "dex": 6,
+      "names": [
+        "Charizard V",
+        "喷火龙 V"
+      ],
+      "ja": "リザードンV",
+      "language": "ja",
+      "series": [
+        "VSTAR Universe",
+        "VSTAR Universe"
+      ],
+      "code": "S12a",
+      "number": "211/172",
+      "year": 2022,
+      "form": [
+        "Pokémon V",
+        "宝可梦 V"
+      ],
+      "rarity": "SAR",
+      "story": [
+        "Oswaldo KATO illustrated the Charizard V at #211. Check the printed number when comparing prices with Charizard VSTAR #212 from the same pack.",
+        "Oswaldo KATO 绘制了 #211 喷火龙 V。与同卡包的 #212 喷火龙 VSTAR 比价时，先核对印刷编号。"
+      ],
+      "sources": [
+        [
+          "Publisher catalogue",
+          "发行方卡页",
+          "https://www.pokemon-card.com/card-search/details.php/card/42861"
+        ],
+        [
+          "VSTAR Universe product",
+          "VSTAR Universe 产品页",
+          "https://www.pokemon-card.com/ex/s12a/index.html"
+        ]
+      ],
+      "seenIn": [
+        156,
+        157,
+        158
+      ]
+    },
+    {
+      "id": "charizard-vstar",
+      "dex": 6,
+      "names": [
+        "Charizard VSTAR",
+        "喷火龙 VSTAR"
+      ],
+      "ja": "リザードンVSTAR",
+      "language": "ja",
+      "series": [
+        "VSTAR Universe",
+        "VSTAR Universe"
+      ],
+      "code": "S12a",
+      "number": "212/172",
+      "year": 2022,
+      "form": [
+        "Pokémon VSTAR",
+        "宝可梦 VSTAR"
+      ],
+      "rarity": "SAR",
+      "story": [
+        "Kiyotaka Oshiyama illustrated this VSTAR card. Its card number and VSTAR stage distinguish it from the Charizard V in the same set.",
+        "这张 VSTAR 由 Kiyotaka Oshiyama 绘制。卡号和 VSTAR 形态可以把它与同系列的喷火龙 V 区分开。"
+      ],
+      "sources": [
+        [
+          "Publisher catalogue",
+          "发行方卡页",
+          "https://www.pokemon-card.com/card-search/details.php/card/42862"
+        ],
+        [
+          "VSTAR Universe product",
+          "VSTAR Universe 产品页",
+          "https://www.pokemon-card.com/ex/s12a/index.html"
+        ]
+      ],
+      "seenIn": [
+        156,
+        157,
+        158
+      ]
+    },
+    {
+      "id": "charizard-cp6",
+      "dex": 6,
+      "names": [
+        "Charizard",
+        "喷火龙"
+      ],
+      "ja": "リザードン",
+      "language": "ja",
+      "series": [
+        "Expansion Pack 20th Anniversary",
+        "扩张包 20 周年纪念"
+      ],
+      "code": "CP6",
+      "number": "011/087",
+      "year": 2016,
+      "form": [
+        "Anniversary holo",
+        "周年纪念闪卡"
+      ],
+      "rarity": null,
+      "story": [
+        "The Japanese 20th Anniversary expansion revisited earlier artwork. PSA documents an explicitly marked first-edition holo and also uses a CP6 holo label without that designation. The pool record leaves the stamp unresolved. Check the card front and corresponding slab cert before using a first-edition sale as a match.",
+        "日版 20 周年扩张包沿用了早期插画。PSA 有明确标为首印的闪卡，也使用未注明首印的 CP6 闪卡标签。历史池记录缺少首印戳证据，比对首印成交前需核对卡面及对应评级证书。"
+      ],
+      "sources": [
+        [
+          "Publisher catalogue",
+          "发行方卡页",
+          "https://www.pokemon-card.com/card-search/details.php/card/32217"
+        ],
+        [
+          "20th anniversary release",
+          "20 周年发行说明",
+          "https://www.pokemon-card.com/products/xy/cp6/cp6_000103.html"
+        ],
+        [
+          "First-edition auction",
+          "首印拍卖",
+          "https://www.fanaticscollect.com/weekly/cdd2a4d6-6a68-11f1-8363-02ca7336c0a9/2016-pokemon-japanese-xy-expansion-20th-anniversary-1st-edition-holo-charizard-11-psa-10-gem"
+        ],
+        [
+          "Earlier first-edition auction",
+          "较早首印拍卖",
+          "https://www.fanaticscollect.com/weekly/7256d71e-11d8-11f1-bd75-06577e8a673d/2016-pokemon-japanese-cp6-20th-anniversary-1st-edition-holo-charizard-11-psa-10-gem-mint"
+        ]
+      ],
+      "seenIn": [
+        158
+      ],
+      "date": "2016-09-16"
+    }
+  ],
+  "pools": [
+    {
+      "id": 156,
+      "slots": 308,
+      "formed": "2026-12-03T22:48:09.666Z",
+      "root": "0x48eba8a0497d1b355eaf247fcb61e7407193cde01276d56fd0450ccade67bb74",
+      "pairedArPercent": 15,
+      "upperTierPercent": [
+        23,
+        96
+      ]
+    },
+    {
+      "id": 157,
+      "slots": 383,
+      "formed": "2026-12-04T09:06:50.551Z",
+      "root": "0x0d520378b161c3a45b15c6d386e48c32271da794fda3321e24c90166382cc27d",
+      "pairedArPercent": 16,
+      "upperTierPercent": [
+        19,
+        91
+      ]
+    },
+    {
+      "id": 158,
+      "slots": 287,
+      "formed": "2026-12-04T18:13:13.024Z",
+      "root": "0x66e9500f6e9c41047d964b0ea5dd388cd2e919d41e6bda877e00ba4e6bf35f2e",
+      "pairedArPercent": 45,
+      "upperTierPercent": [
+        22,
+        95
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2155 @@
+{
+  "windows": {
+    "156": {
+      "identified": 265,
+      "unknown": 43,
+      "fixedK": 1025,
+      "observedK": 118,
+      "fixedPdi": 88.57,
+      "observedPdi": 38.95,
+      "effectiveSpecies": 27.12,
+      "top10Share": 0.44717,
+      "species": [
+        {
+          "id": 25,
+          "names": [
+            "Pikachu",
+            "\u76ae\u5361\u4e18"
+          ],
+          "count": 32,
+          "assets": 32,
+          "versions": 15,
+          "share": 0.1169811,
+          "appearance": 0.1038961
+        },
+        {
+          "id": 919,
+          "names": [
+            "Nymble",
+            "\u8c46\u87cb\u87c0"
+          ],
+          "count": 27,
+          "assets": 27,
+          "versions": 1,
+          "share": 0.1018868,
+          "appearance": 0.0876623
+        },
+        {
+          "id": 442,
+          "names": [
+            "Spiritomb",
+            "\u82b1\u5ca9\u602a"
+          ],
+          "count": 19,
+          "assets": 19,
+          "versions": 1,
+          "share": 0.0716981,
+          "appearance": 0.0616883
+        },
+        {
+          "id": 6,
+          "names": [
+            "Charizard",
+            "\u55b7\u706b\u9f99"
+          ],
+          "count": 12,
+          "assets": 12,
+          "versions": 8,
+          "share": 0.0433962,
+          "appearance": 0.038961
+        },
+        {
+          "id": 133,
+          "names": [
+            "Eevee",
+            "\u4f0a\u5e03"
+          ],
+          "count": 8,
+          "assets": 8,
+          "versions": 6,
+          "share": 0.0301887,
+          "appearance": 0.025974
+        },
+        {
+          "id": 150,
+          "names": [
+            "Mewtwo",
+            "\u8d85\u68a6"
+          ],
+          "count": 6,
+          "assets": 6,
+          "versions": 4,
+          "share": 0.0226415,
+          "appearance": 0.0194805
+        },
+        {
+          "id": 94,
+          "names": [
+            "Gengar",
+            "\u803f\u9b3c"
+          ],
+          "count": 5,
+          "assets": 5,
+          "versions": 4,
+          "share": 0.0188679,
+          "appearance": 0.0162338
+        },
+        {
+          "id": 471,
+          "names": [
+            "Glaceon",
+            "\u51b0\u4f0a\u5e03"
+          ],
+          "count": 4,
+          "assets": 4,
+          "versions": 2,
+          "share": 0.0150943,
+          "appearance": 0.012987
+        },
+        {
+          "id": 643,
+          "names": [
+            "Reshiram",
+            "\u83b1\u5e0c\u62c9\u59c6"
+          ],
+          "count": 4,
+          "assets": 4,
+          "versions": 3,
+          "share": 0.009434,
+          "appearance": 0.012987
+        },
+        {
+          "id": 644,
+          "names": [
+            "Zekrom",
+            "\u6377\u514b\u7f57\u59c6"
+          ],
+          "count": 4,
+          "assets": 4,
+          "versions": 3,
+          "share": 0.0075472,
+          "appearance": 0.012987
+        },
+        {
+          "id": 845,
+          "names": [
+            "Cramorant",
+            "\u53e4\u6708\u9e1f"
+          ],
+          "count": 4,
+          "assets": 4,
+          "versions": 1,
+          "share": 0.0150943,
+          "appearance": 0.012987
+        },
+        {
+          "id": 136,
+          "names": [
+            "Flareon",
+            "\u706b\u4f0a\u5e03"
+          ],
+          "count": 3,
+          "assets": 3,
+          "versions": 2,
+          "share": 0.0113208,
+          "appearance": 0.0097403
+        },
+        {
+          "id": 1,
+          "names": [
+            "Bulbasaur",
+            "\u5999\u86d9\u79cd\u5b50"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 0,
+          "share": 0.0037736,
+          "appearance": 0.0032468
+        },
+        {
+          "id": 2,
+          "names": [
+            "Ivysaur",
+            "\u5999\u86d9\u8349"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0037736,
+          "appearance": 0.0032468
+        },
+        {
+          "id": 3,
+          "names": [
+            "Venusaur",
+            "\u5999\u86d9\u82b1"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 0,
+          "share": 0.0037736,
+          "appearance": 0.0032468
+        },
+        {
+          "id": 4,
+          "names": [
+            "Charmander",
+            "\u5c0f\u706b\u9f99"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0037736,
+          "appearance": 0.0032468
+        },
+        {
+          "id": 5,
+          "names": [
+            "Charmeleon",
+            "\u706b\u6050\u9f99"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0037736,
+          "appearance": 0.0032468
+        },
+        {
+          "id": 8,
+          "names": [
+            "Wartortle",
+            "\u5361\u54aa\u9f9f"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 0,
+          "share": 0.0037736,
+          "appearance": 0.0032468
+        },
+        {
+          "id": 15,
+          "names": [
+            "Beedrill",
+            "\u5927\u9488\u8702"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0037736,
+          "appearance": 0.0032468
+        },
+        {
+          "id": 16,
+          "names": [
+            "Pidgey",
+            "\u6ce2\u6ce2"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0037736,
+          "appearance": 0.0032468
+        },
+        {
+          "id": 34,
+          "names": [
+            "Nidoking",
+            "\u5c3c\u591a\u738b"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0037736,
+          "appearance": 0.0032468
+        },
+        {
+          "id": 38,
+          "names": [
+            "Ninetales",
+            "\u4e5d\u5c3e"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0037736,
+          "appearance": 0.0032468
+        }
+      ],
+      "relativeValuePercent": [
+        48,
+        14,
+        29,
+        9
+      ],
+      "cards": []
+    },
+    "157": {
+      "identified": 333,
+      "unknown": 50,
+      "fixedK": 1025,
+      "observedK": 115,
+      "fixedPdi": 88.87,
+      "observedPdi": 40.06,
+      "effectiveSpecies": 24.28,
+      "top10Share": 0.44895,
+      "species": [
+        {
+          "id": 25,
+          "names": [
+            "Pikachu",
+            "\u76ae\u5361\u4e18"
+          ],
+          "count": 44,
+          "assets": 44,
+          "versions": 16,
+          "share": 0.1291291,
+          "appearance": 0.1148825
+        },
+        {
+          "id": 919,
+          "names": [
+            "Nymble",
+            "\u8c46\u87cb\u87c0"
+          ],
+          "count": 36,
+          "assets": 36,
+          "versions": 1,
+          "share": 0.1081081,
+          "appearance": 0.0939948
+        },
+        {
+          "id": 442,
+          "names": [
+            "Spiritomb",
+            "\u82b1\u5ca9\u602a"
+          ],
+          "count": 26,
+          "assets": 26,
+          "versions": 1,
+          "share": 0.0780781,
+          "appearance": 0.0678851
+        },
+        {
+          "id": 6,
+          "names": [
+            "Charizard",
+            "\u55b7\u706b\u9f99"
+          ],
+          "count": 13,
+          "assets": 13,
+          "versions": 7,
+          "share": 0.036036,
+          "appearance": 0.0339426
+        },
+        {
+          "id": 150,
+          "names": [
+            "Mewtwo",
+            "\u8d85\u68a6"
+          ],
+          "count": 7,
+          "assets": 7,
+          "versions": 5,
+          "share": 0.021021,
+          "appearance": 0.0182768
+        },
+        {
+          "id": 248,
+          "names": [
+            "Tyranitar",
+            "\u73ed\u57fa\u62c9\u65af"
+          ],
+          "count": 6,
+          "assets": 6,
+          "versions": 2,
+          "share": 0.018018,
+          "appearance": 0.0156658
+        },
+        {
+          "id": 643,
+          "names": [
+            "Reshiram",
+            "\u83b1\u5e0c\u62c9\u59c6"
+          ],
+          "count": 6,
+          "assets": 6,
+          "versions": 4,
+          "share": 0.0135135,
+          "appearance": 0.0156658
+        },
+        {
+          "id": 644,
+          "names": [
+            "Zekrom",
+            "\u6377\u514b\u7f57\u59c6"
+          ],
+          "count": 6,
+          "assets": 6,
+          "versions": 4,
+          "share": 0.0135135,
+          "appearance": 0.0156658
+        },
+        {
+          "id": 94,
+          "names": [
+            "Gengar",
+            "\u803f\u9b3c"
+          ],
+          "count": 5,
+          "assets": 5,
+          "versions": 3,
+          "share": 0.0135135,
+          "appearance": 0.0130548
+        },
+        {
+          "id": 845,
+          "names": [
+            "Cramorant",
+            "\u53e4\u6708\u9e1f"
+          ],
+          "count": 5,
+          "assets": 5,
+          "versions": 1,
+          "share": 0.015015,
+          "appearance": 0.0130548
+        },
+        {
+          "id": 937,
+          "names": [
+            "Ceruledge",
+            "\u82cd\u708e\u5203\u9b3c"
+          ],
+          "count": 5,
+          "assets": 5,
+          "versions": 1,
+          "share": 0.015015,
+          "appearance": 0.0130548
+        },
+        {
+          "id": 1005,
+          "names": [
+            "Roaring Moon",
+            "\u8f70\u9e23\u6708"
+          ],
+          "count": 5,
+          "assets": 5,
+          "versions": 0,
+          "share": 0.015015,
+          "appearance": 0.0130548
+        },
+        {
+          "id": 491,
+          "names": [
+            "Darkrai",
+            "\u8fbe\u514b\u83b1\u4f0a"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 0,
+          "share": 0.0015015,
+          "appearance": 0.002611
+        },
+        {
+          "id": 2,
+          "names": [
+            "Ivysaur",
+            "\u5999\u86d9\u8349"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.003003,
+          "appearance": 0.002611
+        },
+        {
+          "id": 5,
+          "names": [
+            "Charmeleon",
+            "\u706b\u6050\u9f99"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.003003,
+          "appearance": 0.002611
+        },
+        {
+          "id": 7,
+          "names": [
+            "Squirtle",
+            "\u6770\u5c3c\u9f9f"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.003003,
+          "appearance": 0.002611
+        },
+        {
+          "id": 8,
+          "names": [
+            "Wartortle",
+            "\u5361\u54aa\u9f9f"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.003003,
+          "appearance": 0.002611
+        },
+        {
+          "id": 26,
+          "names": [
+            "Raichu",
+            "\u96f7\u4e18"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.003003,
+          "appearance": 0.002611
+        },
+        {
+          "id": 34,
+          "names": [
+            "Nidoking",
+            "\u5c3c\u591a\u738b"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.003003,
+          "appearance": 0.002611
+        },
+        {
+          "id": 37,
+          "names": [
+            "Vulpix",
+            "\u516d\u5c3e"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.003003,
+          "appearance": 0.002611
+        },
+        {
+          "id": 65,
+          "names": [
+            "Alakazam",
+            "\u80e1\u5730"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.003003,
+          "appearance": 0.002611
+        },
+        {
+          "id": 87,
+          "names": [
+            "Dewgong",
+            "\u767d\u6d77\u72ee"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.003003,
+          "appearance": 0.002611
+        }
+      ],
+      "relativeValuePercent": [
+        55,
+        9,
+        29,
+        7
+      ],
+      "cards": []
+    },
+    "158": {
+      "identified": 263,
+      "unknown": 24,
+      "fixedK": 1025,
+      "observedK": 63,
+      "fixedPdi": 93.95,
+      "observedPdi": 60.38,
+      "effectiveSpecies": 7.14,
+      "top10Share": 0.74335,
+      "species": [
+        {
+          "id": 919,
+          "names": [
+            "Nymble",
+            "\u8c46\u87cb\u87c0"
+          ],
+          "count": 76,
+          "assets": 76,
+          "versions": 1,
+          "share": 0.2889734,
+          "appearance": 0.2648084
+        },
+        {
+          "id": 442,
+          "names": [
+            "Spiritomb",
+            "\u82b1\u5ca9\u602a"
+          ],
+          "count": 54,
+          "assets": 54,
+          "versions": 1,
+          "share": 0.2053232,
+          "appearance": 0.1881533
+        },
+        {
+          "id": 25,
+          "names": [
+            "Pikachu",
+            "\u76ae\u5361\u4e18"
+          ],
+          "count": 24,
+          "assets": 24,
+          "versions": 11,
+          "share": 0.0893536,
+          "appearance": 0.0836237
+        },
+        {
+          "id": 6,
+          "names": [
+            "Charizard",
+            "\u55b7\u706b\u9f99"
+          ],
+          "count": 13,
+          "assets": 13,
+          "versions": 5,
+          "share": 0.0494297,
+          "appearance": 0.0452962
+        },
+        {
+          "id": 151,
+          "names": [
+            "Mew",
+            "\u68a6\u5e7b"
+          ],
+          "count": 8,
+          "assets": 8,
+          "versions": 6,
+          "share": 0.0247148,
+          "appearance": 0.0278746
+        },
+        {
+          "id": 937,
+          "names": [
+            "Ceruledge",
+            "\u82cd\u708e\u5203\u9b3c"
+          ],
+          "count": 8,
+          "assets": 8,
+          "versions": 1,
+          "share": 0.0304183,
+          "appearance": 0.0278746
+        },
+        {
+          "id": 150,
+          "names": [
+            "Mewtwo",
+            "\u8d85\u68a6"
+          ],
+          "count": 6,
+          "assets": 6,
+          "versions": 5,
+          "share": 0.0171103,
+          "appearance": 0.0209059
+        },
+        {
+          "id": 647,
+          "names": [
+            "Keldeo",
+            "\u51ef\u8def\u8fea\u6b27"
+          ],
+          "count": 4,
+          "assets": 4,
+          "versions": 1,
+          "share": 0.0152091,
+          "appearance": 0.0139373
+        },
+        {
+          "id": 143,
+          "names": [
+            "Snorlax",
+            "\u5361\u6bd4\u517d"
+          ],
+          "count": 3,
+          "assets": 3,
+          "versions": 2,
+          "share": 0.0114068,
+          "appearance": 0.010453
+        },
+        {
+          "id": 183,
+          "names": [
+            "Marill",
+            "\u739b\u529b\u9732"
+          ],
+          "count": 3,
+          "assets": 3,
+          "versions": 1,
+          "share": 0.0114068,
+          "appearance": 0.010453
+        },
+        {
+          "id": 380,
+          "names": [
+            "Latias",
+            "\u62c9\u5e1d\u4e9a\u65af"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0019011,
+          "appearance": 0.0034843
+        },
+        {
+          "id": 381,
+          "names": [
+            "Latios",
+            "\u62c9\u5e1d\u6b27\u65af"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0019011,
+          "appearance": 0.0034843
+        },
+        {
+          "id": 445,
+          "names": [
+            "Garchomp",
+            "\u70c8\u54ac\u9646\u9ca8"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0019011,
+          "appearance": 0.0034843
+        },
+        {
+          "id": 487,
+          "names": [
+            "Giratina",
+            "\u9a91\u62c9\u5e1d\u7eb3"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0019011,
+          "appearance": 0.0034843
+        },
+        {
+          "id": 644,
+          "names": [
+            "Zekrom",
+            "\u6377\u514b\u7f57\u59c6"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0019011,
+          "appearance": 0.0034843
+        },
+        {
+          "id": 7,
+          "names": [
+            "Squirtle",
+            "\u6770\u5c3c\u9f9f"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 0,
+          "share": 0.0038023,
+          "appearance": 0.0034843
+        },
+        {
+          "id": 22,
+          "names": [
+            "Fearow",
+            "\u5927\u5634\u96c0"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 0,
+          "share": 0.0038023,
+          "appearance": 0.0034843
+        },
+        {
+          "id": 29,
+          "names": [
+            "Nidoran\u2640",
+            "\u5c3c\u591a\u5170"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 0,
+          "share": 0.0038023,
+          "appearance": 0.0034843
+        },
+        {
+          "id": 34,
+          "names": [
+            "Nidoking",
+            "\u5c3c\u591a\u738b"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0038023,
+          "appearance": 0.0034843
+        },
+        {
+          "id": 45,
+          "names": [
+            "Vileplume",
+            "\u9738\u738b\u82b1"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0038023,
+          "appearance": 0.0034843
+        }
+      ],
+      "relativeValuePercent": [
+        65,
+        0,
+        28,
+        8
+      ],
+      "cards": []
+    },
+    "all": {
+      "identified": 861,
+      "unknown": 117,
+      "fixedK": 1025,
+      "observedK": 166,
+      "fixedPdi": 84.04,
+      "observedPdi": 51.38,
+      "effectiveSpecies": 17.3,
+      "top10Share": 0.52555,
+      "species": [
+        {
+          "id": 919,
+          "names": [
+            "Nymble",
+            "\u8c46\u87cb\u87c0"
+          ],
+          "count": 139,
+          "assets": 131,
+          "versions": 1,
+          "share": 0.1614402,
+          "appearance": 0.1421268
+        },
+        {
+          "id": 25,
+          "names": [
+            "Pikachu",
+            "\u76ae\u5361\u4e18"
+          ],
+          "count": 100,
+          "assets": 96,
+          "versions": 20,
+          "share": 0.1132404,
+          "appearance": 0.1022495
+        },
+        {
+          "id": 442,
+          "names": [
+            "Spiritomb",
+            "\u82b1\u5ca9\u602a"
+          ],
+          "count": 99,
+          "assets": 92,
+          "versions": 1,
+          "share": 0.1149826,
+          "appearance": 0.101227
+        },
+        {
+          "id": 6,
+          "names": [
+            "Charizard",
+            "\u55b7\u706b\u9f99"
+          ],
+          "count": 38,
+          "assets": 37,
+          "versions": 12,
+          "share": 0.0423926,
+          "appearance": 0.0388548
+        },
+        {
+          "id": 150,
+          "names": [
+            "Mewtwo",
+            "\u8d85\u68a6"
+          ],
+          "count": 19,
+          "assets": 19,
+          "versions": 10,
+          "share": 0.0203252,
+          "appearance": 0.0194274
+        },
+        {
+          "id": 937,
+          "names": [
+            "Ceruledge",
+            "\u82cd\u708e\u5203\u9b3c"
+          ],
+          "count": 16,
+          "assets": 15,
+          "versions": 1,
+          "share": 0.018583,
+          "appearance": 0.0163599
+        },
+        {
+          "id": 151,
+          "names": [
+            "Mew",
+            "\u68a6\u5e7b"
+          ],
+          "count": 14,
+          "assets": 14,
+          "versions": 7,
+          "share": 0.014518,
+          "appearance": 0.0143149
+        },
+        {
+          "id": 94,
+          "names": [
+            "Gengar",
+            "\u803f\u9b3c"
+          ],
+          "count": 12,
+          "assets": 11,
+          "versions": 5,
+          "share": 0.0133566,
+          "appearance": 0.0122699
+        },
+        {
+          "id": 133,
+          "names": [
+            "Eevee",
+            "\u4f0a\u5e03"
+          ],
+          "count": 12,
+          "assets": 12,
+          "versions": 7,
+          "share": 0.0139373,
+          "appearance": 0.0122699
+        },
+        {
+          "id": 248,
+          "names": [
+            "Tyranitar",
+            "\u73ed\u57fa\u62c9\u65af"
+          ],
+          "count": 11,
+          "assets": 10,
+          "versions": 2,
+          "share": 0.0127758,
+          "appearance": 0.0112474
+        },
+        {
+          "id": 380,
+          "names": [
+            "Latias",
+            "\u62c9\u5e1d\u4e9a\u65af"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0005807,
+          "appearance": 0.0010225
+        },
+        {
+          "id": 381,
+          "names": [
+            "Latios",
+            "\u62c9\u5e1d\u6b27\u65af"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0005807,
+          "appearance": 0.0010225
+        },
+        {
+          "id": 445,
+          "names": [
+            "Garchomp",
+            "\u70c8\u54ac\u9646\u9ca8"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0005807,
+          "appearance": 0.0010225
+        },
+        {
+          "id": 491,
+          "names": [
+            "Darkrai",
+            "\u8fbe\u514b\u83b1\u4f0a"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 0,
+          "share": 0.0005807,
+          "appearance": 0.0010225
+        },
+        {
+          "id": 3,
+          "names": [
+            "Venusaur",
+            "\u5999\u86d9\u82b1"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 0,
+          "share": 0.0011614,
+          "appearance": 0.0010225
+        },
+        {
+          "id": 15,
+          "names": [
+            "Beedrill",
+            "\u5927\u9488\u8702"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0011614,
+          "appearance": 0.0010225
+        },
+        {
+          "id": 16,
+          "names": [
+            "Pidgey",
+            "\u6ce2\u6ce2"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0011614,
+          "appearance": 0.0010225
+        },
+        {
+          "id": 22,
+          "names": [
+            "Fearow",
+            "\u5927\u5634\u96c0"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 0,
+          "share": 0.0011614,
+          "appearance": 0.0010225
+        },
+        {
+          "id": 26,
+          "names": [
+            "Raichu",
+            "\u96f7\u4e18"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 1,
+          "share": 0.0011614,
+          "appearance": 0.0010225
+        },
+        {
+          "id": 29,
+          "names": [
+            "Nidoran\u2640",
+            "\u5c3c\u591a\u5170"
+          ],
+          "count": 1,
+          "assets": 1,
+          "versions": 0,
+          "share": 0.0011614,
+          "appearance": 0.0010225
+        }
+      ],
+      "relativeValuePercent": [
+        56,
+        8,
+        28,
+        8
+      ],
+      "cards": [
+        {
+          "name": "\u30de\u30e1\u30d0\u30c3\u30bf",
+          "names": {
+            "ja": "\u30de\u30e1\u30d0\u30c3\u30bf"
+          },
+          "series": "\u30a4\u30f3\u30d5\u30a7\u30eb\u30ceX",
+          "number": "082/080",
+          "language": "ja",
+          "year": 2025,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Nymble",
+              "\u8c46\u87cb\u87c0"
+            ]
+          ],
+          "count": 139,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48488/",
+          "key": 0,
+          "share": 0.1421268
+        },
+        {
+          "name": "\u30df\u30ab\u30eb\u30b2",
+          "names": {
+            "ja": "\u30df\u30ab\u30eb\u30b2"
+          },
+          "series": "\u30e1\u30ac\u30d6\u30ec\u30a4\u30d6",
+          "number": "071/063",
+          "language": "ja",
+          "year": 2025,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Spiritomb",
+              "\u82b1\u5ca9\u602a"
+            ]
+          ],
+          "count": 99,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48428/",
+          "key": 1,
+          "share": 0.101227
+        },
+        {
+          "name": "\u30d4\u30ab\u30c1\u30e5\u30a6",
+          "names": {
+            "ja": "\u30d4\u30ab\u30c1\u30e5\u30a6"
+          },
+          "series": "\u30e1\u30ac \u30d7\u30ed\u30e2\u30ab\u30fc\u30c9",
+          "number": "020",
+          "language": "ja",
+          "year": null,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Pikachu",
+              "\u76ae\u5361\u4e18"
+            ]
+          ],
+          "count": 20,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48258/regu/all",
+          "key": 2,
+          "share": 0.0204499
+        },
+        {
+          "name": "\u30bd\u30a6\u30d6\u30ec\u30a4\u30ba",
+          "names": {
+            "ja": "\u30bd\u30a6\u30d6\u30ec\u30a4\u30ba"
+          },
+          "series": "\u8d85\u96fb\u30d6\u30ec\u30a4\u30ab\u30fc",
+          "number": "109/106",
+          "language": "ja",
+          "year": 2024,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Ceruledge",
+              "\u82cd\u708e\u5203\u9b3c"
+            ]
+          ],
+          "count": 16,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/46632/",
+          "key": 3,
+          "share": 0.0163599
+        },
+        {
+          "name": "\u30d4\u30ab\u30c1\u30e5\u30a6",
+          "names": {
+            "ja": "\u30d4\u30ab\u30c1\u30e5\u30a6",
+            "th": "\u0e27\u0e32\u0e44\u0e19\u0e40\u0e14\u0e2d\u0e23\u0e4c",
+            "zh-tw": "\u76ae\u5361\u4e18"
+          },
+          "series": "\u30b9\u30ab\u30fc\u30ec\u30c3\u30c8&\u30d0\u30a4\u30aa\u30ec\u30c3\u30c8 \u30d7\u30ed\u30e2\u30ab\u30fc\u30c9",
+          "number": "001",
+          "language": "ja",
+          "year": null,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Pikachu",
+              "\u76ae\u5361\u4e18"
+            ]
+          ],
+          "count": 12,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/42261",
+          "key": 4,
+          "share": 0.0122699
+        },
+        {
+          "name": "\u30e1\u30ac\u30ea\u30b6\u30fc\u30c9\u30f3Xex",
+          "names": {
+            "ja": "\u30e1\u30ac\u30ea\u30b6\u30fc\u30c9\u30f3Xex"
+          },
+          "series": "MEGA\u30c9\u30ea\u30fc\u30e0ex",
+          "number": "223/193",
+          "language": "ja",
+          "year": 2025,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Charizard",
+              "\u55b7\u706b\u9f99"
+            ]
+          ],
+          "count": 10,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/49983/",
+          "key": 5,
+          "share": 0.0102249
+        },
+        {
+          "name": "\u30b1\u30eb\u30c7\u30a3\u30aa",
+          "names": {
+            "ja": "\u30b1\u30eb\u30c7\u30a3\u30aa",
+            "zh-tw": "\u51f1\u8def\u8fea\u6b50"
+          },
+          "series": "VSTAR\u30e6\u30cb\u30d0\u30fc\u30b9",
+          "number": "179/172",
+          "language": "ja",
+          "year": 2022,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Keldeo",
+              "\u51ef\u8def\u8fea\u6b27"
+            ]
+          ],
+          "count": 10,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/42829/",
+          "key": 6,
+          "share": 0.0102249
+        },
+        {
+          "name": "\u30a6\u30c3\u30a6",
+          "names": {
+            "ja": "\u30a6\u30c3\u30a6"
+          },
+          "series": "\u30af\u30ea\u30e0\u30be\u30f3\u30d8\u30a4\u30ba",
+          "number": "072/066",
+          "language": "ja",
+          "year": 2024,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Cramorant",
+              "\u53e4\u6708\u9e1f"
+            ]
+          ],
+          "count": 9,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/45667/",
+          "key": 7,
+          "share": 0.0092025
+        },
+        {
+          "name": "\u30d0\u30f3\u30ae\u30e9\u30b9",
+          "names": {
+            "ja": "\u30d0\u30f3\u30ae\u30e9\u30b9"
+          },
+          "series": "\u30af\u30ec\u30a4\u30d0\u30fc\u30b9\u30c8",
+          "number": "079/071",
+          "language": "ja",
+          "year": 2023,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Tyranitar",
+              "\u73ed\u57fa\u62c9\u65af"
+            ]
+          ],
+          "count": 9,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/43647/",
+          "key": 8,
+          "share": 0.0092025
+        },
+        {
+          "name": "\u30e1\u30b0\u30ed\u30b3",
+          "names": {
+            "ja": "\u30e1\u30b0\u30ed\u30b3"
+          },
+          "series": "\u30b9\u30ab\u30fc\u30ec\u30c3\u30c8ex",
+          "number": "087/078",
+          "language": "ja",
+          "year": 2023,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Sandile",
+              "\u9ed1\u773c\u9cc4"
+            ]
+          ],
+          "count": 7,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/43047/",
+          "key": 9,
+          "share": 0.0071575
+        },
+        {
+          "name": "\u30b9\u30a4\u30af\u30f3V",
+          "names": {
+            "ja": "\u30b9\u30a4\u30af\u30f3V",
+            "zh-tw": "\u6c34\u541bV"
+          },
+          "series": "VSTAR\u30e6\u30cb\u30d0\u30fc\u30b9",
+          "number": "215/172",
+          "language": "ja",
+          "year": 2022,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Suicune",
+              "\u6c34\u541b"
+            ]
+          ],
+          "count": 1,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/42865/",
+          "key": 10,
+          "share": 0.0010225
+        },
+        {
+          "name": "\u30b9\u30ea\u30fc\u30d7",
+          "names": {
+            "ja": "\u30b9\u30ea\u30fc\u30d7"
+          },
+          "series": "\u30d0\u30a4\u30aa\u30ec\u30c3\u30c8ex",
+          "number": "086/078",
+          "language": "ja",
+          "year": 2023,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Drowzee",
+              "\u50ac\u7720\u8c98"
+            ]
+          ],
+          "count": 1,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/43073/",
+          "key": 11,
+          "share": 0.0010225
+        },
+        {
+          "name": "\u30ea\u30b6\u30fc\u30c9\u30f3ex",
+          "names": {
+            "ja": "\u30ea\u30b6\u30fc\u30c9\u30f3ex",
+            "th": "\u0e25\u0e34\u0e0b\u0e32\u0e23\u0e4c\u0e14\u0e2d\u0e19ex",
+            "zh-tw": "\u5674\u706b\u9f8dex"
+          },
+          "series": "\u30dd\u30b1\u30e2\u30f3\u30ab\u30fc\u30c9151",
+          "number": "185/165",
+          "language": "ja",
+          "year": 2023,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Charizard",
+              "\u55b7\u706b\u9f99"
+            ]
+          ],
+          "count": 1,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/43970/",
+          "key": 12,
+          "share": 0.0010225
+        },
+        {
+          "name": "Houndour",
+          "names": {
+            "en": "Houndour"
+          },
+          "series": "Obsidian Flames",
+          "number": "204/197",
+          "language": "en",
+          "year": 2023,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Houndour",
+              "\u6234\u9c81\u6bd4"
+            ]
+          ],
+          "count": 1,
+          "rarity": null,
+          "source": "https://www.tcgdex.net/database/sv-scarlet-violet/sv03-obsidian-flames/204-houndour",
+          "key": 13,
+          "share": 0.0010225
+        },
+        {
+          "name": "\u30b5\u30b6\u30f3\u30c9\u30e9ex",
+          "names": {
+            "ja": "\u30b5\u30b6\u30f3\u30c9\u30e9ex"
+          },
+          "series": "\u30db\u30ef\u30a4\u30c8\u30d5\u30ec\u30a2",
+          "number": "171/086",
+          "language": "ja",
+          "year": 2025,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Hydreigon",
+              "\u4e09\u9996\u6076\u9f99"
+            ]
+          ],
+          "count": 1,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/48083/",
+          "key": 14,
+          "share": 0.0010225
+        },
+        {
+          "name": "\u30d2\u30d3\u30ad\u306e\u30d0\u30af\u30d5\u30fc\u30f3",
+          "names": {
+            "ja": "\u30d2\u30d3\u30ad\u306e\u30d0\u30af\u30d5\u30fc\u30f3",
+            "zh-cn": "<\u963f\u97ff\u7684>\u706b\u7206\u7378",
+            "zh-tw": "<\u963f\u97ff\u7684>\u706b\u7206\u7378"
+          },
+          "series": "\u71b1\u98a8\u306e\u30a2\u30ea\u30fc\u30ca",
+          "number": "070/063",
+          "language": "ja",
+          "year": 2025,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Typhlosion",
+              "\u706b\u66b4\u517d"
+            ]
+          ],
+          "count": 1,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/47371/",
+          "key": 15,
+          "share": 0.0010225
+        },
+        {
+          "name": "Pikachu & Zekrom-GX",
+          "names": {
+            "en": "Pikachu & Zekrom-GX"
+          },
+          "series": "Team Up",
+          "number": "162/181",
+          "language": "en",
+          "year": 2019,
+          "grade": "PSA 9 Mint",
+          "species": [
+            [
+              "Pikachu",
+              "\u76ae\u5361\u4e18"
+            ],
+            [
+              "Zekrom",
+              "\u6377\u514b\u7f57\u59c6"
+            ]
+          ],
+          "count": 1,
+          "rarity": null,
+          "source": "https://www.tcgdex.net/database/sm-sun-moon/sm9-team-up/162-pikachu-zekrom-gx",
+          "key": 16,
+          "share": 0.0010225
+        },
+        {
+          "name": "\u30b0\u30e9\u30fc\u30c9\u30f3",
+          "names": {
+            "ja": "\u30b0\u30e9\u30fc\u30c9\u30f3",
+            "th": "\u0e01\u0e23\u0e32\u0e14\u0e2d\u0e19",
+            "zh-tw": "\u56fa\u62c9\u591a"
+          },
+          "series": "\u30ec\u30a4\u30b8\u30f3\u30b0\u30b5\u30fc\u30d5",
+          "number": "069/062",
+          "language": "ja",
+          "year": 2023,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Groudon",
+              "\u56fa\u62c9\u591a"
+            ]
+          ],
+          "count": 1,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/44385/",
+          "key": 17,
+          "share": 0.0010225
+        },
+        {
+          "name": "\u30d2\u30b9\u30a4 \u30be\u30ed\u30a2\u30fc\u30afVSTAR",
+          "names": {
+            "ja": "\u30d2\u30b9\u30a4 \u30be\u30ed\u30a2\u30fc\u30afVSTAR",
+            "zh-tw": "\u6d17\u7fe0 \u7d22\u7f85\u4e9e\u514bVSTAR"
+          },
+          "series": "VSTAR\u30e6\u30cb\u30d0\u30fc\u30b9",
+          "number": "234/172",
+          "language": "ja",
+          "year": 2022,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Zoroark",
+              "\u7d22\u7f57\u4e9a\u514b"
+            ]
+          ],
+          "count": 1,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/42884/",
+          "key": 18,
+          "share": 0.0010225
+        },
+        {
+          "name": "\u30ad\u30e5\u30a6\u30b3\u30f3ex",
+          "names": {
+            "ja": "\u30ad\u30e5\u30a6\u30b3\u30f3ex",
+            "th": "\u0e04\u0e34\u0e27\u0e04\u0e2d\u0e19ex",
+            "zh-tw": "\u4e5d\u5c3eex"
+          },
+          "series": "\u30dd\u30b1\u30e2\u30f3\u30ab\u30fc\u30c9151",
+          "number": "188/165",
+          "language": "ja",
+          "year": 2023,
+          "grade": "PSA 10 Gem Mint",
+          "species": [
+            [
+              "Ninetales",
+              "\u4e5d\u5c3e"
+            ]
+          ],
+          "count": 1,
+          "rarity": null,
+          "source": "https://www.pokemon-card.com/card-search/details.php/card/43973/",
+          "key": 19,
+          "share": 0.0010225
+        }
+      ]
+    }
+  },
+  "days": [
+    {
+      "date": "2026-12-03",
+      "draws": 1312,
+      "transactions": 874,
+      "gasWei": "10335575103586724",
+      "mint": 0,
+      "burn": 0,
+      "firstBlock": 137090207,
+      "lastBlock": 137281298,
+      "batches": {
+        "1": 755,
+        "5": 26,
+        "3": 28,
+        "2": 30,
+        "4": 4,
+        "10": 16,
+        "8": 4,
+        "6": 6,
+        "7": 3,
+        "9": 2
+      },
+      "openSupply": 27471,
+      "closeSupply": 27471,
+      "unitUSDT": 128,
+      "buyers": 245,
+      "checkouts": 874,
+      "debitUSDT": 167936,
+      "dispatch": 0,
+      "requests": 1
+    },
+    {
+      "date": "2026-12-04",
+      "draws": 841,
+      "transactions": 686,
+      "gasWei": "8444288233314710",
+      "mint": 188,
+      "burn": 21,
+      "firstBlock": 137281299,
+      "lastBlock": 137471266,
+      "batches": {
+        "1": 630,
+        "3": 14,
+        "4": 11,
+        "2": 18,
+        "10": 4,
+        "5": 6,
+        "7": 1,
+        "6": 2
+      },
+      "openSupply": 27471,
+      "closeSupply": 27638,
+      "unitUSDT": 128,
+      "buyers": 181,
+      "checkouts": 686,
+      "debitUSDT": 107648,
+      "dispatch": 21,
+      "requests": 18
+    },
+    {
+      "date": "2026-12-05",
+      "draws": 748,
+      "transactions": 489,
+      "gasWei": "5805379616609616",
+      "mint": 644,
+      "burn": 3,
+      "firstBlock": 137471267,
+      "lastBlock": 137663164,
+      "batches": {
+        "1": 414,
+        "3": 13,
+        "5": 27,
+        "2": 12,
+        "8": 6,
+        "6": 3,
+        "10": 1,
+        "9": 1,
+        "7": 1,
+        "4": 11
+      },
+      "openSupply": 27638,
+      "closeSupply": 28279,
+      "unitUSDT": 128,
+      "buyers": 135,
+      "checkouts": 489,
+      "debitUSDT": 95744,
+      "dispatch": 3,
+      "requests": 14
+    },
+    {
+      "date": "2026-12-06",
+      "draws": 626,
+      "transactions": 419,
+      "gasWei": "5092216747737770",
+      "mint": 0,
+      "burn": 0,
+      "firstBlock": 137663165,
+      "lastBlock": 137855100,
+      "batches": {
+        "1": 355,
+        "7": 2,
+        "2": 22,
+        "4": 3,
+        "9": 1,
+        "8": 2,
+        "6": 1,
+        "10": 5,
+        "5": 18,
+        "3": 10
+      },
+      "openSupply": 28279,
+      "closeSupply": 28279,
+      "unitUSDT": 128,
+      "buyers": 135,
+      "checkouts": 419,
+      "debitUSDT": 80128,
+      "dispatch": 0,
+      "requests": 8
+    },
+    {
+      "date": "2026-12-07",
+      "draws": 569,
+      "transactions": 369,
+      "gasWei": "4381232095004538",
+      "mint": 2741,
+      "burn": 1,
+      "firstBlock": 137855101,
+      "lastBlock": 138047026,
+      "batches": {
+        "5": 16,
+        "6": 3,
+        "1": 304,
+        "3": 12,
+        "2": 18,
+        "4": 8,
+        "7": 4,
+        "8": 1,
+        "9": 3
+      },
+      "openSupply": 28279,
+      "closeSupply": 31019,
+      "unitUSDT": 128,
+      "buyers": 111,
+      "checkouts": 369,
+      "debitUSDT": 72832,
+      "dispatch": 1,
+      "requests": 10
+    },
+    {
+      "date": "2026-12-08",
+      "draws": 407,
+      "transactions": 324,
+      "gasWei": "3896553279545706",
+      "mint": 590,
+      "burn": 28,
+      "firstBlock": 138047027,
+      "lastBlock": 138238898,
+      "batches": {
+        "1": 295,
+        "10": 2,
+        "3": 2,
+        "9": 2,
+        "8": 2,
+        "2": 18,
+        "7": 1,
+        "4": 1,
+        "5": 1
+      },
+      "openSupply": 31019,
+      "closeSupply": 31581,
+      "unitUSDT": 128,
+      "buyers": 117,
+      "checkouts": 324,
+      "debitUSDT": 52096,
+      "dispatch": 28,
+      "requests": 3
+    },
+    {
+      "date": "2026-12-09",
+      "draws": 421,
+      "transactions": 307,
+      "gasWei": "3688411197316292",
+      "mint": 0,
+      "burn": 16,
+      "firstBlock": 138238899,
+      "lastBlock": 138430779,
+      "batches": {
+        "1": 284,
+        "3": 3,
+        "2": 9,
+        "10": 11
+      },
+      "openSupply": 31581,
+      "closeSupply": 31565,
+      "unitUSDT": 128,
+      "buyers": 76,
+      "checkouts": 307,
+      "debitUSDT": 53888,
+      "dispatch": 16,
+      "requests": 36
+    },
+    {
+      "date": "2026-12-10",
+      "draws": 672,
+      "transactions": 499,
+      "gasWei": "6661318056597618",
+      "mint": 7,
+      "burn": 23,
+      "firstBlock": 138430780,
+      "lastBlock": 138622651,
+      "batches": {
+        "1": 473,
+        "10": 17,
+        "9": 1,
+        "2": 5,
+        "3": 2,
+        "4": 1
+      },
+      "openSupply": 31565,
+      "closeSupply": 31549,
+      "unitUSDT": 128,
+      "buyers": 127,
+      "checkouts": 499,
+      "debitUSDT": 86016,
+      "dispatch": 23,
+      "requests": 3
+    },
+    {
+      "date": "2026-12-11",
+      "draws": 427,
+      "transactions": 373,
+      "gasWei": "4459338640824420",
+      "mint": 267,
+      "burn": 0,
+      "firstBlock": 138622652,
+      "lastBlock": 138814494,
+      "batches": {
+        "1": 352,
+        "4": 4,
+        "2": 9,
+        "10": 2,
+        "6": 1,
+        "3": 5
+      },
+      "openSupply": 31549,
+      "closeSupply": 31816,
+      "unitUSDT": 128,
+      "buyers": 122,
+      "checkouts": 373,
+      "debitUSDT": 54656,
+      "dispatch": 0,
+      "requests": 2
+    },
+    {
+      "date": "2026-12-12",
+      "draws": 533,
+      "transactions": 336,
+      "gasWei": "4154423409538816",
+      "mint": 0,
+      "burn": 0,
+      "firstBlock": 138814495,
+      "lastBlock": 139006290,
+      "batches": {
+        "1": 308,
+        "10": 16,
+        "3": 3,
+        "8": 3,
+        "7": 4,
+        "2": 2
+      },
+      "openSupply": 31816,
+      "closeSupply": 31816,
+      "unitUSDT": 128,
+      "buyers": 99,
+      "checkouts": 336,
+      "debitUSDT": 68224,
+      "dispatch": 0,
+      "requests": 47
+    },
+    {
+      "date": "2026-12-13",
+      "draws": 469,
+      "transactions": 213,
+      "gasWei": "2721028529058262",
+      "mint": 292,
+      "burn": 3,
+      "firstBlock": 139006291,
+      "lastBlock": 139198140,
+      "batches": {
+        "1": 161,
+        "10": 15,
+        "3": 2,
+        "4": 15,
+        "9": 1,
+        "8": 1,
+        "2": 5,
+        "5": 13
+      },
+      "openSupply": 31816,
+      "closeSupply": 32105,
+      "unitUSDT": 128,
+      "buyers": 78,
+      "checkouts": 213,
+      "debitUSDT": 60032,
+      "dispatch": 3,
+      "requests": 3
+    }
+  ],
+  "ownership": {
+    "height": 139198140,
+    "supply": 32105,
+    "inventory": 26892,
+    "sample": 941,
+    "holders": 10,
+    "sampleInventory": 927,
+    "sampleVault": 4,
+    "vaultAssets": 54,
+    "sharedHolders": 1369,
+    "time": "2026-12-13T23:59:59+00:00"
+  },
+  "counters": [
+    {
+      "date": "2026-11-24",
+      "delta": 5
+    },
+    {
+      "date": "2026-11-25",
+      "delta": 8988
+    },
+    {
+      "date": "2026-11-26",
+      "delta": 17895
+    },
+    {
+      "date": "2026-11-27",
+      "delta": 9032
+    },
+    {
+      "date": "2026-11-28",
+      "delta": 4390
+    },
+    {
+      "date": "2026-11-29",
+      "delta": 3022
+    },
+    {
+      "date": "2026-11-30",
+      "delta": 2462
+    },
+    {
+      "date": "2026-12-01",
+      "delta": 1475
+    },
+    {
+      "date": "2026-12-02",
+      "delta": 1558
+    },
+    {
+      "date": "2026-12-03",
+      "delta": 1312
+    },
+    {
+      "date": "2026-12-04",
+      "delta": 841
+    },
+    {
+      "date": "2026-12-05",
+      "delta": 748
+    },
+    {
+      "date": "2026-12-06",
+      "delta": 626
+    },
+    {
+      "date": "2026-12-07",
+      "delta": 569
+    },
+    {
+      "date": "2026-12-08",
+      "delta": 407
+    },
+    {
+      "date": "2026-12-09",
+      "delta": 421
+    },
+    {
+      "date": "2026-12-10",
+      "delta": 672
+    },
+    {
+      "date": "2026-12-11",
+      "delta": 427
+    },
+    {
+      "date": "2026-12-12",
+      "delta": 533
+    },
+    {
+      "date": "2026-12-13",
+      "delta": 469
+    }
+  ],
+  "redemption": {
+    "matchedCancel": 1,
+    "matchedDispatch": 92,
+    "pendingInWindow": 52,
+    "requestTransactions": 44,
+    "requests": 145,
+    "singleWeiFees": 21,
+    "feeWei": "886540000000000000021"
+  },
+  "sharedBuybacks": {
+    "firstBlock": 137374611,
+    "lastBlock": 137382611,
+    "transactions": 595,
+    "milliUSDT": 32550129,
+    "multi": 2
+  },
+  "history": {
+    "preAnnouncement": {
+      "date": "2026-11-24",
+      "missing": 0,
+      "draws": 5,
+      "transactions": 5,
+      "batches": 0,
+      "gasWei": "79657968000000",
+      "debitUSDT": 640
+    },
+    "operations": [
+      {
+        "date": "2026-11-25",
+        "missing": 416,
+        "draws": 8572,
+        "transactions": 6015,
+        "batches": 791,
+        "gasWei": "76188972616353484",
+        "debitUSDT": 1097216
+      },
+      {
+        "date": "2026-11-26",
+        "missing": 477,
+        "draws": 17418,
+        "transactions": 12294,
+        "batches": 1563,
+        "gasWei": "161859513630313512",
+        "debitUSDT": 2229504
+      },
+      {
+        "date": "2026-11-27",
+        "missing": 664,
+        "draws": 8368,
+        "transactions": 5948,
+        "batches": 741,
+        "gasWei": "76277094563712323",
+        "debitUSDT": 1071104
+      },
+      {
+        "date": "2026-11-28",
+        "missing": 63,
+        "draws": 4327,
+        "transactions": 3082,
+        "batches": 425,
+        "gasWei": "37368864867053762",
+        "debitUSDT": 553856
+      },
+      {
+        "date": "2026-11-29",
+        "missing": 165,
+        "draws": 2857,
+        "transactions": 2179,
+        "batches": 243,
+        "gasWei": "27660528069811134",
+        "debitUSDT": 365696
+      },
+      {
+        "date": "2026-11-30",
+        "missing": 46,
+        "draws": 2416,
+        "transactions": 1707,
+        "batches": 160,
+        "gasWei": "20770064843618738",
+        "debitUSDT": 309248
+      },
+      {
+        "date": "2026-12-01",
+        "missing": 86,
+        "draws": 1389,
+        "transactions": 1172,
+        "batches": 75,
+        "gasWei": "14028350400900622",
+        "debitUSDT": 177792
+      },
+      {
+        "date": "2026-12-02",
+        "missing": 54,
+        "draws": 1504,
+        "transactions": 1257,
+        "batches": 111,
+        "gasWei": "15615796015073268",
+        "debitUSDT": 192512
+      },
+      {
+        "date": "2026-12-03",
+        "missing": 0,
+        "draws": 1312,
+        "transactions": 874,
+        "batches": 119,
+        "gasWei": "10335575103586724",
+        "debitUSDT": 167936
+      },
+      {
+        "date": "2026-12-04",
+        "missing": 0,
+        "draws": 841,
+        "transactions": 686,
+        "batches": 56,
+        "gasWei": "8444288233314710",
+        "debitUSDT": 107648
+      },
+      {
+        "date": "2026-12-05",
+        "missing": 0,
+        "draws": 748,
+        "transactions": 489,
+        "batches": 75,
+        "gasWei": "5805379616609616",
+        "debitUSDT": 95744
+      },
+      {
+        "date": "2026-12-06",
+        "missing": 0,
+        "draws": 626,
+        "transactions": 419,
+        "batches": 64,
+        "gasWei": "5092216747737770",
+        "debitUSDT": 80128
+      },
+      {
+        "date": "2026-12-07",
+        "missing": 0,
+        "draws": 569,
+        "transactions": 369,
+        "batches": 65,
+        "gasWei": "4381232095004538",
+        "debitUSDT": 72832
+      },
+      {
+        "date": "2026-12-08",
+        "missing": 0,
+        "draws": 407,
+        "transactions": 324,
+        "batches": 29,
+        "gasWei": "3896553279545706",
+        "debitUSDT": 52096
+      },
+      {
+        "date": "2026-12-09",
+        "missing": 0,
+        "draws": 421,
+        "transactions": 307,
+        "batches": 23,
+        "gasWei": "3688411197316292",
+        "debitUSDT": 53888
+      },
+      {
+        "date": "2026-12-10",
+        "missing": 0,
+        "draws": 672,
+        "transactions": 499,
+        "batches": 26,
+        "gasWei": "6661318056597618",
+        "debitUSDT": 86016
+      },
+      {
+        "date": "2026-12-11",
+        "missing": 0,
+        "draws": 427,
+        "transactions": 373,
+        "batches": 21,
+        "gasWei": "4459338640824420",
+        "debitUSDT": 54656
+      },
+      {
+        "date": "2026-12-12",
+        "missing": 0,
+        "draws": 533,
+        "transactions": 336,
+        "batches": 28,
+        "gasWei": "4154423409538816",
+        "debitUSDT": 68224
+      },
+      {
+        "date": "2026-12-13",
+        "missing": 0,
+        "draws": 469,
+        "transactions": 213,
+        "batches": 52,
+        "gasWei": "2721028529058262",
+        "debitUSDT": 60032
+      }
+    ]
+  },
+  "lifecycle": {
+    "exits": 14,
+    "returns": 0,
+    "requests": 5,
+    "dispatch": 1,
+    "burned": 1
+  }
+}

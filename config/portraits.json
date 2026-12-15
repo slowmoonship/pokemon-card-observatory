@@ -1,0 +1,602 @@
+{
+ "919": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/919.png",
+  "sha256": "bcf02c090fe80441a84d19719e72f877aeafe95bc648918faff9f3da106c075a"
+ },
+ "442": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/442.png",
+  "sha256": "96fe269ba07f74ff7da7dd553684f99d26e4398710ed400bc7fc1f1968f700fd"
+ },
+ "937": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/937.png",
+  "sha256": "0013d5f503037eb0fe545ea553c781f751df8f385382d4042e0a60a2060fde14"
+ },
+ "248": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/248.png",
+  "sha256": "080b69438af4483ecd73f7ba154b5d5c845726028ac3071bde455de8978bb509"
+ },
+ "647": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/647.png",
+  "sha256": "6c2f1405fa0dd41cb3bf725b732453549291af677379d34da34dcd51414fd1c8"
+ },
+ "845": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/845.png",
+  "sha256": "b919ec4f7b770dd3c45e4ebbf5b4af577a6a30008a7d807ce01d11712f7c6e5d"
+ },
+ "778": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/778.png",
+  "sha256": "3f368b3fb05af171b6ac0ce893ee065aea6e608be45e04087af1902fc43ab708"
+ },
+ "551": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/551.png",
+  "sha256": "ccfa95b950fd954cfc40cced876648f5d8e5f75107e35a21be816080d59e74c8"
+ },
+ "643": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/643.png",
+  "sha256": "a420e47a41e5b2b65f1ccd528cfc01e47d1c05eeef5bea7d06a7da26cd09f6fe"
+ },
+ "644": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/644.png",
+  "sha256": "de9c3fa59c8bd6a7903598b4737fecb410c78d0ee59617b4bf454dbeebd3dfe4"
+ },
+ "978": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/978.png",
+  "sha256": "e275ec2ad4a95be3eb628be4195107e23884d2e88897b7d58d78dcf2a2c4e815"
+ },
+ "52": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/52.png",
+  "sha256": "893353baec0dd1ac52a62af4465d28660a959e18beb21c17cd6cd9d3cb2d173c"
+ },
+ "82": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/82.png",
+  "sha256": "1e68484d42c004af31708f225587d89e99644673ac2306dcd68517208021fe81"
+ },
+ "143": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png",
+  "sha256": "1afd32e5f6053a50860d67c5d7cc3bc6ca9a174634097fe65880523a0a13a55a"
+ },
+ "386": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/386.png",
+  "sha256": "9957c0b49f1a1f5dbc084af586b6272a3ddfc54f479f1253cbc023e4cf09bd60"
+ },
+ "467": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/467.png",
+  "sha256": "e8f57b864f93c74cb8454d6f15c63fd7c0c817bcd36bb6a9e10b1b97075097c8"
+ },
+ "503": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/503.png",
+  "sha256": "192e0d2a7d4dffb822bb9d5ed46015c1d1e2e52cce99f262318d5ad98797c9c1"
+ },
+ "936": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/936.png",
+  "sha256": "b0ff7cab861612f623256b4f1748b020ac6611ff033e088bbabc1a6301cd7b01"
+ },
+ "1005": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1005.png",
+  "sha256": "51f12dedb2f8732ba646ac97308ea78fc4a3ffc05cb18da1a7522065ecf74a52"
+ },
+ "282": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/282.png",
+  "sha256": "ac40b3e87de95706cae9631802b975882f9830c1528253d367cfa7fd3f2957bd"
+ },
+ "1": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png",
+  "sha256": "7233d8d8b03b5fa91d835a3069d25769155db93c9ef91b6066e215ed3895e9d8"
+ },
+ "93": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/93.png",
+  "sha256": "e21bab36fe663028b33f1f73d2dfd50f2f8aa4675fac327f24a0f2a9768ba74f"
+ },
+ "229": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/229.png",
+  "sha256": "9e1244e7f417cbb7c45c35681544989da2f3fa7df3a9c7135e0cb55c711590f0"
+ },
+ "448": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/448.png",
+  "sha256": "8c5064f1d4a37c8b554d7ad83d77970b02d6875750f934c782493c83f8943127"
+ },
+ "537": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/537.png",
+  "sha256": "b59c85f0c4a26e3e97d37839bcf51666713cfde488ad7c6f36007ada8bfe04f2"
+ },
+ "571": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/571.png",
+  "sha256": "b9dc530c88c2baee1026f03eb4b57bd7db94289d9811bafbe961ae49150938cd"
+ },
+ "585": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/585.png",
+  "sha256": "ae17cc7f8ed3e5867271a3869edd25c967ee7be184bff440bab34cac97ee534e"
+ },
+ "807": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/807.png",
+  "sha256": "d4ded364e83349ed9a0de698d37b30b33d25d892ad98a80a0816eca219e3ea1a"
+ },
+ "4": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png",
+  "sha256": "0c8e36e321cbd6578d0b669324edf6cb819f8e510dbac43cee22c4221db80b4d"
+ },
+ "45": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/45.png",
+  "sha256": "9c2b9e9a3b91e2400f6e54165d4dcdedf6650f85fcdf552a52d8d68a2129abb1"
+ },
+ "144": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/144.png",
+  "sha256": "d85d2a2dd08e8f0d797298f9db4bab91a6b0ee6e03999333be55fc5cf09b3043"
+ },
+ "183": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/183.png",
+  "sha256": "62720e91f61a10eae9eb7bc967f6f87757deb4cc5bcc7b380228269d057f8603"
+ },
+ "376": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/376.png",
+  "sha256": "a871d3272f6da2fb4df63d2304db65aac08c24a9575e8d7ba6377f2ee87535d0"
+ },
+ "388": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/388.png",
+  "sha256": "52d051e0036e2def94162a42778f4e262415c6bc14b39c60562c9e55fbd214c6"
+ },
+ "393": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/393.png",
+  "sha256": "8914c4beb5ca5f60a2ff4cd4d92de52a632f3b20cd656d64ce16cf412a4fe94c"
+ },
+ "484": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/484.png",
+  "sha256": "2c7827e8ecdf18194761404141b27ee6e50c6805b34d3cce2cabc9449e4b48e2"
+ },
+ "494": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/494.png",
+  "sha256": "67cbd0d969f774d37c340b0965f622292f706fbb721d8db6f5f393f5f2cb9e64"
+ },
+ "939": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/939.png",
+  "sha256": "9dc693989f83c507218291348648ee9be808d4a78bb9831f48b67b3e9052842e"
+ },
+ "9": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/9.png",
+  "sha256": "ba0a6b633e7a5d5a8c52498b0556518005fd4c63ef4564a8b06b79a73905a635"
+ },
+ "34": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/34.png",
+  "sha256": "b018c1967dd92a298f5c8fc513f23e0fc2c2b74eb15e9a2d28758a9379bd5ae7"
+ },
+ "65": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/65.png",
+  "sha256": "8f1dfebe7855bf0838dc4110629b01a8862370373cabe527adf3f979bc4fa1e0"
+ },
+ "145": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/145.png",
+  "sha256": "6435d62ab354ac4bfc94eaf8dda48a4ea3cb24f5e64d48cab9dafd5194f458cc"
+ },
+ "208": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/208.png",
+  "sha256": "cd82cb87b4ad5034501f0dc871b791bc6fa12cb2fe93e7637aaae95b2c8a6623"
+ },
+ "333": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/333.png",
+  "sha256": "3b1a2c8430d1de1c4be3b37d57e70924349a94090f244d2bf4185399bbadb26a"
+ },
+ "483": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/483.png",
+  "sha256": "34d234eef4714349ead88d0df85adcdb97195198f556a09e35dd7aac02d7918d"
+ },
+ "493": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/493.png",
+  "sha256": "2c33a80a60316f3bb3aa611246543857e053a2728c94c0f67efa44b965d8bc31"
+ },
+ "509": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/509.png",
+  "sha256": "74a6889f8b1c00890a6327b9c180d8d7477839f74c0574c692b4680ad111f065"
+ },
+ "573": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/573.png",
+  "sha256": "514d16d31434902569684c1fab01f18d58201746419be1568141e67318af4b4b"
+ },
+ "580": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/580.png",
+  "sha256": "8741588e03877920aa2fb3238cbf328445b75e3ad01eb304b1010d0e4c5ae12b"
+ },
+ "926": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/926.png",
+  "sha256": "acbc01d1c43cd00869577c753980abc1ae0c761fe7553d22166dbd3ea57fb0f8"
+ },
+ "998": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/998.png",
+  "sha256": "a84f278d8c3be89205418a6621ca0d3c51853ae8a0843852058d2e9c8bdebf97"
+ },
+ "1008": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1008.png",
+  "sha256": "ad6fa8d1db38f65b2725f7b777c43c290521cc20d8e92bda6ea5464d11078e6c"
+ },
+ "2": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/2.png",
+  "sha256": "82013427ae4ef328117f7deccee219e3ff4865dd5768719493628c55392b7ea5"
+ },
+ "5": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/5.png",
+  "sha256": "6de10f11330f19b507343b06e17b1cc9d650f86de2a0eb962c24b07d19f5be6c"
+ },
+ "7": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png",
+  "sha256": "37cda7bf8ad6f4252d539aed3bd989a85c8cb0f8e9d815be12bad08c16f31fe9"
+ },
+ "8": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/8.png",
+  "sha256": "5fc6739ca9f7c5c0eaf0a55761239ab5ebb4982575b9a6f1f29dd3286c430f52"
+ },
+ "10": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10.png",
+  "sha256": "49eb7f6c88d65d65e938d42df61d5cf47dd46f01c08603b6df620eb003a37457"
+ },
+ "108": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/108.png",
+  "sha256": "76a98212dff09ec686390b6e10bb81293c9b908a8cd563166157900771843de5"
+ },
+ "149": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/149.png",
+  "sha256": "4bd7549caa15eac43a8197ba53e843a95f2b56c71b1121829ea76764fbf26f9c"
+ },
+ "163": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/163.png",
+  "sha256": "09c3eaf3258b935c05f95843a3fd93863f9631b848239c900de51126020300e2"
+ },
+ "172": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/172.png",
+  "sha256": "39eb139858374ae648455bcd7c8f4d6ccfd42355cd5e6abff3a14d1f6bd16314"
+ },
+ "201": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/201.png",
+  "sha256": "02393c5c089c34c17267cd43740cf73f7cbad89db2e0442214f556a8fadedcad"
+ },
+ "230": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/230.png",
+  "sha256": "35a530d0da4ae6dfa34a1de280fc05db55aac871d0ca298b4f2b555ad3708039"
+ },
+ "457": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/457.png",
+  "sha256": "027709b40b31a91cdea3ae86fa6368d16a0698b6ef310a373c9b60c3d098b3a4"
+ },
+ "488": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/488.png",
+  "sha256": "e2c3f093ae5674053f55d76d09e60e7390bc3cdd1abd2f9bae1a2b17ff8ed7d0"
+ },
+ "492": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/492.png",
+  "sha256": "192ecc7767cba15ca1a06f355530a6a701bb724ee5f90005990c235a4de242f8"
+ },
+ "507": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/507.png",
+  "sha256": "befc963f0ae864429d679c8391f5b0cb42454ef17333a87dddb908e4875f9991"
+ },
+ "546": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/546.png",
+  "sha256": "c2b0861ddccb1b1766bf3dde6c591c5fcb32967e512a7443b4d8201acc4c2a1c"
+ },
+ "553": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/553.png",
+  "sha256": "f9bea552e4bab77af86079a73b314c7598a3efc184dd36f37ddcc9e3fa154df0"
+ },
+ "586": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/586.png",
+  "sha256": "5fc8412bd5b2606d35580d68881786c8f59a854da1b2c5cb575d8a0cd4f8a134"
+ },
+ "605": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/605.png",
+  "sha256": "ef5989e4d13d6b4430b052ff1307274feb3a6c69b23e5ee9c8c53c5b04376f87"
+ },
+ "635": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/635.png",
+  "sha256": "74b0d31de02ec0c2350fccce401190f196037d51f17a5931a04ff9b2d67a2c3b"
+ },
+ "646": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/646.png",
+  "sha256": "419015e5cb6b62f703d9d4a390d918e262d4ee90a7225b5124058b1b8aea91a7"
+ },
+ "702": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/702.png",
+  "sha256": "505152d09bedbb3013f96d347eac1d76fe6b4f6f24675c534fc24efd027111e2"
+ },
+ "877": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/877.png",
+  "sha256": "e6a1bd4f20df13dc5f09ed811695e7a53b1120e9eff47e537e732cac046cf8be"
+ },
+ "888": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/888.png",
+  "sha256": "a8840e46fa40316df07d94e7127a8df29148646f870568a5d5a20e41c8b2d0da"
+ },
+ "908": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/908.png",
+  "sha256": "c8f79c0bb80a6f1f5e3bf0ae6cbe4c44421e14494f3432915b2fc9b8d4776b54"
+ },
+ "964": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/964.png",
+  "sha256": "60a2225a9b929e70f521ae1b781a1b487e735ab07a00b766e7168241afa6210d"
+ },
+ "1023": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1023.png",
+  "sha256": "a098afb185256348faabc919810b7104322dcc28b3c3c87ba437508d65ad01c7"
+ },
+ "445": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/445.png",
+  "sha256": "c9122fe26666487f152bc299ce73257141d5e762d486ac49867c97b19342980f"
+ },
+ "487": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/487.png",
+  "sha256": "a43e1563cf09e86f391a75b1de445b2eaef4773a956c39b8d9377048b02f82e2"
+ },
+ "3": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/3.png",
+  "sha256": "106d0040aa775f95871706c30ddd4abaef2c962215f5e8bd4141e0caef0ef8e4"
+ },
+ "15": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/15.png",
+  "sha256": "87bec9bd0348a95d7b108fb00737c48b3315d51c335b31ec89a471e21c1a1016"
+ },
+ "16": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/16.png",
+  "sha256": "cabe3212d06ce9c59184b84cbf2bcb17396f441d7c857243253502247e637758"
+ },
+ "22": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/22.png",
+  "sha256": "e34e7a7e619118ee98ece2a95a2d1184bf745b6ee16090dc0a24d6c93b4351d2"
+ },
+ "26": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/26.png",
+  "sha256": "e5671c5f00695fa6f6a3fc08a70d0b53a34e14f5dafcccc66316bdee90d076ac"
+ },
+ "29": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/29.png",
+  "sha256": "1fa164a62793e12dbdbd006b3c2b8f81cf6b32a42c02e255575f2184cc56aaef"
+ },
+ "37": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/37.png",
+  "sha256": "cded4e96e175c05c19380a1226e825f3fb2a0b889f3c011d74570e7503853555"
+ },
+ "38": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/38.png",
+  "sha256": "e60b06bf0aa8b23a593958cc32806534a3553707797be10767550a6f4ddb9068"
+ },
+ "54": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/54.png",
+  "sha256": "87110a75d9d9c67e0d82b912abcea3c25a96bc394e366812c65639ea1bacdf40"
+ },
+ "56": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/56.png",
+  "sha256": "e9b4fcec480f05a61e2e8b9a9f6bd930c3994ac9680da95f4bd309792a327b08"
+ },
+ "87": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/87.png",
+  "sha256": "d3aea3f5a2aac5e9a98b075932cb9353366b5ad19af5b89357804fcff0fa0066"
+ },
+ "96": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/96.png",
+  "sha256": "a258c5bcd18bd37dd001038584199df450d40b8bc298a81cb4bd30d4f578cb4d"
+ },
+ "109": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/109.png",
+  "sha256": "fafb96d013ab7b44989cd86501e3ea78c43c42e0baec37a3c1da826859ec7cac"
+ },
+ "115": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/115.png",
+  "sha256": "bc2424e71902a870074096821791b089969b88fdf766fc5675927dacd9c29d48"
+ },
+ "132": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/132.png",
+  "sha256": "5f7be2f22d06658a52b4e863a22e37d8904e539d9d8e23f15d4ea869b095e21f"
+ },
+ "146": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/146.png",
+  "sha256": "f4d46f40e4fc984ebc5eccdaf11540dd1fdd0a756a629b7bb1da72777d5ff85a"
+ },
+ "147": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/147.png",
+  "sha256": "0172fb6a0c44d0e748e679dc39195d662027aa170fd65ca98bc405eea184cc2d"
+ },
+ "148": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/148.png",
+  "sha256": "9a650c967983f07696a867116617606b05179518024c60fa744491992d160f68"
+ },
+ "152": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/152.png",
+  "sha256": "b4831391f48fa1eec088dad09a37090350236853a3a4f22972315d1f087d758a"
+ },
+ "154": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/154.png",
+  "sha256": "fc2b42d8c484a48df1102980e4fe21d7e280e7c1b904cd2fd3a3a110adc978b3"
+ },
+ "157": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/157.png",
+  "sha256": "04230d9302910d2af6e91fc4a372d059932b420e322200aedbf251f6b1df512d"
+ },
+ "160": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/160.png",
+  "sha256": "dbf82434fe9635c37c05a16f5e7cf74abcb1ebd1543f1bc16905a953d4a98c14"
+ },
+ "173": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/173.png",
+  "sha256": "2bd707f9624339437f61ea8b21e9c2ae54633cecd87959a3391096e95a0ec412"
+ },
+ "194": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/194.png",
+  "sha256": "25911b07e4a73988baa0ed305559ac63f12bec2a8f538189aa58a3a84c646fc2"
+ },
+ "228": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/228.png",
+  "sha256": "1a2c2859e415d3b60e156a0f31f5399e1d5af9e49f23296df5b5f0283d41b2e9"
+ },
+ "237": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/237.png",
+  "sha256": "06759f90d221808c66044de31b0af5ce1d6a58dc95162e87b6c71d4db4dd15b0"
+ },
+ "242": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/242.png",
+  "sha256": "cd1cfc181c33fc1c5c6619d2d59fdaf94c34f49f16975367059d978a00df7a79"
+ },
+ "245": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/245.png",
+  "sha256": "e72657f300c9b1db690f61a08b0cafc3ccbbd31548a081b931adf0679bd9f8a6"
+ },
+ "251": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/251.png",
+  "sha256": "31384fd45c2663c1e6ed94deeb8b16c7e2e0a5afb4eb8ea95fef175ab34308be"
+ },
+ "307": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/307.png",
+  "sha256": "b72327c934e20eaede99c23121216b786729de92fa28b0c4b983cb6fbe12e117"
+ },
+ "308": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/308.png",
+  "sha256": "b36a23b133cd13651f216e945632e9099d643c11afd30962f7b457b2cef00940"
+ },
+ "310": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/310.png",
+  "sha256": "f09e58377f721f09fb02cc8b532921d911d10003ae9b515a0884fd2c6d84dfb9"
+ },
+ "330": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/330.png",
+  "sha256": "e6045dfd102cab11e7fc3b436451b4c5312ab580d0d7a15f4b054758bc3a4e96"
+ },
+ "334": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/334.png",
+  "sha256": "17e156e4c200d28f93199550fa0b7e15a749f67ba71418296f519be679a28c5d"
+ },
+ "350": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/350.png",
+  "sha256": "b64a73b400ab342ecc7933992c57e67605ae717028185edf451d60a6d9bdcf2c"
+ },
+ "355": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/355.png",
+  "sha256": "81b8641592a8b4d16aaaec3e6ba56941277e0efc5bff724cae2ec542c599e03d"
+ },
+ "361": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/361.png",
+  "sha256": "c820007a196c85bad8bda2d894d58149d750326c324ead71e3b2f1d27003c739"
+ },
+ "385": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/385.png",
+  "sha256": "f44127b482aeab3472b124e64c08d4fd61f13a07a750ca4bb1a96bd2895f3422"
+ },
+ "392": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/392.png",
+  "sha256": "0b23361c54a8c17ff414a0abfb79bf642fb9443dc0163e3c6162346c5558e8e3"
+ },
+ "399": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/399.png",
+  "sha256": "8cbf9e0be8a6be9752ff46edf5a2511db73b1cf789dfa383923a1f7b39253551"
+ },
+ "430": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/430.png",
+  "sha256": "d8d80fa2ded92845a2328ff37217329d556ebf9d14f5ed3be5257270c47030ac"
+ },
+ "436": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/436.png",
+  "sha256": "58bf0b092d36c213b7ef712280a818dc6d818ecfa097dbb2e1cc9b52019a170b"
+ },
+ "458": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/458.png",
+  "sha256": "12bb33a0d2aa90f50a2ccc1fc85f2524a931484923ada7ee8be7dabeed768303"
+ },
+ "479": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/479.png",
+  "sha256": "aac3908d8eff725ce710df92af856a8eda2689296b93496e6b099594983df4eb"
+ },
+ "486": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/486.png",
+  "sha256": "1bd2cee31f5de6c64410983465bb1c47b8ec48c0c45c9c38fc28f58bac106286"
+ },
+ "490": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/490.png",
+  "sha256": "6329b52580a6baa5b20ed096f515b7b86251257c71019f48f59c3529a66ed59b"
+ },
+ "531": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/531.png",
+  "sha256": "42c151039a91c9ed795f6aa08574eeb60590c5186462ad3bbfd5d198571b8ef2"
+ },
+ "534": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/534.png",
+  "sha256": "73d17912f1514274ceec7a41bcb4dd279ee8550201037b69b49caf9984b58188"
+ },
+ "570": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/570.png",
+  "sha256": "eb5709d3487e6adc7d52d8fc82d4c238fdeb4218588fb904e6f17ede330dbfa5"
+ },
+ "572": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/572.png",
+  "sha256": "99fda45fbe11004c2eae89a02194e5c0b5bd78b72a1240cdcd073f8ae285317e"
+ },
+ "593": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/593.png",
+  "sha256": "3df43b19e8f654292810d9a79a8c3078d9738cbd8b37dd1dbfb81cb3979813ec"
+ },
+ "607": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/607.png",
+  "sha256": "8fb735440a02322262fa752d18701300c8aa5f2699c1fb2e4bb77d89e3344d01"
+ },
+ "610": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/610.png",
+  "sha256": "15e9e58bad9a873c290829b93a2c7031e8790174b3e3936c9a7d31914e8438b1"
+ },
+ "649": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/649.png",
+  "sha256": "7ea39dd909fa03ca5faf87174feaac651d3cec8c0d73f78a634eff708314b0f7"
+ },
+ "658": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/658.png",
+  "sha256": "e88f4590ff53a8f8965c9e1be19a0f069c51c4dc7ca64ecb25ac96c64c8504d3"
+ },
+ "701": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/701.png",
+  "sha256": "041072a1c2ef2b141295050f97a51132370e4db24da7f45286d9f96a1210543e"
+ },
+ "735": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/735.png",
+  "sha256": "f4e17b9382af42a0c13da35487d0ae45af3a8bf79d3baabdb40a7de71348f23d"
+ },
+ "785": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/785.png",
+  "sha256": "0fbf6b58a557433d9af4afb1454b71182beac3d69fd426eaf13820a436d630af"
+ },
+ "816": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/816.png",
+  "sha256": "52d79b48fd83ed5112fcef05061ae4517ec4ab6e533244ae576c354a22b040c9"
+ },
+ "884": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/884.png",
+  "sha256": "440c1f106588df8a8aa615b123291c835237759cd690638077508e73225f099a"
+ },
+ "898": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/898.png",
+  "sha256": "f03e28294fed6c7f2e6d2b6520a8d4fe982366b5cdfa9d7207c20db33b8de132"
+ },
+ "909": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/909.png",
+  "sha256": "7d6312f093730bccbe75a12395a7f12a45b2f0bc7eabdb62fcf1367d0ee62fe4"
+ },
+ "925": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/925.png",
+  "sha256": "3ad979acad528c618d916ab257379144f7eed0a7e33c9414bf94dfa996f9425f"
+ },
+ "1000": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1000.png",
+  "sha256": "0711a486bf76284aac7317736275cf43085883db2c8868a8ea6d09a090b9b70b"
+ },
+ "1007": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1007.png",
+  "sha256": "21ad2b6f5dd2f046d3613f9fa0a4c26b7f5a45d1de7abfa4067c143429d04c6a"
+ },
+ "1012": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1012.png",
+  "sha256": "ba9b7ec02b3cae52ca6ac0438f869a87c86be848e0aaa1844894d9e618674694"
+ },
+ "380": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/380.png",
+  "sha256": "2c184ea362a6c65ee6fabe756067f97f62a99aa374a69075856a0c29768b4911"
+ },
+ "381": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/381.png",
+  "sha256": "36410fb32ec67d3e55b80cdf957cf2a9aa2c1d829bd2618d2cdc062b70b93add"
+ },
+ "491": {
+  "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/491.png",
+  "sha256": "79bb2618a2590871538b674bc8052b6587a479f6a09377b6378fbc4976437c84"
+ }
+}

@@ -1,0 +1,1778 @@
+{
+ "en:sm9:162": {
+  "url": "https://assets.tcgdex.net/en/sm/sm9/162/high.webp",
+  "page": "https://api.tcgdex.net/v2/en/cards/sm9-162",
+  "artist": "5ban Graphics",
+  "sha256": "7f75b9bf307a39a79351ddb820ef5f50f06ad732924fa2ec0c6e7ce1ea69f2ed",
+  "width": 600,
+  "height": 825
+ },
+ "en:sv3:204": {
+  "url": "https://assets.tcgdex.net/en/sv/sv03/204/high.webp",
+  "page": "https://api.tcgdex.net/v2/en/cards/sv03-204",
+  "artist": "KYUPIYAMA",
+  "sha256": "2411e87a81aedc54334342d2f0ca7e90b02b1bcfb3c7a04e7408bed0fadd181e",
+  "width": 600,
+  "height": 825
+ },
+ "ja:cp6:11": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/CP6/CP6_11_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/CP6/11",
+  "artist": "Mitsuhiro Arita",
+  "sha256": "0535be15005f5f987444a3a9e595ed362bb89764608194dd0d38e1ef8ef3cc86",
+  "width": 460,
+  "height": 640
+ },
+ "ja:m1l:71": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M1L/M1L_71_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/M1L/71",
+  "artist": "IKEDA Saki",
+  "sha256": "86bad6928ee616ea8e6502be09ef1d7c13998005d5721019b040ca3b2ac2d2a1",
+  "width": 460,
+  "height": 640
+ },
+ "ja:m2:82": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M2/M2_82_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/M2/82",
+  "artist": "Nakamura Ippan",
+  "sha256": "d0834f91fe4c12402cf3d08b9fd5c8e4446fbc8f58822b12921689e5f3ed332c",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s12a:179": {
+  "url": "https://assets.tcgdex.net/ja/S/S12a/179/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S12a-179",
+  "artist": "KEIICHIRO ITO",
+  "sha256": "7f537d9974c83ea0974f30fb3a675eb354617c4cd3675130dfd92835a59e549a",
+  "width": 600,
+  "height": 825
+ },
+ "ja:s12a:215": {
+  "url": "https://assets.tcgdex.net/ja/S/S12a/215/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S12a-215",
+  "artist": "Atsushi Furusawa",
+  "sha256": "7632d4e3b84d2e4ad5f1f94e6642454b41148f0a760b6719686c93cba5e09cbb",
+  "width": 600,
+  "height": 825
+ },
+ "ja:s12a:234": {
+  "url": "https://assets.tcgdex.net/ja/S/S12a/234/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S12a-234",
+  "artist": "SIE NANAHARA",
+  "sha256": "fbe75b2cb70e0dd3661fc9081f7cbe28adbe51098aadb1c250eddb748eaac648",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sm1m:63": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM1M/SM1M_63_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SM1M/63",
+  "artist": "5ban Graphics",
+  "sha256": "83913765f5cbd2b6c9ab7981c90f60acce36dd7e24b6b0b1ffd8e3cac4a223be",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv11b:174": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV11B/SV11B_174_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV11B/174",
+  "artist": "takuyoa",
+  "sha256": "0554e6a2635b5f5f2f26ddbdef557e3d40db810fce9d861427eda07e9dc260b0",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv11w:171": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV11W/SV11W_171_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV11W/171",
+  "artist": "Takumi Wada",
+  "sha256": "81cc768d3a679bc115f79cae30fcf3c9ffaaa2a9b737e442c9413ae4337b1762",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv1s:87": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV1S/087/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV1S-087",
+  "artist": "Nurikabe",
+  "sha256": "8a56b7a7315b71b6a73002ac7453a32e73bcc43b79ff24f665860365f013b7d2",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv1v:86": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV1V/086/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV1V-086",
+  "artist": "Tomokazu Komiya",
+  "sha256": "d89acbac315ee8add8e7ed04b1fd814f2e8fbb29a89fcc4c6aabb03c13db7a6a",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv2a:172": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV2a/172/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV2a-172",
+  "artist": "Teeziro",
+  "sha256": "8c3f8e0a4f56e5000502f86154302c1981029fb3b52b65d3e0731813b9698afe",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv2a:185": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV2a/185/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV2a-185",
+  "artist": "PLANETA Mochizuki",
+  "sha256": "00cf43ce4262904cac1ee53645e84fba049501d1f84dd01168bd02b7b4ee6e48",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv2a:188": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV2a/188/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV2a-188",
+  "artist": "PLANETA Tsuji",
+  "sha256": "92c55ce77f96e7d8825f3e582d83ead40f1a005b0d68c1838f4aac05c623c6c9",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv2d:79": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV2D/079/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV2D-079",
+  "artist": "Nurikabe",
+  "sha256": "996476947f7894b785248939bd03b690969b80aa5ae4243956c88bd2dbeef339",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv2p:77": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV2P/077/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV2P-077",
+  "artist": "Tomokazu Komiya",
+  "sha256": "e5fdb41e61bd4df41bf58034a2baa34cc54b0b43e6d1a7f62acb837807377223",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv3a:69": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV3a/069/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV3a-069",
+  "artist": "Nurikabe",
+  "sha256": "b2fcd5943f7c3e36cafd25bd324f86d36fed9115f19e01ffce2116bab1e0458d",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv4m:74": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV4M/074/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV4M-074",
+  "artist": "nisimono",
+  "sha256": "7f2210bdac8a916f7a5ff9571ce74efa3eea7dca4e806a757b730e158349f210",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv5a:72": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV5a/072/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV5a-072",
+  "artist": "Fujimoto Gold",
+  "sha256": "d48b61b2898a2dedc2bfb0a60713fcb32dd44c8b1f5d6e0efb00384ea84f01a6",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv6a:71": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV6a/071/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV6a-071",
+  "artist": "satoma",
+  "sha256": "d9d6e2edcfa50821e3f6b289edd9fe9a21e25b8571cec586d48c1b59cc509ee8",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv8:109": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV8/SV8_109_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV8/109",
+  "artist": "Rond",
+  "sha256": "bfaab44974b8909e8d8befca8b23a537e60014acc4f55e0e04b668c0981c2572",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv9a:70": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV9a/070/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV9a-070",
+  "artist": "GIDORA",
+  "sha256": "23a8ad5178c62c4d715b711b2d855512e523ff31b48d75bcff1e0cfae1fafca1",
+  "width": 600,
+  "height": 825
+ },
+ "en:sv3:228": {
+  "url": "https://assets.tcgdex.net/en/sv/sv03/228/high.webp",
+  "page": "https://api.tcgdex.net/v2/en/cards/sv03-228",
+  "artist": "5ban Graphics",
+  "sha256": "96e84bb0346c36343c36e9a14e03c68ed0482e66e6a7f7059b0e256a51132e09",
+  "width": 600,
+  "height": 825
+ },
+ "ja:m1s:87": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M1S/M1S_87_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/M1S/87",
+  "artist": "Raita Kazama",
+  "sha256": "2d23c132eb7cb9502f85ee90d95cab4423be8990ba160bd03f120282e2938e04",
+  "width": 460,
+  "height": 640
+ },
+ "ja:mbg:22": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/MBG/MBG_22_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/MBG/22",
+  "artist": "Arai Kiriko",
+  "sha256": "8786282dd7bebceba3dc2b91023e53c346e8b45c916d10c2a44425650d94a362",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s10d:75": {
+  "url": "https://assets.tcgdex.net/ja/S/S10D/075/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S10D-075",
+  "artist": "Mitsuhiro Arita",
+  "sha256": "315e5c37eb162e33a5bedb6b7e3f30e0abff40b947fce602c740501b09ada647",
+  "width": 600,
+  "height": 825
+ },
+ "ja:s12a:185": {
+  "url": "https://assets.tcgdex.net/ja/S/S12a/185/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S12a-185",
+  "artist": "Scav",
+  "sha256": "7ba93a1bcffa153afabd6c53e33ac923977616e7b9f1f12916d78df5e93bf7c7",
+  "width": 600,
+  "height": 825
+ },
+ "ja:s12a:202": {
+  "url": "https://assets.tcgdex.net/ja/S/S12a/202/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S12a-202",
+  "artist": "Kouki Saitou",
+  "sha256": "f661b68ba2ca8e1672226f279d012d60be0a73d1f5e81467d0eab0f7686fd496",
+  "width": 600,
+  "height": 825
+ },
+ "ja:s12a:221": {
+  "url": "https://assets.tcgdex.net/ja/S/S12a/221/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S12a-221",
+  "artist": "GOSSAN",
+  "sha256": "b79e6a25602ebb18da1aa6bdb5ccefba3f98f1d20ea316ede91f470d33b8cdde",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sm9:31": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM9/SM9_31_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SM9/31",
+  "artist": "Mitsuhiro Arita",
+  "sha256": "567e9fbc59ba2f5811ddff615cae5624d0074e92970c304fa3c83b566362d83a",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv11b:109": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV11B/SV11B_109_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV11B/109",
+  "artist": "Shinji Kanda",
+  "sha256": "cbbecc75dcb8cc54526afbc8635df6a9d7cea9d657e31a2ec0eaea2232da2a6b",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv11b:126": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV11B/SV11B_126_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV11B/126",
+  "artist": "Masako Tomii",
+  "sha256": "7aa515cdeeaedd27d42690a3399ba199ce047fb64eeb8c8bd302f8348731c10f",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv11w:104": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV11W/SV11W_104_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV11W/104",
+  "artist": "DOM",
+  "sha256": "e4aacceb3ebc10eac37136d8045f0e4d7d9f977fc68f20896bf5e6608fe22fe3",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv11w:134": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV11W/SV11W_134_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV11W/134",
+  "artist": "Mugi Hamada",
+  "sha256": "47060024c380dad41a8aafb41286dd6ac6065c17ca34a21927028554fdf221ed",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv1a:80": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV1a/080/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV1a-080",
+  "artist": "Shinji Kanda",
+  "sha256": "0370cd5cfa2aea94db6239a2ef40ba8053f5c2b13afc8c63812875d04ed37181",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv1s:80": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV1S/080/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV1S-080",
+  "artist": "nagimiso",
+  "sha256": "eb03f114b23dcf1eb645c30b7c1a91a0adaaf9160f938b23694a7b22ab72c9fc",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv2p:73": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV2P/073/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV2P-073",
+  "artist": "Atsuya Uki",
+  "sha256": "9c9393925c4b26cd9845f60a5ab1709794bfb7604861b899cd03cf84e46de2cf",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv5k:72": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV5K/072/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV5K-072",
+  "artist": "Oswaldo KATO",
+  "sha256": "644df8b92325a7932515420bf010024bad017045fad9f1eddf6806b009e83a5a",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv6:112": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV6/112/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV6-112",
+  "artist": "osare",
+  "sha256": "b5096d0be0957e2be4aac06b871287551a9f575f14f0b49c1ca8ed58dd73ef36",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv8a:17": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV8a/017/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV8a-017",
+  "artist": "MINAMINAMI Take",
+  "sha256": "fa04742a85ea06170bba529fc80d3e9f8e6865d8ec53a7355f7cfbca5b446220",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv9a:66": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV9a/066/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV9a-066",
+  "artist": "Heisuke Kitazawa",
+  "sha256": "91f09490335461c04a3ae4f630c23dd728cd7e76cd2b93c964456e9e057a2e4a",
+  "width": 600,
+  "height": 825
+ },
+ "en:base1:58": {
+  "url": "https://assets.tcgdex.net/en/base/base1/58/high.webp",
+  "page": "https://api.tcgdex.net/v2/en/cards/base1-58",
+  "artist": "Mitsuhiro Arita",
+  "sha256": "41382f71a19c925afccee1f818c5311ca14216b629baa3b93c3be9e58acb8ed7",
+  "width": 600,
+  "height": 825
+ },
+ "en:base1:76": {
+  "url": "https://assets.tcgdex.net/en/base/base1/76/high.webp",
+  "page": "https://api.tcgdex.net/v2/en/cards/base1-76",
+  "artist": "Ken Sugimori",
+  "sha256": "8a14eb83f9b927bf05e765590bf89d3e52c247179e6917739b4129d4952b4c87",
+  "width": 600,
+  "height": 825
+ },
+ "en:me1:138": {
+  "url": "https://assets.tcgdex.net/en/me/me01/138/high.webp",
+  "page": "https://api.tcgdex.net/v2/en/cards/me01-138",
+  "artist": "saino misaki",
+  "sha256": "07e072cdeb795989bab977cd4af705bbb1881980c5e91da146bacb16acce39f7",
+  "width": 600,
+  "height": 825
+ },
+ "en:me1:153": {
+  "url": "https://assets.tcgdex.net/en/me/me01/153/high.webp",
+  "page": "https://api.tcgdex.net/v2/en/cards/me01-153",
+  "artist": "Mina Nakai",
+  "sha256": "f55da0e58d020079b990e7e8b478fbe359f9f21f1b6353cc3cda4a49f9a19843",
+  "width": 600,
+  "height": 825
+ },
+ "en:me2:100": {
+  "url": "https://assets.tcgdex.net/en/me/me02/100/high.webp",
+  "page": "https://api.tcgdex.net/v2/en/cards/me02-100",
+  "artist": "Yoriyuki Ikegami",
+  "sha256": "73c0e6fdb43eabf7bc79e2900b11fb143044a3218f941ea6169728da17c6fa3a",
+  "width": 600,
+  "height": 825
+ },
+ "en:me2:102": {
+  "url": "https://assets.tcgdex.net/en/me/me02/102/high.webp",
+  "page": "https://api.tcgdex.net/v2/en/cards/me02-102",
+  "artist": "OKACHEKE",
+  "sha256": "c035a78fd8ee63b8b609c32da26273a4a628f399929a036a8f6e25242008288d",
+  "width": 600,
+  "height": 825
+ },
+ "en:me2:126": {
+  "url": "https://assets.tcgdex.net/en/me/me02/126/high.webp",
+  "page": "https://api.tcgdex.net/v2/en/cards/me02-126",
+  "artist": "Yoshimi Miyoshi",
+  "sha256": "69cb6c92e83f464c227bc2b6a539dc00aa3261e650c661e3a6090fe65aefa3e8",
+  "width": 600,
+  "height": 825
+ },
+ "en:me2:97": {
+  "url": "https://assets.tcgdex.net/en/me/me02/097/high.webp",
+  "page": "https://api.tcgdex.net/v2/en/cards/me02-097",
+  "artist": "satoma",
+  "sha256": "5b429630101e3ae7207359aae30335c58efbb83893a5a3e2c2c9932aa672e435",
+  "width": 600,
+  "height": 825
+ },
+ "en:pgo:11": {
+  "url": "https://assets.tcgdex.net/en/swsh/swsh10.5/011/high.webp",
+  "page": "https://api.tcgdex.net/v2/en/cards/swsh10.5-011",
+  "artist": "Shigenori Negishi",
+  "sha256": "0c704722194296f8b1a66abeab35571a285ee8ae47ac4368700e98159529e563",
+  "width": 600,
+  "height": 825
+ },
+ "en:pgo:59": {
+  "url": "https://assets.tcgdex.net/en/swsh/swsh10.5/059/high.webp",
+  "page": "https://api.tcgdex.net/v2/en/cards/swsh10.5-059",
+  "artist": "Tomokazu Komiya",
+  "sha256": "1743d3bd68a85bfb0fb229b92a3e3b4b6b7b87d4fb6f4bd1aafb5b3d990b3dfe",
+  "width": 600,
+  "height": 825
+ },
+ "en:sv3:207": {
+  "url": "https://assets.tcgdex.net/en/sv/sv03/207/high.webp",
+  "page": "https://api.tcgdex.net/v2/en/cards/sv03-207",
+  "artist": "Jerky",
+  "sha256": "1af1cc04695cefd1538653c0f86010524f058e5213860520e75471d04816f8c3",
+  "width": 600,
+  "height": 825
+ },
+ "en:sv5:206": {
+  "url": "https://assets.tcgdex.net/en/sv/sv05/206/high.webp",
+  "page": "https://api.tcgdex.net/v2/en/cards/sv05-206",
+  "artist": "nagimiso",
+  "sha256": "41cb51b29e921f4bf374a2d9f0c9daa31d4bb686eb22dfa12b7d997deb8dd9a0",
+  "width": 600,
+  "height": 825
+ },
+ "en:sv7:153": {
+  "url": "https://assets.tcgdex.net/en/sv/sv07/153/high.webp",
+  "page": "https://api.tcgdex.net/v2/en/cards/sv07-153",
+  "artist": "Yuriko Akase",
+  "sha256": "cdcc3c605f3866d24d60aece255108ca8db090663e013fd2355f08e5dc2a4a93",
+  "width": 600,
+  "height": 825
+ },
+ "en:sv8pt5:75": {
+  "url": "https://assets.tcgdex.net/en/sv/sv08.5/075/high.webp",
+  "page": "https://api.tcgdex.net/v2/en/cards/sv08.5-075",
+  "artist": "aky CG Works",
+  "sha256": "87f8fe4d27f06ce8d8e5e1b92ca2511d6971fb673785a31df6724c1f4c607566",
+  "width": 600,
+  "height": 825
+ },
+ "en:svp:124": {
+  "url": "https://assets.tcgdex.net/en/sv/svp/124/high.webp",
+  "page": "https://api.tcgdex.net/v2/en/cards/svp-124",
+  "artist": "yuu",
+  "sha256": "975ae799c758ee42ce9a4dfdeacc23fad5223063b9efebe27aaa68fc439880b8",
+  "width": 600,
+  "height": 825
+ },
+ "en:swsh9:162": {
+  "url": "https://assets.tcgdex.net/en/swsh/swsh9/162/high.webp",
+  "page": "https://api.tcgdex.net/v2/en/cards/swsh9-162",
+  "artist": "zig",
+  "sha256": "496b4a5ca34d96056ba87ec9b7dcec625115144198321bbd16211e4fbc41ff98",
+  "width": 600,
+  "height": 825
+ },
+ "ja:m3:114": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M3/M3_114_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/M3/114",
+  "artist": "Natsumi Yoshida",
+  "sha256": "aa0c5feb266ac7d4312dfff2cc4158040a7b3639aa88f1d8d1019c6b19bbe3b0",
+  "width": 460,
+  "height": 640
+ },
+ "ja:mc:751": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/MC/MC_751_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/MC/751",
+  "artist": "osare",
+  "sha256": "05db6bae24c161fefc130f859c8582263b26b40c53207c745013ab60181a3abd",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s10a:73": {
+  "url": "https://assets.tcgdex.net/ja/S/S10a/073/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S10a-073",
+  "artist": "Atsushi Furusawa",
+  "sha256": "b2df2f5d9b65185d6417e6279c3bdb23d4b6f2af04560c64664ab501d4af80fa",
+  "width": 600,
+  "height": 825
+ },
+ "ja:s10a:74": {
+  "url": "https://assets.tcgdex.net/ja/S/S10a/074/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S10a-074",
+  "artist": "Akira Komayama",
+  "sha256": "f6dec3b28b4d982c2823e48ab759997b45568e3ab54b2591f5dd7061a1249700",
+  "width": 600,
+  "height": 825
+ },
+ "ja:s10p:69": {
+  "url": "https://assets.tcgdex.net/ja/S/S10P/069/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S10P-069",
+  "artist": "Narumi Sato",
+  "sha256": "db4187c1080380547bd90a717ce187de7280d0ff51d1247e8f6045f79ba8c989",
+  "width": 600,
+  "height": 825
+ },
+ "ja:s11:125": {
+  "url": "https://assets.tcgdex.net/ja/S/S11/125/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S11-125",
+  "artist": "5ban Graphics",
+  "sha256": "b83966b022b5e8639d2e12ddc7dca4846ef41d3e4225ba62d17727b0be224b76",
+  "width": 600,
+  "height": 825
+ },
+ "ja:s12a:15": {
+  "url": "https://assets.tcgdex.net/ja/S/S12a/015/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S12a-015",
+  "artist": "Kouki Saitou",
+  "sha256": "96bf99a79cf48cae7ecb28ad1d9197e901472936646f9f3c48f56ac29037f21f",
+  "width": 600,
+  "height": 825
+ },
+ "ja:s12a:175": {
+  "url": "https://assets.tcgdex.net/ja/S/S12a/175/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S12a-175",
+  "artist": "Saya Tsuruta",
+  "sha256": "0b7cb9c99560043b01e8096035bb1976419469e1d8d73f67e1f989cea866eeff",
+  "width": 600,
+  "height": 825
+ },
+ "ja:s12a:183": {
+  "url": "https://assets.tcgdex.net/ja/S/S12a/183/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S12a-183",
+  "artist": "Ryota Murayama",
+  "sha256": "8c975738ffdff12492b9c80336496bcb52b1e68a72d5a3ccda231c3ab76ac3f6",
+  "width": 600,
+  "height": 825
+ },
+ "ja:s12a:210": {
+  "url": "https://assets.tcgdex.net/ja/S/S12a/210/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S12a-210",
+  "artist": "Jiro Sasumo",
+  "sha256": "edf3429fe5b19c3fa030675be6b2680f9ad251075a6bfce620cb8b58e4e935de",
+  "width": 600,
+  "height": 825
+ },
+ "ja:s12a:216": {
+  "url": "https://assets.tcgdex.net/ja/S/S12a/216/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S12a-216",
+  "artist": "Jerky",
+  "sha256": "a19afdac65cee111868f6c1953ee196f4849733e27a2b21482bbf3a5771e485a",
+  "width": 600,
+  "height": 825
+ },
+ "ja:s12a:217": {
+  "url": "https://assets.tcgdex.net/ja/S/S12a/217/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S12a-217",
+  "artist": "Gemi",
+  "sha256": "41006e022720b875b34b13a1909202120acc81063dc61dc0d076ac6452fb40ab",
+  "width": 600,
+  "height": 825
+ },
+ "ja:s12a:219": {
+  "url": "https://assets.tcgdex.net/ja/S/S12a/219/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S12a-219",
+  "artist": "aoki",
+  "sha256": "9be41114ebc5a6ef11d801a8f96756cfe1630198554536fc1c722d66bb4cce20",
+  "width": 600,
+  "height": 825
+ },
+ "ja:s12a:222": {
+  "url": "https://assets.tcgdex.net/ja/S/S12a/222/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S12a-222",
+  "artist": "Akira Komayama",
+  "sha256": "87128c17d47d192802a67cac3aef308f8414af4168f85840ddcffcdf5679a17e",
+  "width": 600,
+  "height": 825
+ },
+ "ja:s12a:226": {
+  "url": "https://assets.tcgdex.net/ja/S/S12a/226/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S12a-226",
+  "artist": "hncl",
+  "sha256": "5854c2303b913111e83315cd3fdbb105ab751143d6b4791e370e26e1168c4033",
+  "width": 600,
+  "height": 825
+ },
+ "ja:s12a:233": {
+  "url": "https://assets.tcgdex.net/ja/S/S12a/233/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S12a-233",
+  "artist": "Aya Kusube",
+  "sha256": "62baca9bc34695b3a7a5db8c19e80fdb54c0845b1472f0074ec608fe8cbbe1f9",
+  "width": 600,
+  "height": 825
+ },
+ "ja:s12a:259": {
+  "url": "https://assets.tcgdex.net/ja/S/S12a/259/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S12a-259",
+  "artist": "AKIRA EGAWA",
+  "sha256": "4f9fec9f618e85eadcb91a3503305b9fcc73cee2dcd166117285320131d922af",
+  "width": 600,
+  "height": 825
+ },
+ "ja:s12a:260": {
+  "url": "https://assets.tcgdex.net/ja/S/S12a/260/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S12a-260",
+  "artist": "AKIRA EGAWA",
+  "sha256": "fff33fc876dad24e59ca95b9e334d237b32a417d46b7acf7228eb12b34a1eb6f",
+  "width": 600,
+  "height": 825
+ },
+ "ja:s6k:27": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S6K/S6K_27_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/S6K/27",
+  "artist": "Aya Kusube",
+  "sha256": "d79b89b7c845ae89cb969211b7104471a3a6204620df5fdb6b4517998917b7cb",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s7d:76": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S7D/S7D_76_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/S7D/76",
+  "artist": "Naoki Saito",
+  "sha256": "d1cd3879fb9b8594df52120aecf6f3eccbdf8bc6565b77e89f0ee1c0cd242b3c",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s9a:73": {
+  "url": "https://assets.tcgdex.net/ja/S/S9a/073/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/S9a-073",
+  "artist": "HYOGONOSUKE",
+  "sha256": "0bf2fb9923ccc1c8f7571fac23eef30d7c7d3fb10c8d33d0eca449c5446800f4",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sm10:7": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM10/SM10_7_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SM10/7",
+  "artist": "Mitsuhiro Arita",
+  "sha256": "63f214a7934d7992a023a201b3cfb6f2d44b239ec9dddbbaa78598f302350a80",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sm10:76": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM10/SM10_76_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SM10/76",
+  "artist": "kanahei",
+  "sha256": "15282586aea8e6b9d743bbc4462c32953813f55003790fd7bf466fcd64d47d97",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sm11:29": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM11/SM11_29_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SM11/29",
+  "artist": "Mitsuhiro Arita",
+  "sha256": "7215aa6ab10f288a063c1edba5f1cc67eb163cc805014ae925b0e144e2df6dc9",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sm11:97": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM11/SM11_97_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SM11/97",
+  "artist": "5ban Graphics",
+  "sha256": "9eebd410e577aeceac31780ded2e984acbb796e7fc5e18b6b47cb15e7b70ec04",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sm1s:24": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM1S/SM1S_24_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SM1S/24",
+  "artist": "5ban Graphics",
+  "sha256": "f23f662f95a4c8dfb0f70b9c3216fbe1cae5dd27262bde5e3ed5728fabb3a1d5",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sm8:72": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM8/SM8_72_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SM8/72",
+  "artist": "PLANETA Igarashi",
+  "sha256": "fb6a713576a742d4949ca8346c1012270f8e97cafedf40ac0110569871cb33b1",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sm8:99": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM8/SM8_99_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SM8/99",
+  "artist": "5ban Graphics",
+  "sha256": "afc61a6375918603277c7b3b6a62feb3d1a6a6b3fbb48454f65365798e5f4979",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sm9:38": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM9/SM9_38_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SM9/38",
+  "artist": "Mitsuhiro Arita",
+  "sha256": "0a2b66ea761754381a1dfe6ab313b293da8858cb5c027ddd919b9fa16080f95c",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sm9:60": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM9/SM9_60_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SM9/60",
+  "artist": "Mitsuhiro Arita",
+  "sha256": "68d93ade04c9db7fb01e90964ca915f0420b4256ed5585c9681820717e4859f7",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv10:124": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV10/SV10_124_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV10/124",
+  "artist": "AKIRA EGAWA",
+  "sha256": "192a70bee4b505987f0e7b6df6f8b01503d4e104f61439ad7da49a5ace1a9e20",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv10:126": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV10/SV10_126_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV10/126",
+  "artist": "Uninori",
+  "sha256": "cf38f7e822773146bf2ec503eb54ad515f56288737f7e107b96c7eb8bc5bf1e1",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv10:130": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV10/SV10_130_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV10/130",
+  "artist": "aky CG Works",
+  "sha256": "3bdff988f4af42b7a29e290176a6cf7007fcbe15267b99f5d99e5c050ab71dc4",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv10:39": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV10/039/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV10-039",
+  "artist": "aky CG Works",
+  "sha256": "bc6d421ffd823708a19c93a183988bfac1312a8cf17e59d0484a3cfee421580c",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv11b:100": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV11B/SV11B_100_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV11B/100",
+  "artist": "Naoyo Kimura",
+  "sha256": "be1740a51079c6a298f57a3d253715867828d8b303034aeadab4ce84d7b336ef",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv11b:143": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV11B/SV11B_143_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV11B/143",
+  "artist": "Uninori",
+  "sha256": "2190490053ac8bf4c2ba159cfe88a614d5200e1e159df79801213e5bb4bc75bb",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv11b:150": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV11B/SV11B_150_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV11B/150",
+  "artist": "Ayako Ozaki",
+  "sha256": "aa1e8ce62d9a3e45766678855249896388f417c2eceeba37ff2d6ae174627707",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv11b:156": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV11B/SV11B_156_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV11B/156",
+  "artist": "Asako Ito",
+  "sha256": "76ff61bbe80c6adaccc17b2d608bd080a5ac4db2748af02c08692c4e2bb27d67",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv11b:157": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV11B/SV11B_157_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV11B/157",
+  "artist": "Natsumi Yoshida",
+  "sha256": "89a12b16928740c99d7b1426ac09699bdb8683c84782e76519c259a906ef8942",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv11b:168": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV11B/SV11B_168_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV11B/168",
+  "artist": "chibi",
+  "sha256": "75eed044711761dda04ccb6dbd602e14de7bb0bbe2f41568890ea3948a291767",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv11b:172": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV11B/SV11B_172_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV11B/172",
+  "artist": "kantaro",
+  "sha256": "fa789fae4acb240f0beb0da2eb2a5ae8ba45e7f6da101353fc1fdc15d8b8c530",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv11b:97": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV11B/SV11B_97_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV11B/97",
+  "artist": "Amelicart",
+  "sha256": "3975b3e51a1e3e138b9bcea826d4bc815034ef6ebcf6d58a74281dab86c6997a",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv11w:106": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV11W/SV11W_106_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV11W/106",
+  "artist": "GIDORA",
+  "sha256": "f90ae0a79b88f5be165086b41ec87abfc7b9603ee9eead22301b9f6cf026862c",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv11w:154": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV11W/SV11W_154_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV11W/154",
+  "artist": "Makura Tami",
+  "sha256": "be813126c823a1ac586890a0fd31ccaf5daf696a97a82e27fc6c3a1c6f186afc",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv11w:168": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV11W/SV11W_168_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV11W/168",
+  "artist": "kawayoo",
+  "sha256": "e017e345036df248c0d24f562ed9ed4a338f19905109e437ec186b92e5023ef6",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv11w:90": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV11W/SV11W_90_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV11W/90",
+  "artist": "Keisin",
+  "sha256": "12c20ee31f62cb643110c30d439c65c1842f1f72f79efa66357d55f5b4e79dcb",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv11w:91": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV11W/SV11W_91_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV11W/91",
+  "artist": "takashi shiraishi",
+  "sha256": "089e4ff9a24c707655911e64dc93adc4a8a78231a0b91820aa31126a92b29093",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv1a:78": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV1a/078/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV1a-078",
+  "artist": "kantaro",
+  "sha256": "60dca52bae490c362513b0e391000d6ae30d12ace8e6a9778994148f9a6a76f6",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv1s:85": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV1S/085/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV1S-085",
+  "artist": "Tika Matsuno",
+  "sha256": "c5c2c15b3667cdd118ab8ad967a3372c9a0db61a3e0d00666bb6a56b8265ae4d",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv1v:102": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV1V/102/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV1V-102",
+  "artist": "kantaro",
+  "sha256": "7f9d90d40aed9acc21b420be277fa9a4e1578fe13bae28d6fafd65ecbb76a55e",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv2a:143": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV2a/143/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV2a-143",
+  "artist": "HYOGONOSUKE",
+  "sha256": "a4282354a1297ee627cd7b6a91a426e82029bbd3b3278385dbf919eb37df5c7d",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv2a:150": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV2a/150/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV2a-150",
+  "artist": "AKIRA EGAWA",
+  "sha256": "268b80b34f8d178536c9664ca03a2ab87a50f6f1e53bdf39d928dbf29118c0d2",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv2a:166": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV2a/166/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV2a-166",
+  "artist": "Yoriyuki Ikegami",
+  "sha256": "2f5b8f57af924c2455a9902a717d6d255e41f7fb6218dcd2a0353c9701b715b0",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv2a:167": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV2a/167/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV2a-167",
+  "artist": "Yoriyuki Ikegami",
+  "sha256": "005c369de0d0ef684497869fecfbb10007a3015343e9e2c0c61d46018c035017",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv2a:168": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV2a/168/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV2a-168",
+  "artist": "miki kudo",
+  "sha256": "2280fd0bd2a71865e3c58c482f9988a5ea4a090d3051e6f9ba663e45d1478d05",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv2a:169": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV2a/169/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV2a-169",
+  "artist": "miki kudo",
+  "sha256": "de96ddd9450b50ae567f31f762f703bd62dcee8d8390e967888978252bf9f4c6",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv2a:170": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV2a/170/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV2a-170",
+  "artist": "Mitsuhiro Arita",
+  "sha256": "ce7a7bf91c2b281bf13e44d2308bd5fb1316a5199b8d045b0368b8f887bf4fd3",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv2a:171": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV2a/171/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV2a-171",
+  "artist": "Mitsuhiro Arita",
+  "sha256": "b0dbe728dad9df14c163e56a192e6b972a227134e7f4abf52bba964a2af64cde",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv2a:173": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV2a/173/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV2a-173",
+  "artist": "Hiroyuki Yamamoto",
+  "sha256": "8ae9f41024eb2ad43a2b5f84e637ece7dfc49a69b5c2954bddc1c442e3ef8275",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv2a:182": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV2a/182/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV2a-182",
+  "artist": "rika",
+  "sha256": "a25af126f6d48a14a24d1ffde606e3f23fab028ab6023f9d858bc9943ba86e12",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv2a:203": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV2a/203/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV2a-203",
+  "artist": "Shinya Komatsu",
+  "sha256": "f703d971d4c053773a3576285c466193647bf7c6a85db7463955194bacfa2aff",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv2a:204": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV2a/204/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV2a-204",
+  "artist": "Shiburingaru",
+  "sha256": "e5b15550d3d6b70c9c61ee2c65a6a4d141fe740f1b8eccafce5c09d5747979af",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv2a:208": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV2a/208/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV2a-208",
+  "artist": "aky CG Works",
+  "sha256": "b369b3712d0bcadeb45a18ad3cff2cd7170ab77f8ffffdbace208f3d1b16644d",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv2a:93": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV2a/093/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV2a-093",
+  "artist": "Tomokazu Komiya",
+  "sha256": "66b76c3d74679d2c59844dd5add2c1c17f858c028e5d3a4eaa79c2609e4e3d38",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv2d:74": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV2D/074/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV2D-074",
+  "artist": "Toshinao Aoki",
+  "sha256": "b43ac28d45898e99623caf29d09e7319db1290cb97dc2434beb1c00ae62c8289",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv2d:81": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV2D/081/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV2D-081",
+  "artist": "Mizue",
+  "sha256": "c94e0b6313e26d497b943e72f6ef7e00ea47495331cbdb264d62ed5e76f963d6",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv3a:64": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV3a/064/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV3a-064",
+  "artist": "rika",
+  "sha256": "00539d16f74a56a24cc81245fecb0ebc37883586575843000ece680546ac1960",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv4a:210": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV4a/210/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV4a-210",
+  "artist": "sowsow",
+  "sha256": "df7fd5ec1e0817d2e74c30104d3af77710395f759665b52fb7779b7dd8d3d78a",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv4k:76": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV4K/076/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV4K-076",
+  "artist": "Yuu Nishida",
+  "sha256": "4b19052f436b4c1474e25600281757ea0602443e46c184b9252aaf516f0905d0",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv4m:76": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV4M/076/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV4M-076",
+  "artist": "Jiro Sasumo",
+  "sha256": "cead2dea4c8124614fb12cb139cba6565a9ebbbd4b8b39341edd45951a28a0a2",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv5a:78": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV5a/078/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV5a-078",
+  "artist": "Narumi Sato",
+  "sha256": "7b4802436a260106a799bf1fcfa0fa8fa58f7d3996fc313ee4dfc65f9fe99990",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv5k:83": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV5K/083/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV5K-083",
+  "artist": "Shibuzoh.",
+  "sha256": "9e2a70d990f3c3d3b912d7271c267114a326531d32c2a4f067ef6ef1d7eab1dc",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv5k:88": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV5K/088/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV5K-088",
+  "artist": "Satoshi Shirai",
+  "sha256": "101d50919c06808d6fe3d5fc59d55cfd37d444caa6dc4cd322a88f9d99511678",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv5m:73": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV5M/SV5M_73_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV5M/73",
+  "artist": "Susumu Maeya",
+  "sha256": "3324cde0a6ed0d302debf79220c52b80902f617b9eed30ab46ad8a877cbc1bc4",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv5m:74": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV5M/SV5M_74_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV5M/74",
+  "artist": "Susumu Maeya",
+  "sha256": "a643c1a7c36138b158a716416336ce4281bcdac6cf0b7abc0fd8de90e0202ef6",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv5m:82": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV5M/SV5M_82_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV5M/82",
+  "artist": "Orca",
+  "sha256": "89d7aa4100af9b5d13f85bc2bca9dbd1e8697b0ef9481c21648610a9114c6bc6",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv6a:66": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV6a/066/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV6a-066",
+  "artist": "Taiga Kasai",
+  "sha256": "13c1ebb563ba90cfc5b8590181eccbb565508816680a0ec5a3a795972b1fe5a6",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv6a:68": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV6a/068/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV6a-068",
+  "artist": "James Turner",
+  "sha256": "32ca9f883c92c78b73e324dfd32f3109c583084ef63912727a6eb25fa4be75fa",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv7:109": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV7/109/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV7-109",
+  "artist": "Kazumasa Yasukuni",
+  "sha256": "9cc81fc945a332df2410ca1c1e8af8e8d23b0fc4be701dd793a00cc58b568177",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv8:112": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV8/SV8_112_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV8/112",
+  "artist": "Shinji Kanda",
+  "sha256": "8047079d852b9399ba6a3aedeefed54f69e33f73064e322a12ae9eef6ae98428",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv8:122": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV8/SV8_122_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV8/122",
+  "artist": "aky CG Works",
+  "sha256": "079b2701bd73982803d0c6a998383d7245b79d0137822630a638bbdd4b22e607",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv8:124": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV8/SV8_124_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV8/124",
+  "artist": "5ban Graphics",
+  "sha256": "01a522dc42322bdfd727b647cf37102284d9ff2ea5433f2b478f58874c54a752",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv8a:121": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV8a/121/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV8a-121",
+  "artist": "Shimaris Yukichi",
+  "sha256": "ab98e5e6c1bca95ecb2670123d12074cf9415d819256fc18323e776c73bba038",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv8a:125": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV8a/125/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV8a-125",
+  "artist": "Naoyo Kimura",
+  "sha256": "839076a0d4a7de6a3a6c143c2e011dfe76146e7fd1e3ab2cff64e44cd08de38f",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv8a:68": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV8a/068/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV8a-068",
+  "artist": "Susumu Maeya",
+  "sha256": "1b0d38b7e98b560799b29a5856f32408bf7906cffac7e1f88272beb75eb9b56d",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv8a:92": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV8a/092/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV8a-092",
+  "artist": "matazo",
+  "sha256": "8d3d1223c6a04f18c6c89d480187bc6e401ef933febf493fcfd715f4061738c9",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv9:102": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV9/102/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV9-102",
+  "artist": "Kuroimori",
+  "sha256": "14353317e4fb636c0768b85ac4a8e5d0a3168db1f8ef66e22c1bd3bbf8521217",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv9:109": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV9/109/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV9-109",
+  "artist": "Bun Toujo",
+  "sha256": "00681646bce510243b9a39c8e2fb5ebb42b47f7c11dbed4bcc5095d0aceeb015",
+  "width": 600,
+  "height": 825
+ },
+ "ja:sv9a:71": {
+  "url": "https://assets.tcgdex.net/ja/SV/SV9a/071/high.webp",
+  "page": "https://api.tcgdex.net/v2/ja/cards/SV9a-071",
+  "artist": "OKACHEKE",
+  "sha256": "0e97f13bc6619675cdc893d3d66f839935ea2125037426e6b9b2cd74558c799c",
+  "width": 600,
+  "height": 825
+ },
+ "ja:m2a:223": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M2a/M2a_223_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/M2A/223",
+  "artist": "Saboteri",
+  "sha256": "418d7ac5899a292c907ef42d1682ee8a92aa6da5c7eb4717fdde363fbdfd891e",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s12a:211": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S12a/S12a_211_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/S12A/211",
+  "artist": "Oswaldo KATO",
+  "sha256": "9c4ec24e940650f2ad47c470a7113fe770f70225a30a56a2497eefb9b12dac65",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s12a:212": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S12a/S12a_212_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/S12A/212",
+  "artist": "KIYOTAKA OSHIYAMA",
+  "sha256": "05ee5e49e5ef1b6676fcde75f36ef0df9f0c8d1277d967a8bef91d56ca43dce4",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s8b:187": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S8b/S8b_187_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/S8B/187",
+  "artist": "GIDORA",
+  "sha256": "a3e27f3ddf3ceb88ca6ad00c9f3e3338a637f709d33c0b05049f3ed7094fab93",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s8b:190": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S8b/S8b_190_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/S8B/190",
+  "artist": "Taira Akitsu",
+  "sha256": "071745a4fa501968133304e9eaac155a48a74b7f36b819b50271e55961a2ec1a",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sm11b:64": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM11b/SM11b_64_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SM11B/64",
+  "artist": "Naoki Saito",
+  "sha256": "2756b6c19bb949498bfb5477f04c7227ef7c8ecbe822c2efe5b78e1014c034a7",
+  "width": 460,
+  "height": 640
+ },
+ "ja:m2a:230": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M2a/M2a_230_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/M2A/230",
+  "artist": "Taiga Kasai",
+  "sha256": "fb045f484fcac71ee9f3f0cf1a74ba088121f9fc30716af2907d275b6fc9a7f6",
+  "width": 460,
+  "height": 640
+ },
+ "ja:m2a:242": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M2a/M2a_242_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/M2A/242",
+  "artist": "Raita Kazama",
+  "sha256": "7cf47c976bb148d19d9bb1bfc039db984813d292db725e0fac3c8a28dd1047a9",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s6a:84": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S6a/S6a_84_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/S6A/84",
+  "artist": "5ban Graphics",
+  "sha256": "1d20ea6a0b958cec0826fc37b0380f8a8c43c725606b0731e8e9657654ef03f6",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s8b:200": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S8b/S8b_200_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/S8B/200",
+  "artist": "kurumitsu",
+  "sha256": "3a52651e602b82f9451f125dd0b2bea449596f1e21486efdeddf1803a1883148",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s8b:233": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S8b/S8b_233_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/S8B/233",
+  "artist": "saino misaki",
+  "sha256": "7abd6dac058cb7ea8a905b7624be15b36232dadb6229eb01efc40d42383e46a2",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s8b:234": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S8b/S8b_234_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/S8B/234",
+  "artist": "Naoki Saito",
+  "sha256": "55cad68ed822fa967fb9c2c01b4cae9a4c995d61344922f1c64b2376199dda3c",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sm11b:62": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM11b/SM11b_62_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SM11B/62",
+  "artist": "Kagemaru Himeno",
+  "sha256": "f706b47d754b76efcd4ed2ef1f807d25bef1094d0782889e6e7247665c652159",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv2a:183": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SV2a/SV2a_183_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SV2A/183",
+  "artist": "Bun Toujo",
+  "sha256": "ba154da83800c00b56840af2b14b6ec45aed454d2f9afeb120e334bac9f293a5",
+  "width": 460,
+  "height": 640
+ },
+ "ja:m2a:226": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M2a/M2a_226_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/M2A/226",
+  "artist": "Saboteri",
+  "sha256": "74f6d6c8011cb6b0cd57c502682cd4495a47f9a3674adbe8787d2824447f6acb",
+  "width": 460,
+  "height": 640
+ },
+ "ja:m2a:228": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M2a/M2a_228_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/M2A/228",
+  "artist": "5ban Graphics",
+  "sha256": "7462b13113000d99a90a47fa1cdc8f60f0468236e7cdd305b7f3e0216c074d4c",
+  "width": 460,
+  "height": 640
+ },
+ "ja:m2a:229": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M2a/M2a_229_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/M2A/229",
+  "artist": "Taiga Kasai",
+  "sha256": "822d2075c1b958650643edb728034c89f8bdd63e8d032f0a6ba77b4eb1fd4091",
+  "width": 460,
+  "height": 640
+ },
+ "ja:m2a:234": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M2a/M2a_234_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/M2A/234",
+  "artist": "James Turner",
+  "sha256": "10eeaccb84051863d47bdb6f0c9a3b1ad0861cda9655c338af42ecba24b7d2f3",
+  "width": 460,
+  "height": 640
+ },
+ "ja:m2a:245": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M2a/M2a_245_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/M2A/245",
+  "artist": "chibi",
+  "sha256": "0ca35ae295094406d691d8812e1d2acfe0a7076abd3edd01df85d21556736768",
+  "width": 460,
+  "height": 640
+ },
+ "ja:m2a:237": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M2a/M2a_237_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/M2A/237",
+  "artist": "Mitsuhiro Arita",
+  "sha256": "f136c0a912fca89395542f3ddce87cdc8952ed56d33e2ab7d428ca56703a3a09",
+  "width": 460,
+  "height": 640
+ },
+ "ja:m2a:250": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M2a/M2a_250_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/M2A/250",
+  "artist": "aky CG Works",
+  "sha256": "fb27a9d31ba9d139efa12ea1a627ab1df06839bd76fa0c7d473136a9e46109ca",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s8b:188": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S8b/S8b_188_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/S8B/188",
+  "artist": "You Iribi",
+  "sha256": "5ab7bc0459454521ea93441c5a0def8fbf57dd5d4432669b8ab230b38e763931",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s8b:195": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S8b/S8b_195_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/S8B/195",
+  "artist": "AKIRA EGAWA",
+  "sha256": "8f4b8dbacc4906c937574b87417d4431349497913f6e9f7becc4be766692bcb2",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s8b:210": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S8b/S8b_210_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/S8B/210",
+  "artist": "Souichirou Gunjima",
+  "sha256": "197619f5779d9745b65d1d66c9b6e128ed791a1eec49850b6fb14bae77bc2b06",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s8b:231": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S8b/S8b_231_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/S8B/231",
+  "artist": "Megumi Mizutani",
+  "sha256": "3ad40b032fea673f9a1ef45045de905db00831fec301ca25bcea93d9a20ddd3f",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s8b:245": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S8b/S8b_245_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/S8B/245",
+  "artist": "kawayoo",
+  "sha256": "fcbb4fa9c639ae6b108a5381d4220c1deea0e0925af5ba9749c577106feb74ee",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s8b:232": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S8b/S8b_232_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/S8B/232",
+  "artist": "sui",
+  "sha256": "904d18e7c5580b7857004969b8ef236dee4ded873239e37128a6d859fa9a9f4e",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s8b:254": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/S8b/S8b_254_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/S8B/254",
+  "artist": "You Iribi",
+  "sha256": "bd8d4fdfb10c6d145b3a9c1c0402837c79766220c00ce8860306207281da27fd",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sm10a:32": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM10a/SM10a_32_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SM10A/32",
+  "artist": "Mitsuhiro Arita",
+  "sha256": "1bcf12b99fa142248eb4770bad4b56b4d9f34c434865cb14962fd4b578c2718e",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sm11b:52": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM11b/SM11b_52_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SM11B/52",
+  "artist": "Tomomi Kaneko",
+  "sha256": "e33a91af95378b118b12d26a4d048e0640ef6c07c64e269b72d950d2093327f9",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sm11b:56": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM11b/SM11b_56_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SM11B/56",
+  "artist": "HYOGONOSUKE",
+  "sha256": "f1a413ae9f593436308dace2235980b65accbf363a6c67cc2f5f57d693122e81",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sm11b:58": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM11b/SM11b_58_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SM11B/58",
+  "artist": "You Iribi",
+  "sha256": "6c9bcb1d28bd44bc4b97dd72c537d8a2104418f2958007acdb49cc04c988a5f2",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sm11b:60": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM11b/SM11b_60_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SM11B/60",
+  "artist": "Avec Yoko",
+  "sha256": "0d6d67d77c5748e7f3371cc43ee4453c3301a1274726d4aefcc40057761b4a2b",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sm12a:16": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM12a/SM12a_16_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SM12A/16",
+  "artist": "Mitsuhiro Arita",
+  "sha256": "da0078bcc9eef002a11d94ec11843207cf61fafc3626e86a89e4b92a8f3759cb",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sm12a:52": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM12a/SM12a_52_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SM12A/52",
+  "artist": "Mitsuhiro Arita",
+  "sha256": "ba8f5eec673214de1ca7a7540d03ba822b37b4793d2bc1f2087dee9c42ade76e",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sm12a:41": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM12a/SM12a_41_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SM12A/41",
+  "artist": "Mitsuhiro Arita",
+  "sha256": "1c6cdc2c1d9311cd2837ba9962511f1ea4218b481df1577a1edbe4a60f454ca1",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sm8b:201": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM8b/SM8b_201_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SM8B/201",
+  "artist": "kirisAki",
+  "sha256": "5242b0ac88ba0a93cf2187dd3745887259cc9bb4cf88a91be236b7f392822c64",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sm9a:60": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SM9a/SM9a_60_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SM9A/60",
+  "artist": "5ban Graphics",
+  "sha256": "f85659fba265c21d2b3079ff82585442586f185f4e02434f319977ca6ee1fac6",
+  "width": 460,
+  "height": 640
+ },
+ "ja:m-p:20": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/MP/MP_20_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/MP/20",
+  "artist": "Yuu Nishida",
+  "sha256": "64b017490d6057e8b90dae2212424ed557b661abbf1bdc0a1cedcbae40e202ee",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s-p:208": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SP/SP_208_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SP/208",
+  "artist": "YU NAGABA",
+  "sha256": "fa0e814886fdfe1231d65e13ea63e018ea35170384a62ef374c7a099d470bd3e",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sm-p:365": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SMP/SMP_365_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SMP/365",
+  "artist": "2019 Pikachu Project",
+  "sha256": "5a1bd49d9cf550d5c722effb42429633c52417940e9bd25088c2baea5a861a33",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv-p:1": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SVP/SVP_1_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SVP/1",
+  "artist": "Atsushi Furusawa",
+  "sha256": "f6166cf46cfa7576e12134f6c696a2c577ef44de9cf1aa624bbdb442f587a062",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s-p:124": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SP/SP_124_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SP/124",
+  "artist": "sowsow",
+  "sha256": "ef329f2c9c8e636cacff3d4f8398b1e8f00d4bdf9e631e6ed7fb40c8de119ca7",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s-p:144": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SP/SP_144_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SP/144",
+  "artist": "Fuzichoco",
+  "sha256": "200e7b0b6389b6837434c5958742e6579afbf5d7d9eeca695dfd07b1988773f8",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s-p:175": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SP/SP_175_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SP/175",
+  "artist": "Teeziro",
+  "sha256": "f19650ffaa56d82276ec4a8abf2d76cfe23d5bc7fbcfffb110cbe3745857789b",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s-p:272": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SP/SP_272_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SP/272",
+  "artist": "Ryota Murayama",
+  "sha256": "12d7b975c914aff7115dbce536e72bb61a6c522a386d6091f7b8cbd27379c859",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv-p:192": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SVP/SVP_192_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SVP/192",
+  "artist": "Uninori",
+  "sha256": "70e75daa66662f7e8532bd713a7e64404a3a77b11dcf971a5439abc9d353806a",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv-p:65": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SVP/SVP_65_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SVP/65",
+  "artist": "YU NAGABA",
+  "sha256": "7808802b2e0489809f773ab7a651ff31e9895f685fcc8bfe0ac6623785380d09",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv-p:68": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SVP/SVP_68_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SVP/68",
+  "artist": "YU NAGABA",
+  "sha256": "9815582db738474fe220a50ef632fe74be87d74d958ed130a3c564b0a4c7b3e3",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv-p:69": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SVP/SVP_69_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SVP/69",
+  "artist": "YU NAGABA",
+  "sha256": "2bb3266afee977be2bb7bbbcda29c2d6f983057689df8d484ae968982acffefa",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s-p:126": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SP/SP_126_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SP/126",
+  "artist": "Naoyo Kimura",
+  "sha256": "a65450c8f166d3808f589c36e2c8703a8a3ce94a542b78783de97a2a4678a47b",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s-p:143": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SP/SP_143_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SP/143",
+  "artist": "Jiro Sasumo",
+  "sha256": "e40370fa04f4cdea12bf365a3b5eaf9a75ad1138308d9b4cbfba3dca3e06d8e0",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s-p:146": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SP/SP_146_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SP/146",
+  "artist": "Fuzichoco",
+  "sha256": "a1b0cbe5a66dda5de7d432d00463fd25c084f797c2312b0617d63cb5bbd032ac",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s-p:145": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SP/SP_145_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SP/145",
+  "artist": "Fuzichoco",
+  "sha256": "d2a8deda65005f80b3c247fce902ccdb001a7278496c567c2c7d17b2b0a7c76c",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s-p:163": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SP/SP_163_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SP/163",
+  "artist": "Souichirou Gunjima",
+  "sha256": "f6e31fe682a9b20fc1400ad17f8fb2f11d330492e6b2c4344b1cc761643488b2",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s-p:232": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SP/SP_232_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SP/232",
+  "artist": "Saya Tsuruta",
+  "sha256": "a18cb284551d06b82764f302e3c7cd616f323c665665b0fccf1a34f1443d7f60",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s-p:239": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SP/SP_239_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SP/239",
+  "artist": "Mizue",
+  "sha256": "347f3a26503f07799a31ad8ea157574a82562fa5e9729b2f3b32a02d2b72cf12",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s-p:265": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SP/SP_265_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SP/265",
+  "artist": "AKIRA EGAWA",
+  "sha256": "e19d7291ead649da139c75643886b57f7ca21211a09723d43a191ade61fc1a38",
+  "width": 460,
+  "height": 640
+ },
+ "ja:s-p:339": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SP/SP_339_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SP/339",
+  "artist": "Taiga Kasai",
+  "sha256": "741484ddfbbaa396d7a45fb1f858e06b57e015ffe349fa52fb9b1d3ec2555e47",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv-p:120": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SVP/SVP_120_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SVP/120",
+  "artist": "Jiro Sasumo",
+  "sha256": "9fb059448674024974dfec95530cd5421b0c66f159c04926cd9ed4122e1f9720",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv-p:200": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SVP/SVP_200_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SVP/200",
+  "artist": "Jiro Sasumo",
+  "sha256": "d62c891e3ae952fee0e1813aaf8b5f7e05a65e23365b73102b1d1355516224e2",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv-p:201": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SVP/SVP_201_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SVP/201",
+  "artist": "Jerky",
+  "sha256": "5f26b96f609858e5a9a77ec5314223186a9022eb24de36b2d0e4f1825458c971",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv-p:216": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SVP/SVP_216_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SVP/216",
+  "artist": "kodama",
+  "sha256": "a2d9ed8b06ae8fbb785c1ab6646630a4311334142c136301b225da18c3687411",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv-p:218": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SVP/SVP_218_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SVP/218",
+  "artist": "saino misaki",
+  "sha256": "bbfb31e01cc54b68ff2955e81c0a6f6feac0ffd4e10efbe9c68fdb233d1dea44",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv-p:242": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SVP/SVP_242_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SVP/242",
+  "artist": "Kazuki Minami",
+  "sha256": "d44202d8bc1005d849e1942c4c6dc39bcb8ada21729c4f11a6701382728f93c9",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv-p:59": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SVP/SVP_59_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SVP/59",
+  "artist": "OKACHEKE",
+  "sha256": "0d214424c309584201da7cd964abcc323b6fbfd0647be163a41cf7bd6211d42d",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv-p:60": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SVP/SVP_60_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SVP/60",
+  "artist": "NC Empire",
+  "sha256": "d1a70208736460b6941ad66b7978c964ee5ee3f28bdffbbc4ce1105e93bfa174",
+  "width": 460,
+  "height": 640
+ },
+ "ja:sv-p:63": {
+  "url": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/SVP/SVP_63_R_JP_LG.png",
+  "page": "https://limitlesstcg.com/cards/jp/SVP/63",
+  "artist": "YU NAGABA",
+  "sha256": "2107db64b0f78369578eb48ba9011afe71696a0bbeb51791754209f129fb5299",
+  "width": 460,
+  "height": 640
+ },
+ "en:swsh12pt5gg:GG35": {
+  "url": "https://images.pokemontcg.io/swsh12pt5gg/GG35_hires.png",
+  "page": "https://api.tcgdex.net/v2/en/cards/swsh12.5gg-GG35",
+  "artist": "Jiro Sasumo",
+  "sha256": "41ce94a3795ccb0817bfab44b38714462fd81440f45559a20958f91b49bed3d0",
+  "width": 734,
+  "height": 1024
+ },
+ "en:swsh12pt5gg:GG40": {
+  "url": "https://images.pokemontcg.io/swsh12pt5gg/GG40_hires.png",
+  "page": "https://api.tcgdex.net/v2/en/cards/swsh12.5gg-GG40",
+  "artist": "Gemi",
+  "sha256": "1a2028b2902062995fe4c48ce3d026ebfaa028d204bdaf73646a746909752436",
+  "width": 734,
+  "height": 1024
+ },
+ "en:swsh12pt5gg:GG45": {
+  "url": "https://images.pokemontcg.io/swsh12pt5gg/GG45_hires.png",
+  "page": "https://api.tcgdex.net/v2/en/cards/swsh12.5gg-GG45",
+  "artist": "Akira Komayama",
+  "sha256": "0d31e63bfbba3a87cc853e2ec67368c7e6df0b29eb2a2c77878ab285798a36e2",
+  "width": 734,
+  "height": 1024
+ },
+ "ja:e3:42": {
+  "url": "https://img.cardcorpus.com/s1/480/7238ea19934cdc5d1d112de2bcec98e6.avif",
+  "page": "https://pennysleeve.app/sets/japanese/wind-from-the-sea/042",
+  "artist": "Atsuko Nishida",
+  "sha256": "4e71d85268c2a2fd57ab16e1cdc6768c5f044153a5d0cac6fc81124818da7353",
+  "width": 480,
+  "height": 675
+ },
+ "ja:s8b:280": {
+  "url": "https://img.cardcorpus.com/s1/480/d968860ac49d9b2c7e19579697fd0450.avif",
+  "page": "https://pennysleeve.app/sets/japanese/vmax-climax/280",
+  "artist": "5ban Graphics",
+  "sha256": "e262025356d2bc4fa8326f30e5378187efc2f6e06289b877df09593f7c7a4e85",
+  "width": 480,
+  "height": 670
+ },
+ "ja:holon phantoms jp:3": {
+  "url": "https://azstorage.nyc3.cdn.digitaloceanspaces.com/tcgcard/cards/pokemon-jp/ja/pcg7_ja/pcg7_ja-3.high.png",
+  "page": "https://dexicards.com/pokemon-jp/cards/176933-flygon",
+  "artist": "Kagemaru Himeno",
+  "sha256": "d07a5193e4b4716c6bc93300933a7c3900df5e1da4696a64d2a8ffbb6c1b0ba6",
+  "width": 726,
+  "height": 1024
+ }
+}
