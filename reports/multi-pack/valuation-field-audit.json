@@ -69,7 +69,9 @@
     "value_differs_from_all_historical_sets": 0,
     "not_yet_in_completed_fair_sets": 0,
     "mismatch_examples": [],
-    "source": "GET /v2/gacha/packs/pandora-28/pull-history?limit=100 snapshot 2026-12-15"
+    "source": "GET /v2/gacha/packs/pandora-28/pull-history?limit=100 snapshot 2026-12-15",
+    "match_method": "same_token_id_value_equal_in_any_completed_historical_set",
+    "limitation": "Public pull-history has no checkoutId or Set ID; matching against any historical set with equal value is field-relation support, not an exact per-draw/per-set link."
    },
    {
     "pack": "Silver",
@@ -80,7 +82,9 @@
     "value_differs_from_all_historical_sets": 0,
     "not_yet_in_completed_fair_sets": 0,
     "mismatch_examples": [],
-    "source": "GET /v2/gacha/packs/pandora-48/pull-history?limit=100 snapshot 2026-12-15"
+    "source": "GET /v2/gacha/packs/pandora-48/pull-history?limit=100 snapshot 2026-12-15",
+    "match_method": "same_token_id_value_equal_in_any_completed_historical_set",
+    "limitation": "Public pull-history has no checkoutId or Set ID; matching against any historical set with equal value is field-relation support, not an exact per-draw/per-set link."
    },
    {
     "pack": "Gold",
@@ -128,7 +132,9 @@
       ]
      }
     ],
-    "source": "GET /v2/gacha/packs/pandora-88-plus/pull-history?limit=100 snapshot 2026-12-15"
+    "source": "GET /v2/gacha/packs/pandora-88-plus/pull-history?limit=100 snapshot 2026-12-15",
+    "match_method": "same_token_id_value_equal_in_any_completed_historical_set",
+    "limitation": "Public pull-history has no checkoutId or Set ID; matching against any historical set with equal value is field-relation support, not an exact per-draw/per-set link."
    },
    {
     "pack": "Storm",
@@ -150,7 +156,9 @@
       ]
      }
     ],
-    "source": "GET /v2/gacha/packs/pandora-pro-184/pull-history?limit=100 snapshot 2026-12-15"
+    "source": "GET /v2/gacha/packs/pandora-pro-184/pull-history?limit=100 snapshot 2026-12-15",
+    "match_method": "same_token_id_value_equal_in_any_completed_historical_set",
+    "limitation": "Public pull-history has no checkoutId or Set ID; matching against any historical set with equal value is field-relation support, not an exact per-draw/per-set link."
    }
   ],
   "public_catalog_content_samples": [
@@ -204,7 +212,8 @@
     "Storm": 5
    },
    "status": "verified_targeted_sample_only"
-  }
+  },
+  "public_draw_history_match_limitation": "Public pull-history samples expose tokenId/name/tier/BBBV but no checkoutId or Set ID. The existing sample check counts a match when the same tokenId has an equal Fair valueInUsd in any completed historical set; this is not an exact per-draw or per-set linkage and is retained as a documented model limitation."
  },
  "pack_conclusions": [
   {

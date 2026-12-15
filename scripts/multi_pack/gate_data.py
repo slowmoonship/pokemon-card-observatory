@@ -248,7 +248,7 @@ def build_field_audit(cfg, obs, hist_by_pid):
                 if any(int(r['value_minor']) == int(x['buybackBaseValueInUsd']) for r in rows): exact += 1
                 elif len(mismatch_examples) < 3: mismatch_examples.append({'name': x['name'], 'draw_bbbv_cents': int(x['buybackBaseValueInUsd']), 'fair_values_by_latest_sets': [[int(r['set_id']), int(r['value_minor'])] for r in rows[:3]]})
             else: absent += 1
-        hist_samples.append({'pack': c['binance_name'], 'pack_id': c['pack_id'], 'sample_size': len(pulls), 'present_in_completed_fair_sets': present, 'exact_valueInUsd_equals_draw_bbbv': exact, 'value_differs_from_all_historical_sets': present - exact, 'not_yet_in_completed_fair_sets': absent, 'mismatch_examples': mismatch_examples, 'source': f'GET /v2/gacha/packs/{slug}/pull-history?limit=100 snapshot 2026-12-15'})
+        hist_samples.append({'pack': c['binance_name'], 'pack_id': c['pack_id'], 'sample_size': len(pulls), 'present_in_completed_fair_sets': present, 'exact_valueInUsd_equals_draw_bbbv': exact, 'value_differs_from_all_historical_sets': present - exact, 'not_yet_in_completed_fair_sets': absent, 'mismatch_examples': mismatch_examples, 'match_method': 'same_token_id_value_equal_in_any_completed_historical_set', 'limitation': 'Public pull-history has no checkoutId or Set ID; matching against any historical set with equal value is field-relation support, not an exact per-draw/per-set link.', 'source': f'GET /v2/gacha/packs/{slug}/pull-history?limit=100 snapshot 2026-12-15'})
     content_samples = []
     for slug, c in slug_map.items():
         p = ROOT / f'raw/gate-data/content-sample-{slug}.json'
@@ -299,6 +299,7 @@ def build_field_audit(cfg, obs, hist_by_pid):
             'merkle_roots': {'sets_total': roots['sets_total'], 'local_vs_api_match': roots['local_vs_api_match'], 'direct_onchain_match': roots['onchain_root_match'], 'onchain_mismatch_or_unavailable': roots['onchain_root_mismatch_or_unavailable'], 'pinned_block': roots['block_number'], 'block_hash': roots['block_hash'], 'status': 'verified_all_three_levels'},
             'public_docs': {'source': 'https://docs.renaiss.xyz/gacha.md and API schemas', 'rules': ['buybackBaseValueInUsd is catalog/tier base; buybackTiers amountInUsdt is current payout; offer tiers include bonus', 'buybackBonus.originalBuybackBaseValueInUSD is pre-bonus value; bonusBps is e.g. 2000 for +20%; returned base values and tier amounts already include bonus', 'window starts at draw resolution; pack buybackConfig at draw time governs that draw']},
             'public_draw_history_samples': hist_samples,
+            'public_draw_history_match_limitation': 'Public pull-history samples expose tokenId/name/tier/BBBV but no checkoutId or Set ID. The existing sample check counts a match when the same tokenId has an equal Fair valueInUsd in any completed historical set; this is not an exact per-draw or per-set linkage and is retained as a documented model limitation.',
             'public_catalog_content_samples': content_samples,
             'payment_receipt_sample': {'sample_size': pay['sample_size'], 'receipt_status_ok': pay['receipt_status_ok'], 'checkout_decoded_match': pay['checkout_decoded_match'], 'usdt_transfer_reconciled': pay['usdt_transfer_reconciled'], 'per_pack': pay['per_pack'], 'status': 'verified_targeted_sample_only'},
         },

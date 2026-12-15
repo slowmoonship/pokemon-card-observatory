@@ -16,7 +16,9 @@ SPECIES_ART = (
 PUBLIC_FILES = (
     "index.html", "archive.html", "binance.css", "binance.js", "history.mjs", "binance-statistics.json", "methodology.html", "styles.css", "app.js", "social.js", "datasets.js",
     "species.js", "illustrations.js", "cohort.js", "collection.js", "collection-catalogue.json",
+    "core.css", "core.js", "core-packs.json", "core-species.json", "core-global.json",
 )
+CORE_DATA_FILES = ("core-packs.json", "core-species.json", "core-global.json")
 ART = (
     "assets/research-pond.webp",
     "assets/study-room.webp", "assets/collection-room.webp", "assets/archive-room.webp",
@@ -108,6 +110,71 @@ def copy_cohort(destination):
     return [*copy_tree("cohort", destination), *copy_tree("activity", destination)]
 
 
+def copy_core_assets(destination):
+    copied = []
+    for folder in ("assets/cards", "assets/packs"):
+        source = ROOT / "web" / folder
+        if not source.is_dir():
+            raise ValueError(f"missing core asset directory {folder}")
+        for path in sorted(item for item in source.iterdir() if item.is_file()):
+            if path.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp", ".svg"}:
+                raise ValueError(f"unexpected core asset {path.name}")
+            target = destination / folder / path.name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, target)
+            copied.append(f"{folder}/{path.name}")
+    return copied
+
+
+def validate_core_product(destination):
+    for name in CORE_DATA_FILES:
+        raw = (destination / name).read_text()
+        if "/home/" in raw or "file://" in raw:
+            raise ValueError(f"local absolute path in {name}")
+        data = json.loads(raw)
+        if not isinstance(data, dict):
+            raise ValueError(f"bad {name}")
+    packs = json.loads((destination / "core-packs.json").read_text())
+    core = {p["key"]: p for p in packs["packs"]}
+    if set(core) != {"bronze", "silver", "gold", "lucky", "storm"}:
+        raise ValueError("unexpected core pack set")
+    if [p["binance_name"] for p in sorted(packs["packs"], key=lambda x: x["price_usdt"])] != ["Bronze", "Silver", "Gold", "Lucky", "Storm"]:
+        raise ValueError("bad core pack order")
+    for pack in packs["packs"]:
+        asset = pack["pack_image"]["asset"]
+        if not asset.startswith("assets/") or not (destination / asset).is_file():
+            raise ValueError(f"missing pack image {asset}")
+        if not isinstance(pack["rankings"]["binance"]["top5"], list) or len(pack["rankings"]["binance"]["top5"]) != 5:
+            raise ValueError("bad top5")
+        if len(pack["rankings"]["binance"]["top10"]) != 10 or len(pack["rankings"]["historical"]["top10"]) != 10:
+            raise ValueError("bad top10")
+        for group in (pack["rankings"]["binance"]["top10"], pack["rankings"]["historical"]["top10"], pack["rankings"]["high_value"]["top10"], pack["rankings"]["low_value"]["top10"]):
+            for card in group:
+                img = card.get("image")
+                if not img or not img.startswith("assets/") or not (destination / img).is_file():
+                    raise ValueError(f"missing card image {img}")
+        if pack["key"] == "lucky":
+            if pack["first_hour"] is not None:
+                raise ValueError("Lucky must not expose formal buyback model")
+        elif pack["first_hour"] is None:
+            raise ValueError("missing buyback model for " + pack["key"])
+    species = json.loads((destination / "core-species.json").read_text())
+    if len(species.get("packs", [])) != 5 or not species.get("species"):
+        raise ValueError("bad species projection")
+    for src in species["species"]:
+        portrait = src.get("portrait")
+        if portrait and (not portrait.startswith("assets/") or not (destination / portrait).is_file()):
+            raise ValueError(f"missing portrait {portrait}")
+    glob = json.loads((destination / "core-global.json").read_text())
+    if len(glob.get("packs", [])) != 5 or not glob.get("daily"):
+        raise ValueError("bad global projection")
+    if sum(p["binance_draws"] for p in glob["packs"]) != glob["totals"]["binance_draws"]:
+        raise ValueError("global totals mismatch")
+    for rel in ("core.js", "core.css", "index.html"):
+        if "/home/alex" in (destination / rel).read_text():
+            raise ValueError(f"local absolute path in {rel}")
+
+
 def prepare(state_file, destination, binance_ref=None):
     if destination.exists() and any(destination.iterdir()):
         raise ValueError("Pages output must be a fresh directory")
@@ -175,10 +242,12 @@ def prepare(state_file, destination, binance_ref=None):
     shutil.copyfile(ROOT / "docs/POKEAPI-LICENSE.md", destination / "POKEAPI-LICENSE.md")
     shutil.copyfile(ROOT / "docs/binance-v1.md", destination / "BINANCE-METHODS.md")
     shutil.copyfile(ROOT / "docs/renaiss-publication.md", destination / "renaiss-publication.md")
+    core_assets = copy_core_assets(destination)
     copied = copy_cohort(destination)
-    allowed = {*PUBLIC_FILES, *extras, "POKEAPI-LICENSE.md", "BINANCE-METHODS.md", "renaiss-publication.md", *copied} | {f"data/{key}.json" for key in CONTRACTS}
+    allowed = {*PUBLIC_FILES, *extras, *core_assets, "POKEAPI-LICENSE.md", "BINANCE-METHODS.md", "renaiss-publication.md", *copied} | {f"data/{key}.json" for key in CONTRACTS}
     if {p.relative_to(destination).as_posix() for p in destination.rglob("*") if p.is_file()} != allowed:
         raise ValueError("unexpected deployment artifact")
+    validate_core_product(destination)
 
 
 if __name__ == "__main__":

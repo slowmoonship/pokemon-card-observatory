@@ -54,6 +54,8 @@
 
 **边界**：上述“四包 BBBV 等于 Set 形成时 Fair `valueInUsd`”是字段关系结论；实际报价页/链上到账金额仍未逐抽闭环，不能称为实际现金回本。
 
+**BBBV 样本匹配口径限制（2026-12-15 复核）**：公开 `pull-history` 响应字段只有 `tokenId`、`name`、`tier`、`buybackBaseValueInUsd`、`buybackBonus`、`frontImageUrl`、`imageUrl`，不包含 `checkoutId`、Set ID 或其他逐笔订单关联键，因此无法把单个 pull 精确定向到某次抽取或某个历史 Set。现有验证脚本允许“同一 NFT 在任一已完成历史 Set 中的 Fair `valueInUsd` 与 draw BBBV 相等”即计为匹配样本；这只能作为字段关系支持证据，不是逐笔/逐 Set 精确关联。本轮未发现可用精确关联键，故保持现有模型口径并明确记录这一限制。
+
 ## 5. Lucky 专属机制（WP05）
 
 - 官方确认（Renaiss X 2026-11-25；Renaiss docs 的 `buybackBonus.originalBuybackBaseValueInUSD` / `bonusBps` 字段）：符合条件的卡牌被抽出后 BBBV 增加，增加幅度因卡而异；报价使用提升后的 BBBV × 时间档位费率；90%/85%/50% 窗口不变；返回的 base/tier 金额已包含 bonus，不能重复乘提升系数。
@@ -73,7 +75,7 @@
 
 - 仅对 BBBV 可核验的 Bronze/Silver/Gold/Storm 生成正式回购情景；Lucky 仅保留参考卡值回本与条件敏感性。
 - 单抽精确枚举全部卡位；10 抽/100 抽在每个完整 Set 内不放回模拟（小包集 5,000 次/Set、大包集 2,000 次/Set），按 Set 卡位数加权，不跨 Set 拼接。随机种子 `crc32("{pack_id}:{set_id}:{draw_count}") | 1`；整数 1e-4 USD 计算。
-- 100 抽为研究情景（官方 FAQ 当前单笔最多 10 包）。卡位不足 100 的 Set 不参与 100 抽模拟：Bronze 1,243/1,504、Silver 1,290/1,663；Gold、Storm、Lucky 全部 Set 参与（102/102、102/102、171/171）。各 Set 数量、有效分母、排除 Set 列表见 `pack-breakeven.json`。
+- 100 抽为研究情景（官方 FAQ 当前单笔最多 10 包）。卡位不足 100 的 Set 不参与 100 抽模拟：Bronze 1,243/1,504、Silver 1,290/1,663；Gold 182/182、Storm 102/102、Lucky 171/171 全部 Set 参与（Gold 有效 Set 数实际聚合结果为 182，不是 102）。各 Set 数量、有效分母、排除 Set 列表见 `pack-breakeven.json`。
 - 输出三档（90/85/50）× 三规模（1/10/100）：平均/中位回购、平均/中位本金回收比例、回购后达到本金概率、平均/中位盈亏、亏损时平均亏损、最高/最低回购、回购金额分布与盈亏分布。
 - 参考卡值回本与回购情景回本分开：Bronze 单抽 31.15% vs 首小时情景 29.85%；Silver 50.57% vs 34.47%；Gold 44.52% vs 44.29%；Storm 19.40% vs 19.40%；Lucky 参考 36.39%，回购未知。所有回购数字均不是实际现金回本率。
 

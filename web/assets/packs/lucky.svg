@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 172" role="img" aria-label="Lucky pack local icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6f0de"/><stop offset="1" stop-color="#cfe2c6"/></linearGradient>
+    <linearGradient id="pk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#f6dce2"/></linearGradient>
+  </defs>
+  <rect x="4" y="4" width="132" height="164" rx="18" fill="url(#bg)" stroke="#c3d6ba" stroke-width="2"/>
+  <path d="M36 20h68a8 8 0 0 1 8 8v118a8 8 0 0 1-8 8H36a8 8 0 0 1-8-8V28a8 8 0 0 1 8-8Z" fill="url(#pk)" stroke="#b7c9ae" stroke-width="2"/>
+  <path d="M28 34h84v14H28z" fill="#dcebd1"/>
+  <path d="M28 82h84v22H28z" fill="#f8ecc5"/>
+  <path d="M64 56h12v14l8 12H56l8-12V56Z" fill="#6c8f70"/>
+  <circle cx="70" cy="112" r="12" fill="#fffdf6" stroke="#91495d" stroke-width="3"/>
+  <path d="M70 103l2.8 5.7 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.4 6.3-.9L70 103Z" fill="#caa25d"/>
+  <path d="M28 142h84v14H28z" fill="#dcebd1"/>
+</svg>
