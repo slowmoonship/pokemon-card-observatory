@@ -23,7 +23,7 @@ cp config/seed.json /tmp/pco-public-state.json
 python3 -B scripts/ledger.py --state /tmp/pco-public-state.json --out /tmp/pco-public-contracts
 ```
 
-GitHub Actions builds the Pages artifact directly. The public `obs-state` branch stores only allowlisted on-chain facts and the cursor. It is restored on each run. The refresh schedule is 8, 23, 38 and 53 minutes past the hour, UTC, subject to GitHub queueing and Solana public endpoint availability. The weekly archive workflow independently rechecks the original signatures. It neither queries the vendor nor broadens the cohort.
+GitHub Actions builds the Pages artifact directly. The public `obs-state` branch stores only allowlisted on-chain facts and the cursor. It is restored on each run. The proposed Pages schedule is daily at 02:00 UTC, subject to GitHub queueing and Solana public endpoint availability. Binance aggregates are verified independently from `binance-state`. See the [operations guide](docs/operations.md) for activation and recovery. The weekly archive workflow independently rechecks the original signatures. It neither queries the vendor nor broadens the cohort.
 
 ## Attribution and disclaimer
 
