@@ -12,8 +12,8 @@ const views = {
   rankings: ["Pokédex", "宝可梦图鉴", "book"],
   pools: ["Historical pools", "历史卡池", "card"],
   market: ["Market notes", "市场观察", "chart"],
-  gacha: ["Pack economics", "抽卡经济", "card"],
-  lifecycle: ["Card journeys", "卡牌循环", "route"],
+  gacha: ["Opening costs and buybacks", "开包和回购", "card"],
+  lifecycle: ["Card journeys", "卡牌的旅程", "route"],
   archive: ["Data archive", "数据下载", "archive"],
 };
 const symbols = {
@@ -79,7 +79,7 @@ const title = (theme, scene, key, label, name, description) => `<section class="
 </section>`;
 const note = (label) => `<p class="note">${txt(label)}</p>`;
 const empty = (label) => `<div class="empty">${art("fishing")}${txt(label)}</div>`;
-const stat = (name, value, unit = "") => `<div class="stat"><small>${txt(name)}</small><b>${txt(value)}</b>${unit ? `<small>${txt(unit)}</small>` : ""}</div>`;
+const stat = (name, value, unit = "") => value == null || value === "—" || Number.isNaN(value) ? "" : `<div class="stat"><small>${txt(name)}</small><b>${txt(value)}</b>${unit ? `<small>${txt(unit)}</small>` : ""}</div>`;
 const heading = (label, detail, share = false) => `<div class="heading"><div><h2>${txt(label)}</h2>${detail ? `<p>${txt(detail)}</p>` : ""}</div>${share ? shareButton() : ""}</div>`;
 
 function art(scene, eager = false) {
@@ -103,24 +103,24 @@ function status() {
   const checked = state.recent_collection_time;
   const lag = checked ? Math.max(0, Math.floor((Date.now() - Date.parse(checked)) / 60000)) : null;
   const stale = state.health === "retained" || lag !== null && lag > 45;
-  const label = stale ? t("Update delayed · Slowbro is sorting the latest notes", "更新延迟 · 呆河马还在整理最新数据") :
-    checked ? t("The lab is observing", "研究所正在持续观察") : t("Verified historical archive", "已核验的历史档案");
-  const reason = state.health === "retained" ? t("The latest source check failed. Showing the last verified observations.", "最近一次来源检查失败，当前显示最近一次已核验的观察结果。") :
+  const label = stale ? t("Showing the last checked records", "上次核对的记录") :
+    checked ? t("Tracking card activity", "卡牌记录更新中") : t("Past records", "历史记录");
+  const reason = state.health === "retained" ? t("The latest check failed. Showing the last confirmed records.", "这次没能更新，先看看上次确认的记录。") :
     stale ? t("The last successful check was more than 45 minutes ago.", "距上次成功检查已超过 45 分钟。") :
-    checked ? t("The source check and the most recent verified event are tracked separately.", "来源检查和最近一次已核验事件分别计时。") :
-    t("This snapshot contains the verified historical archive.", "此快照包含已核验的历史档案。");
+    checked ? t("The last check and the last card activity can be at different times.", "检查时间和卡牌最近一次活动的时间可能不同。") :
+    t("These are past card records.", "这里展示以前的卡牌记录。");
   return `<details class="statusbar"><summary>
     <span class="status-label ${stale ? "stale" : ""}" data-health>${txt(label)}</span>
     <span>${t("Last successful check", "最近成功检查")} · ${time(checked)}</span>
   </summary><div class="status-expanded">${stale ? art("sleep") : ""}
     <div><p>${txt(reason)}</p>
-    <p>${t("Evidence window · one tracked NFT", "证据窗口 · 单枚追踪 NFT")} · ${time(state.observed_from)} → ${time(state.recent_valid_data_time)}</p>
-    <p>${t("Last attempt", "最近检查尝试")} · ${time(state.last_attempt)} · ${t("Snapshot built", "快照生成")} · ${time(contracts.data_status.generated_at)}</p>
+    <p>${t("Dates tracked for this NFT", "这枚 NFT 的记录日期")} · ${time(state.observed_from)} → ${time(state.recent_valid_data_time)}</p>
+    <p>${t("Last attempt", "最近检查尝试")} · ${time(state.last_attempt)} · ${t("Updated", "数据更新于")} · ${time(contracts.data_status.generated_at)}</p>
     </div></div></details>`;
 }
 
 function chart(rows, description, color = "", unit = "", reference = 0, scale = 1) {
-  if (!rows.length) return empty(t("No verified observations yet.", "暂无已核验观察记录。"));
+  if (!rows.length) return "";
   const max = Math.max(...rows.map((row) => Math.abs(row.value)), reference, scale);
   return `<div class="data-chart" role="img" aria-label="${txt(`${description}. ${rows.map((r) => `${r.label}: ${r.display ?? r.value}${unit}`).join(", ")}`)}">
     ${rows.map((row) => `<div class="bar-row"><span>${txt(row.label)}</span>
@@ -132,7 +132,7 @@ function events(limit) {
   const rows = model.latest_events.slice(0, limit);
   return rows.length ? `<ul class="events">${rows.map((event) => `<li>${eventSymbol(event.kind)}
     <span><b>${role(event.kind)}</b>${time(event.timestamp)}</span>${explorer(event.signature, t("Verify", "核验"))}</li>`).join("")}</ul>` :
-    empty(t("No verified events yet.", "暂无已核验事件。"));
+    empty(t("No records yet.", "还没有可查看的记录。"));
 }
 
 function viewApi() {
@@ -170,25 +170,25 @@ function home(includeBanner = true) {
   ${status()}
   <div class="home-grid">
     <section class="panel feature">
-      ${badge("book", t("Research finding", "今日研究发现"))}
+      ${badge("book", t("Today’s highlights", "今天的发现"))}
       ${heading(t(`One NFT, ${overview.cycles} verified journeys`, `同一枚 NFT，${overview.cycles} 轮已核验循环`),
         t("The same tracked NFT was issued and bought back repeatedly. One specimen, one partial history.",
           "同一枚追踪 NFT 被反复发出并回购。以下数据仅覆盖这枚 NFT 的部分历史。"), true)}
       <div class="stat-grid">
-        ${stat(t("Verified cycles", "已核验循环"), overview.cycles)}
-        ${stat(t("Linked payments", "累计关联付款"), money(overview.paid_atoms), "USDC")}
+        ${stat(t("Openings with a buyback", "完整开包和回购次数"), overview.cycles)}
+        ${stat(t("Total payments", "相关付款总额"), money(overview.paid_atoms), "USDC")}
         ${stat(t("Buyback payouts", "累计回购到账"), money(overview.recovered_atoms), "USDC")}
         ${stat(t("Last hold", "最近一次持有"), latest ? duration(latest.buyback.timestamp - latest.award.timestamp) : "—")}
       </div>
       <a class="feature-link" href="${url("lifecycle")}">${icon("route")}${t("Read the card’s travel journal", "翻阅卡牌旅行日志")} →</a>
     </section>
-    <section class="panel"><h3>${t("Latest verified events", "最新已核验事件")}</h3>
-      <p class="sub">${t("One tracked specimen · finalized Solana records", "单枚追踪样本 · Solana 已最终确认")}</p>${events(3)}</section>
+    <section class="panel"><h3>${t("Latest activity", "最近动态")}</h3>
+      <p class="sub">${t("One NFT on Solana", "追踪一枚 NFT · Solana")}</p>${events(3)}</section>
   </div>
   <div class="section grid">
     <section class="panel">${heading(t("Market notes", "市场观察"), t("Observed activity and opening prices for this specimen.", "查看追踪样本的活动和开包金额。"))}
       <a class="feature-link" href="${url("market")}">${icon("chart")}${t("Browse observations", "查看观察记录")} →</a></section>
-    <section class="panel">${heading(t("Browse the Pokédex", "翻阅宝可梦图鉴"), t("Compare the Eevee family and browse the focus species.", "比较伊布家族，浏览重点研究物种。"))}
+    <section class="panel">${heading(t("Browse the Pokédex", "翻阅宝可梦图鉴"), t("Meet Eevee’s family and other Pokémon.", "看看伊布一家和其他宝可梦。"))}
       <a class="feature-link" href="${url("rankings")}">${icon("book")}${t("Open the registry", "打开图鉴")} →</a></section>
   </div>`;
 }
@@ -207,13 +207,13 @@ function market() {
   return `${title("", "desk", "chart", t("Observation notebook", "观察手记"), t("Market notes", "市场观察"),
     t("A record of observed activity and verified events for the tracked specimen.", "记录持续观察样本的活动与已核验事件。"))}
     ${status()}
-    ${cohort ? note(t("This page follows the continuously updated single-NFT case. The frozen 50-NFT sample is a separate notebook and is not market volume.",
-      "这一页只跟踪持续更新的那枚 NFT。冻结的 50 枚研究样本记在另一本笔记里，这里的数字不是整个市场的交易量。")) : ""}
-    <section class="section panel">${heading(t("Activity by UTC day", "按 UTC 日观察的活动"),
-      t("Matched awards for one tracked NFT. The chart shows days with observations.", "统计单枚追踪 NFT 的已配对发卡，仅显示有观测的日期。"), true)}
-      ${chart(daily, t("Daily observed awards", "每日已观察发卡"))}
-      ${note(t(`Evidence window ${utc(snapshot.observed_from)} → ${utc(snapshot.recent_valid_data_time)}.`,
-        `证据窗口为 ${utc(snapshot.observed_from)} 至 ${utc(snapshot.recent_valid_data_time)}。`))}
+    ${cohort ? note(t("This page tracks one NFT. We count the 50 other records separately. Neither total represents the whole market.",
+      "这里只看一枚 NFT。另有 50 枚 NFT 单独统计，两组都不能代表整个市场。")) : ""}
+    <section class="section panel">${heading(t("Daily activity (UTC)", "每天的活动（UTC）"),
+      t("Matched awards for one tracked NFT. The chart shows days with observations.", "只列出这枚 NFT 有发卡记录的日子。"), true)}
+      ${chart(daily, t("Daily card awards", "每天发卡次数"))}
+      ${note(t(`Records from ${utc(snapshot.observed_from)} → ${utc(snapshot.recent_valid_data_time)}.`,
+        `记录时间为 ${utc(snapshot.observed_from)} 至 ${utc(snapshot.recent_valid_data_time)}。`))}
     </section>
     <div class="section grid">
       <section class="panel"><h3>${t("Opening price tiers", "开包金额档位")}</h3>
@@ -222,7 +222,7 @@ function market() {
         <p class="sub">${t("Most recent six hours with a matched award.", "最近六个有已配对发卡的小时。")}</p>
         ${chart(recentHours, t("Observed awards by UTC hour", "按 UTC 小时统计的已观察发卡"), "blue")}
       </section>
-      <section class="panel"><h3>${t("Latest verified events", "最新已核验事件")}</h3>${events(5)}</section>
+      <section class="panel"><h3>${t("Latest activity", "最近动态")}</h3>${events(5)}</section>
     </div>
     ${activityMarket(viewApi(), activity)}
     ${note(t("Platform-wide volume, winners, and inventory are outside the monitored scope.", "全平台交易量、获奖及库存情况超出本研究的监测范围。"))}`;
@@ -242,12 +242,12 @@ function speciesCard(row) {
   const [ja, ...types] = profiles[row.id] || [];
   const profile = collection?.catalogue.species.find(({id}) => id === row.id);
   const name = txt(t(row.en, row.zh));
-  const label = profile ? t("Card collection archive", "卡牌收藏档案") : t("Research pending", "待研究");
+  const label = t("Card collection archive", "卡牌收藏档案");
   return `<article class="specimen ${types.length ? "type-" + types[0] : ""}">
     <span class="species-art">#${row.id}</span>
     <span class="number">#${String(row.id).padStart(3, "0")} · ${txt(gen(row))}</span>
     <h3>${profile ? `<a href="${collectionLink("habitat",language,{dex:row.id})}">${name}</a>` : name}</h3>
-    <p class="collection-species-status">${label}</p>
+    ${profile ? `<p class="collection-species-status">${label}</p>` : ""}
     <p>${txt(t(row.zh, row.en))}${ja ? ` · <span lang="ja">${txt(ja)}</span>` : ""}</p>
     <div class="tags">${types.map((key) => `<span class="tag type-${key}">${st(typeNames[key])}</span>`).join("")}
     <span class="tag">${st(groupNames[row.group])}</span></div></article>`;
@@ -266,12 +266,12 @@ function rankings() {
     ["mythical", t("Mythical", "幻之"), (row) => row.group === "mythical"],
   ];
   const chosen = rows.filter(filters.find(([key]) => key === filter)[2]);
-  return `${title("dex", "album", "book", t("The lab’s species registry", "研究所物种档案"), t("Pokémon Pokédex", "宝可梦图鉴"),
-    t(`A field guide to ${rows.length} focus species, including the Eevee family.`, `翻阅 ${rows.length} 种重点研究物种的档案，包括伊布家族。`))}
+  return `${title("dex", "album", "book", t("Pokémon collection", "宝可梦收藏册"), t("Pokémon Pokédex", "宝可梦图鉴"),
+    t(`A field guide to ${rows.length} focus species, including the Eevee family.`, `翻阅 ${rows.length} 种宝可梦的档案，包括伊布家族。`))}
     ${status()}
-    <section class="panel dex-panel">${heading(t("Field guide", "物种档案"), t("Names and types from PokéAPI.", "名称和属性来自 PokéAPI。"), true)}
+    <section class="panel dex-panel">${heading(t("Pokémon profiles", "宝可梦资料"), t("Names and types from PokéAPI.", "名称和属性来自 PokéAPI。"), true)}
       <div class="labels">${filters.map(([key, label]) => `<button type="button" class="button" data-filter="${key}" aria-pressed="${filter === key}">${label}</button>`).join("")}</div>
-      <p class="sub" aria-live="polite">${t(`${chosen.length} species`, `${chosen.length} 种物种`)}</p>
+      <p class="sub" aria-live="polite">${t(`${chosen.length} species`, `${chosen.length} 种宝可梦`)}</p>
       <div class="species section">${chosen.map(speciesCard).join("")}</div>
       ${collection && ["all", "initial"].includes(filter) ? `<div class="labels section"><a class="button" href="${collectionLink("habitat", language, {dex:80})}">${t("Slowbro’s record", "呆河马档案")}</a></div>` : ""}
     </section>
@@ -279,15 +279,14 @@ function rankings() {
       t("Compare Eevee and its eight evolutions by type and generation.", "并列比较伊布及八种进化型的属性和世代。"))}
       <div class="species">${family.map(speciesCard).join("")}</div></section>
     <div class="section grid">
-      <section class="panel"><h3>${t("Generation coverage", "世代覆盖")}</h3>
+      <section class="panel"><h3>${t("Generations", "来自哪些世代？")}</h3>
         ${chart([{label: t("Generation I", "初代"), value: count(isInitial)}, {label: t("Later generations", "其他世代"), value: count((r) => !isInitial(r))}], t("Registry by generation", "名录世代分布"))}
       </section>
-      <section class="panel"><h3>${t("Research groups", "研究分组")}</h3>
+      <section class="panel"><h3>${t("Pokémon groups", "宝可梦分组")}</h3>
         ${chart(Object.entries(groupNames).map(([key, names]) => ({label: st(names), value: count((r) => r.group === key)})), t("Registry by group", "名录物种分类"), "blue")}
       </section>
     </div>
-    <div class="section">${empty(t("Verified card counts, market rankings and prices are unavailable. They require publishable card-to-species evidence.",
-      "已核验卡牌数量、市场排名和价格暂缺，需等到卡牌与物种的映射证据具备公开条件。"))}</div>`;
+    `;
 }
 
 function priceRows() {
@@ -309,19 +308,19 @@ function economics() {
     return {label: t("Cycle ", "循环 ") + (index + 1), value: delta, display: signed(delta)};
   });
   const atBreakEven = direct.filter(({row}) => row.buyback.atoms >= row.payment.atoms).length;
-  return `${title("economy", "desk", "card", t("Card collection notebook", "卡牌收藏笔记"), t("Pack economics", "抽卡经济"),
+  return `${title("economy", "desk", "card", t("Card collection notebook", "卡牌收藏笔记"), t("Opening costs and buybacks", "开包和回购"),
     t("Follow opening payments and settled buybacks. The fifty-NFT sample is separate from the original card.", "查看开包付款和已结算回购。五十枚样本与原来的那张卡分开计算。"))}
     ${status()}
     ${sample}
     ${cohort ? heading(t("Featured single NFT", "特色案例 · 原单枚 NFT"), t("The figures below still describe only the original tracked NFT.", "下面的图仍然只描述原来那枚追踪 NFT。")) : ""}
-    <section class="panel">${heading(t("Confirmed cash recovery", "已确认现金回收"),
-      t("Direct payments only. Values are before fees.", "只统计直接支付，金额未扣除费用。"), true)}
+    <section class="panel">${heading(t("Buyback proceeds", "实际回购到账"),
+      t("Direct payments only, before fees.", "只看直接付款，未扣费用。"), true)}
       <div class="stat-grid">${stat(t("Direct samples", "直接支付样本"), direct.length, t(`of ${life.cycles.length} matched cycles`, `共 ${life.cycles.length} 轮已配对`))}
       ${stat(t("Cash recovery", "现金回收率"), paid ? pct(recovered / paid) + "%" : "—", t("Total payout / total payment", "回购到账合计 ÷ 付款合计"))}
       ${stat(t("Realized cash difference", "已实现现金差额"), paid ? signed(recovered - paid) : "—", "USDC")}
-      ${stat(t("At or above break-even", "样本达到回本"), direct.length ? `${atBreakEven} / ${direct.length}` : "—", t("Observed direct cycles", "已观察的直接支付循环"))}</div>
-      <div class="cash-legend"><div><b>${t("Settled buyback", "已结算回购")}</b>${t("USDC amount confirmed in the verified transfer.", "根据已核验转账记录取得的 USDC 金额。")}</div>
-      <div><b>${t("Reference valuation · unavailable", "参考估值 · 暂缺")}</b>${t("A valuation would describe an estimate. Publication clearance is pending.", "参考估值反映估算，来源仍待确认发布权限。")}</div></div>
+      ${stat(t("Buybacks covering the opening price", "回购金额达到开包价的次数"), direct.length ? `${atBreakEven} / ${direct.length}` : "—", t("Observed direct cycles", "已观察的直接支付循环"))}</div>
+      <div class="cash-legend"><div><b>${t("Settled buyback", "已结算回购")}</b>${t("Based on USDC received.", "按实际收到的 USDC 计算。")}</div>
+      </div>
     </section>
     <div class="section grid">
       <section class="panel"><h3>${t("Opening price tiers", "开包金额档位")}</h3><p class="sub">${t("Matched cycle counts include routed payments.", "已配对循环数包含中转入金。")}</p>
@@ -333,8 +332,8 @@ function economics() {
     <section class="section panel"><h3>${t("Realized difference · USDC", "已实现差额 · USDC")}</h3>
       <p class="sub">${t("Buyback payout minus direct payment. Bar length shows the size of each difference.", "回购到账减去直接付款。条形长度表示差额大小，标签保留正负号。")}</p>
       ${chart(diffs, t("Realized USDC difference", "已实现 USDC 差额"), "pink")}
-      ${note(t("Population break-even probability is unavailable. Matched cycles come from one tracked NFT and are a non-random sample.",
-        "总体回本概率暂缺。已配对循环来自同一枚追踪 NFT，样本未经随机抽取。"))}</section>
+      ${note(t("These records follow one NFT and can’t predict break-even rates for other cards.",
+        "这些记录都来自同一枚 NFT，不能用来预测其他卡的回本概率。"))}</section>
     ${activityEconomics(viewApi(), activity)}`;
 }
 
@@ -352,15 +351,15 @@ function lifecycle() {
   const archive = new Set(life.archive_awards || []);
   const cycles = life.cycles.map((cycle, index) => ({cycle, index}))
     .filter(({cycle}) => picked || !archiveOnly || archive.has(cycle.award.signature));
-  return `${title("", "desk", "route", t("A specimen’s travel journal", "一张卡牌的旅行日志"), t("Card journeys", "卡牌循环"),
-    t("Follow one tracked NFT through verified payments, awards, and returns.", "沿着已核验的付款、发卡与回购记录，追踪同一枚 NFT 的往返旅程。"))}
+  return `${title("", "desk", "route", t("A specimen’s travel journal", "一张卡牌的旅行日志"), t("Card journeys", "卡牌的旅程"),
+    t("Follow the card from each opening to its buyback.", "跟着这张卡，看看它每次开出和回购的记录。"))}
     ${status()}
     <div class="journal">
       <aside class="panel journal-aside">
         <h2>${t("Field summary", "旅程概况")}</h2>
         <div class="stat-grid">
           ${stat(t("Matched cycles", "已配对循环"), life.cycles.length)}
-          ${stat(t("Coverage", "证据覆盖"), t("Partial", "部分"))}
+          ${stat(t("Dates covered", "记录范围"), t("Partial", "部分"))}
           ${stat(t("Opening payments", "累计开包付款"), money(life.paid_atoms), "USDC")}
           ${stat(t("Buyback payouts", "累计回购到账"), money(life.recovered_atoms), "USDC")}
         </div>
@@ -370,10 +369,10 @@ function lifecycle() {
         ${picked ? "" : shareButton()}
       </aside>
       <section>
-        ${heading(t("Verified travel log", "已核验旅行记录"), t("Open a node to see its timestamp and transaction proof.", "展开节点可查看 UTC 时间与链上交易证据。"))}
+        ${heading(t("Card journeys", "卡牌旅行记录"), t("Open a node to see its timestamp and transaction proof.", "展开节点可查看 UTC 时间与链上交易证据。"))}
         ${cohort ? cohortSelector(viewApi(), cohort, selectedNft, activity) : ""}
         ${picked?.window ? note(t("This journal is one 15-minute account window. The species is not identified. It is not part of the frozen 50-NFT sample.",
-          "这本笔记来自 15 分钟账户窗口。物种尚未确定。它不属于冻结的 50 枚样本。")) : ""}
+          "这枚 NFT 来自单独统计的 15 分钟记录，还没认出卡上的宝可梦。")) : ""}
         ${picked && !picked.window ? note(picked.truncated_page
           ? t("This journal is one 12-signature page. Earlier history can be missing.", "这份记录只有最近 12 条签名。更早的历史可能不在页内。")
           : t("This journal uses the same page rule as the rest of the fifty-NFT sample.", "这份记录使用与另外 49 枚相同的签名页规则。")) : ""}
@@ -405,10 +404,10 @@ function lifecycle() {
 function downloads() {
   const source = "https://github.com/slowmoonship/pokemon-card-observatory";
   const docs = "./methodology.html";
-  return `${title("archive", "archive", "archive", t("The lab’s public collections", "研究所公开资料"), t("Data archive", "数据档案室"),
-    t("Browse evidence, reference records, and methods cleared for this public release.", "查阅已审核公开的研究证据、参考名录及统计方法。"))}
+  return `${title("archive", "archive", "archive", t("Collection data", "收藏资料"), t("Data archive", "数据档案"),
+    t("Find card records, Pokédex entries and notes on how we count.", "在这里找卡牌记录、图鉴资料和统计方法。"))}
     ${status()}
-    <section>${heading(t("Dataset catalog", "数据集目录"), t("Times are in UTC. Each entry states its coverage and publication basis.", "时间均为 UTC。每项数据都列有覆盖范围和公开依据。"))}
+    <section>${heading(t("Downloads", "可下载的数据"), t("Times are in UTC. Each entry lists sources and coverage.", "时间均为 UTC。每份数据都列出了来源和范围。"))}
     <div class="catalog">${datasets.map((dataset) => {
       const contract = contracts[dataset.key];
       const metadata = dataset.columns.map(([label, value]) => [st(label), value(contract, t, utc)]);
@@ -419,20 +418,11 @@ function downloads() {
         <div class="actions">
           <a class="button" href="./data/${dataset.key}.json" download>${icon("download")}JSON</a>
           ${dataset.csv ? `<button type="button" class="button" data-csv>${icon("download")}CSV</button>` : ""}
-          ${external(docs + dataset.docs, t("Data dictionary", "数据字典"))}
+          ${external(docs + dataset.docs, t("Field guide", "字段说明"))}
           ${dataset.key === "species_market_metrics" ? `<a href="./POKEAPI-LICENSE.md">${t("License notice", "许可声明")}</a>` : ""}
           ${external(source, t("Source code", "源代码"))}
         </div></article>`;
     }).join("")}</div></section>
-    <section class="section panel"><h2>${t("Publication status", "公开状态")}</h2>
-      <dl class="metadata">
-        <dt>Parquet / Notebook</dt><dd>${cohort ? t("The reviewed 50-NFT tables include Parquet. The seven live JSON contracts above stay separate.", "已审核的 50 枚样本表包含 Parquet。上面七份实时 JSON 仍单独发布。") : t("Pending preparation and review.", "待制作与审核。")}</dd>
-        <dt>${t("Vendor data", "供应商数据")}</dt><dd>${t("Restricted. Vendor records, estimates, and third-party card images are withheld.", "受限。供应商记录、估值与第三方卡图暂不公开。")}</dd>
-        <dt>${t("Species metrics", "物种市场指标")}</dt><dd>${t("Pending publishable card-to-species evidence.", "等待具备公开资格的卡牌与物种映射证据。")}</dd>
-      </dl>
-      ${note(t("The public evidence covers a bounded sample. Check the methodology before reusing it.",
-        "公开证据只覆盖限定样本，复用前请查阅统计口径。"))}
-    </section>
     ${cohort ? cohortArchive(viewApi(), cohort) : ""}
     ${activityArchive(viewApi(), activity)}`;
 }
@@ -440,12 +430,12 @@ function downloads() {
 function openExport() {
   const defaults = {home: "finding", market: "daily", rankings: filter === "family" ? "family" : "species",
     gacha: "recovery", lifecycle: "lifecycle"};
-  dialog.innerHTML = `<div class="heading"><h2 id="export-title">${t("Export a research graphic", "导出研究图片")}</h2>
+  dialog.innerHTML = `<div class="heading"><h2 id="export-title">${t("Save chart", "保存统计图")}</h2>
     <form method="dialog"><button class="button" aria-label="${t("Close", "关闭")}">×</button></form></div>
     <label>${t("Graphic", "图表")}<select id="poster-kind">${posterOptions.map(([key, en, zh]) =>
       `<option value="${key}">${t(en, zh)}</option>`).join("")}</select></label>
     <label>${t("Aspect ratio", "尺寸比例")}<select id="poster-ratio"><option>4:5</option><option>16:9</option><option>1:1</option></select></label>
-    <img class="poster-preview" alt="${t("Research graphic preview", "研究图片预览")}" hidden>
+    <img class="poster-preview" alt="${t("Image preview", "图片预览")}" hidden>
     <p role="status" id="poster-status"></p><a id="save-poster" class="button primary" download hidden>${t("Download PNG", "下载 PNG")}</a>`;
   const select = dialog.querySelector("#poster-kind");
   select.value = defaults[view];
@@ -483,7 +473,8 @@ function openExport() {
 
 function render() {
   document.documentElement.lang = t("en", "zh-Hans");
-  document.title = t("Pokémon Card Observatory | SlowMoonShip", "宝可梦卡牌观察站 | SlowMoonShip");
+  document.title = t("Collection archive · Pokémon Card Observatory", "收藏档案 · 呆河马的卡牌研究所");
+  document.querySelector('meta[name="description"]').content = t("Browse past packs and follow Pokémon cards from opening to buyback.", "翻看过去的卡池，追踪卡牌从开出到回购的旅程。");
   document.querySelector(".brand").href = url("home").replaceAll("&amp;", "&");
   document.querySelector(".skip").textContent = t("Skip to content", "跳至主要内容");
   const nav = document.querySelector("#nav");
@@ -501,14 +492,14 @@ function render() {
         t("Collection archive unavailable.", "暂时无法读取收藏档案。") :
         t("Opening the collection archive…", "正在打开收藏档案…")}</p>`;
   } else if (view === "home" && collection) {
-    const earlier = model && !loadFailed ? `<section class="section collection-legacy" aria-label="${t("Earlier research journals", "既有研究手记")}">${home(false)}</section>` : "";
+    const earlier = model && !loadFailed ? `<section class="section collection-legacy" aria-label="${t("Collector notes", "收藏手记")}">${home(false)}</section>` : "";
     main.innerHTML = collectionHome() + earlier;
   } else if (model && !loadFailed) {
     main.innerHTML = {home, market, rankings, gacha: economics, lifecycle, archive: downloads}[view]();
   } else {
     main.innerHTML = `<div class="panel" role="${loadFailed ? "alert" : "status"}">${art("fishing")}${loadFailed ?
-      t("The verified snapshot could not be loaded. Refresh to try again.", "暂时无法读取已核验快照。请刷新重试。") :
-      t("Loading verified observations…", "正在读取已核验观察记录…")}</div>`;
+      t("We couldn’t load the card records. Please refresh.", "暂时读不到卡牌记录，请刷新重试。") :
+      t("Loading card records…", "正在读取卡牌记录…")}</div>`;
   }
 }
 

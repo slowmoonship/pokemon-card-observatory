@@ -1,6 +1,6 @@
 export function attachFaces(main, cards, tr) {
   const byKey = new Map(cards.map(c => [String(c.key), c]));
-  const label = tr("参考卡样", "Reference");
+  const label = tr("卡图", "Card art");
   const dialog = document.createElement("dialog");
   dialog.className = "card-zoom";
   dialog.setAttribute("aria-labelledby", "card-caption");
@@ -32,7 +32,7 @@ export function attachFaces(main, cards, tr) {
       face.removeAttribute("src");
       button.remove();
       frame.classList.remove("with-face");
-      frame.title = tr("卡图加载失败，请查看来源", "Image unavailable. Open the source instead.");
+      frame.title = tr("卡图没加载出来，点这里查看原图", "Image unavailable. Open the source instead.");
     };
     face.onerror = fallback;
     face.onload = () => {
@@ -53,7 +53,7 @@ export function attachFaces(main, cards, tr) {
       credit.target = "_blank";
       credit.rel = "noopener noreferrer";
       credit.textContent = [new URL(page).hostname, artist].filter(Boolean).join(" · ") + " ↗";
-      dialog.querySelector("small").replaceChildren(credit, tr(" · 目录参考图，实物印次和封装未核", " · Catalogue image, physical printing and slab unverified"));
+      dialog.querySelector("small").replaceChildren(credit, tr(" · 图为同版参考，实物印次和封装还未确认", " · Catalogue image. The exact print run and holder are unconfirmed."));
       dialog.showModal();
     };
     frame.classList.add("with-face");

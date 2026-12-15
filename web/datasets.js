@@ -1,22 +1,22 @@
 const source = [["Source", "来源"], (c) => c.source.join(" · ")];
-const updated = [["Snapshot built", "快照生成"], (c, t, utc) => utc(c.generated_at, true)];
+const updated = [["Last updated", "更新日期"], (c, t, utc) => utc(c.generated_at, true)];
 const window = [["Coverage", "时间覆盖"], (c, t, utc) => `${utc(c.observation_start)} → ${utc(c.observation_end)}`];
 const rows = (get) => [["Rows", "行数"], (c) => String(get(c.data))];
-const grain = (en, zh) => [["Granularity", "数据粒度"], (c, t) => t(en, zh)];
-const facts = [["Publication basis", "公开依据"], (c, t) =>
-  t("Independently verified facts · bounded projection", "独立核验事实 · 限定字段投影")];
+const grain = (en, zh) => [["What each row represents", "每行代表什么"], (c, t) => t(en, zh)];
+const facts = [["About this data", "数据说明"], (c, t) =>
+  t("Checked public records", "已核对的公开记录")];
 const registry = [["License", "使用许可"], () => "BSD-3-Clause"];
 
 export const datasets = [
   {
-    key: "card_lifecycle_metrics", title: ["Verified card cycles", "已核验卡牌循环"],
+    key: "card_lifecycle_metrics", title: ["Verified card cycles", "开包和回购记录"],
     description: ["Matched opening payment, award, and buyback transactions for one tracked NFT.", "同一枚追踪 NFT 的付款、发卡和回购配对记录。"],
     docs: "#verified-card-cycles", csv: true,
     columns: [grain("One matched cycle", "每行一轮已配对循环"), rows((d) => d.cycles.length), window, updated, source, facts],
   },
   {
-    key: "species_market_metrics", title: ["Focus-species registry", "重点物种名录"],
-    description: ["Pokédex IDs, names, generations, and research groups.", "图鉴编号、名称、世代与研究分组。"],
+    key: "species_market_metrics", title: ["Pokédex", "宝可梦图鉴"],
+    description: ["Pokédex IDs, names, generations, and research groups.", "图鉴编号、名称、世代与分组。"],
     docs: "#focus-species-registry",
     columns: [grain("One species", "每行一个物种"), rows((d) => d.registry.length),
       [["Coverage", "时间覆盖"], (c, t) => t("Static reference", "静态参考名录")], updated, source, registry],

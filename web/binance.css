@@ -12,10 +12,10 @@
 #draw-study .controls { margin-bottom: 8px; }
 .controls label { font-size: .88rem; }
 .controls select { color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 7px; max-width: 100%; }
-.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(143px,1fr)); background: var(--paper); border: 1px solid var(--line); border-radius: 16px; margin-top: 17px; overflow: hidden; }
-.metric-grid > div { padding: 10px 14px; border-inline-end: 1px solid var(--line); border-block-end: 1px solid var(--line); min-width: 0; margin-bottom: -1px; }
+.metric-grid { display: flex; flex-wrap: wrap; container-type: inline-size; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; margin-top: 17px; overflow: hidden; }
+.metric-grid > div { flex: 1 0 50%; padding: 10px 14px; border-inline-end: 1px solid var(--line); border-block-end: 1px solid var(--line); min-width: 0; margin-bottom: -1px; }
 .metric-grid dt { color: var(--muted); font-size: .81rem; line-height: 1.35; }
-.metric-grid dd { margin: 3px 0 0; color: var(--ink); font: 700 clamp(1.2rem, 2.3vw, 1.7rem)/1.15 var(--display); overflow-wrap: anywhere; }
+.metric-grid dd { margin: 3px 0 0; color: var(--ink); font: 700 clamp(1.05rem, 5.2cqi, 1.55rem)/1.15 var(--display); overflow-wrap: normal; word-break: keep-all; text-wrap: balance; }
 .metric-grid small { display: block; font-size: .72rem; color: var(--muted); margin-top: 5px; }
 .dashboard-section { margin-top: 27px; border-top: 1px solid var(--line); padding-top: 20px; }
 .dashboard-section h2 { margin-bottom: 7px; }
@@ -26,7 +26,7 @@
 .rank-panel h3 { background: var(--green); padding: 10px 13px; }
 .rank-panel:nth-child(even) h3 { background: var(--pink); }
 .rank-panel ol, .dashboard .chart { padding: 0; list-style: none; }
-.rank-row { display: grid; grid-template-columns: 1.6rem auto minmax(0,1fr) auto; align-items: center; gap: 9px; padding: 7px 12px; border-bottom: 1px solid var(--line); }
+.rank-row { display: grid; grid-template-columns: minmax(1.6rem,auto) auto minmax(0,1fr) auto; align-items: center; gap: 9px; padding: 7px 12px; border-bottom: 1px solid var(--line); }
 .rank-row:last-child { border-bottom: none; }
 .rank-row small, .rank-row .rank-no { color: var(--muted); font-size: .76rem; }
 .rank-row strong, .rank-row small { display: block; overflow-wrap: anywhere; }
@@ -34,14 +34,14 @@
 .pokemon-avatar { width: 41px; height: 41px; object-fit: contain; border-radius: 50%; }
 .avatar-fallback { display: grid; place-items: center; background: var(--yellow); color: var(--muted); font-size: .67rem; }
 .card-placeholder { background: #f1eee3; color: var(--muted); border: 1px solid var(--line); width: 66px; aspect-ratio: 63/88; display: grid; place-items: center; text-align: center; font-size: .69rem; line-height: 1.25; padding: 3px; border-radius: 5px; }
-.rank-empty { padding: 13px; font-size: .88rem; color: var(--muted); }
+
 .track { display: block; height: 6px; background: #eaece0; border-radius: 4px; margin-top: 5px; overflow: hidden; }
 .track > span { display: block; height: 100%; background: #6f8f73; }
 .rank-panel:nth-child(even) .track > span { background: #ad7080; }
-.dashboard .chart { margin-block: 12px; }
-.chart li { display: grid; grid-template-columns: minmax(6.8rem,1fr) minmax(3.6rem,5fr) minmax(5rem,auto); align-items: center; min-height: 29px; gap: 9px; font-size: .8rem; }
+.dashboard .chart { margin-block: 12px; display: grid; grid-template-columns: minmax(7rem,1fr) minmax(2rem,5fr) max-content; column-gap: 9px; }
+.chart li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; min-height: 29px; gap: 9px; font-size: .8rem; }
 .chart .track { height: 14px; margin: 0; }
-.chart li strong { text-align: end; }
+.chart li strong { text-align: end; white-space: nowrap; }
 .details-block { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
 .details-block summary { font-weight: 700; color: var(--leaf); }
 .details-block > div { margin-top: 9px; }
@@ -50,7 +50,7 @@
 .observatory-footer { padding-block: 17px; display: flex; gap: 12px 22px; flex-wrap: wrap; font-size: .85rem; }
 .dashboard .table-wrap { overflow-x: auto; }
 .dashboard .evidence-table { width: 100%; border-collapse: collapse; text-align: start; font-size: .88rem; }
-.evidence-table th, .evidence-table td { padding: 7px; text-align: start; border-block-end: 1px solid var(--line); overflow-wrap: anywhere; }
+.evidence-table th, .evidence-table td { padding: 7px; text-align: start; border-block-end: 1px solid var(--line); white-space: nowrap; }
 @media (max-width: 850px) {
   .observatory .head { display: grid; grid-template-columns: 1fr auto; gap: 7px 10px; padding-block: 10px; }
   .observatory nav { grid-row: 2; grid-column: 1 / -1; justify-content: flex-start; }
@@ -62,8 +62,8 @@
   .rank-grid { grid-template-columns: 1fr; gap: 12px; }
   .rank-row { padding-inline: 8px; gap: 7px; }
   .card-placeholder { width: 51px; }
-  .metric-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .metric-grid > div { padding: 9px 10px; }
+
+  .metric-grid > div { flex: 1 0 50%; padding: 9px 10px; }
 }
 .daily-scroll { overflow-x: auto; }
 .daily-scroll table { width: 100%; font-size: .82rem; border-collapse: collapse; white-space: nowrap; }
@@ -92,7 +92,7 @@
   .observatory .head { grid-template-columns: minmax(0,1fr) auto; }
   .observatory .brand strong { font-size: 1rem; }
   .observatory .brand small { font-size: .75rem; }
-  .metric-grid dd { font-size: 1.24rem; }
+
 }
 .album,.scenario,.dex-picker { padding:16px; border:1px solid var(--line); border-radius:16px; margin-top:16px; background:var(--paper); }
 .album { display:flex; align-items:center; justify-content:space-around; gap:15px; background:linear-gradient(110deg,#ffebe3,#fcf8e6 50%,#dcefe1); }
@@ -114,4 +114,57 @@
  .album { display:block; padding:12px; }
  .covers { margin-top:10px; gap:10px; overflow-x:auto; }
  .covers > div { flex:none; width:92px; }
+}
+
+/* Size cards against their own panel, including the three pack simulations. */
+@container (min-width: 630px) {
+  .metric-grid > div { flex-basis: 33.333%; }
+  .metric-grid > div:first-child:nth-last-child(4),
+  .metric-grid > div:first-child:nth-last-child(4) ~ div { flex-basis: 50%; }
+}
+@container (min-width: 820px) {
+  .metric-grid > div, .metric-grid > div:first-child:nth-last-child(4),
+  .metric-grid > div:first-child:nth-last-child(4) ~ div { flex-basis: 25%; }
+  .metric-grid:has(> div:last-child:is(:nth-child(5),:nth-child(6))) > div { flex-basis: 33.333%; }
+}
+@container (min-width: 1100px) {
+  .metric-grid:has(> div:last-child:nth-child(5)) > div { flex-basis: 20%; }
+  .metric-grid:has(> div:last-child:nth-child(6)) > div { flex-basis: 16.666%; }
+}
+@container (max-width: 440px) {
+  .metric-grid > div { padding-inline: 8px; }
+}
+@container (max-width: 285px) {
+  .metric-grid > div { flex-basis: 100%; }
+}
+.scenario { container-type: inline-size; }
+.scenario .chart { grid-template-columns: max-content minmax(2rem,1fr) max-content; }
+@container (max-width: 350px) {
+  .scenario .chart li strong { white-space: normal; max-width: 6rem; }
+}
+.rank-row .right-value, .right-value strong, .covers strong { white-space: nowrap; overflow-wrap: normal; }
+.rank-row .right-value small { overflow-wrap: normal; white-space: normal; }
+.daily-count { grid-template-columns: max-content minmax(0,1fr) 4rem; }
+.daily-count strong { text-align: end; }
+.rank-row small { word-break: normal; }
+@media (max-width: 850px) {
+  .scenarios { grid-template-columns: minmax(0,1fr); }
+  .observatory nav { justify-content: space-between; }
+}
+@media (max-width: 600px) {
+  .observatory nav { grid-template-columns: 1fr 1.35fr 1fr; }
+  .rank-row .right-value { font-size: .86rem; }
+}
+
+.author-links { display: flex; justify-content: flex-end; gap: 8px; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+.author-links a {
+  display: grid; place-items: center; width: 44px; height: 44px;
+  color: var(--leaf); background: var(--paper); border-radius: 50%; border: 1px solid var(--line);
+  transition: background-color .15s, border-color .15s;
+}
+.author-links a:is(:hover, :focus-visible) { background: var(--green); border-color: var(--leaf); }
+.author-links a:focus-visible { outline: 2px solid var(--leaf); outline-offset: 3px; }
+/* Pin only when the 1240px content column leaves room for the entire rail. */
+@media (min-width: 1400px) and (min-height: 480px) {
+  .observatory .author-links { position: fixed; right: 16px; bottom: 20px; flex-direction: column; width: auto; padding: 0; }
 }

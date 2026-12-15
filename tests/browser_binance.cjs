@@ -157,7 +157,7 @@ async function runCombo(width, lang, tag, browser) {
   try {
     const stats = await (await page.request.get(base + "/binance-statistics.json")).json();
     await page.goto(`${base}/?lang=${lang}`);
-    await page.getByRole("heading", { level: 1, name: "BW × Renaiss 128" }).waitFor();
+    await page.getByRole("heading", { level: 1, name: lang === "zh" ? "卡包统计" : "Pack Stats" }).waitFor();
     const initialMs = Date.now() - opening;
     async function check(view) {
       assert.equal(await page.locator("h1").count(), 1);
@@ -198,8 +198,8 @@ async function runCombo(width, lang, tag, browser) {
     await page.waitForURL(/set=158/);
     await page.locator("#main").getByText("287", { exact: true }).first().waitFor();
     assert.equal(await page.locator("#set-select").inputValue(), "158");
-    await page.locator('a[href*="draws=1000"]').click();
-    await page.locator("#draw-study").getByText(lang === "zh" ? /不足 1000/ : /fewer than 1,000/).waitFor();
+    assert.equal(await page.locator('a[href*="draws=1000"]').count(), 0);
+    assert.equal(await page.locator('a[href*="draws=10#"]').count(), 1);
     await page.locator('a[href*="draws=100#"]').click();
     await page.locator("#draw-study").getByText("95%", { exact: true }).waitFor();
     {
@@ -211,13 +211,15 @@ async function runCombo(width, lang, tag, browser) {
     const source = page.locator(".card-placeholder a").first();
     assert.match(await source.getAttribute("href"), /^https:\/\//);
     await page.locator("#binance-nav a").nth(1).click();
-    const heading = lang === "zh" ? "宝可梦" : "Pokémon";
+    const heading = lang === "zh" ? "宝可梦统计" : "Pokémon Stats";
     await page.getByRole("heading", { name: heading, exact: true, level: 1 }).waitFor();
     await page.locator("#set-select").selectOption("all");
     await page.waitForURL(/set=all/);
     {
-      await page.locator("#value-mode").selectOption("sales");
-      await page.getByText(lang === "zh" ? /暂无足够的同版/ : /Insufficient same-edition/).waitFor();
+      assert.equal(await page.locator('#value-mode option[value="sales"]').count(), 0);
+      await page.locator("#value-mode").selectOption("median");
+      await page.waitForURL(/value=median/);
+      await page.getByText(lang === "zh" ? "按中位卡值排名" : "Highest Median Card Values").waitFor();
       await page.locator("#value-mode").selectOption("max");
     }
     await page.locator('a[href*="dex=25"]').last().click();
@@ -229,10 +231,10 @@ async function runCombo(width, lang, tag, browser) {
     }
     await page.evaluate(() => scrollTo(0, 0));
     assert.equal(await page.getByText(lang === "zh" ? "重复抽到的 NFT" : "NFTs drawn repeatedly").count(), 1);
-    await page.getByText(lang==="zh" ? "同订单链上调拨榜" : "Matched on-chain dispatches",{exact:true}).waitFor();
+    await page.getByText(lang==="zh" ? "申请后已转出的 NFT" : "NFTs transferred after a request",{exact:true}).waitFor();
     await check("pokemon");
     await page.locator("#binance-nav a").nth(2).click();
-    await page.getByRole("heading", { level: 1, name: lang === "zh" ? "全局统计" : "Global stats" }).waitFor();
+    await page.getByRole("heading", { level: 1, name: lang === "zh" ? "全局统计" : "Global Stats" }).waitFor();
     const count = stats.days.reduce((sum, d) => sum+d.draws,0);
     await page.locator(".metric-grid dd").getByText(count.toLocaleString("en-US"), { exact: true }).waitFor();
     assert.equal(await page.locator(".daily-scroll tbody tr").count(), stats.days.length);
@@ -241,8 +243,9 @@ async function runCombo(width, lang, tag, browser) {
     await page.getByText("941", {exact:true}).first().waitFor();
     const paid = stats.history.operations.reduce((n,d)=>n+(d.draws||0),stats.history.preAnnouncement.draws);
     await page.locator(".metric-grid dd").getByText(paid.toLocaleString("en-US"), {exact:true}).waitFor();
-    assert.equal(await page.getByText(lang==="zh" ? "历史已核付费抽取" : "Verified paid draws", {exact:true}).count(),1);
-    await page.getByText(`V1-${stats.days.at(-1).date}-${paid}`, {exact:false}).first().waitFor();
+    assert.equal(await page.getByText(lang==="zh" ? "累计付费抽数" : "Total paid draws", {exact:true}).count(),1);
+    assert((await page.innerText(".overview-head")).includes(stats.days.at(-1).date));
+    assert.equal(await page.locator(".metric-grid dd").first().innerText(), paid.toLocaleString("en-US"));
     const records = [stats.history.preAnnouncement,...stats.history.operations];
     assert.equal(await page.locator("#history-ledger tbody tr").count(), records.length);
     const expected = [paid.toLocaleString("en-US"),
@@ -255,7 +258,7 @@ async function runCombo(width, lang, tag, browser) {
     assert.equal(await page.locator(".bars i").count(),records.filter(d=>d.missing).length);
     await check("global");
     await page.locator("#language").click();
-    await page.getByRole("heading", { level: 1, name: lang === "en" ? "全局统计" : "Global stats" }).waitFor();
+    await page.getByRole("heading", { level: 1, name: lang === "en" ? "全局统计" : "Global Stats" }).waitFor();
     await page.goto(`${base}/?view=card&id=mewtwo-armored&lang=en`);
     await page.waitForURL(/archive.html/);
     await page.getByRole("heading", { level: 1, name: "Armored Mewtwo" }).waitFor();

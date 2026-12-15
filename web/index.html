@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f5eb">
-<meta name="description" content="呆河马的卡牌研究所 · Binance Wallet × Renaiss Pokémon card statistics">
-<title>呆河马的卡牌研究所 · Pokémon Card Observatory</title>
+<meta name="description" content="看看 Binance Wallet × Renaiss 已售罄卡池里有哪些宝可梦，比较卡值和抽卡记录。">
+<title>卡包统计 · 呆河马的卡牌研究所</title>
+<meta property="og:title" content="卡包统计 · 呆河马的卡牌研究所">
+<meta property="og:description" content="翻看已售罄的宝可梦卡池，看看哪些宝可梦最常见、哪些卡最值钱。">
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./binance.css">
 <script type="module" src="./binance.js"></script>
@@ -20,13 +22,26 @@
       <span><strong id="site-name">呆河马的卡牌研究所</strong><small>Binance Wallet × Renaiss</small></span>
     </a>
     <nav id="binance-nav" aria-label="主要导航">
-      <a href="./">卡包</a><a href="?view=pokemon">宝可梦</a><a href="?view=global">全局统计</a>
+      <a href="./">卡包统计</a><a href="?view=pokemon">宝可梦统计</a><a href="?view=global">全局统计</a>
     </nav>
     <div class="head-meta"><time id="data-date"></time><a class="button language" id="language" href="?lang=en" lang="en">English</a></div>
   </div>
 </header>
-<main class="shell dashboard" id="main" tabindex="-1"><p role="status">读取历史统计…</p></main>
-<footer class="footer"><div class="shell observatory-footer" id="binance-footer"><a href="./archive.html">历史档案</a></div></footer>
-<noscript><p>此统计页面需要 JavaScript。<a href="./methodology.html">Methodology</a></p></noscript>
+<main class="shell dashboard" id="main" tabindex="-1"><p role="status">正在翻开卡牌记录…</p></main>
+<footer class="footer"><div class="shell observatory-footer" id="binance-footer"><a href="./archive.html">收藏档案</a></div>
+  <div class="author-links shell">
+    <a href="https://x.com/slowmoonship" target="_blank" rel="noopener noreferrer" aria-label="关注我的 X" title="关注我的 X">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+        <path d="M18.9 2H22l-7.5 8.6L23.3 22h-6.9L11 14.9 4.8 22H1.7l7.8-8.9L1 2h7.1l4.9 6.5L18.9 2Zm-1.1 18h1.9L7.1 3.9h-2L17.8 20Z"/>
+      </svg>
+    </a>
+    <a href="https://github.com/slowmoonship/pokemon-card-observatory" target="_blank" rel="noopener noreferrer" aria-label="查看项目源码" title="查看项目源码">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="21" height="21" fill="currentColor">
+        <path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.93-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.22.83 1.22.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.85c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.74-3.66 3.94.29.25.54.73.54 1.48v2.21c0 .22.15.46.55.39A8 8 0 0 0 8 0Z"/>
+      </svg>
+    </a>
+  </div>
+</footer>
+<noscript><p>此统计页面需要 JavaScript。<a href="./methodology.html">数据说明</a></p></noscript>
 </body>
 </html>

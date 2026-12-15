@@ -188,7 +188,7 @@ export async function poster(contracts, category, ratio, locale, illustrations, 
       if (value > 0) box(barLeft, y - barHeight + 2, barWidth * value / max, barHeight, theme[i % theme.length], 6);
       label(display + unit, barLeft + barWidth + 16, y, textSize, {maxWidth: span * .20});
     });
-    if (!bars.length) label(t("No verified observations available", "暂无已核验观察记录"), pad, contentTop + 65, 33);
+    if (!bars.length) label(t("No records yet", "还没有记录"), pad, contentTop + 65, 33);
   }
   const status = contracts.data_status;
   const start = range?.[0] ?? status.observation_start.slice(0, 16).replace("T", " ");
