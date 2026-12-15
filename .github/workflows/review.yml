@@ -26,10 +26,17 @@ jobs:
           ref: binance-state
           path: .review-binance
           persist-credentials: false
+      - name: Read Collector Crypt checkpoint
+        uses: actions/checkout@v4
+        with:
+          ref: obs-state
+          path: .review-obs
+          persist-credentials: false
       - name: Verify the data branch and build a second complete site
         run: |
-          git fetch --no-tags ./.review-binance HEAD
-          python3 -B scripts/prepare.py --binance-ref "$(git rev-parse FETCH_HEAD)" --out _daily
+          git fetch --no-tags --update-shallow ./.review-binance HEAD
+          sha=$(git rev-parse --verify FETCH_HEAD)
+          python3 -B scripts/prepare.py --state .review-obs/state.json --binance-ref "$sha" --out _daily
       - uses: actions/upload-artifact@v4
         with:
           name: public-release-candidate
