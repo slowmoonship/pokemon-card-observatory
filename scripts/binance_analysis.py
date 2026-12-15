@@ -59,6 +59,8 @@ def describe(values):
 
 def book_risk(totals, principal):
     """Conditional shortfall in cents and 95% Wilson interval for simulation error only."""
+    if not totals:
+        return None
     losses = [principal - total for total in totals if total < principal]
     n = len(totals)
     p = (n - len(losses)) / n

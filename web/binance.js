@@ -1,3 +1,4 @@
+import {periodRows, timeline} from "./history.mjs";
 const params = new URLSearchParams(location.search);
 const views = {pack: ["卡包", "Packs"], pokemon: ["宝可梦", "Pokémon"], global: ["全局统计", "Global stats"]};
 const requested = params.get("view");
@@ -36,7 +37,7 @@ const machineId = "0x3ae077b5fe295582972b50943e3efd4f3110d01b1aa1ec9032e56a2579b
 const artwork = new Set([6, 25, 94, 129, 130, 133, 134, 135, 136, 150, 151, 196, 197, 249, 250, 382, 383, 384, 470, 471, 700]);
 const publication = tr("精确数据尚未取得公开使用资格。", "Exact figures are awaiting publication clearance.");
 const pendingImage = tr("卡样待授权", "Image pending");
-const historical = tr("已售罄的历史 Set", "Sold-out historical Sets");
+const historical = tr("已售罄历史样本，不代表当前在售池 · Set", "Sold-out sample, not the current offering · Sets");
 const editionNote = tr("评级采用档案标签。点击卡样来源查看目录参考图，实物印次待核。并列按固定目录顺序选取。", "Grades use historical labels. Card source links show edition references. Physical print runs are unverified. Ties use fixed catalogue order.");
 
 const note = (copy, extra = "") => `<p class="dashboard-note ${extra}">${copy}</p>`;
@@ -52,7 +53,7 @@ const chart = (rows, format = num, max = Math.max(1, ...rows.map(row => row[1]))
 };
 const avatar = id => {
   const src = id === 80 ? "./assets/slowbro-mark.webp" : artwork.has(id) ? `./assets/species/${id}.webp` : null;
-  return src ? `<img class="pokemon-avatar" width="41" height="41" loading="lazy" src="${src}" alt="">`
+  return document.body.dataset.research === "local" && src ? `<img class="pokemon-avatar" width="41" height="41" loading="lazy" src="${src}" alt="">`
     : `<span class="pokemon-avatar avatar-fallback" aria-hidden="true">#${num(id)}</span>`;
 };
 const cardThumb = (source, key) => `<span class="card-placeholder"${key == null ? "" : ` data-key="${text(key)}"`}>${sourceLink(source, tr("卡样来源", "Card source")) || pendingImage}</span>`;
@@ -78,6 +79,8 @@ function rankedSpecies(row, index, measure = "share", detail = false) {
   return `<li class="rank-row"><span class="rank-no">${index}</span>${avatar(row.id)}
     <div><strong><a href="${text(href)}">${text(pair(row.names))}</a></strong>
     <small>${num(row.count)} ${tr("次出现", "appearances")}${stats}</small>
+    ${!detail ? `<small>${tr("分摊占比 ","Weighted share ")}${pct(row.share)}</small>` : ""}
+    ${detail && !row.versions ? `<small>${tr("仅物种，版别待核","Species only · edition unresolved")}</small>` : ""}
     ${["share", "appearance"].includes(measure) ? track(row[measure]) : ""}</div><strong class="right-value">${value}</strong></li>`;
 }
 
@@ -174,9 +177,10 @@ function pack(catalogue, pools, window, price) {
     : window.values ? tr("切换单个 Set 查看本金情景", "Select a Set for a principal-only scenario") : publication;
   const cash = tr("缺少净回购到账记录", "Net settlement evidence needed");
   const values = window.values;
-  const overview = metrics([[tr("历史单抽", "Historical unit price"), price + " USDT", costs], [tr("平均参考卡值", "Mean reference value"), values && usd(values.mean), values ? "USD" : publication],
-    [tr("中位参考卡值", "Median reference value"), values && usd(values.quantiles[50]), values ? "USD" : publication],
-    [tr("账面回本概率", "Book break-even"), window.book ? pct(window.book.probabilities[1]) : null, book], [tr("现金回本概率", "Cash break-even"), null, cash],
+  const overview = metrics([[tr("历史单抽", "Historical unit price"), price + " USDT", costs],
+    [tr("已识别卡位","Identified slots"),num(window.identified)],
+    [tr("未识别卡位","Unidentified slots"),num(window.unknown)],
+    [tr("观察物种","Observed species"),num(window.observedK)],
     ["PDI", num(window?.fixedPdi, 1), window ? tr("固定图鉴范围", "Fixed Pokédex range") : publication],
     [tr("历史样本", "Historical sample"), num(sample), tr("复算抽取见证", "Replayed draw witnesses")]]);
   const species = window?.species || [];
@@ -193,37 +197,41 @@ function pack(catalogue, pools, window, price) {
     [tr("有效物种数", "Effective species"), num(window.effectiveSpecies, 1)],
   ]) : note(publication);
   return title("BW × Renaiss 128", scopeText(pools), setControls(catalogue.pools)) + overview
-    + section(tr("会开出哪些宝可梦？", "Which Pokémon appear?"),
-      note(window ? tr(`按 ${num(window.identified)} 个已识别卡位分摊，${num(window.unknown)} 个尚未识别。稀有榜取非零产出。`,
-        `Shares split ${num(window.identified)} identified slots across their species. ${num(window.unknown)} slots are unidentified. Rare ranks start at nonzero shares.`)
+    + note(values ? tr("参考值并非现价，估值时点待核。假设 1 USDT 等于 1 USD，额外费用未知，账面达标不代表现金回本。","References are not current prices. Dates and fees are unknown. Assuming 1 USDT equals 1 USD does not establish cash recovery.")
+      : tr("参考值、价值排名与账面回本待审，现金回本缺少净到账。","Values, rankings and book estimates await review. Net proceeds are unknown."))
+    + (values ? "" : note(tr("公开榜仅在已披露条目中排序。","Public ranks use disclosed entries only.")))
+    + section(tr("历史样本出现过哪些宝可梦？", "Which Pokémon appeared in the sample?"),
+      note(tr(`按出现次数排序，出现比例除以全部 ${num(sample)} 位。联名各计一次，分摊占比则按物种平分卡位。未见不等于不可能。`,
+        `Ranked by appearances across ${num(sample)} slots. Each species counts once per slot, while weights split equally. Unseen species may still be possible.`))
+      + note(window ? tr(`按 ${num(window.identified)} 个已识别卡位分摊，${num(window.unknown)} 个尚未识别。稀有榜只取非零项。同次数按图鉴号排列。`,
+        `Shares split ${num(window.identified)} identified slots across their species. ${num(window.unknown)} slots are unidentified. Only observed species qualify. Ties use Pokédex order.`)
         : tr("最常见与最稀有榜使用相同的历史样本。", "Most and least common ranks use the same historical sample."))
-      + ranks(tr("最常见宝可梦 TOP 10", "Most common Pokémon · Top 10"), tr("最稀有宝可梦 TOP 10", "Rarest Pokémon · Top 10"), species, r => r.share, rankedSpecies))
-    + section(tr("会开出哪些具体卡牌？", "Which card editions appear?"),
+      + ranks(tr("最常见宝可梦 TOP 10", "Most common Pokémon · Top 10"), tr("最稀有宝可梦 TOP 10", "Rarest Pokémon · Top 10"), species.filter(r=>r.count>0), r => r.count, (r,i)=>rankedSpecies(r,i,"appearance")))
+    + section(tr("已识别的历史卡版", "Identified historical editions"),
       note(editionNote + " " + tr("出现占比以全部卡位为分母，仅已匹配版别参与排名。", "Shares use all slots. Only matched editions enter the rankings.")) + (cards.length ? ranks(tr("最常见卡牌 TOP 10", "Most common cards · Top 10"), tr("最稀有卡牌 TOP 10", "Rarest cards · Top 10"), cards, r => r.count, rankedCard)
         : note(tr("单池的分级频次仍待审核，可在全部 Set 查看合并榜。", "Per-Set grade counts are under review. Select all Sets for pooled rankings.")))
       + `<div class="details-block"><details ${cards.length ? "" : "open"}><summary>${tr("查看已核验代表卡版", "View verified representative editions")}</summary><div>${profiles(catalogue)}</div></details></div>`)
     + section(tr("宝可梦产出不平衡指数", "Pokémon Distribution Imbalance Index"),
-      note(tr("以等概率为比较基准。0 表示均匀，100 表示全部集中于一个物种，用于衡量集中程度。", "Equal species probability defines the comparison. Zero is uniform and 100 is complete concentration in one species.")) + pdi)
-    + section(tr("卡牌价值排行", "Card value rankings"),
+      note(tr("以等概率为比较基准。0 表示均匀，100 表示全部集中于一个物种，用于衡量集中程度。", "Equal species probability defines the comparison. Zero is uniform and 100 is complete concentration in one species.")) + note(tr("PDI 使用已识别卡位的分摊权重。固定图鉴含零产出，观察范围只计出现过的物种。越高越集中，不能据此判断作弊概率或违规。","PDI uses split weights on identified slots. The fixed range includes unseen species. The observed range excludes them. Higher means more concentrated, without implying cheating odds or a rule violation.")) + pdi)
+    + (values ? section(tr("卡牌价值排行", "Card value rankings"),
       note(tr("按同版同级冻结参考值中位数排序，保留组内范围。", "Ranks use the median frozen reference value for the same edition and grade, with the observed range."))
       + ranks(tr("最高参考价值 TOP 10", "Highest reference value · Top 10"), tr("最低参考价值 TOP 10", "Lowest reference value · Top 10"), cards, r => r.value, (row, i) => rankedCard(row, i, true)))
     + section(tr("参考价值分布", "Reference value distribution"),
-      values ? metrics(valueMetrics(values)) + histogram(values.histogram, values.count)
-        + note(tr(`最高 8 个卡位贡献 ${pct(values.top8Share)} 的总参考值。`, `The 8 highest-value slots contribute ${pct(values.top8Share)} of total reference value.`))
-        : note(tr("以所选范围的平均冻结参考值为 1 倍。各档占比四舍五入到整数，金额待授权。", "Values are relative to the mean frozen reference in this scope. Shares are rounded to whole percentages. Amounts await clearance."))
-          + chart(window.relativeValuePercent.map((value, i) => [["< 0.75×", "0.75–<1×", "1–<1.5×", "≥ 1.5×"][i], value]), value => `${value}%`, 100))
+      metrics(valueMetrics(values)) + histogram(values.histogram, values.count)
+        + note(tr(`最高 8 个卡位贡献 ${pct(values.top8Share)} 的总参考值。`, `The 8 highest-value slots contribute ${pct(values.top8Share)} of total reference value.`)))
     + section(tr("回本与现金回收", "Break-even and cash recovery"),
       metrics([[tr("账面回本概率", "Book break-even"), window.book ? pct(window.book.probabilities[1]) : null, book], [tr("现金回本概率", "Cash break-even"), null, cash],
         ...(window.book?.meanShortfall != null ? [[tr("单抽未达标时平均账面差额", "Mean shortfall on below-cost draws"), usd(window.book.meanShortfall)]] : []),
         [tr("期望现金回收率", "Expected cash recovery"), null, tr("需要净到账和成本", "Net settlement and cost needed")]])
       + note(tr("前两项是抽到足以覆盖成本的概率。期望现金回收率用平均净到账除以实际成本。", "Break-even is the chance of covering cost. Expected cash recovery divides average net settlement by actual cost.")))
+    : "")
     + study(pools, window, price) + `<details class="details-block"><summary>${tr("机器与历史 Set 证据", "Machine and historical Set evidence")}</summary>
       <p class="scope" style="overflow-wrap:anywhere">${machineId}</p><p>${pools.map(pool =>
         `<a href="${text(archive("pools", {set: pool.id}))}">Set ${pool.id} ↗</a>`).join(" · ")}</p></details>`;
 }
 
 function pokemon(catalogue, pools, window) {
-  const cutoff = text(window.asOf || "2026-12-12");
+  const cutoff = text(window.asOf ?? "—");
   const period = "2026-12-03 – " + cutoff + " UTC";
   const species = window?.species || [];
   const occurrence = rowsSorted(species, r => r.count);
@@ -247,6 +255,8 @@ function pokemon(catalogue, pools, window) {
     const sorters = {frequency: c => c.count, value: c => c.value, year: c => c.year, grade: c => c.score};
     const stats = metrics([
       [tr("已复算出现", "Replayed appearances"), row && num(row.count)],
+      [tr("样本出现比例","Sample appearance"),row && pct(row.appearance)],
+      [tr("身份精度","Identity"),row && (row.versions ? tr("含版别映射","Includes editions") : tr("物种级","Species only"))],
       [tr("独立 NFT", "Distinct NFTs"), row && num(row.assets)],
       [tr("已识别卡版", "Identified editions"), row && num(row.versions)],
       ...(row?.held != null ? [[tr("快照中仍持有", "Held at snapshot"), num(row.held), tr("全部地址 · 含未归类", "All addresses, including unknown")]] : []),
@@ -268,10 +278,16 @@ function pokemon(catalogue, pools, window) {
       <div class="details-block">${profiles(catalogue, dex)}</div></section>`;
   }
   return title(tr("宝可梦", "Pokémon"), scopeText(pools), setControls(catalogue.pools))
-    + section(tr("产出与价值排行", "Appearance and value rankings"),
+    + section(tr("物种出现与版别证据", "Species appearances and editions"),
+      note(tr(`出现比例以全部 ${num(window.identified+window.unknown)} 个卡位为分母。物种记录含标题识别，版别数只计已匹配项。`,
+        `Shares use all ${num(window.identified+window.unknown)} slots. Species may be title-based. Only matched editions count.`))
+      + (window.values ? note(tr("历史参考值非现价，估值日期未核。物种级参考值不保证已定版。","Historical references are undated, not current prices. Edition matches may be missing."))
+        : note(tr("仅列获审榜单条目。价值及逐物种兑换数据未开放。","Reviewed ranking entries only. Values and species redemption records withheld.")))
+      +
       note(tr("产出榜按含该物种的抽取次数排序。联名卡可同时计入多种宝可梦。", "Species are ranked by draws that contain them. A multi-species card can appear in more than one total."))
-      + values + paired(list(tr("产出最多 TOP 10", "Most pulled · Top 10"), occurrence.slice(0, 10), renderOccurrence),
-        list(tr("最高价值 TOP 10", "Highest value · Top 10"), market.slice(0, 10),
+      + (window.values ? values : "") + paired(list(tr("产出最多 TOP 10", "Most pulled · Top 10"), occurrence.slice(0, 10), renderOccurrence),
+        !window.values ? list(tr("其他已披露物种","Other disclosed species"),occurrence.slice(10),renderOccurrence)
+        : list(mode === 50 ? tr("历史样本参考值中位数","Sample median reference") : tr("历史样本最高参考价值 TOP 10", "Highest historical sample reference · Top 10"), market.slice(0, 10),
           (r, i) => rankedSpecies(mode === 50 ? {...r, values: {median: r.values.quantiles[50]}} : r, i, mode === 50 ? "median" : "max", true),
           valueMode === "sales" ? tr("暂无可公开的同版同级成交序列。", "No cleared same-edition and same-grade sales series.") : publication))
       + (window.values && occurrence.length > 10 ? `<details class="details-block"><summary>${tr("展开完整产出榜", "Expand full appearance ranking")}</summary>
@@ -283,7 +299,7 @@ function pokemon(catalogue, pools, window) {
     + (species.some(r=>r.dispatch) ? section(tr("同订单链上调拨榜", "Matched on-chain dispatches"),
       note(period + tr(" · 按订单与 NFT 匹配，未确认实物签收。", " · Matched by order and NFT. Physical receipt unverified."))
       + chart(rowsSorted(species.filter(r=>r.dispatch),r=>r.dispatch).map(r=>[text(pair(r.names)),r.dispatch]))) : "")
-    + section(tr("持有与收藏趋势", "Holdings and collecting trends"), metrics([
+    + (window.values ? section(tr("持有与收藏趋势", "Holdings and collecting trends"), metrics([
       ...(window.repeatTokens != null ? [
         [tr("重复抽到的 NFT", "NFTs drawn repeatedly"), num(window.repeatTokens)],
         [tr("多物种卡位", "Multi-species slots"), num(window.multiSlots)],
@@ -291,6 +307,7 @@ function pokemon(catalogue, pools, window) {
       [tr("回购榜", "Buyback ranks"), null, tr("待关联 NFT 与净到账", "NFT and payout links needed")],
       [tr("兑换榜", "Redemption ranks"), null, tr("待核验订单完成", "Completed orders needed")],
       [tr("同版同级价格变化", "Same-edition price change"), null, tr("可比成交稀疏，池内印次待核", "Sparse comparables · pool variants unverified")]]))
+    : note(tr("回购净到账、实体签收与涨跌趋势尚无充分证据。","Net buybacks, delivery and price trends lack sufficient evidence.")))
     + (window.comparables || []).map(series => section(tr("独立成交 · 日版 CP6 #11 初版全息 PSA 10", "Independent sales · Japanese CP6 #11 First Edition holo PSA 10"),
         chart(series.sales.map(s=>[sourceLink(s.url, text(s.date)), s.minor]), usd)
         + note(tr("Fanatics Collect 拍卖。池内同编号卡的印次待核，成交样本不足以判定趋势。",
@@ -312,10 +329,10 @@ function dailyLedger(days) {
 }
 
 function paymentCoverage(history, days, totalIds) {
-  const {operations, preAnnouncement: early} = history;
+  const {operations} = history;
   const sum = key => operations.reduce((n,d) => n + (d[key] ?? 0), 0);
   const paid = sum("draws");
-  const all = paid + early.draws;
+
   const missing = sum("missing");
   const gas = operations.reduce((n,d) => n + BigInt(d.gasWei ?? "0"), 0n);
   const gaps = operations.filter(d => d.missing);
@@ -323,18 +340,17 @@ function paymentCoverage(history, days, totalIds) {
   return section(tr("历史付款证据", "Historical payment evidence"),
     metrics([
       [tr("累计机器编号增量", "Machine ID growth"), num(totalIds)],
-      [tr("历史已核付费抽取", "Verified paid draws"), num(all), tr("付款证据覆盖率 ", "Payment coverage ") + pct(all / totalIds)],
       [tr("尚缺付款证据的编号", "IDs without payment evidence"), num(missing)],
       [tr("运营期已核抽取", "Verified operating draws"), num(paid), num(sum("transactions")) + tr(" 笔付款", " payments")],
       [tr("运营期已核扣款", "Verified operating debits"), num(sum("debitUSDT")), "USDT"],
       [tr("运营期网络 Gas", "Operating network gas"), num(Number(gas)/1e18, 8), "BNB"]
-    ]) + note(tr("累计含公告前 5 笔共 640 USDT，用途未知。运营期从 11 月 25 日起单独计算。连续完整窗口为 ",
-      "Totals include five pre-announcement payments of 640 USDT combined, purpose unknown. Operations start Nov 25. Continuous complete window ") + window)
+    ]) + note(tr("连续完整窗口 ", "Continuous complete window ") + window)
     + (gaps.length ? note(tr("下列日期只列尚缺证据的编号数，已核数量是下限。", "Bars show missing IDs only. Verified counts are lower bounds."))
       + chart(gaps.map(d => [d.date, d.missing, d.draws == null ? tr("待核", "Pending") : tr("已核 ", "Verified ") + num(d.draws)])) : ""));
 }
 
 function globalStats(pools, {days, ownership, counters, sharedBuybacks: buys, redemption: vault, history, lifecycle}, fx, flows) {
+  if (!days.length || !history.operations.length) return title(tr("全局统计","Global stats"),tr("暂无数据","No data"));
   const sample = pools.reduce((sum, pool) => sum + pool.slots, 0);
   const range = `${days[0].date} – ${days.at(-1).date} UTC`;
   const count = days.reduce((sum, day) => sum + day.draws, 0);
@@ -347,17 +363,50 @@ function globalStats(pools, {days, ownership, counters, sharedBuybacks: buys, re
   const totalIds = counters.reduce((n,d) => n + d.delta,0);
   const stale = Date.now() - Date.parse(days.at(-1).date) >= 2 * 86400000;
   const converted = fx?.length === days.length && fx.every((d,i) => d.date === days[i].date && d.gasUSD != null);
-  return title(tr("全局统计", "Global stats"), `BW × Renaiss 128 · ${range}`)
-    + note(tr("数据更新至 ", "Data through ") + inventory
-      + " · " + tr("数据版本 ", "Data version ") + "V1-" + days.at(-1).date + "-"
-      + (totalIds - history.operations.reduce((sum, d) => sum + d.missing, 0)))
-    + (stale ? note(tr("归档已滞后，最近完整日期见上方。", "Archive is behind. Last complete day shown above."), "accent-note") : "")
-    + metrics([[tr("窗口内付费抽取", "Paid draws in window"), num(count), tr("按链上抽取编号", "By on-chain draw ID")],
-      [tr("实际扣款", "Debited"), num(debits), tr("USDT · 付款本金", "USDT · principal")],
-      [tr("网络 Gas", "Network gas"), num(gasTotal,8), "BNB"],
-      [tr("平台服务费", "Platform fees"), null, tr("缺少独立费项", "No verified fee item")],
-      [tr("当前玩家钱包持有", "Currently player-held NFTs"), null, tr("缺少钱包角色归因", "Wallet roles unverified")],
-      [tr("累计确认实体兑换", "Confirmed physical redemptions"), null, tr("尚无 BW 履约证据", "BW fulfillment unverified")]])
+  const early = history.preAnnouncement;
+  const rows = [early, ...history.operations];
+  const sum = key => rows.reduce((a,d) => a + (d[key] ?? 0), 0);
+  const latest = periodRows(history.operations, "window").at(-1);
+  const paid = sum("draws");
+  const cutoff = rows.at(-1).date;
+  const fees = rows.reduce((a,d) => a + BigInt(d.gasWei ?? 0), 0n);
+  return title(tr("全局统计", "Global stats"), tr("付款截至 ", "Payments through ") + cutoff + " UTC · NFT " + inventory
+    + tr(" · 卡池归档 ", " · Sets archived ") + date + " · V1-" + cutoff + "-" + paid)
+    + metrics([
+      [tr("历史已核付费抽取","Verified paid draws"), num(paid), tr("全部历史","All history")],
+      [tr("历史实际扣款","Historical debits"),num(sum("debitUSDT")), "USDT"],
+      [tr("付款编号核验覆盖率","Payment coverage"),totalIds ? num(100*paid/totalIds,3)+"%" : null, num(paid)+" / "+num(totalIds)],
+      [tr("最近完整日抽取","Last complete day"),num(latest?.draws),latest?.date],
+      [tr("累计付款交易","Payments"),num(sum("transactions")),tr("批量 ","Batches ")+num(sum("batches"))],
+      [tr("累计网络 Gas","Network gas"),num(Number(fees)/1e18,6),"BNB"]
+    ])
+    + note(tr("含公告前 ", "Includes pre-announcement payments · ") + early.date + " · " + num(early.transactions) + tr(" 笔，用途未知 · "," payments, purpose unknown · ") + num(early.debitUSDT) + " USDT")
+    + section(tr("每日付款趋势","Daily payment trends"), `<div id="timeline">
+      <div class="controls"><select id="period" aria-label="${tr("范围","Period")}">
+        <option value="all">${tr("全部历史","All history")}</option>
+        <option value="window">${tr("最近连续完整窗口","Latest complete run")}</option>
+        <option value="seven">${tr("最近 7 个完整 UTC 日","Last 7 complete UTC days")}</option></select>
+      <select id="measure" aria-label="${tr("指标","Metric")}">
+        <option value="draws">${tr("已核验付费抽取","Daily verified draws")}</option>
+        <option value="debitUSDT">${tr("实际扣款","Debits")} · USDT</option>
+        <option value="transactions">${tr("付款交易","Payments")}</option>
+        <option value="gasWei">Gas · BNB</option></select></div>
+      <output id="reading"></output><div class="bars"></div></div>`)
+    + note(tr("绿色为已核验值，斜纹为未解释编号。仅抽取图按数量显示缺口，其余图只标记日期。问号表示未知。","Green shows verified values. Hatching counts unexplained IDs on the draw chart and flags gaps elsewhere. ? means unknown."))
+    + note(tr("付款按原始回执或区块交易字段重放。平台费、玩家持有和实物签收待核。","Payments replayed from receipts or block transaction fields. Platform fees, player holdings and delivery remain unverified."))
+    + (stale ? note(tr("归档已滞后。","Archive is behind."),"accent-note") : "")
+    + section(tr("共享合约快照 · 非 Binance 独占","Shared contract · across channels"),metrics([
+      [tr("有效 NFT","Active NFTs"),num(ownership.supply)],
+      [tr("已确认库存","Inventory"),num(ownership.inventory)],
+      [tr("兑换合约持有","Redemption custody"),num(ownership.vaultAssets)],
+      [tr("其他持有","Other holdings"),num(ownership.supply-ownership.inventory-ownership.vaultAssets)],
+      [tr("BW 样本 NFT","BW sample NFTs"),num(ownership.sample)],
+      [tr("BW 同单调拨","BW dispatches"),num(lifecycle.dispatch),tr("未证实签收","Delivery unverified")]
+    ]))
+    + section(tr("连续完整窗口","Complete window"),metrics([
+      [tr("窗口内付费抽取","Paid draws in window"),num(count),range],
+      [tr("实际扣款","Debited"),num(debits),"USDT"],
+      [tr("网络 Gas","Network gas"),num(gasTotal,8),"BNB"]]))
     + section(tr("每日付费抽取", "Daily paid draws"),
       note(tr(`${num(transactions)} 笔付款，其中 ${num(batches)} 笔批量。每次抽取扣款 ${days[0].unitUSDT} USDT。右侧为付款笔数。`,
         `${num(transactions)} payments including ${num(batches)} batches at ${days[0].unitUSDT} USDT per draw. Payment counts appear alongside draw counts.`))
@@ -436,11 +485,13 @@ const valueMode = ["max", "median", "sales"].includes(params.get("value")) ? par
 const cardSort = ["frequency", "value", "year", "grade"].includes(params.get("sort")) ? params.get("sort") : "frequency";
 
 async function render() {
-  const catalogue = await getJSON("./collection-catalogue.json");
-  if (catalogue.pools.some(pool => String(pool.id) === selectedParam)) selected = selectedParam;
   const privatePreview = document.body.dataset.research === "local";
-  const statistics = await getJSON("./binance-statistics.json");
-  const research = privatePreview ? await getJSON("./binance-research.json") : statistics;
+  const [catalogue, statistics, local] = await Promise.all([
+    getJSON("./collection-catalogue.json"), getJSON("./binance-statistics.json"),
+    privatePreview ? getJSON("./binance-research.json") : null
+  ]);
+  if (catalogue.pools.some(pool => String(pool.id) === selectedParam)) selected = selectedParam;
+  const research = local ?? statistics;
   const window = research?.windows[selected];
   const pools = catalogue.pools.filter(pool => selected === "all" || String(pool.id) === selected);
   const sharedNav = selected !== "all" ? {set: selected} : {};
@@ -451,8 +502,8 @@ async function render() {
   document.querySelector("#skip").textContent = tr("跳至正文", "Skip to content");
   document.querySelector("#brand").href = link("pack");
   const lastUpdate = document.querySelector("#data-date");
-  lastUpdate.dateTime = view === "global" ? statistics.days.at(-1).date : date;
-  lastUpdate.textContent = tr("更新 ", "Updated ") + lastUpdate.dateTime;
+  lastUpdate.dateTime = view === "global" ? statistics.days.at(-1)?.date ?? "" : date;
+  lastUpdate.textContent = (view === "global" ? tr("付款 ", "Paid ") : tr("归档 ", "Sets ")) + lastUpdate.dateTime;
   const toggle = document.querySelector("#language");
   const otherLang = tr("en", "zh");
   toggle.href = "?" + new URLSearchParams({...Object.fromEntries(params), lang: otherLang}) + location.hash;
@@ -465,6 +516,7 @@ async function render() {
   const renderer = {pack, pokemon, global: () => globalStats(catalogue.pools, statistics, research.fx, research.flows)};
   main.innerHTML = (privatePreview ? note(tr("本地研究预览 · 含待审字段", "Local research preview · contains fields awaiting clearance"), "accent-note") : "")
     + renderer[view](catalogue, pools, window, statistics.days[0].unitUSDT);
+  if (view === "global") timeline(statistics.history, tr, num);
   if (privatePreview && window?.cards?.length && view !== "global") {
     const {attachFaces} = await import("./bw_faces.js");
     attachFaces(main, window.cards, tr);

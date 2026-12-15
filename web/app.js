@@ -244,7 +244,7 @@ function speciesCard(row) {
   const name = txt(t(row.en, row.zh));
   const label = profile ? t("Card collection archive", "卡牌收藏档案") : t("Research pending", "待研究");
   return `<article class="specimen ${types.length ? "type-" + types[0] : ""}">
-    <img class="species-art" src="./assets/species/${row.id}.webp" alt="${txt(t(row.en, row.zh))}">
+    <span class="species-art">#${row.id}</span>
     <span class="number">#${String(row.id).padStart(3, "0")} · ${txt(gen(row))}</span>
     <h3>${profile ? `<a href="${collectionLink("habitat",language,{dex:row.id})}">${name}</a>` : name}</h3>
     <p class="collection-species-status">${label}</p>
@@ -269,7 +269,7 @@ function rankings() {
   return `${title("dex", "album", "book", t("The lab’s species registry", "研究所物种档案"), t("Pokémon Pokédex", "宝可梦图鉴"),
     t(`A field guide to ${rows.length} focus species, including the Eevee family.`, `翻阅 ${rows.length} 种重点研究物种的档案，包括伊布家族。`))}
     ${status()}
-    <section class="panel dex-panel">${heading(t("Field guide", "物种档案"), t("Names and types from PokéAPI. Portraits are original fan illustrations.", "名称和属性来自 PokéAPI。头像是为本站绘制的原创粉丝插画。"), true)}
+    <section class="panel dex-panel">${heading(t("Field guide", "物种档案"), t("Names and types from PokéAPI.", "名称和属性来自 PokéAPI。"), true)}
       <div class="labels">${filters.map(([key, label]) => `<button type="button" class="button" data-filter="${key}" aria-pressed="${filter === key}">${label}</button>`).join("")}</div>
       <p class="sub" aria-live="polite">${t(`${chosen.length} species`, `${chosen.length} 种物种`)}</p>
       <div class="species section">${chosen.map(speciesCard).join("")}</div>
@@ -493,7 +493,6 @@ function render() {
   document.querySelector("#lang").textContent = t("中文", "English");
   document.querySelector("#footer").innerHTML = `<strong>SlowMoonShip</strong>
     <p>${t("An unofficial, noncommercial fan research project. Pokémon and related marks belong to Nintendo, The Pokémon Company, Creatures, and GAME FREAK.", "非官方、非商业的爱好者研究项目。Pokémon 及相关标识归 Nintendo、The Pokémon Company、Creatures 与 GAME FREAK 所有。")}</p>
-    <p>${t("Slowbro and the species portraits are original fan illustrations made for this station, not official artwork.", "呆河马和物种头像是为本站绘制的原创粉丝插画，不是官方美术。")}</p>
     <p><a href="./methodology.html">${t("Methods and limits", "方法与边界")}</a>
     · <a href="./data/data_status.json">${t("Data status", "数据状态")}</a></p>`;
   if (collectionRoutes.includes(view)) {

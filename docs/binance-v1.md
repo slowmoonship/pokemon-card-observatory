@@ -127,3 +127,9 @@ CACHE 为私有归档目录，DB 为 SQLite，BASELINE 为原七日归档及身�
 以前一日全量枚举为起点重放转移，发行 292 枚、销毁 3 枚，核对总供应 32105 与库存 26892。941 枚历史样本中库存 927、兑换合约 4、其他持有 9、同订单调拨销毁 1。观察到离库的 14 枚中未见回流。共享窗口 145 枚申请，92 枚匹配调拨，1 枚取消，52 枚未见结果。链上调拨无法证明实物送达。
 
 The complete payment window runs from Dec 3 through Dec 13 UTC. Earlier dates have partial evidence. Five pre-announcement payments are reported separately. Ownership uses the previous enumeration plus transfer replay and balance checks. Dispatch requires both an order and a token match. Delivery remains unverified.
+
+## 付款证据与构建边界 / Evidence and build scope
+
+按冻结清单逐交易重放。原始回执和区块内交易字段分列，同一抽取只计一次。辅助材料与待核记录不能自动升级为已付款。未解释编号不估算金额。独立离线复核与链上抽查是验证方式，不能相加。早期 C15 仅检查部分日志，未命中不代表原始证据缺失。公开构建还排除角色图、物种图、真实卡面及参考价值分箱。目录文字与链上汇总仍需人工审批。
+
+Frozen replay distinguishes receipts from embedded transaction fields. Auxiliary or pending records alone cannot establish payment. Unexplained IDs have no inferred price. Offline reviews and live spot checks overlap these sources. The public candidate omits character art, portraits, card faces and value bins. Publication still requires review.

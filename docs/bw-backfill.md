@@ -77,3 +77,18 @@ FACES_IMAGE_CACHE="$R/../round8/faces-cache" tests/browser.sh local 8793 "$T/loc
 ```
 
 浏览器测试依赖 Playwright 及 Chromium，可用 PLAYWRIGHT_MODULE 和 CHROMIUM 覆盖路径。主流程指向已启动的端口，卡图专项第三个参数指向独立构建。卡面仅限本地研究，缓存必须提供每个完整 URL 的文件名及 SHA256。抓取脚本属于私有证据，不随仓库发布。
+
+### Manual gate recovery
+
+From the checkout, after boot, use the same private EVIDENCE_ROOT and CATALOGUE_DB as the previous run. Run in the foreground.
+
+```bash
+scripts/bw_run.sh status
+BW_TIMEOUT_SECONDS=3600 scripts/bw_run.sh daily-update --budget 250
+scripts/bw_run.sh release-candidate
+scripts/bw_run.sh audit
+```
+
+Check each exit before continuing. A daily checkpoint is separate from the reconciled snapshot. For a partial run (4), check daily/complete.json against the height and supply in daily/rollforward.json and retry daily-update. A lock conflict (3) means wait for the other run. Inspect automation-*.log and requests.jsonl before retrying failure (1), timeout (124), interrupt (130), termination (143), or unknown status. External timeout can send TERM and itself return 124. Use the built-in deadline to distinguish expiry. A killed run leaves a .running marker. Check for an active worker before retrying the same entry. Never clear a lock to force progress. A retained snapshot alone does not establish success.
+
+Offline repair uses `scripts/bw_run.sh history-repair --logs 0 --repair 0 --receipts 0 --budget 0`. Keep the old reviewed projection until manual approval. Verify the paired directories before starting preview-public and preview-local. No scheduler is installed.

@@ -32,45 +32,4 @@ while (($#)); do
 done
 case "$(realpath -m "$R")/" in "$ROOT/"*) echo "private root required" >&2; exit 2;; esac
 mkdir -p "$R"
-update=(python3 scripts/bw_update.py "$E/round3" "$R" "$DB")
-audit_snapshot() {
-  exec 8>>"$R/update.lock" 9>>"$R/daily/update.lock"
-  flock -n 8 || exit 3
-  flock -sn 9 || exit 3
-  test -s "$R/candidate.json"
-  python3 scripts/bw_report.py "$R"
-  name=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["name"])' "$R/snapshots/current.json")
-  manifest="$R/snapshots/$name.manifest.gz"
-  args=("$R" "$R/snapshots/$name" "$manifest")
-  if [[ ! -e $manifest ]]; then python3 scripts/bw_audit.py freeze "${args[@]}"; fi
-  python3 scripts/bw_audit.py replay "${args[@]}"
-  python3 scripts/bw_audit.py pending "${args[@]}"
-}
-log="$R/automation-$entry.log"
-exec 3>&1 4>&2
-finish() {
-  rc=$?
-  echo "=== $(date -u +%FT%TZ) $entry exit=$rc" >>"$log"
-  tail -5 "$log" >&3
-  if ((rc)); then echo "ALERT $entry exit=$rc see $log" >&4; fi
-}
-trap finish EXIT
-{
-  echo "=== $(date -u +%FT%TZ) $entry budget=$budget"
-  case "$entry" in
-    daily-update) "${update[@]}" --mode daily-refresh --budget "$budget";;
-    history-repair) "${update[@]}" --logs "$logs" --repair "$repair" --receipts "$receipts" --budget "$budget";;
-    release-candidate)
-      "${update[@]}" --budget 0
-      "${update[@]}" --mode stage --budget 0
-      audit_snapshot;;
-    audit) audit_snapshot;;
-    status)
-      cat "$R/snapshots/current.json"
-      python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["days"][-1]["date"])' "$R/daily/complete.json";;
-    preview-*)
-      role=${entry#preview-}
-      python3 scripts/bw_preview.py status "$role" "$R" ||
-        python3 scripts/bw_preview.py start "$role" "$R";;
-  esac
-} >>"$log" 2>&1
+exec python3 scripts/bw_supervise.py "$entry" "$E" "$DB" "$budget" "$logs" "$repair" "$receipts"

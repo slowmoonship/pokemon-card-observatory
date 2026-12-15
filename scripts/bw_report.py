@@ -48,11 +48,12 @@ def total(rows):
     return out
 
 
-def verified_snapshot(root):
+def verified_snapshot(root, name=None):
     """Return the content-addressed private snapshot after hash verification."""
     pointer = root / "snapshots/current.json"
-    require(pointer.exists(), "no snapshot pointer")
-    name = read(pointer)["name"]
+    if name is None:
+        require(pointer.exists(), "no snapshot pointer")
+        name = read(pointer)["name"]
     raw = (root / "snapshots" / name).read_bytes()
     require(hashlib.sha256(raw).hexdigest() + ".json" == name, "snapshot checksum failure")
     return name, json.loads(raw)
@@ -106,14 +107,14 @@ def public_figures(source):
     return out, rows
 
 
-def report(public_path, root):
+def report(public_path, root, name=None):
     checks = []
 
     def passed(name):
         checks.append(name)
 
     # 1. Snapshot identity: content hash, single version for every figure.
-    name, snap = verified_snapshot(root)
+    name, snap = verified_snapshot(root, name)
     passed("snapshot-content-addressed")
 
     # 2. Scope merge: sums, per-day 128 USDT, seam and block continuity.

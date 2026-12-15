@@ -1,6 +1,7 @@
 """Build Pages exclusively from reviewed static files and validated public facts."""
 import argparse
 import hashlib
+import json
 from pathlib import Path
 import shutil
 from collections import Counter
@@ -13,8 +14,10 @@ SPECIES_ART = (
     25, 6, 151, 150, 133, 134, 135, 136, 196, 197, 470, 471, 700, 249, 250, 384, 382, 383, 94, 129, 130,
 )
 PUBLIC_FILES = (
-    "index.html", "archive.html", "binance.css", "binance.js", "binance-statistics.json", "methodology.html", "styles.css", "app.js", "social.js", "datasets.js",
+    "index.html", "archive.html", "binance.css", "binance.js", "history.mjs", "binance-statistics.json", "methodology.html", "styles.css", "app.js", "social.js", "datasets.js",
     "species.js", "illustrations.js", "cohort.js", "collection.js", "collection-catalogue.json",
+)
+PRIVATE_ART = (
     "assets/research-pond.webp",
     "assets/study-room.webp", "assets/collection-room.webp", "assets/archive-room.webp",
     "assets/slowbro-pond.webp", "assets/slowbro-desk.webp", "assets/slowbro-album.webp",
@@ -125,6 +128,14 @@ def prepare(state_file, destination):
         path = destination / name
         path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / "web" / name, path)
+    # The reviewed source is immutable. Publish a strict subset, without
+    # value-derived distributions, portraits, or character artwork.
+    projection = destination / "binance-statistics.json"
+    stats = load(projection)
+    for window in stats["windows"].values():
+        del window["relativeValuePercent"]
+    projection.write_text(json.dumps(stats, ensure_ascii=False, separators=(",", ":")))
+    (destination / "illustrations.js").write_text("export const illustrations = {};\n")
     export(state, destination / "data", species)
     shutil.copyfile(ROOT / "docs/POKEAPI-LICENSE.md", destination / "POKEAPI-LICENSE.md")
     shutil.copyfile(ROOT / "docs/binance-v1.md", destination / "BINANCE-METHODS.md")

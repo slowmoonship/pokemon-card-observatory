@@ -82,6 +82,14 @@ def transactions(path):
                    logs[tx['hash']], 'embedded')
 
 
+def evidence_counts(tiers, totals):
+    counts = {k:tiers.get(k, 0) for k in ('receipt', 'embedded', 'auxiliary', 'pending')}
+    require(sum(counts.values()) == totals['draws'] and not counts['pending'], 'tier mismatch')
+    counts['unexplained'] = totals['missing']
+    require(sum(counts.values()) == totals['delta'], 'serial coverage')
+    return counts
+
+
 def replay(snapshot, manifest):
     require(checksum(snapshot)+'.json' == manifest['snapshot'] == snapshot.name, 'snapshot mismatch')
     verified = manifest['verified']
@@ -114,7 +122,7 @@ def replay(snapshot, manifest):
                     and sum(int(l['data'],16) for l in transfers) == cost
                     and int(str(receipt['status']),0) == 1, 'payment')
             gas = int(receipt['gasUsed'],16)*int(receipt['effectiveGasPrice'],16)
-            value = (block, numbers, gas)
+            value = (block, numbers, gas, day)
             if tx in seen:
                 require(seen[tx] == value, 'inconsistent transaction')
                 continue
@@ -145,7 +153,7 @@ def replay(snapshot, manifest):
             and len(seen) == totals['transactions'], 'missing evidence or overlap')
     require(dict(totals) == {k:int(v) for k,v in read(snapshot)['history']['total'].items()},
             'snapshot totals')
-    return dict(snapshot=snapshot.name, totals=dict(totals), tiers=dict(tiers), tripletOnly=0)
+    return dict(snapshot=snapshot.name, totals=dict(totals), tiers=evidence_counts(tiers, totals))
 
 
 if __name__ == '__main__':

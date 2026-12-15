@@ -17,7 +17,24 @@ from bw_projection import ROOT
 from bw_reconcile import reconcile
 
 
-def snapshot(root, data):
+def audit_candidate(old, root, name=None):
+    from bw_audit import inventory, pending, replay
+    from bw_report import report
+    require((root/'candidate.json').stat().st_size, 'missing candidate')
+    result = report(ROOT/'web/binance-statistics.json', root, name)
+    print(json.dumps(result))
+    snap = root/'snapshots'/result['snapshot']['name']
+    manifest = snap.with_suffix('.json.manifest.gz')
+    if not manifest.exists():
+        put(manifest, inventory(root, old, snap.name))
+    data = read(manifest)
+    print(json.dumps(replay(snap, data)))
+    queue = pending(root, data['verified'])
+    put(root/'pending-audit.json', queue)
+    print({k:len(v) if isinstance(v,list) else v for k,v in queue.items()})
+
+
+def snapshot(root, data, validate=None):
     raw=json.dumps(data,sort_keys=True,separators=(',',':')).encode()
     name=hashlib.sha256(raw).hexdigest()+'.json'
     directory=root/'snapshots'
@@ -31,6 +48,8 @@ def snapshot(root, data):
             os.fsync(stream.fileno())
         temp.replace(target)
     require(target.read_bytes()==raw,'snapshot checksum failure')
+    if validate:
+        validate(name)
     pointer=directory/'current.json'
     current=read(pointer) if pointer.exists() else {}
     if current.get('name')!=name:
@@ -63,8 +82,18 @@ def run(old,root,catalogue,logs,receipts,repair,check,mode="historical-backfill"
                 latest=read(directory/'complete.json')['days'][-1]
                 target=directory/'rollforward.json'
                 if not target.exists() or read(target)['ownership']['height']!=latest['lastBlock']:
-                    advance(old,directory)
+                    try:
+                        advance(old,directory)
+                    except Exception as exc:
+                        print('ALERT asset checkpoint incomplete', type(exc).__name__)
+                        raise SystemExit(4) from exc
+                assets = read(target)['ownership']
+                if assets['height'] != latest['lastBlock'] or assets['supply'] != latest['closeSupply']:
+                    raise SystemExit(4)
             return
+        if mode=='audit':
+            with daily_reader(root):
+                return audit_candidate(old,root)
         if mode=='stage':
             from bw_stage import stage
             with daily_reader(root):
@@ -81,7 +110,13 @@ def run(old,root,catalogue,logs,receipts,repair,check,mode="historical-backfill"
                 require(assets['height'] == last['lastBlock'] and
                         assets['supply'] == last['closeSupply'], 'daily assets incomplete')
                 update_assets(data,old,daily)
-            name=snapshot(root,data)
+            validate = None
+            if mode == 'release-candidate':
+                from bw_stage import stage
+                stage(old,root)
+                def validate(name):
+                    audit_candidate(old,root,name)
+            name=snapshot(root,data,validate)
         usage=resource.getrusage(resource.RUSAGE_SELF)
         print(json.dumps(dict(snapshot=name,seconds=time.monotonic()-started,
                               user=usage.ru_utime,system=usage.ru_stime,peakKiB=usage.ru_maxrss,
@@ -96,7 +131,7 @@ if __name__=='__main__':
     for k in ('logs','receipts','repair'):
         p.add_argument('--'+k,type=int,default=0)
     p.add_argument('--check',action='store_true')
-    p.add_argument('--mode',choices=('daily-refresh','historical-backfill','stage'),default='historical-backfill')
+    p.add_argument('--mode',choices=('daily-refresh','historical-backfill','stage','audit','release-candidate'),default='historical-backfill')
     p.add_argument('--budget',type=int,default=250)
     args=p.parse_args()
     try:
@@ -109,4 +144,7 @@ if __name__=='__main__':
     except Exception as exc:
         import sys
         print(f'ALERT {args.mode} failed ({type(exc).__name__}). Check private checkpoints before retry.',file=sys.stderr)
+        from requests.exceptions import Timeout
+        if isinstance(exc, (Timeout, TimeoutError)):
+            sys.exit(124)
         raise

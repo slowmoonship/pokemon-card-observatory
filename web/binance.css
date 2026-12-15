@@ -69,3 +69,28 @@
 .daily-scroll table { width: 100%; font-size: .82rem; border-collapse: collapse; white-space: nowrap; }
 .daily-scroll :is(th,td) { padding: 8px; text-align: end; border-bottom: 1px solid var(--line); }
 .daily-scroll th:first-child { text-align: start; }
+
+.observatory {
+  --display: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-family: var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.observatory :is(small,.rank-no,.avatar-fallback,.card-placeholder,.brand small) { font-size: .78rem; }
+.observatory #data-date { min-height: 1.5em; min-width: 9em; text-align: end; }
+.dashboard { min-height: 100vh; }
+.dashboard-note { max-width: 95ch; }
+.rank-row small { display: block; }
+#reading { display: block; padding-block: 12px; min-height: 3.3em; font-size: .9rem; font-weight: 600; }
+.bars { display: flex; overflow-x: auto; gap: 5px; padding: 3px 2px 9px; }
+.bars button { flex: 1 0 42px; padding: 0 3px 5px; font-size: .78rem; color: var(--ink); background: transparent; border: 0; border-radius: 6px; cursor: pointer; }
+.bars button[aria-current] { background: #e0ecdd; }
+.bars span { height: 154px; display: flex; flex-direction: column; justify-content: flex-end; border-bottom: 1px solid #9fa899; margin-bottom: 4px; }
+.bars b { background: #438567; border-radius: 4px 4px 0 0; }
+.bars i { background: repeating-linear-gradient(45deg,#a45469 0 2px,#f6dce1 2px 5px); }
+@media (max-width: 600px) {
+  #reading { min-height: 5em; }
+  .observatory .head { grid-template-columns: minmax(0,1fr) auto; }
+  .observatory .brand strong { font-size: 1rem; }
+  .observatory .brand small { font-size: .75rem; }
+  .metric-grid dd { font-size: 1.24rem; }
+}

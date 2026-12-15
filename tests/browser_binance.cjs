@@ -186,7 +186,18 @@ async function runCombo(width, lang, tag, browser) {
     assert.equal(await page.locator(".rank-grid").first().locator("li").count(), 20);
     assert.equal(await page.locator(".rank-grid").nth(1).locator(".card-placeholder a").count(), 20);
     await page.getByText("128 USDT", {exact:true}).waitFor();
-    if (!local) assert.equal(await page.locator(".chart").first().locator("li").count(), 4);
+    if (!local) {
+      // The four historical bins remain in the reviewed input only.
+      const source = require("../web/binance-statistics.json");
+      for (const [id,w] of Object.entries(stats.windows)) {
+        assert.equal(source.windows[id].relativeValuePercent.length, 4);
+        assert(!("relativeValuePercent" in w || "values" in w));
+      }
+      assert.equal(await page.locator(".rank-empty,.card-reference").count(),0);
+    }
+    const counts = await page.locator(".rank-grid").first().locator("ol").evaluateAll(lists =>
+      lists.map(list => [...list.querySelectorAll("li")].map(li=>parseInt(li.querySelector("small").textContent))));
+    counts.forEach((rows,i)=>assert(rows.every((n,j)=>n>0 && (!j || (i ? n>=rows[j-1] : n<=rows[j-1])))));
     await page.locator("#set-select").selectOption("158");
     await page.waitForURL(/set=158/);
     await page.locator("#main").getByText("287", { exact: true }).first().waitFor();
@@ -208,9 +219,14 @@ async function runCombo(width, lang, tag, browser) {
     await page.getByRole("heading", { name: heading, exact: true, level: 1 }).waitFor();
     await page.locator("#set-select").selectOption("all");
     await page.waitForURL(/set=all/);
-    await page.locator("#value-mode").selectOption("sales");
-    await page.getByText(lang === "zh" ? /暂无可公开的同版/ : /No cleared same-edition/).waitFor();
-    await page.locator("#value-mode").selectOption("max");
+    if (local) {
+      await page.locator("#value-mode").selectOption("sales");
+      await page.getByText(lang === "zh" ? /暂无可公开的同版/ : /No cleared same-edition/).waitFor();
+      await page.locator("#value-mode").selectOption("max");
+    } else {
+      assert.equal(await page.locator("#value-mode,.rank-empty").count(),0);
+      assert.equal(await page.locator(".rank-grid li").count(),stats.windows.all.species.length);
+    }
     await page.locator('a[href*="dex=25"]').last().click();
     await page.locator("#species-detail").getByRole("heading", { name: lang === "zh" ? "皮卡丘" : "Pikachu", exact: true }).waitFor();
     if (local) {
@@ -234,6 +250,15 @@ async function runCombo(width, lang, tag, browser) {
     await page.locator(".metric-grid dd").getByText(paid.toLocaleString("en-US"), {exact:true}).waitFor();
     assert.equal(await page.getByText(lang==="zh" ? "历史已核付费抽取" : "Verified paid draws", {exact:true}).count(),1);
     await page.getByText(`V1-${stats.days.at(-1).date}-${paid}`, {exact:false}).first().waitFor();
+    const records = [stats.history.preAnnouncement,...stats.history.operations];
+    const expected = [paid.toLocaleString("en-US"),
+      records.reduce((a,d)=>a+d.debitUSDT,0).toLocaleString("en-US"),
+      (100*paid/stats.counters.reduce((a,d)=>a+d.delta,0)).toFixed(3)+"%",
+      stats.days.at(-1).draws.toLocaleString("en-US"),
+      records.reduce((a,d)=>a+d.transactions,0).toLocaleString("en-US"),
+      (Number(records.reduce((a,d)=>a+BigInt(d.gasWei),0n))/1e18).toFixed(6)];
+    assert.deepEqual(await page.locator(".metric-grid").first().locator("dd").allTextContents(),expected);
+    assert.equal(await page.locator(".bars i").count(),records.filter(d=>d.missing).length);
     await check("global");
     await page.locator("#language").click();
     await page.getByRole("heading", { level: 1, name: lang === "en" ? "全局统计" : "Global stats" }).waitFor();
