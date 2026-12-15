@@ -678,8 +678,8 @@
   "checkpoint": "4gX5wuCn9aZcuJoqpQzG3uF9fN9pMsx8EnFyVuWSjtg9c9UN3QpzHsaWP7tEQk7Mp3rf5PF5T9ZZrex1m6jQZMFZ",
   "pending": [],
   "poll_started": 1796115042,
-  "last_success": "2026-12-15T12:42:29Z",
-  "last_attempt": "2026-12-15T12:42:29Z",
+  "last_success": "2026-12-15T13:42:29Z",
+  "last_attempt": "2026-12-15T13:42:29Z",
   "status": "checked",
-  "requests": 5
+  "requests": 1
 }
