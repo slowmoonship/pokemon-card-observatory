@@ -1,0 +1,94 @@
+{
+ "generated_at": "2026-12-15T12:31:37Z",
+ "version": "v1.1.0-gate-data",
+ "ok": true,
+ "checks": [
+  {
+   "check": "core_five_mapping_verified",
+   "ok": true,
+   "detail": "Bronze=PANDORA 28, Silver=PANDORA 48, Gold=PANDORA 88 Plus, Lucky=BW x Renaiss 128, Storm=Pandora Pro 184; Navigator/Captain One Piece excluded; PANDORA 248 research-only; legacy PANDORA 88 not primary Binance Gold"
+  },
+  {
+   "check": "official_user_snapshot_alignment",
+   "ok": true,
+   "detail": "Bronze/Silver/Gold/Storm price, stored metadata EV and current max verified; active-set EV is a distinct field; Bronze top 280 display vs live-pool max 279.04; Lucky public current EV/max unknown"
+  },
+  {
+   "check": "historical_value_scope",
+   "ok": true,
+   "detail": "Core five: 3,622 completed sets / 860,527 slots; all 10 Fair packs: 3,716 sets / 889,881 slots; historical max may exceed current max; valuation_date unknown"
+  },
+  {
+   "check": "merkle_three_level_evidence",
+   "ok": true,
+   "detail": "local vs API 3716/3716; direct on-chain 3716/3716 at block 139482388"
+  },
+  {
+   "check": "payment_evidence_levels_separated",
+   "ok": true,
+   "detail": "CheckoutSuccess 491,164 txs / 950,998 draws decoded (event level); USDT Transfer full history not reconciled; targeted sample 25/25 receipts matched"
+  },
+  {
+   "check": "bbbv_relation_audited",
+   "ok": true,
+   "detail": "Four non-bonus packs: set-time BBBV equals Fair valueInUsd; public draw-history exact matches Bronze 100/100, Silver 100/100, Gold 96/98 present, Storm 99/100; actual quote/receipt unknown. Lucky fair valueInUsd is pre-bonus base; boosted BBBV card-specific unknown"
+  },
+  {
+   "check": "lucky_formal_probability_unknown",
+   "ok": true,
+   "detail": "Primary buyback scenarios null/unknown for Lucky; conditional single-draw lower/upper sensitivity only, included_in_primary_metrics=false, no midpoint used"
+  },
+  {
+   "check": "real_buyback_gap_documented",
+   "ok": true,
+   "detail": "Old 595 BuybackSuccess / 604 identifiers; new witnesses 889,881; direct intersections 0; linked complete records 0; selection-bias warning present"
+  },
+  {
+   "check": "historical_buyback_scenarios_integer_math",
+   "ok": true,
+   "detail": "Four packs x 3 windows x 1/10/100 draws; single exact enumeration; multi without-replacement inside sets, slot-weighted; 100-draw excluded sets listed; retrospective current-rule label"
+  },
+  {
+   "check": "reference_break_even_regression",
+   "ok": true,
+   "detail": "Single/10/100 reference break-even probabilities match prior audited V1.1 values for all core packs"
+  },
+  {
+   "check": "rankings_denominators_and_fields",
+   "ok": true,
+   "detail": "Common/high/low top5/top10 and complete common candidate lists generated per pack; historical denominator and separate Binance matched denominator; Chinese/English/original names present for all display targets"
+  },
+  {
+   "check": "card_images_verified_real_source",
+   "ok": true,
+   "detail": "134 unique target identities from 150 positions; downloaded_ok 134; failed 0; all same-slot Fair graded-slab renders; 14 catalogue-matched, 120 provisional-title identities; no AI/substitute art"
+  },
+  {
+   "check": "public_privacy_and_dates_fixed",
+   "ok": true,
+   "detail": "Sensitive keys buyer/tx_hash/wallet removed from ten public JSON files; buyer counts only; dates split into draw/payment/scrape/valuation(unknown)/product-config"
+  },
+  {
+   "check": "outputs_and_tests",
+   "ok": true,
+   "detail": "Ten core JSON files + gate-data-acceptance.json + local HTML/SVG; full repository unittest suite 126 tests OK; targeted multi_pack+gate_data 20 tests OK"
+  }
+ ],
+ "test_results": {
+  "full_repo_unittest": "Ran 126 tests in 9.084s — OK",
+  "targeted_multi_pack_and_gate_data": "Ran 20 tests — OK",
+  "command": "python3 -m unittest discover -s tests -p \"test_*.py\" -v"
+ },
+ "artifacts": [
+  "pack-registry.json",
+  "official-pack-snapshots.json",
+  "valuation-field-audit.json",
+  "buyback-rules.json",
+  "buyback-evidence.json",
+  "pack-comparison.json",
+  "pack-breakeven.json",
+  "pack-card-rankings.json",
+  "card-image-manifest.json",
+  "coverage-matrix.json"
+ ]
+}

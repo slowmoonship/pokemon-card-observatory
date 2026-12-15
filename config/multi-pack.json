@@ -1,5 +1,5 @@
 {
- "version": "v1.1.0-research-candidate-not-deployed",
+ "version": "v1.1.0-gate-data-research-candidate-not-deployed",
  "generated_at": "2026-12-15T10:00:50+00:00",
  "baseline": {
   "main": "f6aaebcba7ac246d7c61fbe5b6670be31798fe78",
@@ -582,5 +582,43 @@
    "binance_draws": 7
   }
  ],
- "selection_notes": "Confirmed Binance Wallet means topic3=0x2e62… CheckoutSuccess observed on-chain. Shared machine totals are not Binance-only totals; Binance channel denominator is unknown. Non-Pokemon packs discovered (One Piece / sports / reward) are archived but excluded from core Pokemon comparison."
+ "selection_notes": "Confirmed Binance Wallet means topic3=0x2e62… CheckoutSuccess observed on-chain. Shared machine totals are not Binance-only totals; Binance channel denominator is unknown. Non-Pokemon packs discovered (One Piece / sports / reward) are archived but excluded from core Pokemon comparison.",
+ "gate_data": {
+  "config": "config/gate-data.json",
+  "report": "docs/gate-data-v1.1.md",
+  "public_artifacts_dir": "reports/multi-pack",
+  "core_pokemon_binance_mapping": {
+   "Bronze": {
+    "machine": "PANDORA 28",
+    "pack_id": "0xcf11308cc7c642554a781b039a63a542c2f20b36f904b5b6981d48a2f76a5f90",
+    "price_usdt": 28.0
+   },
+   "Silver": {
+    "machine": "PANDORA 48",
+    "pack_id": "0x4de1e3c158c8630faa2db4e6c5250933188c4990ba30640a44a41eb6732d257d",
+    "price_usdt": 48.0
+   },
+   "Gold": {
+    "machine": "PANDORA 88 Plus",
+    "pack_id": "0x6c2cb6f547d4470786186cac4808dd04ef30f1eb71a94347129d20f5770fb403",
+    "price_usdt": 88.0
+   },
+   "Lucky": {
+    "machine": "BW x Renaiss 128",
+    "pack_id": "0x3ae077b5fe295582972b50943e3efd4f3110d01b1aa1ec9032e56a2579b02611",
+    "price_usdt": 128.0
+   },
+   "Storm": {
+    "machine": "Pandora Pro 184",
+    "pack_id": "0x08279a1a8f3e2c9e913f736d19af3c373360e1dd53fbb07f303dd4433dba56e2",
+    "price_usdt": 184.0
+   }
+  },
+  "excluded_from_core": [
+   "Navigator (One Piece, 68 USDT)",
+   "Captain (One Piece, 244 USDT)",
+   "PANDORA 248 (no reliable Binance access evidence)",
+   "PANDORA 88 legacy (not primary Binance Gold machine)"
+  ]
+ }
 }

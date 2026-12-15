@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T10:02:42Z",
+ "generated_at": "2026-12-15T12:29:51+00:00",
  "chain_id": 56,
  "contract": "0xd4d18607d6111c5fa2f93a4a5b2c0e28f1563f9f",
  "binance_channel_tag": "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501",
@@ -47,7 +47,8 @@
      "first_day": "2026-10-09",
      "last_day": "2026-10-09"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0x08279a1a8f3e2c9e913f736d19af3c373360e1dd53fbb07f303dd4433dba56e2",
@@ -104,7 +105,25 @@
      "first_day": "2026-11-29",
      "last_day": "2026-12-11"
     }
-   }
+   },
+   "binance_display_name": "Storm",
+   "display_name_en": "Storm (Pandora Pro 184)",
+   "display_name_zh": "风暴包（潘多拉 Pro 184）",
+   "machine_name": "Pandora Pro 184",
+   "historical_aliases": [
+    "Pandora Pro 184",
+    "STORM $184 PACK",
+    "Storm 184"
+   ],
+   "core_product": true,
+   "core_ip": "Pokemon",
+   "product_status": "core_pokemon_pack",
+   "mapping_sources": [
+    "official public Gacha catalog/API onChainPackId",
+    "Fair /v1/fair/packs registration",
+    "CheckoutSuccess on-chain binance channel tag",
+    "price and product-name cross-check"
+   ]
   },
   {
    "pack_id": "0x1ade0e18675d5cd669b1fbf99091be3697ebb7f9a05c222555cc945753bb6901",
@@ -143,7 +162,8 @@
      "first_day": "2026-11-24",
      "last_day": "2026-11-24"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0x347ba3e1d2875a0e9e09a378369f6105a6a5f3d2a5c0a51b6837da4beb52dd7d",
@@ -182,7 +202,9 @@
      "first_day": "2026-08-13",
      "last_day": "2026-12-13"
     }
-   }
+   },
+   "core_product": false,
+   "product_status": "research_only_no_reliable_binance_access_evidence"
   },
   {
    "pack_id": "0x37c54ce90393f03bc5565749d69fe75e76c389809f116bc629faa690ede822d2",
@@ -221,7 +243,8 @@
      "first_day": "2026-10-16",
      "last_day": "2026-10-16"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0x3ae077b5fe295582972b50943e3efd4f3110d01b1aa1ec9032e56a2579b02611",
@@ -278,7 +301,26 @@
      "first_day": "2026-11-28",
      "last_day": "2026-12-14"
     }
-   }
+   },
+   "binance_display_name": "Lucky",
+   "display_name_en": "Lucky (BW x Renaiss 128)",
+   "display_name_zh": "幸运包（BW x Renaiss 128（Lucky））",
+   "machine_name": "BW x Renaiss 128",
+   "historical_aliases": [
+    "Lucky $128 (Binance Wallet Exclusive)",
+    "Lucky 128",
+    "PANDORA 128 (渠道)",
+    "BW x Renaiss 128"
+   ],
+   "core_product": true,
+   "core_ip": "Pokemon",
+   "product_status": "core_pokemon_pack",
+   "mapping_sources": [
+    "official public Gacha catalog/API onChainPackId",
+    "Fair /v1/fair/packs registration",
+    "CheckoutSuccess on-chain binance channel tag",
+    "price and product-name cross-check"
+   ]
   },
   {
    "pack_id": "0x4de1e3c158c8630faa2db4e6c5250933188c4990ba30640a44a41eb6732d257d",
@@ -344,7 +386,24 @@
      "first_day": "2026-10-29",
      "last_day": "2026-10-30"
     }
-   }
+   },
+   "binance_display_name": "Silver",
+   "display_name_en": "Silver (PANDORA 48)",
+   "display_name_zh": "白银包（潘多拉 48）",
+   "machine_name": "PANDORA 48",
+   "historical_aliases": [
+    "PANDORA 48",
+    "潘多拉 48"
+   ],
+   "core_product": true,
+   "core_ip": "Pokemon",
+   "product_status": "core_pokemon_pack",
+   "mapping_sources": [
+    "official public Gacha catalog/API onChainPackId",
+    "Fair /v1/fair/packs registration",
+    "CheckoutSuccess on-chain binance channel tag",
+    "price and product-name cross-check"
+   ]
   },
   {
    "pack_id": "0x5ec84c7178c5b34eb2942be6cefe1078c29fd1b081fe6fc4839469b827184fc4",
@@ -383,7 +442,8 @@
      "first_day": "2026-08-13",
      "last_day": "2026-08-13"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0x63cf1eb942ad9d551001d95a7a1a60e872ba0902b9451c48e71bff27c8ddfa1f",
@@ -422,7 +482,8 @@
      "first_day": "2026-10-02",
      "last_day": "2026-10-02"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0x640aa56f48e28afcca52bb821991843cb925482b3a48c013d5e14d055d34b1c3",
@@ -461,7 +522,8 @@
      "first_day": "2026-11-13",
      "last_day": "2026-11-13"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0x6c2cb6f547d4470786186cac4808dd04ef30f1eb71a94347129d20f5770fb403",
@@ -518,7 +580,25 @@
      "first_day": "2026-11-21",
      "last_day": "2026-12-13"
     }
-   }
+   },
+   "binance_display_name": "Gold",
+   "display_name_en": "Gold (PANDORA 88 Plus)",
+   "display_name_zh": "黄金包（潘多拉 88 Plus）",
+   "machine_name": "PANDORA 88 Plus",
+   "historical_aliases": [
+    "PANDORA 88 Plus",
+    "潘多拉 88 Plus"
+   ],
+   "core_product": true,
+   "core_ip": "Pokemon",
+   "product_status": "core_pokemon_pack",
+   "mapping_sources": [
+    "official public Gacha catalog/API onChainPackId",
+    "Fair /v1/fair/packs registration",
+    "CheckoutSuccess on-chain binance channel tag",
+    "price and product-name cross-check"
+   ],
+   "note_primary_gold": "Verified Binance Gold machine; legacy PANDORA 88 has negligible Binance channel activity and is excluded from core."
   },
   {
    "pack_id": "0x73e14bf1722b724335bae656200677e6d3c9e8b925d4977c192e4f1bdc25bb96",
@@ -566,7 +646,8 @@
      "first_day": "2026-12-14",
      "last_day": "2026-12-14"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0x7e9e7a8792026eda80115b9cd2b431b8fdfe0494ae13ed34e8d3ede7241ce01e",
@@ -605,7 +686,8 @@
      "first_day": "2026-12-04",
      "last_day": "2026-12-04"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0x92c0e85bbbd9a802468abab425f971ad81e78576e772c4cffd3bde46bc6e64cc",
@@ -653,7 +735,8 @@
      "first_day": "2026-12-10",
      "last_day": "2026-12-10"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0x9f8035be36d451cff9e74ed15e8942ab5792ca23f74099d0af1d754bfee91186",
@@ -692,7 +775,8 @@
      "first_day": "2026-09-04",
      "last_day": "2026-09-04"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0xaf68529c85d78af9e0faad524ea6d49f7257fc41bc29961100288631358f9f0d",
@@ -758,7 +842,8 @@
      "first_day": "2026-10-29",
      "last_day": "2026-10-30"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0xb3723ac608876f9826ec2006440a81e6ca47bc1aef99724237b236ef89ff91db",
@@ -806,7 +891,8 @@
      "first_day": "2026-09-11",
      "last_day": "2026-09-11"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0xba0318ec58dcd8716bbf8e2bf00ed38c24fdcb49c808dc5027510d6981dc5c5e",
@@ -845,7 +931,8 @@
      "first_day": "2026-11-06",
      "last_day": "2026-11-06"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0xba6b3411888cde36a4f3e29b06460c43fe9c2228bdedaf4372d1eb683e0b2033",
@@ -893,7 +980,8 @@
      "first_day": "2026-10-30",
      "last_day": "2026-11-19"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0xbb83e026860701dd046e016e6462e320c43cd58c329f015670681658ef0710ac",
@@ -941,7 +1029,8 @@
      "first_day": "2026-09-07",
      "last_day": "2026-09-07"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0xc894ad31e8f945747338c9a1d4373d29c9351ec97ff651d3abbc6ba61c4dc1d2",
@@ -989,7 +1078,8 @@
      "first_day": "2026-09-02",
      "last_day": "2026-09-03"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0xcd48733dbfa3691c8cafb4a339b35c0c8701c36b7ea7899a894639a3fdc371df",
@@ -1037,7 +1127,8 @@
      "first_day": "2026-09-18",
      "last_day": "2026-09-18"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0xcf11308cc7c642554a781b039a63a542c2f20b36f904b5b6981d48a2f76a5f90",
@@ -1139,7 +1230,24 @@
      "first_day": "2026-11-28",
      "last_day": "2026-12-11"
     }
-   }
+   },
+   "binance_display_name": "Bronze",
+   "display_name_en": "Bronze (PANDORA 28)",
+   "display_name_zh": "青铜包（潘多拉 28）",
+   "machine_name": "PANDORA 28",
+   "historical_aliases": [
+    "PANDORA 28",
+    "潘多拉 28"
+   ],
+   "core_product": true,
+   "core_ip": "Pokemon",
+   "product_status": "core_pokemon_pack",
+   "mapping_sources": [
+    "official public Gacha catalog/API onChainPackId",
+    "Fair /v1/fair/packs registration",
+    "CheckoutSuccess on-chain binance channel tag",
+    "price and product-name cross-check"
+   ]
   },
   {
    "pack_id": "0xd7ef77e9a7300b4d27f9e0ac406818704d3f52762464902c4d82b0771f32cd68",
@@ -1178,7 +1286,8 @@
      "first_day": "2026-10-23",
      "last_day": "2026-10-23"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0xde21b11efe5a730b8c4ed70be7212dc5273ea7354057dfa01207a9efe05f93d2",
@@ -1226,7 +1335,8 @@
      "first_day": "2026-11-20",
      "last_day": "2026-11-20"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0xde6faf07e7903b7d3cfbcbc5140b47aab5b9501e7450c8cc61662700f3544e22",
@@ -1265,7 +1375,8 @@
      "first_day": "2026-09-24",
      "last_day": "2026-09-24"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0xe6a58cbdae199c89614f697fbffa1f41abe1f20d9af7e65514d7983f7b48c2db",
@@ -1304,7 +1415,8 @@
      "first_day": "2026-12-11",
      "last_day": "2026-12-11"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0xe95098663e26ee400b1e3e41b735f38bb211c0a7ccfa3c7990bf990affd3db67",
@@ -1343,7 +1455,8 @@
      "first_day": "2026-08-27",
      "last_day": "2026-08-27"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0xf236a874a8f436fe88075d8860fb6ef534c91c464a709397ce01983dd0710dd9",
@@ -1382,7 +1495,8 @@
      "first_day": "2026-07-17",
      "last_day": "2026-08-12"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0xf68fc86a38c65a03bd2ca13362089f17d5542bf6c90265e4a73bd6f656e40954",
@@ -1421,7 +1535,8 @@
      "first_day": "2026-10-30",
      "last_day": "2026-10-30"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0xf6a113c8bac59b7d160f6d548a038bcc346a8371dadaeb44c9d51efafd93a49b",
@@ -1460,7 +1575,8 @@
      "first_day": "2026-12-10",
      "last_day": "2026-12-15"
     }
-   }
+   },
+   "core_product": false
   },
   {
    "pack_id": "0xfe35d4de033fa6ffd14fb4e6a74ffef5ea2fc3ae6666a78d33c4bfb860e056fe",
@@ -1526,7 +1642,75 @@
      "first_day": "2026-10-20",
      "last_day": "2026-10-20"
     }
-   }
+   },
+   "core_product": false,
+   "product_status": "legacy_excluded_not_primary_binance_machine"
   }
- ]
+ ],
+ "gate_data_version": "v1.1.0-gate-data",
+ "core_pokemon_pack_ids": [
+  "0xcf11308cc7c642554a781b039a63a542c2f20b36f904b5b6981d48a2f76a5f90",
+  "0x4de1e3c158c8630faa2db4e6c5250933188c4990ba30640a44a41eb6732d257d",
+  "0x6c2cb6f547d4470786186cac4808dd04ef30f1eb71a94347129d20f5770fb403",
+  "0x3ae077b5fe295582972b50943e3efd4f3110d01b1aa1ec9032e56a2579b02611",
+  "0x08279a1a8f3e2c9e913f736d19af3c373360e1dd53fbb07f303dd4433dba56e2"
+ ],
+ "excluded_reference_packs": [
+  {
+   "key": "navigator",
+   "binance_name": "Navigator",
+   "price_usdt": 68.0,
+   "ip": "One Piece",
+   "machine_candidate": "ODYSSEY 68",
+   "pack_id": "0x73e14bf1722b724335bae656200677e6d3c9e8b925d4977c192e4f1bdc25bb96",
+   "user_observation": null,
+   "status": "excluded_from_pokemon_core"
+  },
+  {
+   "key": "captain",
+   "binance_name": "Captain",
+   "price_usdt": 244.0,
+   "ip": "One Piece",
+   "machine_candidate": "Odyssey Pro 244",
+   "pack_id": "0xf6a113c8bac59b7d160f6d548a038bcc346a8371dadaeb44c9d51efafd93a49b",
+   "user_observation": {
+    "observed_on": "2026-12-15",
+    "price_usdt": 244.0,
+    "max_value_usd": 12560.76,
+    "expected_value_usd": 249.0,
+    "community_buyback_pct": 90
+   },
+   "status": "excluded_from_pokemon_core"
+  },
+  {
+   "key": "pandora_248",
+   "binance_name": null,
+   "price_usdt": 248.0,
+   "ip": "Pokemon",
+   "machine_name": "PANDORA 248",
+   "pack_id": "0x347ba3e1d2875a0e9e09a378369f6105a6a5f3d2a5c0a51b6837da4beb52dd7d",
+   "status": "research_only_no_reliable_binance_access_evidence"
+  },
+  {
+   "key": "pandora_88_v1",
+   "binance_name": null,
+   "price_usdt": 88.0,
+   "ip": "Pokemon",
+   "machine_name": "PANDORA 88",
+   "pack_id": "0xfe35d4de033fa6ffd14fb4e6a74ffef5ea2fc3ae6666a78d33c4bfb860e056fe",
+   "status": "legacy_not_primary_binance_gold"
+  }
+ ],
+ "chain_ids": {
+  "chain_id": 56,
+  "contract": "0xd4d18607d6111c5fa2f93a4a5b2c0e28f1563f9f"
+ },
+ "verification_summary": {
+  "merkle_local_vs_api_match": 3716,
+  "merkle_onchain_direct_match": 3716,
+  "merkle_sets_total": 3716,
+  "onchain_pinned_block": 139482388,
+  "onchain_block_hash": "0x4f0ea8043a6924559e6cafb2c9e14b4e289ef1f930cd2a27d6e69e419d341e5a"
+ },
+ "public_privacy_note": "No wallet addresses, buyer addresses, raw receipts or restricted raw dumps are included in this public aggregate. Aggregate buyer counts (counts only) are retained where already public."
 }

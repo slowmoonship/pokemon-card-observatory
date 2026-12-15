@@ -60,7 +60,7 @@
 ## 方法与口径
 
 - **Fair 卡池归档**：`/v1/fair/packs` → `/packs/{packId}/sets?limit=10&offset=...` → `/packs/{packId}/sets/{setId}`；3,716 个已完成 Set 全量下载（0 失败）。原始响应 gzip 保存于本地 `raw/fair/`。在售 Set 仅保存 Set ID、Merkle Root、算法与抓取时间（9 个），不公开卡位。
-- **Merkle 校验**：独立实现 Keccak-256（`scripts/multi_pack/keccak.py` / `keccak.c`）；`leaf=keccak256(abi.encode(tokenId,salt,valueInUsd))`，按 OpenZeppelin SimpleMerkleTree 与 Fair 仓库 `lib/merkle.ts` 一致重算；**3,716/3,716 个 Set Root 全部一致**。
+- **Merkle 校验**：独立实现 Keccak-256（`scripts/multi_pack/keccak.py` / `keccak.c`）；`leaf=keccak256(abi.encode(tokenId,salt,valueInUsd))`，按 OpenZeppelin SimpleMerkleTree 与 Fair 仓库 `lib/merkle.ts` 一致重算；原归档 3,716/3,716 为**本地复算 vs Fair API served root** 一致。GATE-DATA 追加直接链上 `merkleRoots(packId,setId)` 核验：固定区块 139,482,388 上 **3,716/3,716** 与本地/API 均一致，三层证据分开记录，见 `docs/gate-data-v1.1.md`。
 - **卡位稳定身份**：`chain_id + proxy_contract + pack_id + set_root + slot_index`（写入 `slot_uid`）；NFT 资产全局按 `tokenId` 去重。全局独立 NFT **25,662** 枚，其中 **15,272** 枚出现在多个卡包、**37,883** 个 (token, pack) 组合在多个 Set 重复入池（同 token 同包最多 811 个 Set）；重复入池是不同抽取机会但不重复计为独立资产。
 - **抽取见证**：889,881 个卡位全部有 drawInfo；按 `(pack_id, checkoutId)` 关联链上 CheckoutSuccess 逐抽日志并核对区块哈希，**889,881/889,881 匹配，0 区块哈希不符**。所有已归档 Set 完整抽完，因此已观察档位比例与卡池组成比例一致；官方当前档位概率快照作为独立列保留，不互相替代。
 - **渠道归因**：共享代理 `0xd4d18607d6111c5fa2f93a4a5b2c0e28f1563f9f` 的 `CheckoutSuccess` 事件参数为 `(address indexed buyer, bytes32 indexed packId, bytes32 indexed channel, address token, uint256[] ids, uint256 totalCost)`（Sourcify 签名 + 原有 Lucky 证据）；topic3=`0x2e62…1501` 经 Dune/Bitget SQL、既有 Lucky 研究与逐笔链上付款交叉确认归为 Binance Wallet。其它 topic3 保留原值并列为其他/未归因标签，不臆造渠道名。
@@ -91,8 +91,18 @@
 - 参考价值原始时间字段缺失；Set 结束时间仅能从链上匹配抽取的首末区块推导，未抽/未匹配 Set 可能为空。
 - 其余 22 个非 Fair 卡包（限量、活动、测试、历史下架或已归档机器）没有 Fair 可验证历史卡池接口；只能登记卡包身份、链上付款热度与渠道构成，不能恢复逐 Set 卡池组成。
 - 币安渠道全历史分母未知：链上计数器是机器整体编号（含全部共享渠道）；只报告币安在已观察链上抽数中的占比与币安渠道独立计数，不能除以机器总编号冒充币安覆盖率。
-- 只扫描 CheckoutSuccess；未扫描 Buyback/兑换/退款等事件，不推断收入、利润、现金回本或用户数。
+- 只扫描 CheckoutSuccess；未扫描 Buyback/兑换/退款等事件，不推断收入、利润、现金回本或用户数。GATE-DATA 已复用旧 595 笔 BuybackSuccess / 604 个标识，但新 889,881 个抽取见证与其交集为 0，仍无闭环真实回购样本；付款 USDT Transfer 仅完成定向 25 笔回执核对 25/25，全历史未逐笔对账。
 - 未逐步重扫历史实现升级事件；复用既有 Lucky 证据（部署块 109,761,507，实现槽变更样本见既有 round3 记录），全量 CheckoutSuccess 解码 0 错误说明业务期事件布局稳定。
+
+## GATE-DATA 定向修正（2026-12-15）
+
+面向玩家的卡包核心数据验收见 [`docs/gate-data-v1.1.md`](gate-data-v1.1.md)。本轮修正/补充：
+
+- 五种核心 Pokémon 卡包映射：Bronze=Pandora 28、Silver=Pandora 48、Gold=PANDORA 88 Plus、Lucky=BW x Renaiss 128、Storm=Pandora Pro 184；旧 PANDORA 88 v1 不再是币安主要 Gold 机器。
+- `valueInUsd` 与 BBBV：非奖励包在 Set 形成时的基础 BBBV 等于 Fair `valueInUsd`（公开 draw-history 样本交叉核验）；Lucky 有逐卡 post-draw BBBV 提升，公开接口 builder-gated，正式回购概率保持未知，仅保留标注清楚的条件上下界；禁止将 `valueInUsd × 90%` 宣称为真实 Lucky 回购结果。
+- 回本统计：仅对 BBBV 可核验的四包生成当前规则 90/85/50 × 单抽/10抽/100抽历史情景；单抽整数精确，多抽每 Set 内不放回、不跨 Set 拼接；100 抽标注研究情景并单列卡位不足 100 的排除 Set。
+- 公开聚合：移除钱包/首笔付款地址、`tx_hash` 等字段；日期拆分为抽取、付款、抓取、估值（unknown）和公开配置日期。
+- GATE-DATA 新增 10 份公开 JSON、核心卡牌排行与 134 张真实来源卡面缩略缓存、本地 HTML 验收页。
 
 ## 复现与恢复
 

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T10:02:42Z",
+ "generated_at": "2026-12-15T12:29:51+00:00",
  "note": "Separate coverage metrics; no single completeness score. Unknown denominators are marked not_available.",
  "packs": [
   {
@@ -109,6 +109,23 @@
     "distinct_printings": 0,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 0,
+    "sets_api_served": 0,
+    "local_vs_api_match": 0,
+    "direct_onchain_commitment_checked": 0,
+    "direct_onchain_match": 0,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 666,
+    "checkout_success_draws": 666,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -191,11 +208,9 @@
      "block": 136025041,
      "day": "2026-11-27",
      "block_time": null,
-     "tx_hash": "0x7edcbeb80d6cefe1ad2d793e5204771d15cb3cffd49bed9e11e2f2dd0258750d",
      "log_index": 520,
      "unit_usdt": 184.0,
      "count": 1,
-     "buyer": "0x2747ad71ff7532c9a6d66f51c7490f8505da5a1d",
      "ids_min": 2,
      "ids_max": 2
     },
@@ -288,6 +303,40 @@
     "distinct_printings": 1250,
     "distinct_species": 373,
     "is_pokemon_pack": true
+   },
+   "core_product": true,
+   "binance_display_name": "Storm",
+   "machine_name": "Pandora Pro 184",
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 102,
+    "sets_api_served": 102,
+    "local_vs_api_match": 102,
+    "direct_onchain_commitment_checked": 102,
+    "direct_onchain_match": 102,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 23850,
+    "checkout_success_draws": 40513,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 25,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
+   },
+   "gate_data_gaps": [
+    "actual buyback closed-loop records not linked",
+    "valuation date unknown",
+    "card-level reference value changes across sets",
+    "provisional printing identity for unmatched catalogue cards"
+   ],
+   "gate_data_data_status": {
+    "registry": "verified",
+    "fair_pool": "verified",
+    "merkle_onchain": "verified",
+    "historical_reference_value": "verified",
+    "bbbv_relation": "verified",
+    "buyback_scenario": "modeled",
+    "actual_buyback": "unknown"
    }
   },
   {
@@ -397,6 +446,23 @@
     "distinct_printings": 0,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 0,
+    "sets_api_served": 0,
+    "local_vs_api_match": 0,
+    "direct_onchain_commitment_checked": 0,
+    "direct_onchain_match": 0,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 5,
+    "checkout_success_draws": 5,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -523,6 +589,23 @@
     "distinct_printings": 511,
     "distinct_species": 183,
     "is_pokemon_pack": true
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 14,
+    "sets_api_served": 14,
+    "local_vs_api_match": 14,
+    "direct_onchain_commitment_checked": 14,
+    "direct_onchain_match": 14,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 2315,
+    "checkout_success_draws": 3483,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -632,6 +715,23 @@
     "distinct_printings": 0,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 0,
+    "sets_api_served": 0,
+    "local_vs_api_match": 0,
+    "direct_onchain_commitment_checked": 0,
+    "direct_onchain_match": 0,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 666,
+    "checkout_success_draws": 666,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -714,11 +814,9 @@
      "block": 135582463,
      "day": "2026-11-25",
      "block_time": null,
-     "tx_hash": "0x904c7ccd41c80d576c4b7fc247f0f556debc9e2dc146d3159824ae44469ef5ca",
      "log_index": 576,
      "unit_usdt": 128.0,
      "count": 1,
-     "buyer": "0x2747ad71ff7532c9a6d66f51c7490f8505da5a1d",
      "ids_min": 6,
      "ids_max": 6
     },
@@ -811,6 +909,42 @@
     "distinct_printings": 1208,
     "distinct_species": 324,
     "is_pokemon_pack": true
+   },
+   "core_product": true,
+   "binance_display_name": "Lucky",
+   "machine_name": "BW x Renaiss 128",
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 171,
+    "sets_api_served": 171,
+    "local_vs_api_match": 171,
+    "direct_onchain_commitment_checked": 171,
+    "direct_onchain_match": 171,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 40179,
+    "checkout_success_draws": 56123,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 25,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
+   },
+   "gate_data_gaps": [
+    "Lucky formal buyback quote/actual receipt unknown",
+    "actual buyback closed-loop records not linked",
+    "current public EV/max snapshot builder-gated for Lucky",
+    "valuation date unknown",
+    "card-level reference value changes across sets",
+    "provisional printing identity for unmatched catalogue cards"
+   ],
+   "gate_data_data_status": {
+    "registry": "verified",
+    "fair_pool": "verified",
+    "merkle_onchain": "verified",
+    "historical_reference_value": "verified",
+    "bbbv_relation": "partial",
+    "buyback_scenario": "unknown",
+    "actual_buyback": "unknown"
    }
   },
   {
@@ -905,11 +1039,9 @@
      "block": 129855437,
      "day": "2026-10-26",
      "block_time": null,
-     "tx_hash": "0x4ecd27405c9a4d302e642a3c4921b142d42ce9ca641c6904cf7ceec94b53110c",
      "log_index": 86,
      "unit_usdt": 48.0,
      "count": 1,
-     "buyer": "0x99ae375a291512b3a727181ac37770c884687a0e",
      "ids_min": 198065,
      "ids_max": 198065
     },
@@ -1011,6 +1143,40 @@
     "distinct_printings": 1935,
     "distinct_species": 679,
     "is_pokemon_pack": true
+   },
+   "core_product": true,
+   "binance_display_name": "Silver",
+   "machine_name": "PANDORA 48",
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 1663,
+    "sets_api_served": 1663,
+    "local_vs_api_match": 1663,
+    "direct_onchain_commitment_checked": 1663,
+    "direct_onchain_match": 1663,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 116352,
+    "checkout_success_draws": 343142,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 25,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
+   },
+   "gate_data_gaps": [
+    "actual buyback closed-loop records not linked",
+    "valuation date unknown",
+    "card-level reference value changes across sets",
+    "provisional printing identity for unmatched catalogue cards"
+   ],
+   "gate_data_data_status": {
+    "registry": "verified",
+    "fair_pool": "verified",
+    "merkle_onchain": "verified",
+    "historical_reference_value": "verified",
+    "bbbv_relation": "verified",
+    "buyback_scenario": "modeled",
+    "actual_buyback": "unknown"
    }
   },
   {
@@ -1120,6 +1286,23 @@
     "distinct_printings": 0,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 0,
+    "sets_api_served": 0,
+    "local_vs_api_match": 0,
+    "direct_onchain_commitment_checked": 0,
+    "direct_onchain_match": 0,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 31,
+    "checkout_success_draws": 31,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -1229,6 +1412,23 @@
     "distinct_printings": 0,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 0,
+    "sets_api_served": 0,
+    "local_vs_api_match": 0,
+    "direct_onchain_commitment_checked": 0,
+    "direct_onchain_match": 0,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 666,
+    "checkout_success_draws": 666,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -1338,6 +1538,23 @@
     "distinct_printings": 0,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 0,
+    "sets_api_served": 0,
+    "local_vs_api_match": 0,
+    "direct_onchain_commitment_checked": 0,
+    "direct_onchain_match": 0,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 666,
+    "checkout_success_draws": 666,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -1420,11 +1637,9 @@
      "block": 132027032,
      "day": "2026-11-06",
      "block_time": null,
-     "tx_hash": "0xe9109ccaa3ef73c00d40bdf3e6460648c88ab38bd17f52bc8559b29a5b686865",
      "log_index": 231,
      "unit_usdt": 88.0,
      "count": 1,
-     "buyer": "0xa51e13fc639c7d22fab9a58fccc76d84864cb817",
      "ids_min": 77,
      "ids_max": 77
     },
@@ -1517,6 +1732,40 @@
     "distinct_printings": 1491,
     "distinct_species": 545,
     "is_pokemon_pack": true
+   },
+   "core_product": true,
+   "binance_display_name": "Gold",
+   "machine_name": "PANDORA 88 Plus",
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 182,
+    "sets_api_served": 182,
+    "local_vs_api_match": 182,
+    "direct_onchain_commitment_checked": 182,
+    "direct_onchain_match": 182,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 26394,
+    "checkout_success_draws": 38486,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 25,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
+   },
+   "gate_data_gaps": [
+    "actual buyback closed-loop records not linked",
+    "valuation date unknown",
+    "card-level reference value changes across sets",
+    "provisional printing identity for unmatched catalogue cards"
+   ],
+   "gate_data_data_status": {
+    "registry": "verified",
+    "fair_pool": "verified",
+    "merkle_onchain": "verified",
+    "historical_reference_value": "verified",
+    "bbbv_relation": "verified",
+    "buyback_scenario": "modeled",
+    "actual_buyback": "unknown"
    }
   },
   {
@@ -1587,11 +1836,9 @@
      "block": 137916196,
      "day": "2026-12-07",
      "block_time": null,
-     "tx_hash": "0x2a9d8adb1b856193e74133678c403c0a896ff0fb3fe532a96a59c0d724a80b6c",
      "log_index": 69,
      "unit_usdt": 68.0,
      "count": 1,
-     "buyer": "0x2747ad71ff7532c9a6d66f51c7490f8505da5a1d",
      "ids_min": 1,
      "ids_max": 1
     },
@@ -1675,6 +1922,23 @@
     "distinct_printings": 365,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 30,
+    "sets_api_served": 30,
+    "local_vs_api_match": 30,
+    "direct_onchain_commitment_checked": 30,
+    "direct_onchain_match": 30,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 5900,
+    "checkout_success_draws": 8142,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -1784,6 +2048,23 @@
     "distinct_printings": 0,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 0,
+    "sets_api_served": 0,
+    "local_vs_api_match": 0,
+    "direct_onchain_commitment_checked": 0,
+    "direct_onchain_match": 0,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 666,
+    "checkout_success_draws": 666,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -1854,11 +2135,9 @@
      "block": 138519468,
      "day": "2026-12-10",
      "block_time": null,
-     "tx_hash": "0xfd20e51b0910a525b870f3da277c25a8563a7e6bd7af74a36b6bae53c72fd2b2",
      "log_index": 366,
      "unit_usdt": 0.01,
      "count": 1,
-     "buyer": "0x2747ad71ff7532c9a6d66f51c7490f8505da5a1d",
      "ids_min": 3,
      "ids_max": 3
     },
@@ -1942,6 +2221,23 @@
     "distinct_printings": 22,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 3,
+    "sets_api_served": 3,
+    "local_vs_api_match": 3,
+    "direct_onchain_commitment_checked": 3,
+    "direct_onchain_match": 3,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 4991,
+    "checkout_success_draws": 5000,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -2051,6 +2347,23 @@
     "distinct_printings": 0,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 0,
+    "sets_api_served": 0,
+    "local_vs_api_match": 0,
+    "direct_onchain_commitment_checked": 0,
+    "direct_onchain_match": 0,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 666,
+    "checkout_success_draws": 666,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -2135,11 +2448,9 @@
      "block": 130096879,
      "day": "2026-10-27",
      "block_time": null,
-     "tx_hash": "0x730f2b7b249858d969c4b1f3ff81d58935f7fdeb195f7e5b3b36dd3488198638",
      "log_index": 502,
      "unit_usdt": 0.1,
      "count": 1,
-     "buyer": "0x5f9e1b7238f5bdfb675c3f4de0029a04e0aaffc0",
      "ids_min": 48,
      "ids_max": 48
     },
@@ -2231,6 +2542,23 @@
     "distinct_printings": 0,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 0,
+    "sets_api_served": 0,
+    "local_vs_api_match": 0,
+    "direct_onchain_commitment_checked": 0,
+    "direct_onchain_match": 0,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 39799,
+    "checkout_success_draws": 43757,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -2360,6 +2688,23 @@
     "distinct_printings": 0,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 0,
+    "sets_api_served": 0,
+    "local_vs_api_match": 0,
+    "direct_onchain_commitment_checked": 0,
+    "direct_onchain_match": 0,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 888,
+    "checkout_success_draws": 888,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -2469,6 +2814,23 @@
     "distinct_printings": 0,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 0,
+    "sets_api_served": 0,
+    "local_vs_api_match": 0,
+    "direct_onchain_commitment_checked": 0,
+    "direct_onchain_match": 0,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 666,
+    "checkout_success_draws": 666,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -2531,11 +2893,9 @@
      "block": 130657828,
      "day": "2026-10-30",
      "block_time": null,
-     "tx_hash": "0x169063fb2ae230ef238c43c4a29ceb049ab4a1b266c0930fa1a419b37112ac0f",
      "log_index": 191,
      "unit_usdt": 88.0,
      "count": 1,
-     "buyer": "0x5f9e1b7238f5bdfb675c3f4de0029a04e0aaffc0",
      "ids_min": 2,
      "ids_max": 2
     },
@@ -2609,6 +2969,23 @@
     "distinct_printings": 0,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 0,
+    "sets_api_served": 0,
+    "local_vs_api_match": 0,
+    "direct_onchain_commitment_checked": 0,
+    "direct_onchain_match": 0,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 22,
+    "checkout_success_draws": 23,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -2738,6 +3115,23 @@
     "distinct_printings": 0,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 0,
+    "sets_api_served": 0,
+    "local_vs_api_match": 0,
+    "direct_onchain_commitment_checked": 0,
+    "direct_onchain_match": 0,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 186,
+    "checkout_success_draws": 186,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -2867,6 +3261,23 @@
     "distinct_printings": 0,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 0,
+    "sets_api_served": 0,
+    "local_vs_api_match": 0,
+    "direct_onchain_commitment_checked": 0,
+    "direct_onchain_match": 0,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 10,
+    "checkout_success_draws": 10,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -2996,6 +3407,23 @@
     "distinct_printings": 0,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 0,
+    "sets_api_served": 0,
+    "local_vs_api_match": 0,
+    "direct_onchain_commitment_checked": 0,
+    "direct_onchain_match": 0,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 666,
+    "checkout_success_draws": 666,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -3138,11 +3566,9 @@
      "block": 129151467,
      "day": "2026-10-22",
      "block_time": null,
-     "tx_hash": "0xcd31e62f2ff08b756e65e1bedc2eae784c8f8284f543c4483703589cbf7d0c0a",
      "log_index": 380,
      "unit_usdt": 28.0,
      "count": 1,
-     "buyer": "0x2747ad71ff7532c9a6d66f51c7490f8505da5a1d",
      "ids_min": 108171,
      "ids_max": 108171
     },
@@ -3280,6 +3706,40 @@
     "distinct_printings": 1908,
     "distinct_species": 656,
     "is_pokemon_pack": true
+   },
+   "core_product": true,
+   "binance_display_name": "Bronze",
+   "machine_name": "PANDORA 28",
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 1504,
+    "sets_api_served": 1504,
+    "local_vs_api_match": 1504,
+    "direct_onchain_commitment_checked": 1504,
+    "direct_onchain_match": 1504,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 211398,
+    "checkout_success_draws": 384577,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 25,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
+   },
+   "gate_data_gaps": [
+    "actual buyback closed-loop records not linked",
+    "valuation date unknown",
+    "card-level reference value changes across sets",
+    "provisional printing identity for unmatched catalogue cards"
+   ],
+   "gate_data_data_status": {
+    "registry": "verified",
+    "fair_pool": "verified",
+    "merkle_onchain": "verified",
+    "historical_reference_value": "verified",
+    "bbbv_relation": "verified",
+    "buyback_scenario": "modeled",
+    "actual_buyback": "unknown"
    }
   },
   {
@@ -3389,6 +3849,23 @@
     "distinct_printings": 0,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 0,
+    "sets_api_served": 0,
+    "local_vs_api_match": 0,
+    "direct_onchain_commitment_checked": 0,
+    "direct_onchain_match": 0,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 666,
+    "checkout_success_draws": 666,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -3518,6 +3995,23 @@
     "distinct_printings": 0,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 0,
+    "sets_api_served": 0,
+    "local_vs_api_match": 0,
+    "direct_onchain_commitment_checked": 0,
+    "direct_onchain_match": 0,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 888,
+    "checkout_success_draws": 888,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -3627,6 +4121,23 @@
     "distinct_printings": 0,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 0,
+    "sets_api_served": 0,
+    "local_vs_api_match": 0,
+    "direct_onchain_commitment_checked": 0,
+    "direct_onchain_match": 0,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 666,
+    "checkout_success_draws": 666,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -3736,6 +4247,23 @@
     "distinct_printings": 0,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 0,
+    "sets_api_served": 0,
+    "local_vs_api_match": 0,
+    "direct_onchain_commitment_checked": 0,
+    "direct_onchain_match": 0,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 650,
+    "checkout_success_draws": 888,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -3845,6 +4373,23 @@
     "distinct_printings": 0,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 0,
+    "sets_api_served": 0,
+    "local_vs_api_match": 0,
+    "direct_onchain_commitment_checked": 0,
+    "direct_onchain_match": 0,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 1000,
+    "checkout_success_draws": 1000,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -3954,6 +4499,23 @@
     "distinct_printings": 0,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 0,
+    "sets_api_served": 0,
+    "local_vs_api_match": 0,
+    "direct_onchain_commitment_checked": 0,
+    "direct_onchain_match": 0,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 36,
+    "checkout_success_draws": 254,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -4063,6 +4625,23 @@
     "distinct_printings": 0,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 0,
+    "sets_api_served": 0,
+    "local_vs_api_match": 0,
+    "direct_onchain_commitment_checked": 0,
+    "direct_onchain_match": 0,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 666,
+    "checkout_success_draws": 666,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -4121,11 +4700,9 @@
      "block": 138500084,
      "day": "2026-12-10",
      "block_time": null,
-     "tx_hash": "0xe660f57adb7296a8fcebd86cede5fb526f0af5ce3ee41fed89a5c80a1db82ef7",
      "log_index": 150,
      "unit_usdt": 244.0,
      "count": 1,
-     "buyer": "0x2747ad71ff7532c9a6d66f51c7490f8505da5a1d",
      "ids_min": 1,
      "ids_max": 1
     },
@@ -4200,6 +4777,23 @@
     "distinct_printings": 308,
     "distinct_species": 0,
     "is_pokemon_pack": false
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 25,
+    "sets_api_served": 25,
+    "local_vs_api_match": 25,
+    "direct_onchain_commitment_checked": 25,
+    "direct_onchain_match": 25,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 5190,
+    "checkout_success_draws": 10022,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   },
   {
@@ -4294,11 +4888,9 @@
      "block": 116628471,
      "day": "2026-08-18",
      "block_time": null,
-     "tx_hash": "0xb12e2e20405d422dcd234851512f2a73d057f6be22f03079aee0d6965aeedf1d",
      "log_index": 761,
      "unit_usdt": 88.0,
      "count": 1,
-     "buyer": "0xe5af9053449f83e0972dd94dd4e2614dedf4e9f8",
      "ids_min": 893,
      "ids_max": 893
     },
@@ -4400,7 +4992,48 @@
     "distinct_printings": 581,
     "distinct_species": 229,
     "is_pokemon_pack": true
+   },
+   "core_product": false,
+   "merkle_root_evidence": {
+    "sets_local_recomputed": 22,
+    "sets_api_served": 22,
+    "local_vs_api_match": 22,
+    "direct_onchain_commitment_checked": 22,
+    "direct_onchain_match": 22,
+    "status": "verified_all_three_levels",
+    "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
+   },
+   "payment_evidence_levels": {
+    "checkout_success_events_decoded": 3754,
+    "checkout_success_draws": 6254,
+    "usdt_transfer_full_history_reconciled": null,
+    "usdt_transfer_reconciled_sample_total": 0,
+    "status": "events_verified_full_USDT_transfer_reconciliation_not_done_targeted_sample_25_of_25"
    }
   }
- ]
+ ],
+ "gate_data_version": "v1.1.0-gate-data",
+ "merkle_root_summary": {
+  "sets_total": 3716,
+  "local_vs_api_match": 3716,
+  "direct_onchain_checked": 3716,
+  "direct_onchain_match": 3716,
+  "direct_onchain_mismatch_or_unavailable": 0,
+  "pinned_block": 139482388,
+  "block_hash": "0x4f0ea8043a6924559e6cafb2c9e14b4e289ef1f930cd2a27d6e69e419d341e5a",
+  "note": "Three separate evidence levels: local recomputation, Fair API served root, and direct on-chain merkleRoots(packId,setId) read at a pinned block."
+ },
+ "payment_evidence_summary": {
+  "level_1_checkout_success_events": "full decoded archive; counts are events/draws, not reconciled bank receipts",
+  "level_2_usdt_transfer_reconciliation": "not performed for full history in this round; targeted 25-tx sample (5 per core pack) matched CheckoutSuccess totalCost to USDT Transfer 25/25",
+  "level_3_independently_verified_payments": "25 targeted receipts only; full-history USDT Transfer coverage unknown",
+  "sample_source": "reports/payment_evidence_sample.json (local restricted evidence; public output contains aggregate only)"
+ },
+ "date_conventions": {
+  "historical_pool_draw_date": "chain_first_day / chain_last_day from matched on-chain draws per completed set",
+  "chain_payment_date": "payment first/last day from CheckoutSuccess archive",
+  "data_scrape_date": "2026-12-15 (Fair/Gacha public snapshots)",
+  "valuation_date": "unknown; Fair API supplies no per-card valuation timestamp",
+  "current_public_product_config_date": "2026-12-15"
+ }
 }

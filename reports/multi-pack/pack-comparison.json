@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T10:02:42Z",
+ "generated_at": "2026-12-15T12:29:51+00:00",
  "data_window": {
   "chain_scan_start_block": 109761507,
   "chain_scan_head_block": 139465068,
@@ -34,7 +34,12 @@
     "chain_payment_last_day": "2026-12-15"
    },
    "reliable_for_comparison": true,
-   "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API."
+   "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API.",
+   "binance_name": "Storm",
+   "machine_name": "Pandora Pro 184",
+   "core_product": true,
+   "official_current_expected_value_usd": 188.0,
+   "official_current_max_value_usd": 6300.0
   },
   {
    "pack_id": "0x347ba3e1d2875a0e9e09a378369f6105a6a5f3d2a5c0a51b6837da4beb52dd7d",
@@ -90,7 +95,12 @@
     "chain_payment_last_day": "2026-12-15"
    },
    "reliable_for_comparison": true,
-   "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API."
+   "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API.",
+   "binance_name": "Lucky",
+   "machine_name": "BW x Renaiss 128",
+   "core_product": true,
+   "official_current_expected_value_usd": null,
+   "official_current_max_value_usd": null
   },
   {
    "pack_id": "0x4de1e3c158c8630faa2db4e6c5250933188c4990ba30640a44a41eb6732d257d",
@@ -118,7 +128,12 @@
     "chain_payment_last_day": "2026-12-15"
    },
    "reliable_for_comparison": true,
-   "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API."
+   "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API.",
+   "binance_name": "Silver",
+   "machine_name": "PANDORA 48",
+   "core_product": true,
+   "official_current_expected_value_usd": 48.0,
+   "official_current_max_value_usd": 480.96
   },
   {
    "pack_id": "0x6c2cb6f547d4470786186cac4808dd04ef30f1eb71a94347129d20f5770fb403",
@@ -146,7 +161,12 @@
     "chain_payment_last_day": "2026-12-15"
    },
    "reliable_for_comparison": true,
-   "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API."
+   "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API.",
+   "binance_name": "Gold",
+   "machine_name": "PANDORA 88 Plus",
+   "core_product": true,
+   "official_current_expected_value_usd": 88.97,
+   "official_current_max_value_usd": 879.06
   },
   {
    "pack_id": "0xcf11308cc7c642554a781b039a63a542c2f20b36f904b5b6981d48a2f76a5f90",
@@ -174,7 +194,12 @@
     "chain_payment_last_day": "2026-12-15"
    },
    "reliable_for_comparison": true,
-   "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API."
+   "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API.",
+   "binance_name": "Bronze",
+   "machine_name": "PANDORA 28",
+   "core_product": true,
+   "official_current_expected_value_usd": 28.3,
+   "official_current_max_value_usd": 279.04
   },
   {
    "pack_id": "0xfe35d4de033fa6ffd14fb4e6a74ffef5ea2fc3ae6666a78d33c4bfb860e056fe",
@@ -374,5 +399,230 @@
   "tokens_repeated_across_sets_same_pack": 37883,
   "max_set_appearances_same_pack": 811,
   "note": "Global asset identity = token_id on shared registry contract 0xf864…5b30. Per-pack distinct_nfts is pack-scoped; cross-pack duplicate tokenIds represent one shared NFT asset appearing in multiple machines/sets, while each slot appearance remains a distinct draw opportunity."
+ },
+ "core_packs": [
+  {
+   "key": "bronze",
+   "binance_name": "Bronze",
+   "binance_name_zh": "青铜包",
+   "machine_name": "PANDORA 28",
+   "pack_id": "0xcf11308cc7c642554a781b039a63a542c2f20b36f904b5b6981d48a2f76a5f90",
+   "price_usdt": 28.0,
+   "official_current_expected_value_usd": 28.3,
+   "official_current_expected_value_status": "verified_public_metadata",
+   "official_active_set_expected_value_usd": 28.64,
+   "official_current_max_value_usd": 279.04,
+   "official_current_max_status": "verified_public_snapshot",
+   "user_observed_values": {
+    "observed_on": "2026-12-15",
+    "price_usdt": 28.0,
+    "max_value_usd": 280.0,
+    "expected_value_usd": 28.3,
+    "community_buyback_pct": 90
+   },
+   "historical_mean_reference_value_usd": 29.1599,
+   "historical_median_reference_value_usd": 24.0,
+   "historical_max_reference_value_usd": 916.55,
+   "historical_min_reference_value_usd": 17.23,
+   "historical_sets": 1504,
+   "historical_slots": 383961,
+   "historical_value_slots": 383961,
+   "historical_mean_reference_value_status": "verified_fair_valueInUsd_historical_merge",
+   "historical_statistics_note": "Historical stats merge all completed sets of the shared machine (all channels), pre-buyback valueInUsd; not current remaining pool. Lucky historical values are pre-bonus base values.",
+   "data_dates": {
+    "pool_draw_first_day": "2026-08-28",
+    "pool_draw_last_day": "2026-12-15",
+    "set_formation_trigger_min": "2026-08-28T06:05:07.382Z",
+    "set_formation_trigger_max": "2026-12-14T16:44:55.411Z",
+    "valuation_date": "unknown",
+    "valuation_date_note": "Fair API does not provide a per-card valuation timestamp; set genesis trigger time is not a valuation timestamp.",
+    "fair_snapshot_collected_on": "2026-12-15",
+    "onchain_chain_head_day": "2026-12-15",
+    "public_product_config_snapshot_on": "2026-12-15"
+   },
+   "payment_dates": {
+    "first_day": "2026-08-28",
+    "last_day": "2026-12-15"
+   }
+  },
+  {
+   "key": "silver",
+   "binance_name": "Silver",
+   "binance_name_zh": "白银包",
+   "machine_name": "PANDORA 48",
+   "pack_id": "0x4de1e3c158c8630faa2db4e6c5250933188c4990ba30640a44a41eb6732d257d",
+   "price_usdt": 48.0,
+   "official_current_expected_value_usd": 48.0,
+   "official_current_expected_value_status": "verified_public_metadata",
+   "official_active_set_expected_value_usd": 49.1,
+   "official_current_max_value_usd": 480.96,
+   "official_current_max_status": "verified_public_snapshot",
+   "user_observed_values": {
+    "observed_on": "2026-12-15",
+    "price_usdt": 48.0,
+    "max_value_usd": 480.96,
+    "expected_value_usd": 48.0,
+    "community_buyback_pct": 90
+   },
+   "historical_mean_reference_value_usd": 50.5603,
+   "historical_median_reference_value_usd": 48.0,
+   "historical_max_reference_value_usd": 1617.96,
+   "historical_min_reference_value_usd": 24.0,
+   "historical_sets": 1663,
+   "historical_slots": 342759,
+   "historical_value_slots": 342759,
+   "historical_mean_reference_value_status": "verified_fair_valueInUsd_historical_merge",
+   "historical_statistics_note": "Historical stats merge all completed sets of the shared machine (all channels), pre-buyback valueInUsd; not current remaining pool. Lucky historical values are pre-bonus base values.",
+   "data_dates": {
+    "pool_draw_first_day": "2026-08-20",
+    "pool_draw_last_day": "2026-12-14",
+    "set_formation_trigger_min": "2026-08-20T07:25:40.790Z",
+    "set_formation_trigger_max": "2026-12-13T14:04:30.953Z",
+    "valuation_date": "unknown",
+    "valuation_date_note": "Fair API does not provide a per-card valuation timestamp; set genesis trigger time is not a valuation timestamp.",
+    "fair_snapshot_collected_on": "2026-12-15",
+    "onchain_chain_head_day": "2026-12-15",
+    "public_product_config_snapshot_on": "2026-12-15"
+   },
+   "payment_dates": {
+    "first_day": "2026-08-20",
+    "last_day": "2026-12-15"
+   }
+  },
+  {
+   "key": "gold",
+   "binance_name": "Gold",
+   "binance_name_zh": "黄金包",
+   "machine_name": "PANDORA 88 Plus",
+   "pack_id": "0x6c2cb6f547d4470786186cac4808dd04ef30f1eb71a94347129d20f5770fb403",
+   "price_usdt": 88.0,
+   "official_current_expected_value_usd": 88.97,
+   "official_current_expected_value_status": "verified_public_metadata",
+   "official_active_set_expected_value_usd": 89.97,
+   "official_current_max_value_usd": 879.06,
+   "official_current_max_status": "verified_public_snapshot",
+   "user_observed_values": {
+    "observed_on": "2026-12-15",
+    "price_usdt": 88.0,
+    "max_value_usd": 879.06,
+    "expected_value_usd": 88.97,
+    "community_buyback_pct": 90
+   },
+   "historical_mean_reference_value_usd": 89.9392,
+   "historical_median_reference_value_usd": 65.0,
+   "historical_max_reference_value_usd": 3407.48,
+   "historical_min_reference_value_usd": 44.0,
+   "historical_sets": 182,
+   "historical_slots": 38128,
+   "historical_value_slots": 38128,
+   "historical_mean_reference_value_status": "verified_fair_valueInUsd_historical_merge",
+   "historical_statistics_note": "Historical stats merge all completed sets of the shared machine (all channels), pre-buyback valueInUsd; not current remaining pool. Lucky historical values are pre-bonus base values.",
+   "data_dates": {
+    "pool_draw_first_day": "2026-10-30",
+    "pool_draw_last_day": "2026-12-14",
+    "set_formation_trigger_min": "2026-10-30T19:48:24.539Z",
+    "set_formation_trigger_max": "2026-12-13T11:41:44.047Z",
+    "valuation_date": "unknown",
+    "valuation_date_note": "Fair API does not provide a per-card valuation timestamp; set genesis trigger time is not a valuation timestamp.",
+    "fair_snapshot_collected_on": "2026-12-15",
+    "onchain_chain_head_day": "2026-12-15",
+    "public_product_config_snapshot_on": "2026-12-15"
+   },
+   "payment_dates": {
+    "first_day": "2026-10-30",
+    "last_day": "2026-12-15"
+   }
+  },
+  {
+   "key": "lucky",
+   "binance_name": "Lucky",
+   "binance_name_zh": "幸运包",
+   "machine_name": "BW x Renaiss 128",
+   "pack_id": "0x3ae077b5fe295582972b50943e3efd4f3110d01b1aa1ec9032e56a2579b02611",
+   "price_usdt": 128.0,
+   "official_current_expected_value_usd": null,
+   "official_current_expected_value_status": "unknown_builder_gated",
+   "official_active_set_expected_value_usd": null,
+   "official_current_max_value_usd": null,
+   "official_current_max_status": "unknown_builder_gated",
+   "user_observed_values": null,
+   "historical_mean_reference_value_usd": 130.8436,
+   "historical_median_reference_value_usd": 95.49,
+   "historical_max_reference_value_usd": 1275.91,
+   "historical_min_reference_value_usd": 85.0,
+   "historical_sets": 171,
+   "historical_slots": 55709,
+   "historical_value_slots": 55709,
+   "historical_mean_reference_value_status": "verified_fair_valueInUsd_historical_merge",
+   "historical_statistics_note": "Historical stats merge all completed sets of the shared machine (all channels), pre-buyback valueInUsd; not current remaining pool. Lucky historical values are pre-bonus base values.",
+   "data_dates": {
+    "pool_draw_first_day": "2026-11-24",
+    "pool_draw_last_day": "2026-12-13",
+    "set_formation_trigger_min": "2026-11-24T19:31:31.458Z",
+    "set_formation_trigger_max": "2026-12-12T09:18:55.365Z",
+    "valuation_date": "unknown",
+    "valuation_date_note": "Fair API does not provide a per-card valuation timestamp; set genesis trigger time is not a valuation timestamp.",
+    "fair_snapshot_collected_on": "2026-12-15",
+    "onchain_chain_head_day": "2026-12-15",
+    "public_product_config_snapshot_on": "2026-12-15"
+   },
+   "payment_dates": {
+    "first_day": "2026-11-24",
+    "last_day": "2026-12-15"
+   }
+  },
+  {
+   "key": "storm",
+   "binance_name": "Storm",
+   "binance_name_zh": "风暴包",
+   "machine_name": "Pandora Pro 184",
+   "pack_id": "0x08279a1a8f3e2c9e913f736d19af3c373360e1dd53fbb07f303dd4433dba56e2",
+   "price_usdt": 184.0,
+   "official_current_expected_value_usd": 188.0,
+   "official_current_expected_value_status": "verified_public_metadata",
+   "official_active_set_expected_value_usd": 188.07,
+   "official_current_max_value_usd": 6300.0,
+   "official_current_max_status": "verified_public_snapshot",
+   "user_observed_values": {
+    "observed_on": "2026-12-15",
+    "price_usdt": 184.0,
+    "max_value_usd": 6300.0,
+    "expected_value_usd": 188.0,
+    "community_buyback_pct": 90
+   },
+   "historical_mean_reference_value_usd": 188.0982,
+   "historical_median_reference_value_usd": 81.0,
+   "historical_max_reference_value_usd": 6300.0,
+   "historical_min_reference_value_usd": 73.0,
+   "historical_sets": 102,
+   "historical_slots": 39970,
+   "historical_value_slots": 39970,
+   "historical_mean_reference_value_status": "verified_fair_valueInUsd_historical_merge",
+   "historical_statistics_note": "Historical stats merge all completed sets of the shared machine (all channels), pre-buyback valueInUsd; not current remaining pool. Lucky historical values are pre-bonus base values.",
+   "data_dates": {
+    "pool_draw_first_day": "2026-11-26",
+    "pool_draw_last_day": "2026-12-14",
+    "set_formation_trigger_min": "2026-11-26T14:42:31.568Z",
+    "set_formation_trigger_max": "2026-12-12T16:21:38.170Z",
+    "valuation_date": "unknown",
+    "valuation_date_note": "Fair API does not provide a per-card valuation timestamp; set genesis trigger time is not a valuation timestamp.",
+    "fair_snapshot_collected_on": "2026-12-15",
+    "onchain_chain_head_day": "2026-12-15",
+    "public_product_config_snapshot_on": "2026-12-15"
+   },
+   "payment_dates": {
+    "first_day": "2026-11-26",
+    "last_day": "2026-12-15"
+   }
+  }
+ ],
+ "gate_data_version": "v1.1.0-gate-data",
+ "table_definition": "Table 1 core comparison: five Pokemon packs only. Excluded: Navigator/Captain (One Piece), PANDORA 248 (no reliable Binance access evidence), legacy PANDORA 88 (not primary Binance machine).",
+ "date_conventions": {
+  "historical_pool_draw_dates": "chain_first_day/chain_last_day of matched draws",
+  "payment_dates": "CheckoutSuccess archive first/last day",
+  "fair_snapshot_collected_on": "2026-12-15",
+  "valuation_date": "unknown",
+  "public_product_config_snapshot_on": "2026-12-15"
  }
 }

@@ -1,0 +1,406 @@
+{
+ "generated_at": "2026-12-15T12:29:23+00:00",
+ "data_status": "verified_with_documented_limits",
+ "field_definitions": {
+  "fair_reference_value": {
+   "api_field": "valueInUsd",
+   "unit": "USD cents (integer)",
+   "set_by": "Fair set construction; included in Merkle leaf as uint256",
+   "fixed": "per set lifetime",
+   "status": "verified"
+  },
+  "base_buyback_value": {
+   "api_field": "buybackBaseValueInUsd (before bonus: buybackBonus.originalBuybackBaseValueInUSD)",
+   "unit": "USD cents (integer)",
+   "set_by": "BBBV fixed when set is formed; for non-bonus core packs equals set-time Fair valueInUsd",
+   "status": "verified_for_non_bonus_packs_partial_for_lucky"
+  },
+  "boosted_buyback_value": {
+   "api_field": "buybackBaseValueInUsd after bonus / buybackBonus.bonusBps",
+   "unit": "USD cents (bonus included)",
+   "status": "not_applicable_non_bonus_unknown_per_card_lucky"
+  },
+  "buyback_rate": {
+   "api_field": "buybackConfig[].buybackPercentage / buybackTiers[].buybackPercentage",
+   "unit": "percent",
+   "status": "verified"
+  },
+  "quoted_buyback_amount": {
+   "api_field": "buybackTiers[].amountInUsdt",
+   "unit": "USDT 18 decimals",
+   "formula_documented": "base value * applicable rate",
+   "status": "modeled_not_actual_linked"
+  },
+  "actual_net_received": {
+   "source": "on-chain USDT Transfer / actual receipt",
+   "status": "unknown_no_linked_closed_loop_sample"
+  }
+ },
+ "evidence": {
+  "fair_merkle_leaf_rule": {
+   "source": "Renaiss-Protocol/renaiss-fair @ 2693a0a178b1d48a1946f4699c0d969c71bf90b4",
+   "file": "apps/web/lib/merkle.ts",
+   "rule": "leaf = keccak256(abi.encode(tokenId, salt, valueInUsd)); root compared with vending-machine merkleRoots(packId,setId)"
+  },
+  "merkle_roots": {
+   "sets_total": 3716,
+   "local_vs_api_match": 3716,
+   "direct_onchain_match": 3716,
+   "onchain_mismatch_or_unavailable": 0,
+   "pinned_block": 139482388,
+   "block_hash": "0x4f0ea8043a6924559e6cafb2c9e14b4e289ef1f930cd2a27d6e69e419d341e5a",
+   "status": "verified_all_three_levels"
+  },
+  "public_docs": {
+   "source": "https://docs.renaiss.xyz/gacha.md and API schemas",
+   "rules": [
+    "buybackBaseValueInUsd is catalog/tier base; buybackTiers amountInUsdt is current payout; offer tiers include bonus",
+    "buybackBonus.originalBuybackBaseValueInUSD is pre-bonus value; bonusBps is e.g. 2000 for +20%; returned base values and tier amounts already include bonus",
+    "window starts at draw resolution; pack buybackConfig at draw time governs that draw"
+   ]
+  },
+  "public_draw_history_samples": [
+   {
+    "pack": "Bronze",
+    "pack_id": "0xcf11308cc7c642554a781b039a63a542c2f20b36f904b5b6981d48a2f76a5f90",
+    "sample_size": 100,
+    "present_in_completed_fair_sets": 100,
+    "exact_valueInUsd_equals_draw_bbbv": 100,
+    "value_differs_from_all_historical_sets": 0,
+    "not_yet_in_completed_fair_sets": 0,
+    "mismatch_examples": [],
+    "source": "GET /v2/gacha/packs/pandora-28/pull-history?limit=100 snapshot 2026-12-15"
+   },
+   {
+    "pack": "Silver",
+    "pack_id": "0x4de1e3c158c8630faa2db4e6c5250933188c4990ba30640a44a41eb6732d257d",
+    "sample_size": 100,
+    "present_in_completed_fair_sets": 100,
+    "exact_valueInUsd_equals_draw_bbbv": 100,
+    "value_differs_from_all_historical_sets": 0,
+    "not_yet_in_completed_fair_sets": 0,
+    "mismatch_examples": [],
+    "source": "GET /v2/gacha/packs/pandora-48/pull-history?limit=100 snapshot 2026-12-15"
+   },
+   {
+    "pack": "Gold",
+    "pack_id": "0x6c2cb6f547d4470786186cac4808dd04ef30f1eb71a94347129d20f5770fb403",
+    "sample_size": 100,
+    "present_in_completed_fair_sets": 98,
+    "exact_valueInUsd_equals_draw_bbbv": 96,
+    "value_differs_from_all_historical_sets": 2,
+    "not_yet_in_completed_fair_sets": 2,
+    "mismatch_examples": [
+     {
+      "name": "#331 Charizard ex",
+      "draw_bbbv_cents": 11041,
+      "fair_values_by_latest_sets": [
+       [
+        165,
+        10699
+       ],
+       [
+        157,
+        10699
+       ],
+       [
+        147,
+        10699
+       ]
+      ]
+     },
+     {
+      "name": "#76 Galarian Zapdos V",
+      "draw_bbbv_cents": 12054,
+      "fair_values_by_latest_sets": [
+       [
+        151,
+        10006
+       ],
+       [
+        147,
+        10318
+       ],
+       [
+        144,
+        10318
+       ]
+      ]
+     }
+    ],
+    "source": "GET /v2/gacha/packs/pandora-88-plus/pull-history?limit=100 snapshot 2026-12-15"
+   },
+   {
+    "pack": "Storm",
+    "pack_id": "0x08279a1a8f3e2c9e913f736d19af3c373360e1dd53fbb07f303dd4433dba56e2",
+    "sample_size": 100,
+    "present_in_completed_fair_sets": 100,
+    "exact_valueInUsd_equals_draw_bbbv": 99,
+    "value_differs_from_all_historical_sets": 1,
+    "not_yet_in_completed_fair_sets": 0,
+    "mismatch_examples": [
+     {
+      "name": "#84 Acerola's Mischief",
+      "draw_bbbv_cents": 7510,
+      "fair_values_by_latest_sets": [
+       [
+        15,
+        8757
+       ]
+      ]
+     }
+    ],
+    "source": "GET /v2/gacha/packs/pandora-pro-184/pull-history?limit=100 snapshot 2026-12-15"
+   }
+  ],
+  "public_catalog_content_samples": [
+   {
+    "pack": "Bronze",
+    "pack_id": "0xcf11308cc7c642554a781b039a63a542c2f20b36f904b5b6981d48a2f76a5f90",
+    "sample_size": 100,
+    "sample_description": "first 100 entries of public pack-content catalog preview (not full 5k-16k catalog)",
+    "present_in_completed_fair_sets": 62,
+    "catalog_bbbv_equals_some_historical_valueInUsd": 49,
+    "note": "Current catalog BBBV can refresh when a token re-enters a later set; set-time Fair valueInUsd stays fixed per set."
+   },
+   {
+    "pack": "Silver",
+    "pack_id": "0x4de1e3c158c8630faa2db4e6c5250933188c4990ba30640a44a41eb6732d257d",
+    "sample_size": 100,
+    "sample_description": "first 100 entries of public pack-content catalog preview (not full 5k-16k catalog)",
+    "present_in_completed_fair_sets": 66,
+    "catalog_bbbv_equals_some_historical_valueInUsd": 50,
+    "note": "Current catalog BBBV can refresh when a token re-enters a later set; set-time Fair valueInUsd stays fixed per set."
+   },
+   {
+    "pack": "Gold",
+    "pack_id": "0x6c2cb6f547d4470786186cac4808dd04ef30f1eb71a94347129d20f5770fb403",
+    "sample_size": 100,
+    "sample_description": "first 100 entries of public pack-content catalog preview (not full 5k-16k catalog)",
+    "present_in_completed_fair_sets": 62,
+    "catalog_bbbv_equals_some_historical_valueInUsd": 50,
+    "note": "Current catalog BBBV can refresh when a token re-enters a later set; set-time Fair valueInUsd stays fixed per set."
+   },
+   {
+    "pack": "Storm",
+    "pack_id": "0x08279a1a8f3e2c9e913f736d19af3c373360e1dd53fbb07f303dd4433dba56e2",
+    "sample_size": 100,
+    "sample_description": "first 100 entries of public pack-content catalog preview (not full 5k-16k catalog)",
+    "present_in_completed_fair_sets": 86,
+    "catalog_bbbv_equals_some_historical_valueInUsd": 73,
+    "note": "Current catalog BBBV can refresh when a token re-enters a later set; set-time Fair valueInUsd stays fixed per set."
+   }
+  ],
+  "payment_receipt_sample": {
+   "sample_size": 25,
+   "receipt_status_ok": 25,
+   "checkout_decoded_match": 25,
+   "usdt_transfer_reconciled": 25,
+   "per_pack": {
+    "Bronze": 5,
+    "Silver": 5,
+    "Gold": 5,
+    "Lucky": 5,
+    "Storm": 5
+   },
+   "status": "verified_targeted_sample_only"
+  }
+ },
+ "pack_conclusions": [
+  {
+   "pack": "Bronze",
+   "pack_id": "0xcf11308cc7c642554a781b039a63a542c2f20b36f904b5b6981d48a2f76a5f90",
+   "fair_reference_value": {
+    "source_field": "Fair API valueInUsd (integer USD cents)",
+    "status": "verified",
+    "meaning": "Set-construction base value committed in Merkle leaf; fixed per set."
+   },
+   "base_buyback_value": {
+    "status": "verified_equal_for_set_time_bbbv",
+    "meaning": "For this non-bonus pack, BBBV is the set-time base value; Fair valueInUsd is the archived per-set BBBV before applying the time rate. Current public Gacha draw history matches Fair valueInUsd for 100/100, 100/100, 96/98 present, etc. as available."
+   },
+   "boosted_buyback_value": {
+    "status": "not_applicable",
+    "meaning": "No post-draw bonus is defined for this pack; equals base value."
+   },
+   "buyback_rate": {
+    "status": "verified_current_rule",
+    "values": [
+     90,
+     85,
+     50
+    ],
+    "windows_seconds": [
+     3600,
+     86400,
+     259200
+    ],
+    "note": "Current public buybackConfig; applying to historical pools is a current-rule retrospective scenario."
+   },
+   "quoted_buyback_amount": {
+    "status": "modeled",
+    "meaning": "BBBV * applicable rate using exact integer math; actual quote page amount not linked per draw."
+   },
+   "actual_net_received": {
+    "status": "unknown",
+    "meaning": "No closed-loop draw->buyback->USDT receipt match for this pack/card."
+   }
+  },
+  {
+   "pack": "Silver",
+   "pack_id": "0x4de1e3c158c8630faa2db4e6c5250933188c4990ba30640a44a41eb6732d257d",
+   "fair_reference_value": {
+    "source_field": "Fair API valueInUsd (integer USD cents)",
+    "status": "verified",
+    "meaning": "Set-construction base value committed in Merkle leaf; fixed per set."
+   },
+   "base_buyback_value": {
+    "status": "verified_equal_for_set_time_bbbv",
+    "meaning": "For this non-bonus pack, BBBV is the set-time base value; Fair valueInUsd is the archived per-set BBBV before applying the time rate. Current public Gacha draw history matches Fair valueInUsd for 100/100, 100/100, 96/98 present, etc. as available."
+   },
+   "boosted_buyback_value": {
+    "status": "not_applicable",
+    "meaning": "No post-draw bonus is defined for this pack; equals base value."
+   },
+   "buyback_rate": {
+    "status": "verified_current_rule",
+    "values": [
+     90,
+     85,
+     50
+    ],
+    "windows_seconds": [
+     3600,
+     86400,
+     259200
+    ],
+    "note": "Current public buybackConfig; applying to historical pools is a current-rule retrospective scenario."
+   },
+   "quoted_buyback_amount": {
+    "status": "modeled",
+    "meaning": "BBBV * applicable rate using exact integer math; actual quote page amount not linked per draw."
+   },
+   "actual_net_received": {
+    "status": "unknown",
+    "meaning": "No closed-loop draw->buyback->USDT receipt match for this pack/card."
+   }
+  },
+  {
+   "pack": "Gold",
+   "pack_id": "0x6c2cb6f547d4470786186cac4808dd04ef30f1eb71a94347129d20f5770fb403",
+   "fair_reference_value": {
+    "source_field": "Fair API valueInUsd (integer USD cents)",
+    "status": "verified",
+    "meaning": "Set-construction base value committed in Merkle leaf; fixed per set."
+   },
+   "base_buyback_value": {
+    "status": "verified_equal_for_set_time_bbbv",
+    "meaning": "For this non-bonus pack, BBBV is the set-time base value; Fair valueInUsd is the archived per-set BBBV before applying the time rate. Current public Gacha draw history matches Fair valueInUsd for 100/100, 100/100, 96/98 present, etc. as available."
+   },
+   "boosted_buyback_value": {
+    "status": "not_applicable",
+    "meaning": "No post-draw bonus is defined for this pack; equals base value."
+   },
+   "buyback_rate": {
+    "status": "verified_current_rule",
+    "values": [
+     90,
+     85,
+     50
+    ],
+    "windows_seconds": [
+     3600,
+     86400,
+     259200
+    ],
+    "note": "Current public buybackConfig; applying to historical pools is a current-rule retrospective scenario."
+   },
+   "quoted_buyback_amount": {
+    "status": "modeled",
+    "meaning": "BBBV * applicable rate using exact integer math; actual quote page amount not linked per draw."
+   },
+   "actual_net_received": {
+    "status": "unknown",
+    "meaning": "No closed-loop draw->buyback->USDT receipt match for this pack/card."
+   }
+  },
+  {
+   "pack": "Lucky",
+   "pack_id": "0x3ae077b5fe295582972b50943e3efd4f3110d01b1aa1ec9032e56a2579b02611",
+   "fair_reference_value": {
+    "source_field": "Fair API valueInUsd (integer USD cents)",
+    "status": "verified",
+    "meaning": "Set-construction base value committed in Merkle leaf; fixed per set."
+   },
+   "base_buyback_value": {
+    "status": "verified_as_pre_bonus_base",
+    "meaning": "Original buyback base value before Lucky bonus; docs define buybackBonus.originalBuybackBaseValueInUSD separately from boosted base. Fair valueInUsd is not boosted by the post-draw lucky mechanic."
+   },
+   "boosted_buyback_value": {
+    "status": "unknown_per_card",
+    "meaning": "Post-draw BBBV includes card-specific bonusBps; exact bonus is not present in Fair archived slots and public pack/draw endpoints are builder-gated for this pack."
+   },
+   "buyback_rate": {
+    "status": "verified",
+    "values": [
+     90,
+     85,
+     50
+    ],
+    "windows_seconds": [
+     3600,
+     86400,
+     259200
+    ]
+   },
+   "quoted_buyback_amount": {
+    "status": "unknown_formal",
+    "meaning": "Only conditional bounds are provided separately; no single midpoint is treated as a real quote."
+   },
+   "actual_net_received": {
+    "status": "unknown",
+    "meaning": "No linked actual Lucky order/buyback/USDT receipt sample was obtained."
+   }
+  },
+  {
+   "pack": "Storm",
+   "pack_id": "0x08279a1a8f3e2c9e913f736d19af3c373360e1dd53fbb07f303dd4433dba56e2",
+   "fair_reference_value": {
+    "source_field": "Fair API valueInUsd (integer USD cents)",
+    "status": "verified",
+    "meaning": "Set-construction base value committed in Merkle leaf; fixed per set."
+   },
+   "base_buyback_value": {
+    "status": "verified_equal_for_set_time_bbbv",
+    "meaning": "For this non-bonus pack, BBBV is the set-time base value; Fair valueInUsd is the archived per-set BBBV before applying the time rate. Current public Gacha draw history matches Fair valueInUsd for 100/100, 100/100, 96/98 present, etc. as available."
+   },
+   "boosted_buyback_value": {
+    "status": "not_applicable",
+    "meaning": "No post-draw bonus is defined for this pack; equals base value."
+   },
+   "buyback_rate": {
+    "status": "verified_current_rule",
+    "values": [
+     90,
+     85,
+     50
+    ],
+    "windows_seconds": [
+     3600,
+     86400,
+     259200
+    ],
+    "note": "Current public buybackConfig; applying to historical pools is a current-rule retrospective scenario."
+   },
+   "quoted_buyback_amount": {
+    "status": "modeled",
+    "meaning": "BBBV * applicable rate using exact integer math; actual quote page amount not linked per draw."
+   },
+   "actual_net_received": {
+    "status": "unknown",
+    "meaning": "No closed-loop draw->buyback->USDT receipt match for this pack/card."
+   }
+  }
+ ],
+ "critical_rule": "Do not assume all six fields are equal. For non-bonus core packs, historical set-time base BBBV = Fair valueInUsd and boosted value equals base; for Lucky, Fair valueInUsd is pre-bonus base and boosted BBBV is card-specific, so formal Lucky buyback probability remains unknown."
+}
