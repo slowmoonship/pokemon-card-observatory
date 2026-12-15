@@ -348,7 +348,7 @@ function dailyLedger(days) {
   return `<details class="details-block"><summary>${tr("展开每日付款明细", "Daily payment breakdown")}</summary>
     <div class="daily-scroll" tabindex="0"><table><thead><tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>
     ${days.map(d => `<tr><th>${d.date}</th>${[num(d.transactions), num(d.transactions - (d.batches["1"] || 0)),
-      num(d.buyers), num(d.draws/d.transactions,2), num(d.debitUSDT), num(Number(d.gasWei)/1e18/d.draws,10)]
+      num(d.buyers), num(d.transactions ? d.draws/d.transactions : null,2), num(d.debitUSDT), num(d.draws ? Number(d.gasWei)/1e18/d.draws : null,10)]
       .map(v => `<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`;
 }
 

@@ -105,3 +105,93 @@ class Refresh(unittest.TestCase):
         self.assertEqual(o['sample']-o['sampleInventory']-o['sampleVault']-life['burned'],9)
         self.assertEqual(o['height'],139198140)
         self.assertEqual(o['supply'],32105)
+
+
+class ZeroDay(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        (self.root/'bw').mkdir()
+        self.out = self.root/'daily'
+        self.today = daily.datetime.now(daily.timezone.utc).date()
+
+    def collect(self, count=1, logs=None, growth=0):
+        start = self.today - timedelta(days=count)
+        put(self.root/'bw/summary.json', dict(anchor='a', days=[
+            dict(date=str(start-timedelta(days=1)), lastId=5, lastBlock=10, closeSupply=4)]))
+        edges = [dict(before=str(start+timedelta(days=i)), block=10+i,
+                      next=6+i*growth, hash=chr(97+i)) for i in range(count+1)]
+        pages = [[dict(header=dict(number=e['block'], hash=e['hash'],
+                  timestamp=daily.chain.timestamp(edges[i]['before'])), logs=logs or [])]
+                 for i,e in enumerate(edges[1:])]
+        with patch.object(daily, 'boundaries', side_effect=list(zip(edges,edges[1:]))), \
+             patch.object(daily.chain, 'query', side_effect=pages), \
+             patch.object(daily.chain, 'verify', return_value=dict(supply=[4,4])), \
+             patch.object(daily.chain, 'block', side_effect=edges[1:]):
+            daily.refresh(self.root, self.out)
+        return read(self.out/'complete.json')['days']
+
+    def test_complete_zero(self):
+        row, = self.collect()
+        projected, = daily.project([row])
+        self.assertEqual([projected[k] for k in ('draws','transactions','debitUSDT','gasWei')], [0,0,0,'0'])
+        self.assertNotIn('verifiedZero', projected)
+
+    def test_missing_proof(self):
+        row, = self.collect()
+        del row['verifiedZero']
+        with self.assertRaises(ValueError):
+            daily.project([row])
+
+    def test_counter_growth(self):
+        with self.assertRaisesRegex(ValueError, 'payment coverage'):
+            self.collect(growth=1)
+        self.assertFalse((self.out/'complete.json').exists())
+
+    def test_empty_response(self):
+        with patch.object(daily.chain,'query',return_value=[]):
+            with self.assertRaisesRegex(ValueError, 'empty archive'):
+                daily.chain.collect(self.root,1,100,'a')
+        with self.assertRaisesRegex(ValueError, 'missing archive'):
+            daily.chain.summarize(str(self.today),dict(lo=1,hi=100,rows=[]),set(),{})
+
+    def test_nft_transfer(self):
+        import bw_assets
+        logs = [dict(address=daily.chain.NFT, transactionHash='tx', logIndex=1,
+                     topics=[daily.chain.TRANSFER]+[f'0x{i:064x}' for i in (1,2,3)])]
+        row, = self.collect(logs=logs)
+        path = self.out/(row['date']+'.json.gz')
+        days = bw_assets.replay([path],self.root,4,self.root/'assets.json')
+        self.assertEqual((row['draws'],days[0]['transfer']), (0,1))
+
+    def test_consecutive(self):
+        days = self.collect(3)
+        self.assertEqual([d['lastId'] for d in days], [5]*3)
+        self.assertEqual(len(daily.project(days)),3)
+
+    def test_paid_after_zero(self):
+        row, = self.collect()
+        paid = dict(row, date=str(self.today), firstBlock=12,lastBlock=13, draws=1, buyers=1,
+                    transactions=1,checkouts=1,batches={'1':1},gasWei='2',
+                    unitPrices={str(128*10**18):1},usdtWei=str(128*10**18))
+        del paid['verifiedZero']
+        self.assertEqual([r['debitUSDT'] for r in daily.project([row,paid])],[0,128])
+
+    def test_public_zero_and_unknown(self):
+        from test_bw_ops import extension, public
+        stats, player = extension()
+        d = stats['days'][-1]
+        d.update(draws=0, transactions=0, buyers=0, checkouts=0, batches={}, gasWei='0', debitUSDT=0)
+        stats['counters'][-1]['delta'] = 0
+        row, = self.collect()
+        rows = [dict(date='2026-11-24',delta=5,transactions=5,draws=5,missing=0,
+                     batchTransactions=0,gasWei=1,usdtWei=640*10**18,checkouts=5),
+                dict(date='2026-11-25',delta=2,missing=2),dict(row,date=d['date'],delta=0,missing=0)]
+        unknown, zero = payment_history(rows,[dict(date=r['date'],delta=r['delta']) for r in rows])['operations']
+        self.assertNotIn('draws',unknown)
+        stats['history']['operations'][-1] = zero
+        self.assertEqual(public.validate(stats,player),d['date'])
+        d['gasWei']='1'
+        with self.assertRaises(ValueError):
+            public.validate(stats,player)

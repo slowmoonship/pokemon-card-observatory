@@ -18,3 +18,6 @@ assert.deepEqual(periodRows([one,two,four],"window"), [four]);
 assert.deepEqual(periodRows([one,{...two,missing:1},four],"seven"), [one,four]);
 assert.deepEqual(periodRows([...all,complete("2026-12-14")],"seven").at(-1).date,"2026-12-14");
 console.log("UTC ranges OK");
+const zero = {...two, draws:0, gasWei:"0", transactions:0, debitUSDT:0};
+assert.deepEqual(periodRows([one,zero],"window"), [one,zero]);
+assert.deepEqual(periodRows([one,zero,four],"all").map(d=>d.draws), [1,0,undefined,1]);

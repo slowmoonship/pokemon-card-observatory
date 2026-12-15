@@ -42,11 +42,14 @@ def validate(stats, player):
         check(set(d) == set(prev), 'daily fields')
         for k in d.keys() - {'date','gasWei','batches'}:
             checked_int(d[k])
-        check(re.fullmatch('[1-9][0-9]{0,29}', d['gasWei']), 'gas')
+        if d['draws']:
+            check(re.fullmatch('[1-9][0-9]{0,29}', d['gasWei']) and d['buyers'] > 0, 'gas or buyers')
+        else:
+            check(d['gasWei'] == '0' and d['buyers'] == 0 and d['batches'] == {}, 'zero day')
         sizes = d['batches']
         check(isinstance(sizes, dict) and all(re.fullmatch('[1-9][0-9]{0,8}', k)
               and checked_int(n) for k,n in sizes.items()), 'batch sizes')
-        check(0 < d['buyers'] <= d['transactions'] == d['checkouts'] == sum(sizes.values())
+        check(d['buyers'] <= d['transactions'] == d['checkouts'] == sum(sizes.values())
               and d['draws'] == sum(int(k)*v for k,v in sizes.items())
               and d['unitUSDT'] == 128 and d['debitUSDT'] == 128*d['draws'], 'payment')
         check(prev['lastBlock']+1 == d['firstBlock'] <= d['lastBlock']

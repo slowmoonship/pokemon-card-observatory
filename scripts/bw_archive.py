@@ -65,6 +65,7 @@ def summarize(day, page, seen_tx, draws):
     start = timestamp(day)
     rows = page["rows"]
     lo, hi = page["lo"], page["hi"]
+    require(rows, "missing archive rows")
     require(rows[0]["header"]["number"] == lo and rows[-1]["header"]["number"] == hi, "missing edge")
     cursor = lo - 1
     units, sizes, payers = Counter(), Counter(), Counter()
@@ -194,6 +195,7 @@ def collect(root, lo, hi, anchor):
     while cursor <= hi:
         path = folder / f"{cursor}.gz"
         batch = read(path) if path.exists() else query(cursor, hi)
+        require(isinstance(batch, list) and batch, "empty archive response")
         end = batch[-1]["header"]["number"]
         require(cursor == batch[0]["header"]["number"] <= end <= hi, "invalid pagination")
         if end == hi:

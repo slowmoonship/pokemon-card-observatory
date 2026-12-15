@@ -14,6 +14,13 @@ def checked_int(value):
     return value
 
 
+def verified_zero(d):
+    return (d.get("verifiedZero") is True and d.get("draws") == 0
+            and all(d.get(k) == 0 for k in ("buyers", "transactions", "checkouts", "batchTransactions"))
+            and d.get("gasWei") == d.get("usdtWei") == "0"
+            and d.get("batches") == d.get("unitPrices") == {})
+
+
 def project(days):
     output = []
     for d in days:
@@ -26,10 +33,11 @@ def project(days):
         sizes = {str(checked_int(int(k))): checked_int(v) for k,v in d["batches"].items()}
         if "0" in sizes or len(sizes)!=len(d["batches"]) or sum(sizes.values()) != row["transactions"]:
             raise ValueError("unexpected payment distribution")
-        if (row["firstBlock"] > row["lastBlock"] or not 0 < row["buyers"] <= row["transactions"]
+        if (row["firstBlock"] > row["lastBlock"] or not (verified_zero(d) if not row["draws"] else
+                0 < row["buyers"] <= row["transactions"] and int(d["gasWei"]) > 0)
             or row["checkouts"] != row["transactions"] or row["draws"] != sum(int(n)*v for n,v in sizes.items())
             or int(d["usdtWei"]) != row["draws"] * 128 * 10**18
-            or d["unitPrices"] != {str(128*10**18):row["draws"]}
+            or d["unitPrices"] != ({str(128*10**18):row["draws"]} if row["draws"] else {})
             or d.get("unmatchedCheckouts") != 0 or d.get("unmatchedTransfers") != 0
             or row["closeSupply"] - row["openSupply"] != row["mint"] - row["burn"]):
             raise ValueError("incomplete reconciliation")
@@ -68,6 +76,8 @@ def payment_history(rows, counters):
                     int(d['usdtWei'])==draws*128*10**18 and d['checkouts']==tx):
                 raise ValueError('unverified payment')
             item.update(draws=draws,transactions=tx,batches=multi,gasWei=str(gas),debitUSDT=draws*128)
+        elif not missing and verified_zero(d):
+            item.update(draws=0, transactions=0, batches=0, gasWei="0", debitUSDT=0)
         days.append(item)
     if days[0]['missing']:
         raise ValueError('missing launch evidence')

@@ -24,11 +24,12 @@ def refresh(old, root):
         stats['openSupply'], stats['closeSupply'] = qa['supply']
         chain.require(stats['openSupply']==previous['closeSupply'] and
                       chain.block(right['block'])['hash']==right['hash'], 'fork or supply gap')
-        if stats['draws']:
-            project([chain.json.loads(chain.json.dumps(stats))])
-        else:
-            chain.require(stats['closeSupply']-stats['openSupply']==stats['mint']-stats['burn'],'supply')
-            stats['lastId']=right['next']-1
+        if not stats['draws']:
+            # Private evidence flag only after page, counter, UTC and fork checks.
+            chain.require(left['next'] == right['next'], 'counter changed')
+            stats['lastId'] = right['next'] - 1
+            stats['verifiedZero'] = True
+        project([chain.json.loads(chain.json.dumps(stats))])
         chain.put(root/(str(day)+'.json.gz'), page)
         state['days'].append(stats)
         state['anchor']=right['hash']
