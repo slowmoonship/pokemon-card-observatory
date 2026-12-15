@@ -1,0 +1,378 @@
+{
+ "generated_at": "2026-12-15T10:02:42Z",
+ "data_window": {
+  "chain_scan_start_block": 109761507,
+  "chain_scan_head_block": 139465068,
+  "fair_snapshot_fetched_at": "2026-12-15",
+  "fair_sets_archived": 3716,
+  "fair_slots_archived": 889881
+ },
+ "comparison_pokemon": [
+  {
+   "pack_id": "0x08279a1a8f3e2c9e913f736d19af3c373360e1dd53fbb07f303dd4433dba56e2",
+   "name": "Pandora Pro 184",
+   "name_zh": "Pandora Pro 184（潘多拉 Pro 184）",
+   "kind": "perpetual",
+   "price_usdt": 184.0,
+   "complete_sets": 102,
+   "sample_slots": 39970,
+   "distinct_nfts": 4500,
+   "mean_value_usd": 188.09817363022268,
+   "median_value_usd": 81.0,
+   "max_value_usd": 6300.0,
+   "value_to_principal": 1.0222726827729494,
+   "single_draw_breakeven": 0.19402051538653992,
+   "ten_draw_breakeven": 0.3123945659244433,
+   "hundred_draw_breakeven": 0.5172867900925695,
+   "species_count": 373,
+   "data_window": {
+    "first_day": "2026-11-26",
+    "last_day": "2026-12-14",
+    "genesis_min": "2026-11-26T14:42:31.568Z",
+    "genesis_max": "2026-12-12T16:21:38.170Z",
+    "chain_payment_first_day": "2026-11-26",
+    "chain_payment_last_day": "2026-12-15"
+   },
+   "reliable_for_comparison": true,
+   "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API."
+  },
+  {
+   "pack_id": "0x347ba3e1d2875a0e9e09a378369f6105a6a5f3d2a5c0a51b6837da4beb52dd7d",
+   "name": "PANDORA 248",
+   "name_zh": "潘多拉 248",
+   "kind": "perpetual",
+   "price_usdt": 248.0,
+   "complete_sets": 14,
+   "sample_slots": 3082,
+   "distinct_nfts": 803,
+   "mean_value_usd": 264.47558728098636,
+   "median_value_usd": 216.0,
+   "max_value_usd": 6145.7,
+   "value_to_principal": 1.0664338196813967,
+   "single_draw_breakeven": 0.2336145360155743,
+   "ten_draw_breakeven": 0.32047170668397146,
+   "hundred_draw_breakeven": 0.720478909798832,
+   "species_count": 183,
+   "data_window": {
+    "first_day": "2026-08-13",
+    "last_day": "2026-11-26",
+    "genesis_min": "2026-08-13T10:50:23.609Z",
+    "genesis_max": "2026-11-22T18:28:07.628Z",
+    "chain_payment_first_day": "2026-08-13",
+    "chain_payment_last_day": "2026-12-13"
+   },
+   "reliable_for_comparison": true,
+   "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API."
+  },
+  {
+   "pack_id": "0x3ae077b5fe295582972b50943e3efd4f3110d01b1aa1ec9032e56a2579b02611",
+   "name": "BW x Renaiss 128",
+   "name_zh": "BW x Renaiss 128（Lucky）",
+   "kind": "perpetual",
+   "price_usdt": 128.0,
+   "complete_sets": 171,
+   "sample_slots": 55709,
+   "distinct_nfts": 4776,
+   "mean_value_usd": 130.8435789549265,
+   "median_value_usd": 95.49,
+   "max_value_usd": 1275.91,
+   "value_to_principal": 1.0222154605853633,
+   "single_draw_breakeven": 0.36389093324238453,
+   "ten_draw_breakeven": 0.37091252400868796,
+   "hundred_draw_breakeven": 0.6073583586135095,
+   "species_count": 324,
+   "data_window": {
+    "first_day": "2026-11-24",
+    "last_day": "2026-12-13",
+    "genesis_min": "2026-11-24T19:31:31.458Z",
+    "genesis_max": "2026-12-12T09:18:55.365Z",
+    "chain_payment_first_day": "2026-11-24",
+    "chain_payment_last_day": "2026-12-15"
+   },
+   "reliable_for_comparison": true,
+   "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API."
+  },
+  {
+   "pack_id": "0x4de1e3c158c8630faa2db4e6c5250933188c4990ba30640a44a41eb6732d257d",
+   "name": "PANDORA 48",
+   "name_zh": "潘多拉 48",
+   "kind": "perpetual",
+   "price_usdt": 48.0,
+   "complete_sets": 1663,
+   "sample_slots": 342759,
+   "distinct_nfts": 15233,
+   "mean_value_usd": 50.56030082361076,
+   "median_value_usd": 48.0,
+   "max_value_usd": 1617.96,
+   "value_to_principal": 1.053339600491891,
+   "single_draw_breakeven": 0.5056643297477236,
+   "ten_draw_breakeven": 0.44632949827721524,
+   "hundred_draw_breakeven": 0.7354790765892598,
+   "species_count": 679,
+   "data_window": {
+    "first_day": "2026-08-20",
+    "last_day": "2026-12-14",
+    "genesis_min": "2026-08-20T07:25:40.790Z",
+    "genesis_max": "2026-12-13T14:04:30.953Z",
+    "chain_payment_first_day": "2026-08-20",
+    "chain_payment_last_day": "2026-12-15"
+   },
+   "reliable_for_comparison": true,
+   "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API."
+  },
+  {
+   "pack_id": "0x6c2cb6f547d4470786186cac4808dd04ef30f1eb71a94347129d20f5770fb403",
+   "name": "PANDORA 88 Plus",
+   "name_zh": "潘多拉 88 Plus",
+   "kind": "perpetual",
+   "price_usdt": 88.0,
+   "complete_sets": 182,
+   "sample_slots": 38128,
+   "distinct_nfts": 7054,
+   "mean_value_usd": 89.93922156945027,
+   "median_value_usd": 65.0,
+   "max_value_usd": 3407.48,
+   "value_to_principal": 1.0220366087437531,
+   "single_draw_breakeven": 0.4452370960973563,
+   "ten_draw_breakeven": 0.33530691879983215,
+   "hundred_draw_breakeven": 0.6356577685690307,
+   "species_count": 545,
+   "data_window": {
+    "first_day": "2026-10-30",
+    "last_day": "2026-12-14",
+    "genesis_min": "2026-10-30T19:48:24.539Z",
+    "genesis_max": "2026-12-13T11:41:44.047Z",
+    "chain_payment_first_day": "2026-10-30",
+    "chain_payment_last_day": "2026-12-15"
+   },
+   "reliable_for_comparison": true,
+   "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API."
+  },
+  {
+   "pack_id": "0xcf11308cc7c642554a781b039a63a542c2f20b36f904b5b6981d48a2f76a5f90",
+   "name": "PANDORA 28",
+   "name_zh": "潘多拉 28",
+   "kind": "perpetual",
+   "price_usdt": 28.0,
+   "complete_sets": 1504,
+   "sample_slots": 383961,
+   "distinct_nfts": 11686,
+   "mean_value_usd": 29.15992418500837,
+   "median_value_usd": 24.0,
+   "max_value_usd": 916.55,
+   "value_to_principal": 1.0414258637502989,
+   "single_draw_breakeven": 0.3115003867580301,
+   "ten_draw_breakeven": 0.38159942806691305,
+   "hundred_draw_breakeven": 0.6632540781846652,
+   "species_count": 656,
+   "data_window": {
+    "first_day": "2026-08-28",
+    "last_day": "2026-12-15",
+    "genesis_min": "2026-08-28T06:05:07.382Z",
+    "genesis_max": "2026-12-14T16:44:55.411Z",
+    "chain_payment_first_day": "2026-08-28",
+    "chain_payment_last_day": "2026-12-15"
+   },
+   "reliable_for_comparison": true,
+   "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API."
+  },
+  {
+   "pack_id": "0xfe35d4de033fa6ffd14fb4e6a74ffef5ea2fc3ae6666a78d33c4bfb860e056fe",
+   "name": "PANDORA 88",
+   "name_zh": "潘多拉 88（v1）",
+   "kind": "perpetual",
+   "price_usdt": 88.0,
+   "complete_sets": 22,
+   "sample_slots": 6114,
+   "distinct_nfts": 766,
+   "mean_value_usd": 96.02080307491003,
+   "median_value_usd": 78.1,
+   "max_value_usd": 2640.0,
+   "value_to_principal": 1.091145489487614,
+   "single_draw_breakeven": 0.36375531566895647,
+   "ten_draw_breakeven": 0.4387825318940138,
+   "hundred_draw_breakeven": 0.8350564605822702,
+   "species_count": 229,
+   "data_window": {
+    "first_day": "2026-08-13",
+    "last_day": "2026-10-26",
+    "genesis_min": "2026-08-13T05:54:40.424Z",
+    "genesis_max": "2026-10-18T17:59:16.490Z",
+    "chain_payment_first_day": "2026-08-13",
+    "chain_payment_last_day": "2026-10-30"
+   },
+   "reliable_for_comparison": true,
+   "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API."
+  }
+ ],
+ "non_pokemon_packs": [
+  {
+   "pack_id": "0x73e14bf1722b724335bae656200677e6d3c9e8b925d4977c192e4f1bdc25bb96",
+   "name": "ODYSSEY 68",
+   "sets": 30,
+   "slots": 7839,
+   "price_usdt": 68.0,
+   "mean_value_usd": 69.52000765403751,
+   "median_value_usd": 56.12,
+   "max_value_usd": 675.07,
+   "breakeven": {
+    "single_draw_probability": 0.4041331802525832,
+    "single_draw_shortfall_usd": 16.515716120745022,
+    "ten_draw_probability": 0.3732337287919377,
+    "hundred_draw_probability": 0.6141245311902028,
+    "ten_draw_sets_eligible": 30,
+    "hundred_draw_sets_eligible": 30,
+    "trials_policy": "5000 trials per set (C), without replacement within each full set; slot-weighted mean across eligible sets",
+    "loss_probability": 0.5958668197474167,
+    "10_draw_probability_min_set": 0.2588,
+    "10_draw_probability_max_set": 0.5008,
+    "10_draw_probability_median_set": 0.3701,
+    "100_draw_probability_min_set": 0.5592,
+    "100_draw_probability_max_set": 0.707,
+    "100_draw_probability_median_set": 0.6151
+   },
+   "is_pokemon_pack": false
+  },
+  {
+   "pack_id": "0x92c0e85bbbd9a802468abab425f971ad81e78576e772c4cffd3bde46bc6e64cc",
+   "name": "Reward Pack",
+   "sets": 3,
+   "slots": 3000,
+   "price_usdt": 0.01,
+   "mean_value_usd": 23.50086333333333,
+   "median_value_usd": 22.23,
+   "max_value_usd": 100.0,
+   "breakeven": {
+    "single_draw_probability": 1.0,
+    "single_draw_shortfall_usd": 0.0,
+    "ten_draw_probability": 1.0,
+    "hundred_draw_probability": 1.0,
+    "ten_draw_sets_eligible": 3,
+    "hundred_draw_sets_eligible": 3,
+    "trials_policy": "5000 trials per set (C), without replacement within each full set; slot-weighted mean across eligible sets",
+    "loss_probability": 0.0,
+    "10_draw_probability_min_set": 1.0,
+    "10_draw_probability_max_set": 1.0,
+    "10_draw_probability_median_set": 1.0,
+    "100_draw_probability_min_set": 1.0,
+    "100_draw_probability_max_set": 1.0,
+    "100_draw_probability_median_set": 1.0
+   },
+   "is_pokemon_pack": false
+  },
+  {
+   "pack_id": "0xf6a113c8bac59b7d160f6d548a038bcc346a8371dadaeb44c9d51efafd93a49b",
+   "name": "Odyssey Pro 244",
+   "sets": 25,
+   "slots": 9319,
+   "price_usdt": 244.0,
+   "mean_value_usd": 249.42929820796223,
+   "median_value_usd": 140.3,
+   "max_value_usd": 12782.26,
+   "breakeven": {
+    "single_draw_probability": 0.24348106019959223,
+    "single_draw_shortfall_usd": 111.2315304964539,
+    "ten_draw_probability": 0.38891235111063416,
+    "hundred_draw_probability": 0.5158777551239403,
+    "ten_draw_sets_eligible": 25,
+    "hundred_draw_sets_eligible": 25,
+    "trials_policy": "5000 trials per set (C), without replacement within each full set; slot-weighted mean across eligible sets",
+    "loss_probability": 0.7565189398004077,
+    "10_draw_probability_min_set": 0.2944,
+    "10_draw_probability_max_set": 0.464,
+    "10_draw_probability_median_set": 0.3922,
+    "100_draw_probability_min_set": 0.352,
+    "100_draw_probability_max_set": 0.6062,
+    "100_draw_probability_median_set": 0.518
+   },
+   "is_pokemon_pack": false
+  }
+ ],
+ "lucky_channel_audit": {
+  "baseline": {
+   "source": "binance-state 2026-12-13 + binance-v1-evidence round9 DATA.md",
+   "published_window_days": 11,
+   "baseline_total_ids_through_2026_12_13": 55852,
+   "existing_verified_witness_draws": 53881,
+   "existing_payment_rows_observed": 38548,
+   "existing_gap_ids": 1971,
+   "note": "Existing research decoded CheckoutSuccess with pack filter but did not split by topic3 channel tag."
+  },
+  "cutoff_block": 139198140,
+  "cutoff_day": "2026-12-13",
+  "chain_observed_at_cutoff": {
+   "draws": 55852,
+   "payments": 39961,
+   "channels": {
+    "Unattributed tag 0x00…01": {
+     "payments": 5,
+     "draws": 5
+    },
+    "Binance Wallet": {
+     "payments": 39006,
+     "draws": 54897
+    },
+    "Non-BW tag 0x39d3…e496": {
+     "payments": 950,
+     "draws": 950
+    }
+   },
+   "binance_draws": 54897,
+   "binance_share_percent": 98.2901238988756,
+   "non_binance_draws": 955
+  },
+  "full_scan_to_head": {
+   "0x0000000000000000000000000000000000000000000000000000000000000001": {
+    "label": "Unattributed tag 0x00…01",
+    "draws": 5,
+    "payments": 5,
+    "usdt": 640.0,
+    "buyers": 1,
+    "first_block": 135519662,
+    "last_block": 135519974,
+    "first_day": "2026-11-24",
+    "last_day": "2026-11-24"
+   },
+   "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
+    "label": "Binance Wallet",
+    "draws": 55166,
+    "payments": 39222,
+    "usdt": 7061248.0,
+    "buyers": 6745,
+    "first_block": 135582463,
+    "last_block": 139459832,
+    "first_day": "2026-11-25",
+    "last_day": "2026-12-15"
+   },
+   "0x39d376db07a68fbc2ebdd7001dd76c0c6c88b0a0f086f19308c293bb0e38e496": {
+    "label": "Non-BW tag 0x39d3…e496",
+    "draws": 952,
+    "payments": 952,
+    "usdt": 121856.0,
+    "buyers": 121,
+    "first_block": 136203033,
+    "last_block": 139311939,
+    "first_day": "2026-11-28",
+    "last_day": "2026-12-14"
+   }
+  },
+  "old_scope_difference": "Non-Binance channel draws (topic3 != 0x2e62…) are included in the old 53,881 verified-witness figure; Binance-only draws must be separated. Original research is preserved and not overwritten."
+ },
+ "methodology_notes": [
+  "Coverage metrics are reported separately and never combined into one completeness score.",
+  "Reference value is Fair valueInUsd integer USD cents per slot; no per-card valuation timestamp is served by the API (reference_value_time_confirmed_slots=0).",
+  "Official tier probabilities are current gacha-page snapshots (e.g. UNDER-1-PERCENT as published), pool composition shares come from all acquired historical sets, and observed draw shares come from witness slots matched to on-chain CheckoutSuccess events.",
+  "If a pack has multiple historical sets they are reported as a descriptive merged historical statistic; Monte Carlo without-replacement draws are performed inside each set and never across sets.",
+  "Missing values are preserved as null and never replaced with zero.",
+  "Set-level NFT identity uses tokenId within the shared registry contract; repeated tokenId appearances across sets are distinct draw opportunities but one asset.",
+  "Checkout IDs are namespaced by packId; numeric equality across different packs does not imply the same draw."
+ ],
+ "asset_identity": {
+  "global_distinct_tokens": 25662,
+  "tokens_in_multiple_packs": 15272,
+  "token_pack_pairs_repeated_within_pack": 37883,
+  "tokens_repeated_across_sets_same_pack": 37883,
+  "max_set_appearances_same_pack": 811,
+  "note": "Global asset identity = token_id on shared registry contract 0xf864…5b30. Per-pack distinct_nfts is pack-scoped; cross-pack duplicate tokenIds represent one shared NFT asset appearing in multiple machines/sets, while each slot appearance remains a distinct draw opportunity."
+ }
+}
