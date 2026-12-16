@@ -1,18 +1,18 @@
 {
  "schema_version": "1.0",
  "component": "core-five-packs-public-state",
- "generated_at": "2026-12-16T03:59:28+00:00",
- "data_version": "v1.1.0-8d024fe52ddc1fec",
+ "generated_at": "2026-12-16T05:49:38+00:00",
+ "data_version": "v1.1.0-329ed01e90926752",
  "dates": {
-  "chain_event_covered_through_block": 139601675,
+  "chain_event_covered_through_block": 139627466,
   "chain_event_covered_through_day": "2026-12-16",
-  "completed_sets_archived_at": "2026-12-16T02:29:04+00:00",
+  "completed_sets_archived_at": "2026-12-16T05:22:24+00:00",
   "completed_sets_archived_on": "2026-12-16",
   "completed_sets_latest_draw_day": "2026-12-15",
   "fair_snapshot_collected_on": "2026-12-16",
   "official_config_observed_on": "2026-12-16",
-  "official_config_observed_at": "2026-12-16T02:30:49+00:00",
-  "aggregate_generated_at": "2026-12-16T03:53:31+00:00",
+  "official_config_observed_at": "2026-12-16T05:44:48+00:00",
+  "aggregate_generated_at": "2026-12-16T05:49:20+00:00",
   "site_published_at": null,
   "site_published_at_note": "Set only when a site build/deployment record is published; candidate state does not claim publication.",
   "valuation_date": "unknown",
@@ -772,22 +772,22 @@
   },
   {
    "path": "core-global.json",
-   "sha256": "38c8653f5b54ce07db5c7ba9da7e3b486ddaa5c5b982fc9e4bf4975fb5555fec",
-   "bytes": 12969
+   "sha256": "26e9acb1245d9be7a5c3e09744479221cbb23ce2feb336d1efb1fffbe086ae89",
+   "bytes": 12967
   },
   {
    "path": "core-packs.json",
-   "sha256": "6024ab273e902b4cfda298cf907bd63d2e8df20a040419f2054371b8f5e6ad3c",
+   "sha256": "5da58616c6b60eef1d941658129667ec09403b3afe8ca9bb4880a213d366b770",
    "bytes": 456989
   },
   {
    "path": "core-species.json",
-   "sha256": "9042f40ce8bd43f2519ce186b96771a3093e937b2fd69c30d5bf992180806964",
+   "sha256": "6e2847001c66480d1ad5a1fdb6cd32462c6f6968d33e76daf9c80de554f807a3",
    "bytes": 2440449
   },
   {
    "path": "image-index.json",
-   "sha256": "5ef65efe41e5a6c0b75c36ccd6e9a18fe782fe629015aa8408f76ec9ab8226f1",
+   "sha256": "80eaf0d1315c1e903f80894c037c705f356c181ebbe8704035a5440d552442e7",
    "bytes": 124977
   }
  ],
@@ -4175,7 +4175,7 @@
  ],
  "totals": {
   "files": 155,
-  "bytes": 6538393,
+  "bytes": 6538391,
   "card_images": 145,
   "pack_images": 5
  },
