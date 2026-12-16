@@ -108,4 +108,4 @@ flowchart TD
 | 8 候选公开状态 Actions 独立构建 | PASS | `core-state-candidate` 固定 SHA + `core-candidate.yml` 离线校验/构建（不调用私有库、AI、实时图片下载，不部署） |
 | 9 恢复修改前数据与网站版本 | PASS | `pre-snapshot/` 的 7ab9e61 bundle、DB 快照、核心 JSON 与报告；隔离重建旧站核心 JSON 哈希逐字节一致，恢复 DB 为 3,716 Set / 889,881 卡位 / 950,998 事件 |
 
-候选状态分支：`core-state-candidate`，commit `10dde45ede4ee5baf354eaee5e69a293d3577eb6`，`data_version=v1.1.0-f543ca6d807416ae`；正式 `binance-state`、`obs-state`、`main` 均未切换，生产站点未部署。
+候选状态分支：`core-state-candidate`，commit `4ba9aa0877d2e1e242463de59742b0991f18c7fb`，`data_version=v1.1.0-f543ca6d807416ae`；正式 `binance-state`、`obs-state`、`main` 均未切换，生产站点未部署。

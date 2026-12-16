@@ -294,8 +294,13 @@ def build_state_tree(repo, out_dir):
         write_atomic(out_dir / name, docs[name], compact=True)
     resources = []
     copied = {}
+    resource_seen = set()
     def add_resource(kind, key, rel, source_path, extra=None):
         rel = rel.replace("\\", "/")
+        dedup = (kind, key, rel)
+        if dedup in resource_seen:
+            return
+        resource_seen.add(dedup)
         dst = out_dir / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         if rel not in copied:
@@ -418,7 +423,13 @@ def publish_state(repo, branch, remote, message=None, out_dir=None, allow_produc
                         and old_manifest.get("resources") == manifest.get("resources"))
                 if same:
                     return {"pushed": False, "reason": "unchanged_data_version", "sha": parent, "branch": branch, "manifest": manifest, "summary": summary}
-                raise ValueError("same data_version with different data content; refusing to publish inconsistent candidate")
+                # The three core JSON files and all image assets must be byte-identical for the
+                # same data_version. Only derived manifest/image-index metadata may be refreshed.
+                core_same = all(old_listed.get(name) == new_listed.get(name) for name in CORE_FILES)
+                old_assets = {k: v for k, v in old_listed.items() if k.startswith("assets/")}
+                new_assets = {k: v for k, v in new_listed.items() if k.startswith("assets/")}
+                if not (core_same and old_assets == new_assets):
+                    raise ValueError("same data_version with different core data or assets; refusing to publish inconsistent candidate")
         # Build one tree containing every file, then commit once.
         env = {"GIT_INDEX_FILE": str(tmp / "index")}
         _git(work, "read-tree", "--empty", env=env)
