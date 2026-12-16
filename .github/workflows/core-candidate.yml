@@ -1,0 +1,72 @@
+name: Verify five-pack public state candidate
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: core-candidate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  candidate-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run public-state and publication-control tests
+        run: python3 -B -m unittest discover -s tests
+      - name: Pin candidate public state SHA
+        id: state
+        run: |
+          ref=refs/heads/core-state-candidate
+          if ! git ls-remote --exit-code --heads origin "$ref" >/dev/null; then
+            echo "missing candidate state branch: $ref" >&2
+            exit 1
+          fi
+          git fetch --no-tags --depth=1 origin "$ref"
+          sha=$(git rev-parse FETCH_HEAD)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          rm -rf .core-state-candidate
+          mkdir -p .core-state-candidate
+          git archive "$sha" | tar -x -C .core-state-candidate
+      - name: Verify candidate manifest, dates, data version, hashes and public fields
+        run: |
+          python3 -B scripts/multi_pack/core_state.py verify --dir .core-state-candidate --expected-sha "${{ steps.state.outputs.sha }}"
+      - name: Build public site offline from pinned candidate state
+        env:
+          CORE_STATE_SHA: ${{ steps.state.outputs.sha }}
+        run: |
+          python3 -B scripts/prepare.py --core-state-dir .core-state-candidate --core-state-sha "$CORE_STATE_SHA" --out _site
+          python3 -B - <<'PY'
+          import configparser, json, os
+          from pathlib import Path
+          site = Path("_site")
+          state = Path(".core-state-candidate")
+          manifest = json.loads((state / "manifest.json").read_text())
+          build = json.loads((site / "core-state-build.json").read_text())
+          assert build["data_version"] == manifest["data_version"]
+          assert build["state_sha"] == os.environ["CORE_STATE_SHA"]
+          assert build["dates"] == manifest["dates"]
+          for name in ("core-packs.json", "core-species.json", "core-global.json"):
+              assert (site / name).read_bytes() == (state / name).read_bytes(), name
+          packs = json.loads((site / "core-packs.json").read_text())
+          assert packs["data_version"] == manifest["data_version"]
+          assert packs["dates"]["data_observed_on"] == manifest["dates"]["data_observed_on"]
+          assert packs["dates"]["official_config_observed_on"] == manifest["dates"]["official_config_observed_on"]
+          for path in site.rglob("*"):
+              if path.is_file() and path.suffix.lower() in {".json", ".js", ".css", ".html", ".md"}:
+                  assert "/home/" not in path.read_text(errors="ignore"), path
+          print("candidate site verified from pinned state", manifest["data_version"])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core-candidate-site
+          path: _site/
+          if-no-files-found: error

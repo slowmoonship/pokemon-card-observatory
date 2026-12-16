@@ -5,10 +5,13 @@ import json
 from pathlib import Path
 import shutil
 from collections import Counter
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 import re
 from urllib.parse import urlsplit
+import sys
 from ledger import CONTRACTS, ROOT, export, load, validate
+sys.path.insert(0, str(Path(__file__).resolve().parent / "multi_pack"))
+import core_state
 
 SPECIES_ART = (
     25, 6, 151, 150, 133, 134, 135, 136, 196, 197, 470, 471, 700, 249, 250, 384, 382, 383, 94, 129, 130,
@@ -175,9 +178,15 @@ def validate_core_product(destination):
             raise ValueError(f"local absolute path in {rel}")
 
 
-def prepare(state_file, destination, binance_ref=None):
+def prepare(state_file, destination, binance_ref=None, core_state_dir=None, core_state_sha=None):
     if destination.exists() and any(destination.iterdir()):
         raise ValueError("Pages output must be a fresh directory")
+    core_manifest = None
+    core_summary = None
+    if core_state_dir:
+        core_state_dir = Path(core_state_dir)
+        core_summary = core_state.verify_state_dir(core_state_dir, expected_sha=core_state_sha or None)
+        core_manifest = load(core_state_dir / "manifest.json")
     state = validate(load(state_file), load(ROOT / "config/cohort.json"))
     species = load(ROOT / "config/species.json")
     keys = {"id", "en", "zh", "generation", "group", "eevee_family"}
@@ -192,9 +201,14 @@ def prepare(state_file, destination, binance_ref=None):
     if digest != "544805f7e83fe505df01db49ea8cefbee3858cfc6cbee649ff0357d7beb7c4b7":
         raise ValueError("unreviewed Binance statistics")
     for name in PUBLIC_FILES:
+        if core_manifest and name in CORE_DATA_FILES:
+            continue
         path = destination / name
         path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / "web" / name, path)
+    if core_manifest:
+        for name in CORE_DATA_FILES:
+            shutil.copyfile(core_state_dir / name, destination / name)
     player = ROOT/'web/player.json'
     if hashlib.sha256(player.read_bytes()).hexdigest() != "6c1afec61b28362181f661a86b48372a999f2e0de69c220ac64978313a7922b2":
         raise ValueError("unexpected player projection")
@@ -242,12 +256,52 @@ def prepare(state_file, destination, binance_ref=None):
     shutil.copyfile(ROOT / "docs/POKEAPI-LICENSE.md", destination / "POKEAPI-LICENSE.md")
     shutil.copyfile(ROOT / "docs/binance-v1.md", destination / "BINANCE-METHODS.md")
     shutil.copyfile(ROOT / "docs/renaiss-publication.md", destination / "renaiss-publication.md")
-    core_assets = copy_core_assets(destination)
+    if core_manifest:
+        core_assets = []
+        for rel in sorted((f["path"] for f in core_manifest.get("files", []))):
+            if not rel.startswith("assets/"):
+                continue
+            src = core_state_dir / rel
+            if not src.is_file():
+                raise ValueError(f"missing state asset {rel}")
+            target = destination / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, target)
+            core_assets.append(rel)
+        # Verify core JSON versions and date consistency with the pinned state manifest.
+        docs = {name: load(destination / name) for name in CORE_DATA_FILES}
+        if len({d.get("data_version") for d in docs.values()}) != 1 or docs["core-packs.json"].get("data_version") != core_manifest.get("data_version"):
+            raise ValueError("core data versions do not match pinned state manifest")
+        if docs["core-packs.json"].get("dates") != core_manifest.get("dates"):
+            raise ValueError("core dates do not match pinned state manifest")
+        build_meta = {
+            "schema_version": "1.0",
+            "state_component": core_manifest.get("component"),
+            "data_version": core_manifest["data_version"],
+            "state_sha": core_state_sha or None,
+            "dates": core_manifest["dates"],
+            "core_files_sha256": {name: hashlib.sha256((destination / name).read_bytes()).hexdigest() for name in CORE_DATA_FILES},
+            "website_build_generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "site_published_at": None,
+            "publication_note": "Candidate/site build preparation only; actual Pages publication time is recorded by the deployment environment, not by this file.",
+        }
+        (destination / "core-state-build.json").write_text(json.dumps(build_meta, ensure_ascii=False, indent=1))
+    else:
+        core_assets = copy_core_assets(destination)
     copied = copy_cohort(destination)
     allowed = {*PUBLIC_FILES, *extras, *core_assets, "POKEAPI-LICENSE.md", "BINANCE-METHODS.md", "renaiss-publication.md", *copied} | {f"data/{key}.json" for key in CONTRACTS}
+    if core_manifest:
+        allowed.add("core-state-build.json")
     if {p.relative_to(destination).as_posix() for p in destination.rglob("*") if p.is_file()} != allowed:
         raise ValueError("unexpected deployment artifact")
     validate_core_product(destination)
+    if core_manifest:
+        # Verify every copied state asset still hashes to the manifest value.
+        for f in core_manifest.get("files", []):
+            rel = f["path"]
+            if rel.startswith("assets/"):
+                if hashlib.sha256((destination / rel).read_bytes()).hexdigest() != f["sha256"]:
+                    raise ValueError(f"state asset hash changed during build: {rel}")
 
 
 if __name__ == "__main__":
@@ -255,5 +309,7 @@ if __name__ == "__main__":
     parser.add_argument("--state", type=Path, default=ROOT / "config/seed.json")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--binance-ref")
+    parser.add_argument("--core-state-dir", type=Path)
+    parser.add_argument("--core-state-sha")
     options = parser.parse_args()
-    prepare(options.state, options.out, options.binance_ref)
+    prepare(options.state, options.out, options.binance_ref, options.core_state_dir, options.core_state_sha)

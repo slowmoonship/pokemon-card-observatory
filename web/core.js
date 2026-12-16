@@ -60,8 +60,8 @@ function setupShell(activeView, extra = {}) {
     `<a href="${text(viewHref(id))}" ${id === activeView ? 'aria-current="page"' : ""}>${tr(...names)}</a>`).join("");
   document.querySelector("#core-nav").setAttribute("aria-label", tr("主要导航", "Main navigation"));
   const date = document.querySelector("#data-date");
-  date.dateTime = extra.date || "2026-12-15";
-  date.textContent = extra.dateLabel || tr("数据观测 ", "Observed ") + date.dateTime;
+  date.dateTime = extra.date || "";
+  date.textContent = extra.dateLabel || tr("数据观测 ", "Observed ") + (date.dateTime || "—");
   const toggle = document.querySelector("#language");
   const other = tr("en", "zh");
   toggle.href = qs({ lang: other });
@@ -81,14 +81,23 @@ function setupShell(activeView, extra = {}) {
   });
 }
 
+function complementaryPct(win) {
+  if (!Number.isFinite(win)) return [null, null];
+  const clamped = Math.max(0, Math.min(1, win));
+  const winPct = Math.round(clamped * 10000) / 100;
+  const losePct = Math.round((100 - winPct) * 100) / 100;
+  return [winPct, losePct];
+}
+
 function ratioBar(win, lose, winLabel, loseLabel) {
-  const total = (win || 0) + (lose || 0) || 1;
-  const w = Math.max(0, Math.min(1, (win || 0) / total)) * 100;
-  const l = Math.max(0, Math.min(1, (lose || 0) / total)) * 100;
-  return `<div class="ratio-bar" role="img" aria-label="${text(winLabel)} ${pct(win)}; ${text(loseLabel)} ${pct(lose)}">
+  const [winPct, losePct] = complementaryPct(win);
+  const w = winPct == null ? 0 : winPct;
+  const l = losePct == null ? 0 : losePct;
+  const fmt = value => value == null ? "—" : value.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+  return `<div class="ratio-bar" role="img" aria-label="${text(winLabel)} ${fmt(winPct)}; ${text(loseLabel)} ${fmt(losePct)}">
       <span class="ratio-win" style="width:${w.toFixed(2)}%"></span><span class="ratio-lose" style="width:${l.toFixed(2)}%"></span>
     </div>
-    <div class="ratio-labels"><span>${text(winLabel)} <b>${pct(win)}</b></span><span>${text(loseLabel)} <b>${pct(lose)}</b></span></div>`;
+    <div class="ratio-labels"><span>${text(winLabel)} <b>${fmt(winPct)}</b></span><span>${text(loseLabel)} <b>${fmt(losePct)}</b></span></div>`;
 }
 
 function cardTile(card, index, scope, denom) {
@@ -152,24 +161,31 @@ function returnPanel(pack) {
   </article>`;
 }
 
+function signedPct(value, digits = 2) {
+  if (!Number.isFinite(value)) return "—";
+  const sign = value > 0 ? "+" : value < 0 ? "-" : "";
+  return sign + Number(Math.abs(value)).toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits }) + "%";
+}
+
 function comparisonTable(data, currentKey) {
   const rows = [...data.comparison].sort((a, b) => a.price_usdt - b.price_usdt);
   const rowsHtml = rows.map(row => `<tr class="${row.key === currentKey ? "current" : ""}">
     <th scope="row"><a href="${text(qs({ view: "pack", lang, pack: row.key, top: null, draws: null, rule: null }))}">${text(row.binance_name)}</a></th>
-    <td data-label="${tr("单抽价格", "Price")}" class="nowrap">${num(row.price_usdt)} USDT</td>
-    <td data-label="${tr("历史参考卡值中位数", "Median reference value")}" class="nowrap">${usd(row.median_reference_value_usd)}</td>
-    <td data-label="${tr("首小时回购回本概率", "First-hour buyback break-even")}" class="nowrap">${row.in_buyback_ranking ? `${pct(row.first_hour_break_even_probability)} <small class="rank-badge">#${row.first_hour_rank}</small>` : `<span class="muted">—</span> <small>${tr("未核实，不参与排序", "unverified, not ranked")}</small>`}</td>
-    <td data-label="${tr("首小时回购金额中位数", "First-hour median buyback")}" class="nowrap">${row.in_buyback_ranking ? usd(row.first_hour_median_buyback_usd) : `<span class="muted">—</span>`}</td>
-    <td data-label="${tr("平均盈亏", "Average P&L")}" class="nowrap ${row.in_buyback_ranking && row.first_hour_mean_profit_usd < 0 ? "neg" : ""}">${row.in_buyback_ranking ? signedUsd(row.first_hour_mean_profit_usd) : `<span class="muted">—</span>`}</td>
+    <td data-label="${tr("单抽价格", "Price")}" class="nowrap"><span class="compare-value">${num(row.price_usdt)} USDT</span></td>
+    <td data-label="${tr("历史参考卡值中位数", "Median reference value")}" class="nowrap"><span class="compare-value">${usd(row.median_reference_value_usd)}</span></td>
+    <td data-label="${tr("首小时回购回本概率", "First-hour buyback break-even")}" class="nowrap"><span class="compare-value">${row.in_buyback_ranking ? pct(row.first_hour_break_even_probability) : `<span class="muted">—</span> <small>${tr("未核实", "unverified")}</small>`}</span></td>
+    <td data-label="${tr("首小时回购金额中位数", "First-hour median buyback")}" class="nowrap"><span class="compare-value">${row.in_buyback_ranking ? usd(row.first_hour_median_buyback_usd) : `<span class="muted">—</span>`}</span></td>
+    <td data-label="${tr("平均盈亏", "Average P&L")}" class="nowrap ${row.in_buyback_ranking && row.first_hour_mean_profit_usd < 0 ? "neg" : ""}"><span class="compare-value">${row.in_buyback_ranking ? signedUsd(row.first_hour_mean_profit_usd) : `<span class="muted">—</span>`}</span></td>
+    <td data-label="${tr("首小时平均收益率", "First-hour average return")}" class="nowrap ${row.in_buyback_ranking && row.first_hour_mean_return_pct < 0 ? "neg" : ""}"><span class="compare-value">${row.in_buyback_ranking && Number.isFinite(row.first_hour_mean_return_pct) ? signedPct(row.first_hour_mean_return_pct) : `<span class="muted">—</span>`}</span></td>
   </tr>`).join("");
   return `<section class="compare-section panel" id="compare">
-    <div class="section-head"><div><p class="eyebrow">${tr("五包一眼看懂", "Five packs at a glance")}</p><h2>${tr("卡包比较", "Pack comparison")}</h2></div></div>
+    <div class="section-head"><div><h2>${tr("卡包比较", "Pack comparison")}</h2></div></div>
     <div class="compare-scroll" tabindex="0"><table class="compare-table">
       <thead><tr>
-        <th scope="col">${tr("卡包", "Pack")}</th><th scope="col">${tr("单抽价格", "Price")}</th><th scope="col">${tr("历史参考卡值中位数", "Median reference value")}</th><th scope="col">${tr("首小时回购回本概率", "First-hour buyback break-even")}</th><th scope="col">${tr("首小时回购金额中位数", "First-hour median buyback")}</th><th scope="col">${tr("平均盈亏", "Average P&L")}</th>
+        <th scope="col">${tr("卡包", "Pack")}</th><th scope="col">${tr("单抽价格", "Price")}</th><th scope="col">${tr("历史参考卡值中位数", "Median reference value")}</th><th scope="col">${tr("首小时回购回本概率", "First-hour buyback break-even")}</th><th scope="col">${tr("首小时回购金额中位数", "First-hour median buyback")}</th><th scope="col">${tr("平均盈亏", "Average P&L")}</th><th scope="col">${tr("首小时平均收益率", "First-hour average return")}</th>
       </tr></thead><tbody>${rowsHtml}</tbody>
     </table></div>
-    <p class="fine">${tr("历史参考卡值高于本金不代表实际盈利。回购数字是当前规则、全渠道历史卡池的首小时模型，不是实际到账；Lucky 尚无已核实回购模型，所以保留参考卡值比较，但不进入回购概率排序。", "A reference value above the pack price does not mean real profit. Buyback figures are a first-hour current-rule model over the full historical pool, not actual payouts. Lucky has no verified buyback model yet, so its reference value stays in the comparison but it is excluded from buyback-probability ranking.")}</p>
+    <p class="fine">${tr("首小时平均收益率 = 平均盈亏 ÷ 单抽本金。历史参考卡值高于本金不代表实际盈利。回购数字是当前规则、全渠道历史卡池的首小时模型，不是实际到账；Lucky 尚无已核实回购模型，所以保留参考卡值比较，不展示回购概率和平均收益率。", "First-hour average return = average P&L ÷ one-draw cost. A reference value above the pack price does not mean real profit. Buyback figures are a first-hour current-rule model over the full historical pool, not actual payouts. Lucky has no verified buyback model yet, so its reference value stays in the comparison while buyback probability and average return are not shown.")}</p>
   </section>`;
 }
 
@@ -232,6 +248,9 @@ function rankRows(cards, listId) {
 
 function secondaryFolds(pack, data) {
   const hist = pack.historical;
+  const dates = data.dates || {};
+  const officialDate = pack.official_snapshot?.observed_on || dates.official_config_observed_on || "";
+  const officialAt = pack.official_snapshot?.observed_at || dates.official_config_observed_at || "";
   const rankings = pack.rankings;
   const high = rankings.high_value.top10;
   const low = rankings.low_value.top10;
@@ -285,7 +304,7 @@ function secondaryFolds(pack, data) {
     ["official_snapshot", "官方快照字段", "Official snapshot fields"],
   ];
   const methodologyEn = {
-    historical_vs_official: "Historical statistics use Fair reference values from archived completed sets. Current official snapshots are fields observed on the public page/API on 2026-12-15. Do not mix the two.",
+    historical_vs_official: `Historical statistics use Fair reference values from archived completed sets (Fair snapshot collected ${dates.fair_snapshot_collected_on || "—"}, completed sets archived ${String(dates.completed_sets_archived_at || "—").slice(0, 10)}). Current official snapshots are fields observed on the public page/API on ${officialDate || "—"}. Do not mix the two.`,
     observed_frequency: "Card frequency rankings are observed historical frequencies in completed-set slots, not live probabilities for the remaining pool.",
     binance_scope: "The Binance-channel scope only counts matched Binance-channel slots in completed sets. The all-channel scope uses every completed-set slot of the shared machine. Each ranking is sorted and denominated separately.",
     buyback_model: "First-hour / 1–24h / 24–72h figures are current-rule retrospective scenarios over the full all-channel historical pool, not historical payouts and not a Binance-channel-only model.",
@@ -293,7 +312,7 @@ function secondaryFolds(pack, data) {
     lucky: "Lucky's card-specific post-draw BBBV boost is not public, so formal Lucky buyback amounts and probabilities stay unknown. Only historical reference-value figures are shown.",
     bbbv_matching_limitation: "Public pull-history samples only expose tokenId, name, tier, BBBV and image URLs, without checkoutId or Set ID. A pull cannot be precisely linked to one draw or one historical set. The existing check keeps its documented model basis: a match is counted when the same NFT has the same Fair valueInUsd in any completed historical set. This is not an exact per-draw link; the limitation is recorded.",
     actual_buyback: "No closed-loop per-draw actual buyback payout sample is linked. Modeled break-even probability is not an actual cash return rate.",
-    official_snapshot: "Official snapshot fields (expectedValueInUsd metadata, activeSetExpectedValueInUsd, live-pool max BBBV, official tier odds) carry the observed date 2026-12-15. Lucky's current EV, max value and odds are unknown and are not filled with zeros.",
+    official_snapshot: `Official snapshot fields (expectedValueInUsd metadata, activeSetExpectedValueInUsd, live-pool max BBBV, official tier odds) carry the observed date ${officialDate || "—"} (${officialAt || "—"}). Lucky's current EV, max value and odds are unknown and are not filled with zeros.`,
   };
   const methodologyRows = methods.map(([key, zhTitle, enTitle]) => {
     const body = lang === "en" ? (methodologyEn[key] || data.methodology[key]) : data.methodology[key];
@@ -307,7 +326,7 @@ function secondaryFolds(pack, data) {
   const imageProv = data.image_provenance || {};
 
   return `
-  <section class="secondary-title"><p class="eyebrow">${tr("不挤在首屏的数据", "Details, kept out of the first screen")}</p><h2>${tr("更多统计与数据说明", "More stats and data notes")}</h2></section>
+  <section class="secondary-title"><h2>${tr("更多统计与数据说明", "More stats and data notes")}</h2></section>
   <div class="secondary-grid">
     <details class="fold secondary" id="high-value"><summary><span>${tr("最高价值卡牌", "Highest-value cards")}</span><small>${tr("按同评级卡牌身份的历史参考卡值中位数排序", "Ranked by median reference value of the same graded identity")}</small></summary><div class="fold-body">
       <p class="scope-line">${tr("先看 TOP 5，可展开 TOP 10。这里按中位参考值排序；历史最高单次卡值（" + usd(hist.max_usd) + "）是另一个统计，不混用。", "TOP 5 first, expandable to TOP 10. Sorted by median reference value; the historical max single-card value (" + usd(hist.max_usd) + ") is a separate statistic and is not mixed in.")}</p>
@@ -334,7 +353,7 @@ function secondaryFolds(pack, data) {
       <a href="${text(viewHref("pokemon", { pack: pack.key }))}">${tr("查看这个卡包的宝可梦统计 →", "Open Pokémon stats for this pack →")}</a>
     </div></details>
     <details class="fold secondary" id="tiers"><summary><span>${tr("档位统计", "Tier statistics")}</span><small>${tr("当前官方档位概率与历史卡池档位数量分开", "Current official odds and historical pool counts kept separate")}</small></summary><div class="fold-body">
-      <div class="tier-grid"><div><h3>${tr("当前官方档位概率", "Current official tier odds")} · 2026-12-15</h3><dl class="mini-metrics ${officialTiers ? "" : "single"}">${officialTierRows}</dl></div>
+      <div class="tier-grid"><div><h3>${tr("当前官方档位概率", "Current official tier odds")} · ${text(pack.tiers.official_observed_on || officialDate)}</h3><dl class="mini-metrics ${officialTiers ? "" : "single"}">${officialTierRows}</dl></div>
       <div><h3>${tr("历史卡池档位数量", "Historical pool tier counts")}</h3><dl class="mini-metrics">${poolTierRows}</dl></div></div>
       <p class="fine">${tr("官方档位概率是当前公开快照；历史卡池档位数量来自已完成 Set 卡位，两者口径不同。", "Official tier odds are a current public snapshot; historical pool tier counts come from completed-set slots. They use different scopes.")}</p>
     </div></details>
@@ -356,6 +375,8 @@ function secondaryFolds(pack, data) {
         <div><dt>${tr("评级卡牌身份", "Graded identities")}</dt><dd>${num(hist.distinct_graded_printings)}</dd></div>
         <div><dt>${tr("历史抽取日期", "Historical draw dates")}</dt><dd>${text(hist_dates.pool_draw_first_day || "—")} – ${text(hist_dates.pool_draw_last_day || "—")}</dd></div>
         <div><dt>${tr("Fair 快照采集", "Fair snapshot collected")}</dt><dd>${text(hist_dates.fair_snapshot_collected_on || "—")}</dd></div>
+        <div><dt>${tr("已完成 Set 归档时间", "Completed sets archived at")}</dt><dd>${text(String(hist_dates.completed_sets_archived_at || dates.completed_sets_archived_at || "—").replace("T", " ").slice(0, 19))}</dd></div>
+        <div><dt>${tr("链上事件覆盖", "On-chain events covered")}</dt><dd>${text(hist_dates.onchain_chain_head_day || dates.chain_event_covered_through_day || "—")} · ${num(hist_dates.onchain_chain_covered_through_block || dates.chain_event_covered_through_block)}</dd></div>
         <div><dt>${tr("估值日期", "Valuation date")}</dt><dd>${hist_dates.valuation_date === "unknown" ? tr("未知", "Unknown") : text(hist_dates.valuation_date)}</dd></div>
         <div><dt>${tr("100 抽有效 Set", "100-draw eligible sets")}</dt><dd>${num(sim100.sets_eligible)} / ${num(sim100.sets_total)}${sim100.sets_excluded ? ` <small>${tr("排除 ", "excluded ")}${num(sim100.sets_excluded)}</small>` : ""}</dd></div>
       </dl>
@@ -363,7 +384,7 @@ function secondaryFolds(pack, data) {
     </div></details>
     <details class="fold secondary" id="official-snapshot"><summary><span>${tr("当前官方公开快照", "Current official public snapshot")}</span><small>${text(snap.observed_on)} ${tr("观测", "observed")}</small></summary><div class="fold-body">
       ${snapHtml}
-      <p class="fine">${tr("官方快照是 2026-12-15 的当前页面/API 字段，不是历史统计，也不是当前剩余卡池 EV。Lucky 的当前 EV、最高值和官方档位未公开，保持未知；没有数据的指标不展示。", "The official snapshot is a point-in-time field read from the public page/API on 2026-12-15; it is neither historical statistics nor remaining-pool EV. Lucky's current EV, max value and official odds are not public and stay unknown; empty metrics are not shown.")}</p>
+      <p class="fine">${tr(`官方快照是 ${officialDate}（${officialAt}）的当前页面/API 字段，不是历史统计，也不是当前剩余卡池 EV。Lucky 的当前 EV、最高值和官方档位未公开，保持未知；没有数据的指标不展示。`, `The official snapshot is a point-in-time field read from the public page/API on ${officialDate} (${officialAt}); it is neither historical statistics nor remaining-pool EV. Lucky's current EV, max value and official odds are not public and stay unknown; empty metrics are not shown.`)}</p>
       ${pack.gacha_url ? `<p>${sourceLink(pack.gacha_url)}</p>` : ""}
     </div></details>
     <details class="fold secondary" id="methods"><summary><span>${tr("数据来源及统计方法", "Data sources and method notes")}</span><small>${tr("口径、限制和来源", "Scopes, limits and sources")}</small></summary><div class="fold-body">
@@ -371,6 +392,7 @@ function secondaryFolds(pack, data) {
       <div class="method-row"><dt>${tr("回购规则", "Buyback rules")}</dt><dd>${text(tr("当前核心包公开规则：首小时 90%、1–24 小时 85%、24–72 小时 50%；72 小时后失效。窗口从抽中揭晓开始计算；应用当前规则到历史卡池是回算情景。", "Current public core-pack rules: first hour 90%, 1–24 hours 85%, 24–72 hours 50%; expires after 72 hours. The window starts when the draw resolves; applying current rules to historical pools is a retrospective scenario."))}</dd></div>
       <div class="method-row"><dt>${tr("卡面来源", "Card image provenance")}</dt><dd>${text(tr(`展示卡面为 Fair 同卡位真实评级卡渲染，不是替代宝可梦图或 AI 图。当前共 ${num(imageProv.unique_targets)} 张目标卡面：旧有 134 张中 ${num(imageProv.existing_catalogue_matched)} 张命中既有目录、${num(imageProv.existing_provisional)} 张为标题解析临时版别；币安渠道新增 ${num(imageProv.new_targets)} 张也沿用标题解析版别，本轮未宣称已独立确认全部官方目录版别。`, `Card faces are real Fair graded-slab renders from the same slot/identity, not substitute Pokémon art or AI images. There are ${num(imageProv.unique_targets)} target faces: of the original 134, ${num(imageProv.existing_catalogue_matched)} matched the existing catalogue and ${num(imageProv.existing_provisional)} are title-parsed provisional editions; the ${num(imageProv.new_targets)} added for Binance-channel rankings also remain title-parsed. We do not claim all official catalogue editions were independently confirmed in this round.`))}</dd></div>
       <div class="method-row"><dt>${tr("数据边界", "Data boundaries")}</dt><dd>${text(tr("没有逐笔闭环的真实回购到账样本；历史参考卡值与回购模型金额分开显示；任意历史频率都不是当前剩余卡池实时概率。", "No closed-loop per-draw actual buyback payout sample is linked. Historical reference values and modeled buyback amounts are kept separate. No historical frequency is a live remaining-pool probability."))}</dd></div>
+      <div class="method-row"><dt>${tr("日期口径", "Date conventions")}</dt><dd>${text(tr(`链上事件覆盖至区块 ${num(dates.chain_event_covered_through_block)}（${dates.chain_event_covered_through_day || "—"}）；已完成 Set 归档时间 ${String(dates.completed_sets_archived_at || "—").replace("T", " ").slice(0, 19)}（最新抽取日 ${dates.completed_sets_latest_draw_day || "—"}）；Fair 快照采集日 ${dates.fair_snapshot_collected_on || "—"}；官方配置观测时间 ${officialDate}（${officialAt || "—"}）；聚合数据生成时间 ${String(dates.aggregate_generated_at || "—").replace("T", " ").slice(0, 19)}；网站发布时间仅在正式部署记录中写入；历史卡牌估值时间未知。`, `On-chain events covered through block ${num(dates.chain_event_covered_through_block)} (${dates.chain_event_covered_through_day || "—"}); completed sets archived at ${String(dates.completed_sets_archived_at || "—").replace("T", " ").slice(0, 19)} (latest draw day ${dates.completed_sets_latest_draw_day || "—"}); Fair snapshot collected ${dates.fair_snapshot_collected_on || "—"}; official config observed ${officialDate} (${officialAt || "—"}); aggregate generated ${String(dates.aggregate_generated_at || "—").replace("T", " ").slice(0, 19)}; site publication time is recorded only in a real deployment record; historical card valuation time is unknown.`))}</dd></div>
       <h3>${tr("来源", "Sources")}</h3>
       <ul class="source-list">${sourceRows}</ul>
     </div></details>
@@ -415,7 +437,8 @@ function renderPack(data) {
   const packs = [...data.packs].sort((a, b) => a.price_usdt - b.price_usdt);
   const requestedPack = params.get("pack");
   const pack = packs.find(p => p.key === requestedPack) || packs[0];
-  setupShell("pack", { date: pack.official_snapshot.observed_on || data.snapshot_observed_on, dateLabel: tr("数据观测 ", "Observed ") + (pack.official_snapshot.observed_on || data.snapshot_observed_on) });
+  const observedDate = data.data_observed_on || data.snapshot_observed_on || pack.official_snapshot.observed_on;
+  setupShell("pack", { date: observedDate, dateLabel: tr("数据观测 ", "Observed ") + observedDate });
   const scope = params.get("scope") === "all" ? "all" : "binance";
   const rankingKey = scope === "all" ? "historical" : "binance";
   const ranking = pack.rankings[rankingKey];
@@ -435,7 +458,7 @@ function renderPack(data) {
   </div>`;
   const moreHref = qs({ top: showTop10 ? null : "10" }) + "#most-common";
   const page = `<div id="pack-top">
-    <div class="page-heading"><div><h1>${tr("卡包统计", "Pack Stats")}</h1><p class="scope">${tr("先看最容易抽到什么，再看抽完能不能回本。", "First see what you are most likely to pull, then whether a draw covers its price.")}</p></div></div>
+    <div class="page-heading"><div><h1>${tr("卡包统计", "Pack Stats")}</h1></div></div>
     ${packSelector(packs, pack.key)}
     <section class="hero-grid">
       <article class="core-panel top-cards" id="most-common">
@@ -480,7 +503,8 @@ function renderPack(data) {
 }
 
 function renderPokemon(data) {
-  setupShell("pokemon", { date: data.snapshot_observed_on, dateLabel: tr("历史卡池 ", "Historical pool ") + data.snapshot_observed_on });
+  const pokemonObservedOn = data.data_observed_on || data.snapshot_observed_on;
+  setupShell("pokemon", { date: pokemonObservedOn, dateLabel: tr("历史卡池 ", "Historical pool ") + pokemonObservedOn });
   const packs = data.packs;
   const requestedPack = params.get("pack");
   const selectedPack = packs.some(p => p.key === requestedPack) ? requestedPack : "all";

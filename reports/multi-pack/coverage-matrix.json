@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T12:29:51+00:00",
+ "generated_at": "2026-12-16T02:34:54+00:00",
  "note": "Separate coverage metrics; no single completeness score. Unknown denominators are marked not_available.",
  "packs": [
   {
@@ -60,7 +60,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 0,
     "binance_payments": 0,
@@ -71,14 +71,13 @@
     "shared_channels": 1,
     "first_payment_day": "2026-10-09",
     "first_payment_block": 126608069,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 100.0,
     "first_binance_payment_day": null,
     "last_payment_day": "2026-10-09",
     "last_payment_block": 126623984,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
+     "Unattributed tag 0x00…01": {
       "draws": 666,
       "payments": 666,
       "usdt": 66600.0,
@@ -92,6 +91,9 @@
       "unit_usdt": 100.0,
       "draws": 666,
       "payments": 666,
+      "usdt": 66600.0,
+      "first_block": 126608069,
+      "last_block": 126623984,
       "first_day": "2026-10-09",
       "last_day": "2026-10-09"
      }
@@ -132,65 +134,65 @@
    "pack_id": "0x08279a1a8f3e2c9e913f736d19af3c373360e1dd53fbb07f303dd4433dba56e2",
    "name": "Pandora Pro 184",
    "fair": {
-    "discovered_sold_sets": 102,
+    "discovered_sold_sets": 104,
     "active_sealed_sets": 1,
     "set_id_min": 1,
-    "set_id_max": 102,
+    "set_id_max": 104,
     "missing_sold_set_ids": 0,
-    "complete_composition_sets": 102,
-    "root_verified_sets": 102,
+    "complete_composition_sets": 104,
+    "root_verified_sets": 104,
     "root_mismatch_sets": 0,
     "root_unavailable_sets": 0,
-    "known_slots": 39970,
-    "acquired_slots": 39970,
-    "witness_slots": 39970,
-    "witness_chain_matched": 39970,
+    "known_slots": 40918,
+    "acquired_slots": 40918,
+    "witness_slots": 40918,
+    "witness_chain_matched": 40918,
     "witness_block_mismatch": 0,
-    "species_matched_slots": 37994,
-    "card_identity_parsed_slots": 39970,
-    "matched_catalogue_slots": 6030,
-    "reference_value_slots": 39970,
+    "species_matched_slots": 38865,
+    "card_identity_parsed_slots": 40918,
+    "matched_catalogue_slots": 6330,
+    "reference_value_slots": 40918,
     "reference_value_time_confirmed_slots": 0,
-    "matched_catalogue_face_slots": 6030,
+    "matched_catalogue_face_slots": 6329,
     "parse_non_ok_slots": 0,
     "set_trigger_min": "2026-11-26T14:42:31.568Z",
-    "set_trigger_max": "2026-12-12T16:21:38.170Z",
+    "set_trigger_max": "2026-12-14T21:48:23.605Z",
     "set_chain_first_day": "2026-11-26",
-    "set_chain_last_day": "2026-12-14",
+    "set_chain_last_day": "2026-12-15",
     "set_channels": {
-     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": 31915,
-     "0x0000000000000000000000000000000000000000000000000000000000000001": 6173,
+     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": 32478,
+     "0x0000000000000000000000000000000000000000000000000000000000000001": 6558,
      "0x0000000000000000000000000000000000000000000000000000000000000000": 1882
     }
    },
    "chain": {
-    "payments": 23850,
-    "transactions": 23850,
-    "draws": 40513,
-    "buyers": 3338,
-    "usdt_total": 7454392.0,
+    "payments": 24133,
+    "transactions": 24133,
+    "draws": 41413,
+    "buyers": 3367,
+    "usdt_total": 7619992.0,
     "channels": {
      "0x0000000000000000000000000000000000000000000000000000000000000001": {
       "label": "Unattributed tag 0x00…01",
-      "draws": 6293,
-      "payments": 1981,
-      "usdt": 1157912.0,
-      "buyers": 89,
+      "draws": 6949,
+      "payments": 2121,
+      "usdt": 1278616.0,
+      "buyers": 95,
       "first_block": 135866490,
-      "last_block": 139461868,
+      "last_block": 139597585,
       "first_day": "2026-11-26",
-      "last_day": "2026-12-15"
+      "last_day": "2026-12-16"
      },
      "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
       "label": "Binance Wallet",
-      "draws": 32338,
-      "payments": 19996,
-      "usdt": 5950192.0,
-      "buyers": 3232,
+      "draws": 32582,
+      "payments": 20139,
+      "usdt": 5995088.0,
+      "buyers": 3255,
       "first_block": 136025041,
-      "last_block": 139459946,
+      "last_block": 139601511,
       "first_day": "2026-11-27",
-      "last_day": "2026-12-15"
+      "last_day": "2026-12-16"
      },
      "0x0000000000000000000000000000000000000000000000000000000000000000": {
       "label": "Unattributed tag 0x00…00",
@@ -208,61 +210,57 @@
      "block": 136025041,
      "day": "2026-11-27",
      "block_time": null,
-     "log_index": 520,
      "unit_usdt": 184.0,
      "count": 1,
      "ids_min": 2,
      "ids_max": 2
     },
     "observed_id_min": 1,
-    "observed_id_max": 40513,
+    "observed_id_max": 41413,
     "counter_next_checkout_id": 40514,
     "counter_block": 139465068,
-    "counter_observed_draws": 40513,
+    "counter_observed_draws": 41413,
     "counter_expected_draws": 40513,
     "counter_internal_missing_ids": 0,
     "counter_trailing_unscanned_ids": 0,
     "counter_missing_ids": 0,
     "counter_coverage_range": 1.0,
-    "counter_coverage_vs_counter": 1.0,
+    "counter_coverage_vs_counter": 1.0222150914521264,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
-    "binance_draws": 32338,
-    "binance_payments": 19996,
-    "binance_usdt": 5950192.0,
-    "binance_share_draws": 79.82129193098511,
+    "binance_draws": 32582,
+    "binance_payments": 20139,
+    "binance_usdt": 5995088.0,
+    "binance_share_draws": 78.67577813729987,
     "has_binance_channel": true,
-    "non_binance_draws": 8175,
+    "non_binance_draws": 8831,
     "shared_channels": 3,
     "first_payment_day": "2026-11-26",
     "first_payment_block": 135866490,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 184.0,
     "first_binance_payment_day": "2026-11-27",
-    "last_payment_day": "2026-12-15",
-    "last_payment_block": 139461868,
+    "last_payment_day": "2026-12-16",
+    "last_payment_block": 139601511,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
-      "draws": 6293,
-      "payments": 1981,
-      "usdt": 1157912.0,
-      "buyers": 89,
+     "Unattributed tag 0x00…01": {
+      "draws": 6949,
+      "payments": 2121,
+      "usdt": 1278616.0,
+      "buyers": 95,
       "first_day": "2026-11-26",
-      "last_day": "2026-12-15"
+      "last_day": "2026-12-16"
      },
-     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
-      "label": "Binance Wallet",
-      "draws": 32338,
-      "payments": 19996,
-      "usdt": 5950192.0,
-      "buyers": 3232,
+     "Binance Wallet": {
+      "draws": 32582,
+      "payments": 20139,
+      "usdt": 5995088.0,
+      "buyers": 3255,
       "first_day": "2026-11-27",
-      "last_day": "2026-12-15"
+      "last_day": "2026-12-16"
      },
-     "0x0000000000000000000000000000000000000000000000000000000000000000": {
-      "label": "Unattributed tag 0x00…00",
+     "Unattributed tag 0x00…00": {
       "draws": 1882,
       "payments": 1873,
       "usdt": 346288.0,
@@ -274,45 +272,48 @@
     "price_changes_usdt": [
      {
       "unit_usdt": 184.0,
-      "draws": 40513,
-      "payments": 23850,
+      "draws": 41413,
+      "payments": 24133,
+      "usdt": 7619992.0,
+      "first_block": 135866490,
+      "last_block": 139601511,
       "first_day": "2026-11-26",
-      "last_day": "2026-12-15"
+      "last_day": "2026-12-16"
      }
     ]
    },
    "value": {
-    "slots_with_value": 39970,
+    "slots_with_value": 40918,
     "missing_value_slots": 0,
     "min_usd": 73.0,
     "max_usd": 6300.0,
-    "mean_usd": 188.09817363022268,
+    "mean_usd": 188.0976685077472,
     "median_usd": 81.0,
     "quantiles_usd": {
      "0.01": 73.06,
      "0.05": 73.49,
-     "0.1": 74.0,
-     "0.25": 75.43,
+     "0.1": 74.17,
+     "0.25": 75.48,
      "0.5": 81.0,
-     "0.75": 91.08,
+     "0.75": 92.07,
      "0.9": 351.48,
      "0.95": 551.0,
      "0.99": 2700.0
     },
-    "distinct_nfts": 4500,
-    "distinct_printings": 1250,
-    "distinct_species": 373,
+    "distinct_nfts": 4658,
+    "distinct_printings": 1290,
+    "distinct_species": 377,
     "is_pokemon_pack": true
    },
    "core_product": true,
    "binance_display_name": "Storm",
    "machine_name": "Pandora Pro 184",
    "merkle_root_evidence": {
-    "sets_local_recomputed": 102,
-    "sets_api_served": 102,
-    "local_vs_api_match": 102,
-    "direct_onchain_commitment_checked": 102,
-    "direct_onchain_match": 102,
+    "sets_local_recomputed": 104,
+    "sets_api_served": 104,
+    "local_vs_api_match": 104,
+    "direct_onchain_commitment_checked": 104,
+    "direct_onchain_match": 104,
     "status": "verified_all_three_levels",
     "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
    },
@@ -397,7 +398,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 0,
     "binance_payments": 0,
@@ -408,14 +409,13 @@
     "shared_channels": 1,
     "first_payment_day": "2026-11-24",
     "first_payment_block": 135511727,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 128.0,
     "first_binance_payment_day": null,
     "last_payment_day": "2026-11-24",
     "last_payment_block": 135516287,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
+     "Unattributed tag 0x00…01": {
       "draws": 5,
       "payments": 5,
       "usdt": 640.0,
@@ -429,6 +429,9 @@
       "unit_usdt": 128.0,
       "draws": 5,
       "payments": 5,
+      "usdt": 640.0,
+      "first_block": 135511727,
+      "last_block": 135516287,
       "first_day": "2026-11-24",
       "last_day": "2026-11-24"
      }
@@ -499,71 +502,73 @@
     }
    },
    "chain": {
-    "payments": 2315,
-    "transactions": 2315,
-    "draws": 3483,
+    "payments": 2316,
+    "transactions": 2316,
+    "draws": 3484,
     "buyers": 256,
-    "usdt_total": 863784.0,
+    "usdt_total": 864032.0,
     "channels": {
      "0x0000000000000000000000000000000000000000000000000000000000000001": {
       "label": "Unattributed tag 0x00…01",
-      "draws": 3483,
-      "payments": 2315,
-      "usdt": 863784.0,
+      "draws": 3484,
+      "payments": 2316,
+      "usdt": 864032.0,
       "buyers": 256,
       "first_block": 115684396,
-      "last_block": 139168123,
+      "last_block": 139489673,
       "first_day": "2026-08-13",
-      "last_day": "2026-12-13"
+      "last_day": "2026-12-15"
      }
     },
     "first_binance": null,
     "observed_id_min": 1,
-    "observed_id_max": 3483,
+    "observed_id_max": 3484,
     "counter_next_checkout_id": 3484,
     "counter_block": 139465068,
-    "counter_observed_draws": 3483,
+    "counter_observed_draws": 3484,
     "counter_expected_draws": 3483,
     "counter_internal_missing_ids": 0,
     "counter_trailing_unscanned_ids": 0,
     "counter_missing_ids": 0,
     "counter_coverage_range": 1.0,
-    "counter_coverage_vs_counter": 1.0,
+    "counter_coverage_vs_counter": 1.0002871088142407,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 0,
     "binance_payments": 0,
     "binance_usdt": 0.0,
     "binance_share_draws": 0.0,
     "has_binance_channel": false,
-    "non_binance_draws": 3483,
+    "non_binance_draws": 3484,
     "shared_channels": 1,
     "first_payment_day": "2026-08-13",
     "first_payment_block": 115684396,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 248.0,
     "first_binance_payment_day": null,
-    "last_payment_day": "2026-12-13",
-    "last_payment_block": 139168123,
+    "last_payment_day": "2026-12-15",
+    "last_payment_block": 139489673,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
-      "draws": 3483,
-      "payments": 2315,
-      "usdt": 863784.0,
+     "Unattributed tag 0x00…01": {
+      "draws": 3484,
+      "payments": 2316,
+      "usdt": 864032.0,
       "buyers": 256,
       "first_day": "2026-08-13",
-      "last_day": "2026-12-13"
+      "last_day": "2026-12-15"
      }
     },
     "price_changes_usdt": [
      {
       "unit_usdt": 248.0,
-      "draws": 3483,
-      "payments": 2315,
+      "draws": 3484,
+      "payments": 2316,
+      "usdt": 864032.0,
+      "first_block": 115684396,
+      "last_block": 139489673,
       "first_day": "2026-08-13",
-      "last_day": "2026-12-13"
+      "last_day": "2026-12-15"
      }
     ]
    },
@@ -666,7 +671,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 0,
     "binance_payments": 0,
@@ -677,14 +682,13 @@
     "shared_channels": 1,
     "first_payment_day": "2026-10-16",
     "first_payment_block": 127950645,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 100.0,
     "first_binance_payment_day": null,
     "last_payment_day": "2026-10-16",
     "last_payment_block": 127955245,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
+     "Unattributed tag 0x00…01": {
       "draws": 666,
       "payments": 666,
       "usdt": 66600.0,
@@ -698,6 +702,9 @@
       "unit_usdt": 100.0,
       "draws": 666,
       "payments": 666,
+      "usdt": 66600.0,
+      "first_block": 127950645,
+      "last_block": 127955245,
       "first_day": "2026-10-16",
       "last_day": "2026-10-16"
      }
@@ -738,43 +745,43 @@
    "pack_id": "0x3ae077b5fe295582972b50943e3efd4f3110d01b1aa1ec9032e56a2579b02611",
    "name": "BW x Renaiss 128",
    "fair": {
-    "discovered_sold_sets": 171,
+    "discovered_sold_sets": 173,
     "active_sealed_sets": 1,
     "set_id_min": 1,
-    "set_id_max": 171,
+    "set_id_max": 173,
     "missing_sold_set_ids": 0,
-    "complete_composition_sets": 171,
-    "root_verified_sets": 171,
+    "complete_composition_sets": 173,
+    "root_verified_sets": 173,
     "root_mismatch_sets": 0,
     "root_unavailable_sets": 0,
-    "known_slots": 55709,
-    "acquired_slots": 55709,
-    "witness_slots": 55709,
-    "witness_chain_matched": 55709,
+    "known_slots": 56163,
+    "acquired_slots": 56163,
+    "witness_slots": 56163,
+    "witness_chain_matched": 56163,
     "witness_block_mismatch": 0,
-    "species_matched_slots": 48514,
-    "card_identity_parsed_slots": 55709,
-    "matched_catalogue_slots": 29811,
-    "reference_value_slots": 55709,
+    "species_matched_slots": 48939,
+    "card_identity_parsed_slots": 56163,
+    "matched_catalogue_slots": 30163,
+    "reference_value_slots": 56163,
     "reference_value_time_confirmed_slots": 0,
-    "matched_catalogue_face_slots": 29710,
+    "matched_catalogue_face_slots": 30062,
     "parse_non_ok_slots": 0,
     "set_trigger_min": "2026-11-24T19:31:31.458Z",
-    "set_trigger_max": "2026-12-12T09:18:55.365Z",
+    "set_trigger_max": "2026-12-13T05:18:34.128Z",
     "set_chain_first_day": "2026-11-24",
-    "set_chain_last_day": "2026-12-13",
+    "set_chain_last_day": "2026-12-15",
     "set_channels": {
-     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": 54754,
+     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": 55206,
      "0x0000000000000000000000000000000000000000000000000000000000000001": 5,
-     "0x39d376db07a68fbc2ebdd7001dd76c0c6c88b0a0f086f19308c293bb0e38e496": 950
+     "0x39d376db07a68fbc2ebdd7001dd76c0c6c88b0a0f086f19308c293bb0e38e496": 952
     }
    },
    "chain": {
-    "payments": 40179,
-    "transactions": 40179,
-    "draws": 56123,
-    "buyers": 6867,
-    "usdt_total": 7183744.0,
+    "payments": 40345,
+    "transactions": 40345,
+    "draws": 56455,
+    "buyers": 6906,
+    "usdt_total": 7226240.0,
     "channels": {
      "0x0000000000000000000000000000000000000000000000000000000000000001": {
       "label": "Unattributed tag 0x00…01",
@@ -789,68 +796,66 @@
      },
      "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
       "label": "Binance Wallet",
-      "draws": 55166,
-      "payments": 39222,
-      "usdt": 7061248.0,
-      "buyers": 6745,
+      "draws": 55497,
+      "payments": 39387,
+      "usdt": 7103616.0,
+      "buyers": 6784,
       "first_block": 135582463,
-      "last_block": 139459832,
+      "last_block": 139601674,
       "first_day": "2026-11-25",
-      "last_day": "2026-12-15"
+      "last_day": "2026-12-16"
      },
      "0x39d376db07a68fbc2ebdd7001dd76c0c6c88b0a0f086f19308c293bb0e38e496": {
       "label": "Non-BW tag 0x39d3…e496",
-      "draws": 952,
-      "payments": 952,
-      "usdt": 121856.0,
+      "draws": 953,
+      "payments": 953,
+      "usdt": 121984.0,
       "buyers": 121,
       "first_block": 136203033,
-      "last_block": 139311939,
+      "last_block": 139500327,
       "first_day": "2026-11-28",
-      "last_day": "2026-12-14"
+      "last_day": "2026-12-15"
      }
     },
     "first_binance": {
      "block": 135582463,
      "day": "2026-11-25",
      "block_time": null,
-     "log_index": 576,
      "unit_usdt": 128.0,
      "count": 1,
      "ids_min": 6,
      "ids_max": 6
     },
     "observed_id_min": 1,
-    "observed_id_max": 56123,
+    "observed_id_max": 56455,
     "counter_next_checkout_id": 56124,
     "counter_block": 139465068,
-    "counter_observed_draws": 56123,
+    "counter_observed_draws": 56455,
     "counter_expected_draws": 56123,
     "counter_internal_missing_ids": 0,
     "counter_trailing_unscanned_ids": 0,
     "counter_missing_ids": 0,
     "counter_coverage_range": 1.0,
-    "counter_coverage_vs_counter": 1.0,
+    "counter_coverage_vs_counter": 1.0059155782834133,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
-    "binance_draws": 55166,
-    "binance_payments": 39222,
-    "binance_usdt": 7061248.0,
-    "binance_share_draws": 98.29481674179927,
+    "binance_draws": 55497,
+    "binance_payments": 39387,
+    "binance_usdt": 7103616.0,
+    "binance_share_draws": 98.30307324417677,
     "has_binance_channel": true,
-    "non_binance_draws": 957,
+    "non_binance_draws": 958,
     "shared_channels": 3,
     "first_payment_day": "2026-11-24",
     "first_payment_block": 135519662,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 128.0,
     "first_binance_payment_day": "2026-11-25",
-    "last_payment_day": "2026-12-15",
-    "last_payment_block": 139459832,
+    "last_payment_day": "2026-12-16",
+    "last_payment_block": 139601674,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
+     "Unattributed tag 0x00…01": {
       "draws": 5,
       "payments": 5,
       "usdt": 640.0,
@@ -858,67 +863,68 @@
       "first_day": "2026-11-24",
       "last_day": "2026-11-24"
      },
-     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
-      "label": "Binance Wallet",
-      "draws": 55166,
-      "payments": 39222,
-      "usdt": 7061248.0,
-      "buyers": 6745,
+     "Binance Wallet": {
+      "draws": 55497,
+      "payments": 39387,
+      "usdt": 7103616.0,
+      "buyers": 6784,
       "first_day": "2026-11-25",
-      "last_day": "2026-12-15"
+      "last_day": "2026-12-16"
      },
-     "0x39d376db07a68fbc2ebdd7001dd76c0c6c88b0a0f086f19308c293bb0e38e496": {
-      "label": "Non-BW tag 0x39d3…e496",
-      "draws": 952,
-      "payments": 952,
-      "usdt": 121856.0,
+     "Non-BW tag 0x39d3…e496": {
+      "draws": 953,
+      "payments": 953,
+      "usdt": 121984.0,
       "buyers": 121,
       "first_day": "2026-11-28",
-      "last_day": "2026-12-14"
+      "last_day": "2026-12-15"
      }
     },
     "price_changes_usdt": [
      {
       "unit_usdt": 128.0,
-      "draws": 56123,
-      "payments": 40179,
+      "draws": 56455,
+      "payments": 40345,
+      "usdt": 7226240.0,
+      "first_block": 135519662,
+      "last_block": 139601674,
       "first_day": "2026-11-24",
-      "last_day": "2026-12-15"
+      "last_day": "2026-12-16"
      }
     ]
    },
    "value": {
-    "slots_with_value": 55709,
+    "slots_with_value": 56163,
     "missing_value_slots": 0,
     "min_usd": 85.0,
     "max_usd": 1275.91,
-    "mean_usd": 130.8435789549265,
-    "median_usd": 95.49,
+    "mean_usd": 130.84352901376351,
+    "median_usd": 95.33,
     "quantiles_usd": {
      "0.01": 85.0,
      "0.05": 85.0,
      "0.1": 85.0,
-     "0.25": 86.76,
-     "0.5": 95.49,
+     "0.25": 86.54,
+     "0.5": 95.33,
      "0.75": 154.0,
      "0.9": 191.31,
      "0.95": 207.0,
-     "0.99": 795.0715999999996
+     "0.99": 814.0
     },
-    "distinct_nfts": 4776,
-    "distinct_printings": 1208,
-    "distinct_species": 324,
+    "distinct_nfts": 4805,
+    "distinct_printings": 1219,
+    "distinct_species": 327,
     "is_pokemon_pack": true
    },
    "core_product": true,
    "binance_display_name": "Lucky",
    "machine_name": "BW x Renaiss 128",
    "merkle_root_evidence": {
-    "sets_local_recomputed": 171,
-    "sets_api_served": 171,
-    "local_vs_api_match": 171,
-    "direct_onchain_commitment_checked": 171,
-    "direct_onchain_match": 171,
+    "sets_local_recomputed": 173,
+    "sets_api_served": 173,
+    "local_vs_api_match": 173,
+    "direct_onchain_commitment_checked": 173,
+    "direct_onchain_match": 173,
     "status": "verified_all_three_levels",
     "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
    },
@@ -951,77 +957,77 @@
    "pack_id": "0x4de1e3c158c8630faa2db4e6c5250933188c4990ba30640a44a41eb6732d257d",
    "name": "PANDORA 48",
    "fair": {
-    "discovered_sold_sets": 1663,
+    "discovered_sold_sets": 1664,
     "active_sealed_sets": 1,
     "set_id_min": 1,
-    "set_id_max": 1663,
+    "set_id_max": 1664,
     "missing_sold_set_ids": 0,
-    "complete_composition_sets": 1663,
-    "root_verified_sets": 1663,
+    "complete_composition_sets": 1664,
+    "root_verified_sets": 1664,
     "root_mismatch_sets": 0,
     "root_unavailable_sets": 0,
-    "known_slots": 342759,
-    "acquired_slots": 342759,
-    "witness_slots": 342759,
-    "witness_chain_matched": 342759,
+    "known_slots": 343104,
+    "acquired_slots": 343104,
+    "witness_slots": 343104,
+    "witness_chain_matched": 343104,
     "witness_block_mismatch": 0,
-    "species_matched_slots": 309838,
-    "card_identity_parsed_slots": 342759,
-    "matched_catalogue_slots": 23932,
-    "reference_value_slots": 342759,
+    "species_matched_slots": 310181,
+    "card_identity_parsed_slots": 343104,
+    "matched_catalogue_slots": 23936,
+    "reference_value_slots": 343104,
     "reference_value_time_confirmed_slots": 0,
-    "matched_catalogue_face_slots": 23929,
+    "matched_catalogue_face_slots": 23933,
     "parse_non_ok_slots": 0,
     "set_trigger_min": "2026-08-20T07:25:40.790Z",
-    "set_trigger_max": "2026-12-13T14:04:30.953Z",
+    "set_trigger_max": "2026-12-14T06:48:22.980Z",
     "set_chain_first_day": "2026-08-20",
-    "set_chain_last_day": "2026-12-14",
+    "set_chain_last_day": "2026-12-15",
     "set_channels": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": 187085,
+     "0x0000000000000000000000000000000000000000000000000000000000000001": 187088,
      "0x0000000000000000000000000000000000000000000000000000000000000000": 100279,
-     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": 53194,
+     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": 53536,
      "0x7d0d97319436672f9bf460abaf1e5479a8d67102e32c148e26c3cc66fff46c3d": 2201
     }
    },
    "chain": {
-    "payments": 116352,
-    "transactions": 116352,
-    "draws": 343142,
-    "buyers": 10883,
-    "usdt_total": 16470816.0,
+    "payments": 116817,
+    "transactions": 116817,
+    "draws": 343668,
+    "buyers": 10982,
+    "usdt_total": 16496064.0,
     "channels": {
      "0x0000000000000000000000000000000000000000000000000000000000000001": {
       "label": "Unattributed tag 0x00…01",
-      "draws": 187088,
-      "payments": 25200,
-      "usdt": 8980224.0,
-      "buyers": 896,
+      "draws": 187113,
+      "payments": 25225,
+      "usdt": 8981424.0,
+      "buyers": 899,
       "first_block": 117012499,
-      "last_block": 139421032,
+      "last_block": 139526541,
       "first_day": "2026-08-20",
       "last_day": "2026-12-15"
      },
      "0x0000000000000000000000000000000000000000000000000000000000000000": {
       "label": "Unattributed tag 0x00…00",
-      "draws": 100279,
-      "payments": 45183,
-      "usdt": 4813392.0,
-      "buyers": 1032,
+      "draws": 100298,
+      "payments": 45189,
+      "usdt": 4814304.0,
+      "buyers": 1033,
       "first_block": 120462207,
-      "last_block": 139092769,
+      "last_block": 139601038,
       "first_day": "2026-09-07",
-      "last_day": "2026-12-13"
+      "last_day": "2026-12-16"
      },
      "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
       "label": "Binance Wallet",
-      "draws": 53574,
-      "payments": 45550,
-      "usdt": 2571552.0,
-      "buyers": 9296,
+      "draws": 54056,
+      "payments": 45984,
+      "usdt": 2594688.0,
+      "buyers": 9391,
       "first_block": 129855437,
-      "last_block": 139462080,
+      "last_block": 139600276,
       "first_day": "2026-10-26",
-      "last_day": "2026-12-15"
+      "last_day": "2026-12-16"
      },
      "0x7d0d97319436672f9bf460abaf1e5479a8d67102e32c148e26c3cc66fff46c3d": {
       "label": "Other tag 0x7d0d9731…6c3d",
@@ -1039,70 +1045,65 @@
      "block": 129855437,
      "day": "2026-10-26",
      "block_time": null,
-     "log_index": 86,
      "unit_usdt": 48.0,
      "count": 1,
      "ids_min": 198065,
      "ids_max": 198065
     },
     "observed_id_min": 1,
-    "observed_id_max": 343142,
+    "observed_id_max": 343668,
     "counter_next_checkout_id": 343145,
     "counter_block": 139465068,
-    "counter_observed_draws": 343142,
+    "counter_observed_draws": 343668,
     "counter_expected_draws": 343144,
     "counter_internal_missing_ids": 0,
-    "counter_trailing_unscanned_ids": 2,
+    "counter_trailing_unscanned_ids": 0,
     "counter_missing_ids": 0,
     "counter_coverage_range": 1.0,
-    "counter_coverage_vs_counter": 0.9999941715431422,
+    "counter_coverage_vs_counter": 1.0015270556967337,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
-    "binance_draws": 53574,
-    "binance_payments": 45550,
-    "binance_usdt": 2571552.0,
-    "binance_share_draws": 15.612778383293213,
+    "binance_draws": 54056,
+    "binance_payments": 45984,
+    "binance_usdt": 2594688.0,
+    "binance_share_draws": 15.729133931585135,
     "has_binance_channel": true,
-    "non_binance_draws": 289568,
+    "non_binance_draws": 289612,
     "shared_channels": 4,
     "first_payment_day": "2026-08-20",
     "first_payment_block": 117012499,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 48.0,
     "first_binance_payment_day": "2026-10-26",
-    "last_payment_day": "2026-12-15",
-    "last_payment_block": 139462080,
+    "last_payment_day": "2026-12-16",
+    "last_payment_block": 139601038,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
-      "draws": 187088,
-      "payments": 25200,
-      "usdt": 8980224.0,
-      "buyers": 896,
+     "Unattributed tag 0x00…01": {
+      "draws": 187113,
+      "payments": 25225,
+      "usdt": 8981424.0,
+      "buyers": 899,
       "first_day": "2026-08-20",
       "last_day": "2026-12-15"
      },
-     "0x0000000000000000000000000000000000000000000000000000000000000000": {
-      "label": "Unattributed tag 0x00…00",
-      "draws": 100279,
-      "payments": 45183,
-      "usdt": 4813392.0,
-      "buyers": 1032,
+     "Unattributed tag 0x00…00": {
+      "draws": 100298,
+      "payments": 45189,
+      "usdt": 4814304.0,
+      "buyers": 1033,
       "first_day": "2026-09-07",
-      "last_day": "2026-12-13"
+      "last_day": "2026-12-16"
      },
-     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
-      "label": "Binance Wallet",
-      "draws": 53574,
-      "payments": 45550,
-      "usdt": 2571552.0,
-      "buyers": 9296,
+     "Binance Wallet": {
+      "draws": 54056,
+      "payments": 45984,
+      "usdt": 2594688.0,
+      "buyers": 9391,
       "first_day": "2026-10-26",
-      "last_day": "2026-12-15"
+      "last_day": "2026-12-16"
      },
-     "0x7d0d97319436672f9bf460abaf1e5479a8d67102e32c148e26c3cc66fff46c3d": {
-      "label": "Other tag 0x7d0d9731…6c3d",
+     "Other tag 0x7d0d9731…6c3d": {
       "draws": 2201,
       "payments": 419,
       "usdt": 105648.0,
@@ -1114,19 +1115,22 @@
     "price_changes_usdt": [
      {
       "unit_usdt": 48.0,
-      "draws": 343142,
-      "payments": 116352,
+      "draws": 343668,
+      "payments": 116817,
+      "usdt": 16496064.0,
+      "first_block": 117012499,
+      "last_block": 139601038,
       "first_day": "2026-08-20",
-      "last_day": "2026-12-15"
+      "last_day": "2026-12-16"
      }
     ]
    },
    "value": {
-    "slots_with_value": 342759,
+    "slots_with_value": 343104,
     "missing_value_slots": 0,
     "min_usd": 24.0,
     "max_usd": 1617.96,
-    "mean_usd": 50.56030082361076,
+    "mean_usd": 50.558828547612386,
     "median_usd": 48.0,
     "quantiles_usd": {
      "0.01": 25.0,
@@ -1139,8 +1143,8 @@
      "0.95": 75.0,
      "0.99": 191.94
     },
-    "distinct_nfts": 15233,
-    "distinct_printings": 1935,
+    "distinct_nfts": 15248,
+    "distinct_printings": 1938,
     "distinct_species": 679,
     "is_pokemon_pack": true
    },
@@ -1148,11 +1152,11 @@
    "binance_display_name": "Silver",
    "machine_name": "PANDORA 48",
    "merkle_root_evidence": {
-    "sets_local_recomputed": 1663,
-    "sets_api_served": 1663,
-    "local_vs_api_match": 1663,
-    "direct_onchain_commitment_checked": 1663,
-    "direct_onchain_match": 1663,
+    "sets_local_recomputed": 1664,
+    "sets_api_served": 1664,
+    "local_vs_api_match": 1664,
+    "direct_onchain_commitment_checked": 1664,
+    "direct_onchain_match": 1664,
     "status": "verified_all_three_levels",
     "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
    },
@@ -1237,7 +1241,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 0,
     "binance_payments": 0,
@@ -1248,14 +1252,13 @@
     "shared_channels": 1,
     "first_payment_day": "2026-08-13",
     "first_payment_block": 115648702,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 248.0,
     "first_binance_payment_day": null,
     "last_payment_day": "2026-08-13",
     "last_payment_block": 115670365,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
+     "Unattributed tag 0x00…01": {
       "draws": 31,
       "payments": 31,
       "usdt": 7688.0,
@@ -1269,6 +1272,9 @@
       "unit_usdt": 248.0,
       "draws": 31,
       "payments": 31,
+      "usdt": 7688.0,
+      "first_block": 115648702,
+      "last_block": 115670365,
       "first_day": "2026-08-13",
       "last_day": "2026-08-13"
      }
@@ -1363,7 +1369,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 0,
     "binance_payments": 0,
@@ -1374,14 +1380,13 @@
     "shared_channels": 1,
     "first_payment_day": "2026-10-02",
     "first_payment_block": 125264658,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 100.0,
     "first_binance_payment_day": null,
     "last_payment_day": "2026-10-02",
     "last_payment_block": 125271353,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
+     "Unattributed tag 0x00…01": {
       "draws": 666,
       "payments": 666,
       "usdt": 66600.0,
@@ -1395,6 +1400,9 @@
       "unit_usdt": 100.0,
       "draws": 666,
       "payments": 666,
+      "usdt": 66600.0,
+      "first_block": 125264658,
+      "last_block": 125271353,
       "first_day": "2026-10-02",
       "last_day": "2026-10-02"
      }
@@ -1489,7 +1497,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 0,
     "binance_payments": 0,
@@ -1500,14 +1508,13 @@
     "shared_channels": 1,
     "first_payment_day": "2026-11-13",
     "first_payment_block": 133324005,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 100.0,
     "first_binance_payment_day": null,
     "last_payment_day": "2026-11-13",
     "last_payment_block": 133350365,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
+     "Unattributed tag 0x00…01": {
       "draws": 666,
       "payments": 666,
       "usdt": 66600.0,
@@ -1521,6 +1528,9 @@
       "unit_usdt": 100.0,
       "draws": 666,
       "payments": 666,
+      "usdt": 66600.0,
+      "first_block": 133324005,
+      "last_block": 133350365,
       "first_day": "2026-11-13",
       "last_day": "2026-11-13"
      }
@@ -1561,175 +1571,174 @@
    "pack_id": "0x6c2cb6f547d4470786186cac4808dd04ef30f1eb71a94347129d20f5770fb403",
    "name": "PANDORA 88 Plus",
    "fair": {
-    "discovered_sold_sets": 182,
+    "discovered_sold_sets": 184,
     "active_sealed_sets": 1,
     "set_id_min": 1,
-    "set_id_max": 182,
+    "set_id_max": 184,
     "missing_sold_set_ids": 0,
-    "complete_composition_sets": 182,
-    "root_verified_sets": 182,
+    "complete_composition_sets": 184,
+    "root_verified_sets": 184,
     "root_mismatch_sets": 0,
     "root_unavailable_sets": 0,
-    "known_slots": 38128,
-    "acquired_slots": 38128,
-    "witness_slots": 38128,
-    "witness_chain_matched": 38128,
+    "known_slots": 38611,
+    "acquired_slots": 38611,
+    "witness_slots": 38611,
+    "witness_chain_matched": 38611,
     "witness_block_mismatch": 0,
-    "species_matched_slots": 35459,
-    "card_identity_parsed_slots": 38128,
-    "matched_catalogue_slots": 7638,
-    "reference_value_slots": 38128,
+    "species_matched_slots": 35915,
+    "card_identity_parsed_slots": 38611,
+    "matched_catalogue_slots": 7727,
+    "reference_value_slots": 38611,
     "reference_value_time_confirmed_slots": 0,
-    "matched_catalogue_face_slots": 7631,
+    "matched_catalogue_face_slots": 7720,
     "parse_non_ok_slots": 0,
     "set_trigger_min": "2026-10-30T19:48:24.539Z",
-    "set_trigger_max": "2026-12-13T11:41:44.047Z",
+    "set_trigger_max": "2026-12-14T07:52:23.868Z",
     "set_chain_first_day": "2026-10-30",
-    "set_chain_last_day": "2026-12-14",
+    "set_chain_last_day": "2026-12-15",
     "set_channels": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": 4363,
-     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": 29396,
+     "0x0000000000000000000000000000000000000000000000000000000000000001": 4548,
+     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": 29694,
      "0x0000000000000000000000000000000000000000000000000000000000000000": 4369
     }
    },
    "chain": {
-    "payments": 26394,
-    "transactions": 26394,
-    "draws": 38486,
-    "buyers": 6551,
-    "usdt_total": 3386768.0,
+    "payments": 26637,
+    "transactions": 26637,
+    "draws": 38917,
+    "buyers": 6605,
+    "usdt_total": 3424696.0,
     "channels": {
      "0x0000000000000000000000000000000000000000000000000000000000000001": {
       "label": "Unattributed tag 0x00…01",
-      "draws": 4423,
-      "payments": 1100,
-      "usdt": 389224.0,
-      "buyers": 141,
+      "draws": 4622,
+      "payments": 1133,
+      "usdt": 406736.0,
+      "buyers": 143,
       "first_block": 130724291,
-      "last_block": 139452479,
+      "last_block": 139575772,
       "first_day": "2026-10-30",
       "last_day": "2026-12-15"
      },
      "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
       "label": "Binance Wallet",
-      "draws": 29694,
-      "payments": 23367,
-      "usdt": 2613072.0,
-      "buyers": 6251,
+      "draws": 29920,
+      "payments": 23575,
+      "usdt": 2632960.0,
+      "buyers": 6302,
       "first_block": 132027032,
-      "last_block": 139460369,
+      "last_block": 139601379,
       "first_day": "2026-11-06",
-      "last_day": "2026-12-15"
+      "last_day": "2026-12-16"
      },
      "0x0000000000000000000000000000000000000000000000000000000000000000": {
       "label": "Unattributed tag 0x00…00",
-      "draws": 4369,
-      "payments": 1927,
-      "usdt": 384472.0,
-      "buyers": 173,
+      "draws": 4375,
+      "payments": 1929,
+      "usdt": 385000.0,
+      "buyers": 174,
       "first_block": 134854409,
-      "last_block": 139085321,
+      "last_block": 139510326,
       "first_day": "2026-11-21",
-      "last_day": "2026-12-13"
+      "last_day": "2026-12-15"
      }
     },
     "first_binance": {
      "block": 132027032,
      "day": "2026-11-06",
      "block_time": null,
-     "log_index": 231,
      "unit_usdt": 88.0,
      "count": 1,
      "ids_min": 77,
      "ids_max": 77
     },
     "observed_id_min": 1,
-    "observed_id_max": 38486,
+    "observed_id_max": 38917,
     "counter_next_checkout_id": 38614,
     "counter_block": 139465068,
-    "counter_observed_draws": 38486,
+    "counter_observed_draws": 38917,
     "counter_expected_draws": 38613,
     "counter_internal_missing_ids": 0,
-    "counter_trailing_unscanned_ids": 127,
+    "counter_trailing_unscanned_ids": 0,
     "counter_missing_ids": 0,
     "counter_coverage_range": 1.0,
-    "counter_coverage_vs_counter": 0.9967109522699609,
+    "counter_coverage_vs_counter": 1.007872996141196,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
-    "binance_draws": 29694,
-    "binance_payments": 23367,
-    "binance_usdt": 2613072.0,
-    "binance_share_draws": 77.15532921062204,
+    "binance_draws": 29920,
+    "binance_payments": 23575,
+    "binance_usdt": 2632960.0,
+    "binance_share_draws": 76.88156846622299,
     "has_binance_channel": true,
-    "non_binance_draws": 8792,
+    "non_binance_draws": 8997,
     "shared_channels": 3,
     "first_payment_day": "2026-10-30",
     "first_payment_block": 130724291,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 88.0,
     "first_binance_payment_day": "2026-11-06",
-    "last_payment_day": "2026-12-15",
-    "last_payment_block": 139460369,
+    "last_payment_day": "2026-12-16",
+    "last_payment_block": 139601379,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
-      "draws": 4423,
-      "payments": 1100,
-      "usdt": 389224.0,
-      "buyers": 141,
+     "Unattributed tag 0x00…01": {
+      "draws": 4622,
+      "payments": 1133,
+      "usdt": 406736.0,
+      "buyers": 143,
       "first_day": "2026-10-30",
       "last_day": "2026-12-15"
      },
-     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
-      "label": "Binance Wallet",
-      "draws": 29694,
-      "payments": 23367,
-      "usdt": 2613072.0,
-      "buyers": 6251,
+     "Binance Wallet": {
+      "draws": 29920,
+      "payments": 23575,
+      "usdt": 2632960.0,
+      "buyers": 6302,
       "first_day": "2026-11-06",
-      "last_day": "2026-12-15"
+      "last_day": "2026-12-16"
      },
-     "0x0000000000000000000000000000000000000000000000000000000000000000": {
-      "label": "Unattributed tag 0x00…00",
-      "draws": 4369,
-      "payments": 1927,
-      "usdt": 384472.0,
-      "buyers": 173,
+     "Unattributed tag 0x00…00": {
+      "draws": 4375,
+      "payments": 1929,
+      "usdt": 385000.0,
+      "buyers": 174,
       "first_day": "2026-11-21",
-      "last_day": "2026-12-13"
+      "last_day": "2026-12-15"
      }
     },
     "price_changes_usdt": [
      {
       "unit_usdt": 88.0,
-      "draws": 38486,
-      "payments": 26394,
+      "draws": 38917,
+      "payments": 26637,
+      "usdt": 3424696.0,
+      "first_block": 130724291,
+      "last_block": 139601379,
       "first_day": "2026-10-30",
-      "last_day": "2026-12-15"
+      "last_day": "2026-12-16"
      }
     ]
    },
    "value": {
-    "slots_with_value": 38128,
+    "slots_with_value": 38611,
     "missing_value_slots": 0,
     "min_usd": 44.0,
     "max_usd": 3407.48,
-    "mean_usd": 89.93922156945027,
-    "median_usd": 65.0,
+    "mean_usd": 89.93983709305638,
+    "median_usd": 64.8,
     "quantiles_usd": {
      "0.01": 55.51,
      "0.05": 59.22,
-     "0.1": 59.24,
+     "0.1": 59.22,
      "0.25": 59.98,
-     "0.5": 65.0,
+     "0.5": 64.8,
      "0.75": 100.17,
      "0.9": 108.09,
      "0.95": 112.68,
-     "0.99": 532.4743000000029
+     "0.99": 532.6290000000013
     },
-    "distinct_nfts": 7054,
-    "distinct_printings": 1491,
+    "distinct_nfts": 7082,
+    "distinct_printings": 1496,
     "distinct_species": 545,
     "is_pokemon_pack": true
    },
@@ -1737,11 +1746,11 @@
    "binance_display_name": "Gold",
    "machine_name": "PANDORA 88 Plus",
    "merkle_root_evidence": {
-    "sets_local_recomputed": 182,
-    "sets_api_served": 182,
-    "local_vs_api_match": 182,
-    "direct_onchain_commitment_checked": 182,
-    "direct_onchain_match": 182,
+    "sets_local_recomputed": 184,
+    "sets_api_served": 184,
+    "local_vs_api_match": 184,
+    "direct_onchain_commitment_checked": 184,
+    "direct_onchain_match": 184,
     "status": "verified_all_three_levels",
     "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
    },
@@ -1772,53 +1781,54 @@
    "pack_id": "0x73e14bf1722b724335bae656200677e6d3c9e8b925d4977c192e4f1bdc25bb96",
    "name": "ODYSSEY 68",
    "fair": {
-    "discovered_sold_sets": 30,
+    "discovered_sold_sets": 32,
     "active_sealed_sets": 1,
     "set_id_min": 1,
-    "set_id_max": 30,
+    "set_id_max": 32,
     "missing_sold_set_ids": 0,
-    "complete_composition_sets": 30,
-    "root_verified_sets": 30,
+    "complete_composition_sets": 32,
+    "root_verified_sets": 32,
     "root_mismatch_sets": 0,
     "root_unavailable_sets": 0,
-    "known_slots": 7839,
-    "acquired_slots": 7839,
-    "witness_slots": 7839,
-    "witness_chain_matched": 7839,
+    "known_slots": 8248,
+    "acquired_slots": 8248,
+    "witness_slots": 8248,
+    "witness_chain_matched": 8248,
     "witness_block_mismatch": 0,
     "species_matched_slots": 0,
-    "card_identity_parsed_slots": 7839,
+    "card_identity_parsed_slots": 8248,
     "matched_catalogue_slots": 0,
-    "reference_value_slots": 7839,
+    "reference_value_slots": 8248,
     "reference_value_time_confirmed_slots": 0,
     "matched_catalogue_face_slots": 0,
     "parse_non_ok_slots": 0,
     "set_trigger_min": "2026-12-02T06:31:33.103Z",
-    "set_trigger_max": "2026-12-13T12:29:10.539Z",
+    "set_trigger_max": "2026-12-14T09:25:23.491Z",
     "set_chain_first_day": "2026-12-07",
-    "set_chain_last_day": "2026-12-14",
+    "set_chain_last_day": "2026-12-15",
     "set_channels": {
-     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": 7837,
-     "0x85ea33223eb80be6ebe324bae9fc8358116b0399ce96b434ad3ae952d807ad66": 2
+     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": 8195,
+     "0x85ea33223eb80be6ebe324bae9fc8358116b0399ce96b434ad3ae952d807ad66": 2,
+     "0x0000000000000000000000000000000000000000000000000000000000000001": 51
     }
    },
    "chain": {
-    "payments": 5900,
-    "transactions": 5900,
-    "draws": 8142,
-    "buyers": 1467,
-    "usdt_total": 553656.0,
+    "payments": 6237,
+    "transactions": 6237,
+    "draws": 8695,
+    "buyers": 1580,
+    "usdt_total": 591260.0,
     "channels": {
      "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
       "label": "Binance Wallet",
-      "draws": 8140,
-      "payments": 5899,
-      "usdt": 553520.0,
-      "buyers": 1466,
+      "draws": 8424,
+      "payments": 6138,
+      "usdt": 572832.0,
+      "buyers": 1536,
       "first_block": 137916196,
-      "last_block": 139460309,
+      "last_block": 139598573,
       "first_day": "2026-12-07",
-      "last_day": "2026-12-15"
+      "last_day": "2026-12-16"
      },
      "0x85ea33223eb80be6ebe324bae9fc8358116b0399ce96b434ad3ae952d807ad66": {
       "label": "Other tag 0x85ea3322…ad66",
@@ -1830,82 +1840,101 @@
       "last_block": 139295526,
       "first_day": "2026-12-14",
       "last_day": "2026-12-14"
+     },
+     "0x0000000000000000000000000000000000000000000000000000000000000001": {
+      "label": "Unattributed tag 0x00…01",
+      "draws": 269,
+      "payments": 98,
+      "usdt": 18292.0,
+      "buyers": 43,
+      "first_block": 139465620,
+      "last_block": 139583932,
+      "first_day": "2026-12-15",
+      "last_day": "2026-12-16"
      }
     },
     "first_binance": {
      "block": 137916196,
      "day": "2026-12-07",
      "block_time": null,
-     "log_index": 69,
      "unit_usdt": 68.0,
      "count": 1,
      "ids_min": 1,
      "ids_max": 1
     },
     "observed_id_min": 1,
-    "observed_id_max": 8142,
+    "observed_id_max": 8695,
     "counter_next_checkout_id": 8154,
     "counter_block": 139465068,
-    "counter_observed_draws": 8142,
+    "counter_observed_draws": 8695,
     "counter_expected_draws": 8153,
     "counter_internal_missing_ids": 0,
-    "counter_trailing_unscanned_ids": 11,
+    "counter_trailing_unscanned_ids": 0,
     "counter_missing_ids": 0,
     "counter_coverage_range": 1.0,
-    "counter_coverage_vs_counter": 0.9986508033852569,
+    "counter_coverage_vs_counter": 1.0664785968355206,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
-    "binance_draws": 8140,
-    "binance_payments": 5899,
-    "binance_usdt": 553520.0,
-    "binance_share_draws": 99.97543601080817,
+    "binance_draws": 8424,
+    "binance_payments": 6138,
+    "binance_usdt": 572832.0,
+    "binance_share_draws": 96.88326624496837,
     "has_binance_channel": true,
-    "non_binance_draws": 2,
-    "shared_channels": 2,
+    "non_binance_draws": 271,
+    "shared_channels": 3,
     "first_payment_day": "2026-12-07",
     "first_payment_block": 137916196,
-    "first_payment_channel": "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501",
+    "first_payment_channel": "Binance Wallet",
     "first_payment_unit_usdt": 68.0,
     "first_binance_payment_day": "2026-12-07",
-    "last_payment_day": "2026-12-15",
-    "last_payment_block": 139460309,
+    "last_payment_day": "2026-12-16",
+    "last_payment_block": 139598573,
     "channel_breakdown": {
-     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
-      "label": "Binance Wallet",
-      "draws": 8140,
-      "payments": 5899,
-      "usdt": 553520.0,
-      "buyers": 1466,
+     "Binance Wallet": {
+      "draws": 8424,
+      "payments": 6138,
+      "usdt": 572832.0,
+      "buyers": 1536,
       "first_day": "2026-12-07",
-      "last_day": "2026-12-15"
+      "last_day": "2026-12-16"
      },
-     "0x85ea33223eb80be6ebe324bae9fc8358116b0399ce96b434ad3ae952d807ad66": {
-      "label": "Other tag 0x85ea3322…ad66",
+     "Other tag 0x85ea3322…ad66": {
       "draws": 2,
       "payments": 1,
       "usdt": 136.0,
       "buyers": 1,
       "first_day": "2026-12-14",
       "last_day": "2026-12-14"
+     },
+     "Unattributed tag 0x00…01": {
+      "draws": 269,
+      "payments": 98,
+      "usdt": 18292.0,
+      "buyers": 43,
+      "first_day": "2026-12-15",
+      "last_day": "2026-12-16"
      }
     },
     "price_changes_usdt": [
      {
       "unit_usdt": 68.0,
-      "draws": 8142,
-      "payments": 5900,
+      "draws": 8695,
+      "payments": 6237,
+      "usdt": 591260.0,
+      "first_block": 137916196,
+      "last_block": 139598573,
       "first_day": "2026-12-07",
-      "last_day": "2026-12-15"
+      "last_day": "2026-12-16"
      }
     ]
    },
    "value": {
-    "slots_with_value": 7839,
+    "slots_with_value": 8248,
     "missing_value_slots": 0,
-    "min_usd": 45.25,
+    "min_usd": 45.24,
     "max_usd": 675.07,
-    "mean_usd": 69.52000765403751,
+    "mean_usd": 69.53010426770126,
     "median_usd": 56.12,
     "quantiles_usd": {
      "0.01": 45.34,
@@ -1918,18 +1947,18 @@
      "0.95": 94.89,
      "0.99": 210.46
     },
-    "distinct_nfts": 1360,
-    "distinct_printings": 365,
+    "distinct_nfts": 1430,
+    "distinct_printings": 406,
     "distinct_species": 0,
     "is_pokemon_pack": false
    },
    "core_product": false,
    "merkle_root_evidence": {
-    "sets_local_recomputed": 30,
-    "sets_api_served": 30,
-    "local_vs_api_match": 30,
-    "direct_onchain_commitment_checked": 30,
-    "direct_onchain_match": 30,
+    "sets_local_recomputed": 32,
+    "sets_api_served": 32,
+    "local_vs_api_match": 32,
+    "direct_onchain_commitment_checked": 32,
+    "direct_onchain_match": 32,
     "status": "verified_all_three_levels",
     "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
    },
@@ -1999,7 +2028,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 0,
     "binance_payments": 0,
@@ -2010,14 +2039,13 @@
     "shared_channels": 1,
     "first_payment_day": "2026-12-04",
     "first_payment_block": 137351319,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 100.0,
     "first_binance_payment_day": null,
     "last_payment_day": "2026-12-04",
     "last_payment_block": 137360039,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
+     "Unattributed tag 0x00…01": {
       "draws": 666,
       "payments": 666,
       "usdt": 66600.0,
@@ -2031,6 +2059,9 @@
       "unit_usdt": 100.0,
       "draws": 666,
       "payments": 666,
+      "usdt": 66600.0,
+      "first_block": 137351319,
+      "last_block": 137360039,
       "first_day": "2026-12-04",
       "last_day": "2026-12-04"
      }
@@ -2135,7 +2166,6 @@
      "block": 138519468,
      "day": "2026-12-10",
      "block_time": null,
-     "log_index": 366,
      "unit_usdt": 0.01,
      "count": 1,
      "ids_min": 3,
@@ -2153,7 +2183,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 4985,
     "binance_payments": 4985,
@@ -2170,8 +2200,7 @@
     "last_payment_day": "2026-12-10",
     "last_payment_block": 138545126,
     "channel_breakdown": {
-     "0x85ea33223eb80be6ebe324bae9fc8358116b0399ce96b434ad3ae952d807ad66": {
-      "label": "Other tag 0x85ea3322…ad66",
+     "Other tag 0x85ea3322…ad66": {
       "draws": 15,
       "payments": 6,
       "usdt": 0.15,
@@ -2179,8 +2208,7 @@
       "first_day": "2026-12-10",
       "last_day": "2026-12-10"
      },
-     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
-      "label": "Binance Wallet",
+     "Binance Wallet": {
       "draws": 4985,
       "payments": 4985,
       "usdt": 49.85,
@@ -2194,6 +2222,9 @@
       "unit_usdt": 0.01,
       "draws": 5000,
       "payments": 4991,
+      "usdt": 49.99999999999862,
+      "first_block": 138479664,
+      "last_block": 138545126,
       "first_day": "2026-12-10",
       "last_day": "2026-12-10"
      }
@@ -2298,7 +2329,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 0,
     "binance_payments": 0,
@@ -2309,14 +2340,13 @@
     "shared_channels": 1,
     "first_payment_day": "2026-09-04",
     "first_payment_block": 119890895,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 100.0,
     "first_binance_payment_day": null,
     "last_payment_day": "2026-09-04",
     "last_payment_block": 119894029,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
+     "Unattributed tag 0x00…01": {
       "draws": 666,
       "payments": 666,
       "usdt": 66600.0,
@@ -2330,6 +2360,9 @@
       "unit_usdt": 100.0,
       "draws": 666,
       "payments": 666,
+      "usdt": 66600.0,
+      "first_block": 119890895,
+      "last_block": 119894029,
       "first_day": "2026-09-04",
       "last_day": "2026-09-04"
      }
@@ -2448,7 +2481,6 @@
      "block": 130096879,
      "day": "2026-10-27",
      "block_time": null,
-     "log_index": 502,
      "unit_usdt": 0.1,
      "count": 1,
      "ids_min": 48,
@@ -2466,7 +2498,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 39161,
     "binance_payments": 39071,
@@ -2483,8 +2515,7 @@
     "last_payment_day": "2026-11-11",
     "last_payment_block": 132952149,
     "channel_breakdown": {
-     "0xb0edae305abe1bcae909fbc5f8509ad7459175697cfb4e35fe8cf289c322575e": {
-      "label": "Other tag 0xb0edae30…575e",
+     "Other tag 0xb0edae30…575e": {
       "draws": 16,
       "payments": 3,
       "usdt": 1.6,
@@ -2492,8 +2523,7 @@
       "first_day": "2026-10-25",
       "last_day": "2026-10-25"
      },
-     "0x85ea33223eb80be6ebe324bae9fc8358116b0399ce96b434ad3ae952d807ad66": {
-      "label": "Other tag 0x85ea3322…ad66",
+     "Other tag 0x85ea3322…ad66": {
       "draws": 73,
       "payments": 52,
       "usdt": 7.3,
@@ -2501,8 +2531,7 @@
       "first_day": "2026-10-26",
       "last_day": "2026-10-30"
      },
-     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
-      "label": "Binance Wallet",
+     "Binance Wallet": {
       "draws": 39161,
       "payments": 39071,
       "usdt": 3916.1,
@@ -2510,8 +2539,7 @@
       "first_day": "2026-10-27",
       "last_day": "2026-11-11"
      },
-     "0x7d0d97319436672f9bf460abaf1e5479a8d67102e32c148e26c3cc66fff46c3d": {
-      "label": "Other tag 0x7d0d9731…6c3d",
+     "Other tag 0x7d0d9731…6c3d": {
       "draws": 4507,
       "payments": 673,
       "usdt": 450.7,
@@ -2525,6 +2553,9 @@
       "unit_usdt": 0.1,
       "draws": 43757,
       "payments": 39799,
+      "usdt": 4375.699999997628,
+      "first_block": 129700617,
+      "last_block": 132952149,
       "first_day": "2026-10-25",
       "last_day": "2026-11-11"
      }
@@ -2630,7 +2661,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 0,
     "binance_payments": 0,
@@ -2641,14 +2672,13 @@
     "shared_channels": 2,
     "first_payment_day": "2026-09-11",
     "first_payment_block": 121234244,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 100.0,
     "first_binance_payment_day": null,
     "last_payment_day": "2026-09-11",
     "last_payment_block": 121239682,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
+     "Unattributed tag 0x00…01": {
       "draws": 885,
       "payments": 885,
       "usdt": 88500.0,
@@ -2656,8 +2686,7 @@
       "first_day": "2026-09-11",
       "last_day": "2026-09-11"
      },
-     "0x0000000000000000000000000000000000000000000000000000000000000000": {
-      "label": "Unattributed tag 0x00…00",
+     "Unattributed tag 0x00…00": {
       "draws": 3,
       "payments": 3,
       "usdt": 300.0,
@@ -2671,6 +2700,9 @@
       "unit_usdt": 100.0,
       "draws": 888,
       "payments": 888,
+      "usdt": 88800.0,
+      "first_block": 121234244,
+      "last_block": 121239682,
       "first_day": "2026-09-11",
       "last_day": "2026-09-11"
      }
@@ -2765,7 +2797,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 0,
     "binance_payments": 0,
@@ -2776,14 +2808,13 @@
     "shared_channels": 1,
     "first_payment_day": "2026-11-06",
     "first_payment_block": 131980990,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 100.0,
     "first_binance_payment_day": null,
     "last_payment_day": "2026-11-06",
     "last_payment_block": 131998157,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
+     "Unattributed tag 0x00…01": {
       "draws": 666,
       "payments": 666,
       "usdt": 66600.0,
@@ -2797,6 +2828,9 @@
       "unit_usdt": 100.0,
       "draws": 666,
       "payments": 666,
+      "usdt": 66600.0,
+      "first_block": 131980990,
+      "last_block": 131998157,
       "first_day": "2026-11-06",
       "last_day": "2026-11-06"
      }
@@ -2893,7 +2927,6 @@
      "block": 130657828,
      "day": "2026-10-30",
      "block_time": null,
-     "log_index": 191,
      "unit_usdt": 88.0,
      "count": 1,
      "ids_min": 2,
@@ -2911,7 +2944,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 22,
     "binance_payments": 21,
@@ -2928,8 +2961,7 @@
     "last_payment_day": "2026-11-19",
     "last_payment_block": 134472647,
     "channel_breakdown": {
-     "0x85ea33223eb80be6ebe324bae9fc8358116b0399ce96b434ad3ae952d807ad66": {
-      "label": "Other tag 0x85ea3322…ad66",
+     "Other tag 0x85ea3322…ad66": {
       "draws": 1,
       "payments": 1,
       "usdt": 88.0,
@@ -2937,8 +2969,7 @@
       "first_day": "2026-10-28",
       "last_day": "2026-10-28"
      },
-     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
-      "label": "Binance Wallet",
+     "Binance Wallet": {
       "draws": 22,
       "payments": 21,
       "usdt": 1936.0,
@@ -2952,6 +2983,9 @@
       "unit_usdt": 88.0,
       "draws": 23,
       "payments": 22,
+      "usdt": 2024.0,
+      "first_block": 130204717,
+      "last_block": 134472647,
       "first_day": "2026-10-28",
       "last_day": "2026-11-19"
      }
@@ -3057,7 +3091,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 0,
     "binance_payments": 0,
@@ -3074,8 +3108,7 @@
     "last_payment_day": "2026-09-07",
     "last_payment_block": 120466592,
     "channel_breakdown": {
-     "0xdf4e96c49e7a4f50a19824d6cf710133d309adc07ae52ccb1941acc983387c3c": {
-      "label": "Other tag 0xdf4e96c4…7c3c",
+     "Other tag 0xdf4e96c4…7c3c": {
       "draws": 185,
       "payments": 185,
       "usdt": 12210.0,
@@ -3083,8 +3116,7 @@
       "first_day": "2026-09-05",
       "last_day": "2026-09-05"
      },
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
+     "Unattributed tag 0x00…01": {
       "draws": 1,
       "payments": 1,
       "usdt": 66.0,
@@ -3098,6 +3130,9 @@
       "unit_usdt": 66.0,
       "draws": 186,
       "payments": 186,
+      "usdt": 12276.0,
+      "first_block": 120045971,
+      "last_block": 120466592,
       "first_day": "2026-09-05",
       "last_day": "2026-09-07"
      }
@@ -3203,7 +3238,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 0,
     "binance_payments": 0,
@@ -3214,14 +3249,13 @@
     "shared_channels": 2,
     "first_payment_day": "2026-09-02",
     "first_payment_block": 119532584,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 28.0,
     "first_binance_payment_day": null,
     "last_payment_day": "2026-09-03",
     "last_payment_block": 119707391,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
+     "Unattributed tag 0x00…01": {
       "draws": 1,
       "payments": 1,
       "usdt": 28.0,
@@ -3229,8 +3263,7 @@
       "first_day": "2026-09-02",
       "last_day": "2026-09-02"
      },
-     "0xdf4e96c49e7a4f50a19824d6cf710133d309adc07ae52ccb1941acc983387c3c": {
-      "label": "Other tag 0xdf4e96c4…7c3c",
+     "Other tag 0xdf4e96c4…7c3c": {
       "draws": 9,
       "payments": 9,
       "usdt": 252.0,
@@ -3244,6 +3277,9 @@
       "unit_usdt": 28.0,
       "draws": 10,
       "payments": 10,
+      "usdt": 280.0,
+      "first_block": 119532584,
+      "last_block": 119707391,
       "first_day": "2026-09-02",
       "last_day": "2026-09-03"
      }
@@ -3349,7 +3385,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 0,
     "binance_payments": 0,
@@ -3360,14 +3396,13 @@
     "shared_channels": 2,
     "first_payment_day": "2026-09-18",
     "first_payment_block": 122577639,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 100.0,
     "first_binance_payment_day": null,
     "last_payment_day": "2026-09-18",
     "last_payment_block": 122604999,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
+     "Unattributed tag 0x00…01": {
       "draws": 661,
       "payments": 661,
       "usdt": 66100.0,
@@ -3375,8 +3410,7 @@
       "first_day": "2026-09-18",
       "last_day": "2026-09-18"
      },
-     "0x0000000000000000000000000000000000000000000000000000000000000000": {
-      "label": "Unattributed tag 0x00…00",
+     "Unattributed tag 0x00…00": {
       "draws": 5,
       "payments": 5,
       "usdt": 500.0,
@@ -3390,6 +3424,9 @@
       "unit_usdt": 100.0,
       "draws": 666,
       "payments": 666,
+      "usdt": 66600.0,
+      "first_block": 122577639,
+      "last_block": 122604999,
       "first_day": "2026-09-18",
       "last_day": "2026-09-18"
      }
@@ -3430,70 +3467,70 @@
    "pack_id": "0xcf11308cc7c642554a781b039a63a542c2f20b36f904b5b6981d48a2f76a5f90",
    "name": "PANDORA 28",
    "fair": {
-    "discovered_sold_sets": 1504,
+    "discovered_sold_sets": 1509,
     "active_sealed_sets": 1,
     "set_id_min": 1,
-    "set_id_max": 1504,
+    "set_id_max": 1509,
     "missing_sold_set_ids": 0,
-    "complete_composition_sets": 1504,
-    "root_verified_sets": 1504,
+    "complete_composition_sets": 1509,
+    "root_verified_sets": 1509,
     "root_mismatch_sets": 0,
     "root_unavailable_sets": 0,
-    "known_slots": 383961,
-    "acquired_slots": 383961,
-    "witness_slots": 383961,
-    "witness_chain_matched": 383961,
+    "known_slots": 385894,
+    "acquired_slots": 385894,
+    "witness_slots": 385894,
+    "witness_chain_matched": 385894,
     "witness_block_mismatch": 0,
-    "species_matched_slots": 367066,
-    "card_identity_parsed_slots": 383961,
-    "matched_catalogue_slots": 19046,
-    "reference_value_slots": 383961,
+    "species_matched_slots": 368933,
+    "card_identity_parsed_slots": 385894,
+    "matched_catalogue_slots": 19146,
+    "reference_value_slots": 385894,
     "reference_value_time_confirmed_slots": 0,
-    "matched_catalogue_face_slots": 19027,
+    "matched_catalogue_face_slots": 19127,
     "parse_non_ok_slots": 0,
     "set_trigger_min": "2026-08-28T06:05:07.382Z",
-    "set_trigger_max": "2026-12-14T16:44:55.411Z",
+    "set_trigger_max": "2026-12-15T13:47:31.342Z",
     "set_chain_first_day": "2026-08-28",
     "set_chain_last_day": "2026-12-15",
     "set_channels": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": 36379,
-     "0x0000000000000000000000000000000000000000000000000000000000000000": 206639,
+     "0x0000000000000000000000000000000000000000000000000000000000000001": 36559,
+     "0x0000000000000000000000000000000000000000000000000000000000000000": 206661,
      "0x8b83f4f4919cba08504d52927525abdb98b5e5c71d53186f9674c74cec4677fc": 22,
      "0xb0edae305abe1bcae909fbc5f8509ad7459175697cfb4e35fe8cf289c322575e": 2,
      "0x85ea33223eb80be6ebe324bae9fc8358116b0399ce96b434ad3ae952d807ad66": 83,
      "0x7d0d97319436672f9bf460abaf1e5479a8d67102e32c148e26c3cc66fff46c3d": 8022,
-     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": 132491,
+     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": 134222,
      "0x39d376db07a68fbc2ebdd7001dd76c0c6c88b0a0f086f19308c293bb0e38e496": 323
     }
    },
    "chain": {
-    "payments": 211398,
-    "transactions": 211398,
-    "draws": 384577,
-    "buyers": 22888,
-    "usdt_total": 10768156.0,
+    "payments": 212697,
+    "transactions": 212697,
+    "draws": 386297,
+    "buyers": 23058,
+    "usdt_total": 10816316.0,
     "channels": {
      "0x0000000000000000000000000000000000000000000000000000000000000001": {
       "label": "Unattributed tag 0x00…01",
-      "draws": 36384,
-      "payments": 11447,
-      "usdt": 1018752.0,
-      "buyers": 1213,
+      "draws": 36566,
+      "payments": 11495,
+      "usdt": 1023848.0,
+      "buyers": 1216,
       "first_block": 118547917,
-      "last_block": 139439982,
+      "last_block": 139541012,
       "first_day": "2026-08-28",
       "last_day": "2026-12-15"
      },
      "0x0000000000000000000000000000000000000000000000000000000000000000": {
       "label": "Unattributed tag 0x00…00",
-      "draws": 206639,
-      "payments": 86484,
-      "usdt": 5785892.0,
+      "draws": 206664,
+      "payments": 86492,
+      "usdt": 5786592.0,
       "buyers": 1157,
       "first_block": 119709056,
-      "last_block": 139091381,
+      "last_block": 139600336,
       "first_day": "2026-09-03",
-      "last_day": "2026-12-13"
+      "last_day": "2026-12-16"
      },
      "0x8b83f4f4919cba08504d52927525abdb98b5e5c71d53186f9674c74cec4677fc": {
       "label": "Other tag 0x8b83f4f4…77fc",
@@ -3541,14 +3578,14 @@
      },
      "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
       "label": "Binance Wallet",
-      "draws": 133102,
-      "payments": 110972,
-      "usdt": 3726856.0,
-      "buyers": 20815,
+      "draws": 134615,
+      "payments": 112215,
+      "usdt": 3769220.0,
+      "buyers": 20982,
       "first_block": 129151467,
-      "last_block": 139462428,
+      "last_block": 139601665,
       "first_day": "2026-10-22",
-      "last_day": "2026-12-15"
+      "last_day": "2026-12-16"
      },
      "0x39d376db07a68fbc2ebdd7001dd76c0c6c88b0a0f086f19308c293bb0e38e496": {
       "label": "Non-BW tag 0x39d3…e496",
@@ -3566,61 +3603,57 @@
      "block": 129151467,
      "day": "2026-10-22",
      "block_time": null,
-     "log_index": 380,
      "unit_usdt": 28.0,
      "count": 1,
      "ids_min": 108171,
      "ids_max": 108171
     },
     "observed_id_min": 1,
-    "observed_id_max": 384577,
+    "observed_id_max": 386297,
     "counter_next_checkout_id": 384595,
     "counter_block": 139465068,
-    "counter_observed_draws": 384577,
+    "counter_observed_draws": 386297,
     "counter_expected_draws": 384594,
     "counter_internal_missing_ids": 0,
-    "counter_trailing_unscanned_ids": 17,
+    "counter_trailing_unscanned_ids": 0,
     "counter_missing_ids": 0,
     "counter_coverage_range": 1.0,
-    "counter_coverage_vs_counter": 0.9999557975423433,
+    "counter_coverage_vs_counter": 1.0044280461993687,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
-    "binance_draws": 133102,
-    "binance_payments": 110972,
-    "binance_usdt": 3726856.0,
-    "binance_share_draws": 34.60997407541272,
+    "binance_draws": 134615,
+    "binance_payments": 112215,
+    "binance_usdt": 3769220.0,
+    "binance_share_draws": 34.8475395874159,
     "has_binance_channel": true,
-    "non_binance_draws": 251475,
+    "non_binance_draws": 251682,
     "shared_channels": 8,
     "first_payment_day": "2026-08-28",
     "first_payment_block": 118547917,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 28.0,
     "first_binance_payment_day": "2026-10-22",
-    "last_payment_day": "2026-12-15",
-    "last_payment_block": 139462428,
+    "last_payment_day": "2026-12-16",
+    "last_payment_block": 139601665,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
-      "draws": 36384,
-      "payments": 11447,
-      "usdt": 1018752.0,
-      "buyers": 1213,
+     "Unattributed tag 0x00…01": {
+      "draws": 36566,
+      "payments": 11495,
+      "usdt": 1023848.0,
+      "buyers": 1216,
       "first_day": "2026-08-28",
       "last_day": "2026-12-15"
      },
-     "0x0000000000000000000000000000000000000000000000000000000000000000": {
-      "label": "Unattributed tag 0x00…00",
-      "draws": 206639,
-      "payments": 86484,
-      "usdt": 5785892.0,
+     "Unattributed tag 0x00…00": {
+      "draws": 206664,
+      "payments": 86492,
+      "usdt": 5786592.0,
       "buyers": 1157,
       "first_day": "2026-09-03",
-      "last_day": "2026-12-13"
+      "last_day": "2026-12-16"
      },
-     "0x8b83f4f4919cba08504d52927525abdb98b5e5c71d53186f9674c74cec4677fc": {
-      "label": "Other tag 0x8b83f4f4…77fc",
+     "Other tag 0x8b83f4f4…77fc": {
       "draws": 22,
       "payments": 9,
       "usdt": 616.0,
@@ -3628,8 +3661,7 @@
       "first_day": "2026-09-20",
       "last_day": "2026-11-24"
      },
-     "0xb0edae305abe1bcae909fbc5f8509ad7459175697cfb4e35fe8cf289c322575e": {
-      "label": "Other tag 0xb0edae30…575e",
+     "Other tag 0xb0edae30…575e": {
       "draws": 2,
       "payments": 2,
       "usdt": 56.0,
@@ -3637,8 +3669,7 @@
       "first_day": "2026-09-24",
       "last_day": "2026-09-30"
      },
-     "0x85ea33223eb80be6ebe324bae9fc8358116b0399ce96b434ad3ae952d807ad66": {
-      "label": "Other tag 0x85ea3322…ad66",
+     "Other tag 0x85ea3322…ad66": {
       "draws": 83,
       "payments": 74,
       "usdt": 2324.0,
@@ -3646,8 +3677,7 @@
       "first_day": "2026-10-15",
       "last_day": "2026-12-10"
      },
-     "0x7d0d97319436672f9bf460abaf1e5479a8d67102e32c148e26c3cc66fff46c3d": {
-      "label": "Other tag 0x7d0d9731…6c3d",
+     "Other tag 0x7d0d9731…6c3d": {
       "draws": 8022,
       "payments": 2087,
       "usdt": 224616.0,
@@ -3655,17 +3685,15 @@
       "first_day": "2026-10-21",
       "last_day": "2026-10-30"
      },
-     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
-      "label": "Binance Wallet",
-      "draws": 133102,
-      "payments": 110972,
-      "usdt": 3726856.0,
-      "buyers": 20815,
+     "Binance Wallet": {
+      "draws": 134615,
+      "payments": 112215,
+      "usdt": 3769220.0,
+      "buyers": 20982,
       "first_day": "2026-10-22",
-      "last_day": "2026-12-15"
+      "last_day": "2026-12-16"
      },
-     "0x39d376db07a68fbc2ebdd7001dd76c0c6c88b0a0f086f19308c293bb0e38e496": {
-      "label": "Non-BW tag 0x39d3…e496",
+     "Non-BW tag 0x39d3…e496": {
       "draws": 323,
       "payments": 323,
       "usdt": 9044.0,
@@ -3677,33 +3705,36 @@
     "price_changes_usdt": [
      {
       "unit_usdt": 28.0,
-      "draws": 384577,
-      "payments": 211398,
+      "draws": 386297,
+      "payments": 212697,
+      "usdt": 10816316.0,
+      "first_block": 118547917,
+      "last_block": 139601665,
       "first_day": "2026-08-28",
-      "last_day": "2026-12-15"
+      "last_day": "2026-12-16"
      }
     ]
    },
    "value": {
-    "slots_with_value": 383961,
+    "slots_with_value": 385894,
     "missing_value_slots": 0,
     "min_usd": 17.23,
     "max_usd": 916.55,
-    "mean_usd": 29.15992418500837,
+    "mean_usd": 29.157325509077623,
     "median_usd": 24.0,
     "quantiles_usd": {
      "0.01": 19.5,
      "0.05": 20.0,
-     "0.1": 20.11,
+     "0.1": 20.12,
      "0.25": 20.68,
      "0.5": 24.0,
      "0.75": 31.22,
      "0.9": 35.16,
      "0.95": 54.88,
-     "0.99": 126.04800000000279
+     "0.99": 126.0
     },
-    "distinct_nfts": 11686,
-    "distinct_printings": 1908,
+    "distinct_nfts": 11738,
+    "distinct_printings": 1916,
     "distinct_species": 656,
     "is_pokemon_pack": true
    },
@@ -3711,11 +3742,11 @@
    "binance_display_name": "Bronze",
    "machine_name": "PANDORA 28",
    "merkle_root_evidence": {
-    "sets_local_recomputed": 1504,
-    "sets_api_served": 1504,
-    "local_vs_api_match": 1504,
-    "direct_onchain_commitment_checked": 1504,
-    "direct_onchain_match": 1504,
+    "sets_local_recomputed": 1509,
+    "sets_api_served": 1509,
+    "local_vs_api_match": 1509,
+    "direct_onchain_commitment_checked": 1509,
+    "direct_onchain_match": 1509,
     "status": "verified_all_three_levels",
     "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
    },
@@ -3800,7 +3831,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 0,
     "binance_payments": 0,
@@ -3811,14 +3842,13 @@
     "shared_channels": 1,
     "first_payment_day": "2026-10-23",
     "first_payment_block": 129294144,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 100.0,
     "first_binance_payment_day": null,
     "last_payment_day": "2026-10-23",
     "last_payment_block": 129296755,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
+     "Unattributed tag 0x00…01": {
       "draws": 666,
       "payments": 666,
       "usdt": 66600.0,
@@ -3832,6 +3862,9 @@
       "unit_usdt": 100.0,
       "draws": 666,
       "payments": 666,
+      "usdt": 66600.0,
+      "first_block": 129294144,
+      "last_block": 129296755,
       "first_day": "2026-10-23",
       "last_day": "2026-10-23"
      }
@@ -3937,7 +3970,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 0,
     "binance_payments": 0,
@@ -3948,14 +3981,13 @@
     "shared_channels": 2,
     "first_payment_day": "2026-11-20",
     "first_payment_block": 134667478,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 60.0,
     "first_binance_payment_day": null,
     "last_payment_day": "2026-11-20",
     "last_payment_block": 134701325,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
+     "Unattributed tag 0x00…01": {
       "draws": 884,
       "payments": 884,
       "usdt": 53040.0,
@@ -3963,8 +3995,7 @@
       "first_day": "2026-11-20",
       "last_day": "2026-11-20"
      },
-     "0x0000000000000000000000000000000000000000000000000000000000000000": {
-      "label": "Unattributed tag 0x00…00",
+     "Unattributed tag 0x00…00": {
       "draws": 4,
       "payments": 4,
       "usdt": 240.0,
@@ -3978,6 +4009,9 @@
       "unit_usdt": 60.0,
       "draws": 888,
       "payments": 888,
+      "usdt": 53280.0,
+      "first_block": 134667478,
+      "last_block": 134701325,
       "first_day": "2026-11-20",
       "last_day": "2026-11-20"
      }
@@ -4072,7 +4106,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 0,
     "binance_payments": 0,
@@ -4083,14 +4117,13 @@
     "shared_channels": 1,
     "first_payment_day": "2026-09-24",
     "first_payment_block": 123729204,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 100.0,
     "first_binance_payment_day": null,
     "last_payment_day": "2026-09-24",
     "last_payment_block": 123733888,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
+     "Unattributed tag 0x00…01": {
       "draws": 666,
       "payments": 666,
       "usdt": 66600.0,
@@ -4104,6 +4137,9 @@
       "unit_usdt": 100.0,
       "draws": 666,
       "payments": 666,
+      "usdt": 66600.0,
+      "first_block": 123729204,
+      "last_block": 123733888,
       "first_day": "2026-09-24",
       "last_day": "2026-09-24"
      }
@@ -4198,7 +4234,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 0,
     "binance_payments": 0,
@@ -4209,14 +4245,13 @@
     "shared_channels": 1,
     "first_payment_day": "2026-12-11",
     "first_payment_block": 138694552,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 60.0,
     "first_binance_payment_day": null,
     "last_payment_day": "2026-12-11",
     "last_payment_block": 138708186,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
+     "Unattributed tag 0x00…01": {
       "draws": 888,
       "payments": 650,
       "usdt": 53280.0,
@@ -4230,6 +4265,9 @@
       "unit_usdt": 60.0,
       "draws": 888,
       "payments": 650,
+      "usdt": 53280.0,
+      "first_block": 138694552,
+      "last_block": 138708186,
       "first_day": "2026-12-11",
       "last_day": "2026-12-11"
      }
@@ -4324,7 +4362,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 0,
     "binance_payments": 0,
@@ -4335,14 +4373,13 @@
     "shared_channels": 1,
     "first_payment_day": "2026-08-27",
     "first_payment_block": 118355872,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 100.0,
     "first_binance_payment_day": null,
     "last_payment_day": "2026-08-27",
     "last_payment_block": 118384644,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
+     "Unattributed tag 0x00…01": {
       "draws": 1000,
       "payments": 1000,
       "usdt": 100000.0,
@@ -4356,6 +4393,9 @@
       "unit_usdt": 100.0,
       "draws": 1000,
       "payments": 1000,
+      "usdt": 100000.0,
+      "first_block": 118355872,
+      "last_block": 118384644,
       "first_day": "2026-08-27",
       "last_day": "2026-08-27"
      }
@@ -4450,7 +4490,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 0,
     "binance_payments": 0,
@@ -4461,14 +4501,13 @@
     "shared_channels": 1,
     "first_payment_day": "2026-07-17",
     "first_payment_block": 110486079,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 1.0,
     "first_binance_payment_day": null,
     "last_payment_day": "2026-08-12",
     "last_payment_block": 115493285,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
+     "Unattributed tag 0x00…01": {
       "draws": 254,
       "payments": 36,
       "usdt": 254.0,
@@ -4482,6 +4521,9 @@
       "unit_usdt": 1.0,
       "draws": 254,
       "payments": 36,
+      "usdt": 254.0,
+      "first_block": 110486079,
+      "last_block": 115493285,
       "first_day": "2026-07-17",
       "last_day": "2026-08-12"
      }
@@ -4576,7 +4618,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 0,
     "binance_payments": 0,
@@ -4587,14 +4629,13 @@
     "shared_channels": 1,
     "first_payment_day": "2026-10-30",
     "first_payment_block": 130637337,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 100.0,
     "first_binance_payment_day": null,
     "last_payment_day": "2026-10-30",
     "last_payment_block": 130642472,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
+     "Unattributed tag 0x00…01": {
       "draws": 666,
       "payments": 666,
       "usdt": 66600.0,
@@ -4608,6 +4649,9 @@
       "unit_usdt": 100.0,
       "draws": 666,
       "payments": 666,
+      "usdt": 66600.0,
+      "first_block": 130637337,
+      "last_block": 130642472,
       "first_day": "2026-10-30",
       "last_day": "2026-10-30"
      }
@@ -4648,119 +4692,120 @@
    "pack_id": "0xf6a113c8bac59b7d160f6d548a038bcc346a8371dadaeb44c9d51efafd93a49b",
    "name": "Odyssey Pro 244",
    "fair": {
-    "discovered_sold_sets": 25,
+    "discovered_sold_sets": 29,
     "active_sealed_sets": 1,
     "set_id_min": 1,
-    "set_id_max": 25,
+    "set_id_max": 29,
     "missing_sold_set_ids": 0,
-    "complete_composition_sets": 25,
-    "root_verified_sets": 25,
+    "complete_composition_sets": 29,
+    "root_verified_sets": 29,
     "root_mismatch_sets": 0,
     "root_unavailable_sets": 0,
-    "known_slots": 9319,
-    "acquired_slots": 9319,
-    "witness_slots": 9319,
-    "witness_chain_matched": 9319,
+    "known_slots": 10864,
+    "acquired_slots": 10864,
+    "witness_slots": 10864,
+    "witness_chain_matched": 10864,
     "witness_block_mismatch": 0,
     "species_matched_slots": 0,
-    "card_identity_parsed_slots": 9319,
+    "card_identity_parsed_slots": 10864,
     "matched_catalogue_slots": 0,
-    "reference_value_slots": 9319,
+    "reference_value_slots": 10864,
     "reference_value_time_confirmed_slots": 0,
     "matched_catalogue_face_slots": 0,
     "parse_non_ok_slots": 0,
     "set_trigger_min": "2026-12-02T06:30:32.895Z",
-    "set_trigger_max": "2026-12-14T10:06:34.883Z",
+    "set_trigger_max": "2026-12-15T11:16:47.122Z",
     "set_chain_first_day": "2026-12-10",
-    "set_chain_last_day": "2026-12-14",
+    "set_chain_last_day": "2026-12-15",
     "set_channels": {
-     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": 9319
+     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": 10864
     }
    },
    "chain": {
-    "payments": 5190,
-    "transactions": 5190,
-    "draws": 10022,
-    "buyers": 656,
-    "usdt_total": 2445368.0,
+    "payments": 5871,
+    "transactions": 5871,
+    "draws": 11428,
+    "buyers": 704,
+    "usdt_total": 2788432.0,
     "channels": {
      "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
       "label": "Binance Wallet",
-      "draws": 10022,
-      "payments": 5190,
-      "usdt": 2445368.0,
-      "buyers": 656,
+      "draws": 11428,
+      "payments": 5871,
+      "usdt": 2788432.0,
+      "buyers": 704,
       "first_block": 138500084,
-      "last_block": 139462048,
+      "last_block": 139601198,
       "first_day": "2026-12-10",
-      "last_day": "2026-12-15"
+      "last_day": "2026-12-16"
      }
     },
     "first_binance": {
      "block": 138500084,
      "day": "2026-12-10",
      "block_time": null,
-     "log_index": 150,
      "unit_usdt": 244.0,
      "count": 1,
      "ids_min": 1,
      "ids_max": 1
     },
     "observed_id_min": 1,
-    "observed_id_max": 10022,
+    "observed_id_max": 11428,
     "counter_next_checkout_id": 10038,
     "counter_block": 139465068,
-    "counter_observed_draws": 10022,
+    "counter_observed_draws": 11428,
     "counter_expected_draws": 10037,
     "counter_internal_missing_ids": 0,
-    "counter_trailing_unscanned_ids": 15,
+    "counter_trailing_unscanned_ids": 0,
     "counter_missing_ids": 0,
     "counter_coverage_range": 1.0,
-    "counter_coverage_vs_counter": 0.9985055295406994,
+    "counter_coverage_vs_counter": 1.138587227259141,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
-    "binance_draws": 10022,
-    "binance_payments": 5190,
-    "binance_usdt": 2445368.0,
+    "binance_draws": 11428,
+    "binance_payments": 5871,
+    "binance_usdt": 2788432.0,
     "binance_share_draws": 100.0,
     "has_binance_channel": true,
     "non_binance_draws": 0,
     "shared_channels": 1,
     "first_payment_day": "2026-12-10",
     "first_payment_block": 138500084,
-    "first_payment_channel": "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501",
+    "first_payment_channel": "Binance Wallet",
     "first_payment_unit_usdt": 244.0,
     "first_binance_payment_day": "2026-12-10",
-    "last_payment_day": "2026-12-15",
-    "last_payment_block": 139462048,
+    "last_payment_day": "2026-12-16",
+    "last_payment_block": 139601198,
     "channel_breakdown": {
-     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
-      "label": "Binance Wallet",
-      "draws": 10022,
-      "payments": 5190,
-      "usdt": 2445368.0,
-      "buyers": 656,
+     "Binance Wallet": {
+      "draws": 11428,
+      "payments": 5871,
+      "usdt": 2788432.0,
+      "buyers": 704,
       "first_day": "2026-12-10",
-      "last_day": "2026-12-15"
+      "last_day": "2026-12-16"
      }
     },
     "price_changes_usdt": [
      {
       "unit_usdt": 244.0,
-      "draws": 10022,
-      "payments": 5190,
+      "draws": 11428,
+      "payments": 5871,
+      "usdt": 2788432.0,
+      "first_block": 138500084,
+      "last_block": 139601198,
       "first_day": "2026-12-10",
-      "last_day": "2026-12-15"
+      "last_day": "2026-12-16"
      }
     ]
    },
    "value": {
-    "slots_with_value": 9319,
+    "slots_with_value": 10864,
     "missing_value_slots": 0,
-    "min_usd": 94.8,
+    "min_usd": 94.15,
     "max_usd": 12782.26,
-    "mean_usd": 249.42929820796223,
+    "mean_usd": 249.42928755522829,
     "median_usd": 140.3,
     "quantiles_usd": {
      "0.01": 94.89,
@@ -4773,18 +4818,18 @@
      "0.95": 798.85,
      "0.99": 1332.9
     },
-    "distinct_nfts": 1268,
-    "distinct_printings": 308,
+    "distinct_nfts": 1275,
+    "distinct_printings": 309,
     "distinct_species": 0,
     "is_pokemon_pack": false
    },
    "core_product": false,
    "merkle_root_evidence": {
-    "sets_local_recomputed": 25,
-    "sets_api_served": 25,
-    "local_vs_api_match": 25,
-    "direct_onchain_commitment_checked": 25,
-    "direct_onchain_match": 25,
+    "sets_local_recomputed": 29,
+    "sets_api_served": 29,
+    "local_vs_api_match": 29,
+    "direct_onchain_commitment_checked": 29,
+    "direct_onchain_match": 29,
     "status": "verified_all_three_levels",
     "chain_method": "merkleRoots(bytes32,uint256) view at pinned block"
    },
@@ -4888,7 +4933,6 @@
      "block": 116628471,
      "day": "2026-08-18",
      "block_time": null,
-     "log_index": 761,
      "unit_usdt": 88.0,
      "count": 1,
      "ids_min": 893,
@@ -4906,7 +4950,7 @@
     "counter_coverage_range": 1.0,
     "counter_coverage_vs_counter": 1.0,
     "counter_coverage": 1.0,
-    "counter_note": "counter queried at block 139465068; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps.",
+    "counter_note": "counter queried at block 139465068; chain log scan covered through block 139601675; trailing IDs after scan height are not unexplained gaps.",
     "id_namespace_note": "Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.",
     "binance_draws": 7,
     "binance_payments": 7,
@@ -4917,14 +4961,13 @@
     "shared_channels": 4,
     "first_payment_day": "2026-08-13",
     "first_payment_block": 115649013,
-    "first_payment_channel": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "first_payment_channel": "Unattributed tag 0x00…01",
     "first_payment_unit_usdt": 88.0,
     "first_binance_payment_day": "2026-08-18",
     "last_payment_day": "2026-10-30",
     "last_payment_block": 130723941,
     "channel_breakdown": {
-     "0x0000000000000000000000000000000000000000000000000000000000000001": {
-      "label": "Unattributed tag 0x00…01",
+     "Unattributed tag 0x00…01": {
       "draws": 6241,
       "payments": 3741,
       "usdt": 549208.0,
@@ -4932,8 +4975,7 @@
       "first_day": "2026-08-13",
       "last_day": "2026-10-30"
      },
-     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
-      "label": "Binance Wallet",
+     "Binance Wallet": {
       "draws": 7,
       "payments": 7,
       "usdt": 616.0,
@@ -4941,8 +4983,7 @@
       "first_day": "2026-08-18",
       "last_day": "2026-10-26"
      },
-     "0x0000000000000000000000000000000000000000000000000000000000000000": {
-      "label": "Unattributed tag 0x00…00",
+     "Unattributed tag 0x00…00": {
       "draws": 1,
       "payments": 1,
       "usdt": 88.0,
@@ -4950,8 +4991,7 @@
       "first_day": "2026-09-07",
       "last_day": "2026-09-07"
      },
-     "0x85ea33223eb80be6ebe324bae9fc8358116b0399ce96b434ad3ae952d807ad66": {
-      "label": "Other tag 0x85ea3322…ad66",
+     "Other tag 0x85ea3322…ad66": {
       "draws": 5,
       "payments": 5,
       "usdt": 440.0,
@@ -4965,6 +5005,9 @@
       "unit_usdt": 88.0,
       "draws": 6254,
       "payments": 3754,
+      "usdt": 550352.0,
+      "first_block": 115649013,
+      "last_block": 130723941,
       "first_day": "2026-08-13",
       "last_day": "2026-10-30"
      }
@@ -5014,13 +5057,13 @@
  ],
  "gate_data_version": "v1.1.0-gate-data",
  "merkle_root_summary": {
-  "sets_total": 3716,
-  "local_vs_api_match": 3716,
-  "direct_onchain_checked": 3716,
-  "direct_onchain_match": 3716,
+  "sets_total": 3734,
+  "local_vs_api_match": 3734,
+  "direct_onchain_checked": 3734,
+  "direct_onchain_match": 3734,
   "direct_onchain_mismatch_or_unavailable": 0,
-  "pinned_block": 139482388,
-  "block_hash": "0x4f0ea8043a6924559e6cafb2c9e14b4e289ef1f930cd2a27d6e69e419d341e5a",
+  "pinned_block": 139601764,
+  "block_hash": "0x3933dc857e6fd41b90bad713b94d105d873021d0d3045f1463a44b0db94f53df",
   "note": "Three separate evidence levels: local recomputation, Fair API served root, and direct on-chain merkleRoots(packId,setId) read at a pinned block."
  },
  "payment_evidence_summary": {
@@ -5032,8 +5075,14 @@
  "date_conventions": {
   "historical_pool_draw_date": "chain_first_day / chain_last_day from matched on-chain draws per completed set",
   "chain_payment_date": "payment first/last day from CheckoutSuccess archive",
-  "data_scrape_date": "2026-12-15 (Fair/Gacha public snapshots)",
+  "chain_event_covered_through_block": 139601675,
+  "chain_event_covered_through_day": "2026-12-16",
+  "completed_sets_archived_at": "2026-12-16T02:29:04+00:00",
+  "completed_sets_latest_draw_day": "2026-12-15",
+  "data_scrape_date": "2026-12-16 (Fair public snapshot)",
   "valuation_date": "unknown; Fair API supplies no per-card valuation timestamp",
-  "current_public_product_config_date": "2026-12-15"
+  "current_public_product_config_date": "2026-12-16",
+  "current_public_product_config_observed_at": "2026-12-16T02:30:49+00:00",
+  "aggregate_generated_at": "2026-12-16T02:34:54+00:00"
  }
 }

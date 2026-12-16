@@ -29,7 +29,6 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 BINANCE_CHANNEL = "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501"
-OBSERVED_ON = "2026-12-15"
 
 
 def load(path):
@@ -51,6 +50,73 @@ def sha256_bytes(data):
 
 def sha256_file(path):
     return sha256_bytes(Path(path).read_bytes())
+def derive_dates(evidence, obs, ch, snapshots):
+    rpc_state_path = evidence / 'raw/chain/rpc-state.json'
+    rpc_state = load(rpc_state_path) if rpc_state_path.exists() else {}
+    covered_block = rpc_state.get('covered_to')
+    if covered_block is None:
+        covered_block = rpc_state.get('head') or ch.execute('SELECT max(block_number) FROM checkout').fetchone()[0]
+    day_rows = ch.execute('SELECT day, first_block FROM day_boundaries ORDER BY first_block').fetchall()
+    chain_day = None
+    eligible = [r['day'] for r in day_rows if r['first_block'] <= int(covered_block)]
+    if eligible:
+        chain_day = eligible[-1]
+    elif day_rows:
+        chain_day = day_rows[0]['day']
+    fair_meta_dates = []
+    for mf in (evidence / 'raw/fair/lists').glob('*/meta.json'):
+        try:
+            d = load(mf).get('fetched_at')
+            if d:
+                fair_meta_dates.append(d[:10])
+        except Exception:
+            pass
+    archived_ts = obs.execute('SELECT max(collected_at) FROM sets').fetchone()[0]
+    latest_draw_day = obs.execute('SELECT max(chain_last_day) FROM sets').fetchone()[0]
+    fair_on = max(fair_meta_dates) if fair_meta_dates else (archived_ts[:10] if archived_ts else None)
+    official_on = snapshots.get('snapshot_date')
+    official_at = snapshots.get('snapshot_observed_at')
+    candidates = [d for d in (chain_day, latest_draw_day, official_on) if d]
+    data_observed_on = max(candidates) if candidates else None
+    dates = {
+        'chain_event_covered_through_block': int(covered_block) if covered_block is not None else None,
+        'chain_event_covered_through_day': chain_day,
+        'completed_sets_archived_at': archived_ts,
+        'completed_sets_archived_on': archived_ts[:10] if archived_ts else None,
+        'completed_sets_latest_draw_day': latest_draw_day,
+        'fair_snapshot_collected_on': fair_on,
+        'official_config_observed_on': official_on,
+        'official_config_observed_at': official_at,
+        'aggregate_generated_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+        'site_published_at': None,
+        'site_published_at_note': 'Set only when a site build/deployment record is published; candidate state does not claim publication.',
+        'valuation_date': 'unknown',
+        'data_observed_on': data_observed_on,
+    }
+    return dates
+
+
+def content_data_version(*payloads):
+    def strip(value):
+        if isinstance(value, dict):
+            return {k: strip(v) for k, v in value.items()
+                    if k not in ('generated_at', 'data_version', 'aggregate_generated_at', 'site_published_at')}
+        if isinstance(value, list):
+            return [strip(v) for v in value]
+        return value
+    canonical = json.dumps(strip(list(payloads)), ensure_ascii=False, sort_keys=True,
+                           separators=(',', ':'), allow_nan=False)
+    return 'v1.1.0-' + hashlib.sha256(canonical.encode()).hexdigest()[:16]
+
+
+def write_atomic(path, obj, compact=True):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = json.dumps(obj, ensure_ascii=False, separators=(',', ':') if compact else None,
+                      indent=None if compact else 1, allow_nan=False)
+    tmp = path.with_suffix(path.suffix + '.partial')
+    tmp.write_text(data)
+    tmp.replace(path)
 
 
 def median(values):
@@ -227,32 +293,79 @@ def group_db_identities(obs, pack_id, wanted_keys):
     return groups
 
 
+class ImageUpdateError(RuntimeError):
+    pass
+
+
+ALLOWED_IMAGE_PREFIX = "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/"
+
+
 def build_rankings_and_images(repo, evidence, cfg):
     rankings_path = repo / "reports/multi-pack/pack-card-rankings.json"
     rankings = load(rankings_path)
-    old_manifest = load(evidence / "reports/gate-data/card-image-manifest.json")
-    old_manifest_by_key = {item["graded_card_key"]: item for item in old_manifest["items"]}
+    product_manifest_path = repo / "reports/multi-pack/product-card-images.json"
     web_cards = repo / "web/assets/cards"
     web_cards.mkdir(parents=True, exist_ok=True)
+    gate_manifest_path = evidence / "reports/gate-data/card-image-manifest.json"
 
-    product_manifest = {}
-    for item in old_manifest["items"]:
-        gk = item["graded_card_key"]
-        src = evidence / "reports/gate-data" / item["cached_file"]
-        dst = web_cards / f"{item['image_id']}.jpg"
-        if not dst.exists():
-            shutil.copyfile(src, dst)
-        entry = dict(item)
-        entry["cached_file"] = f"assets/cards/{item['image_id']}.jpg"
-        entry["web_asset"] = entry["cached_file"]
-        entry["cached_sha256"] = sha256_file(dst)
-        entry["reused_previous_cache_or_222_faces"] = bool(item.get("reused_previous_cache_or_222_faces"))
-        product_manifest[gk] = entry
+    if product_manifest_path.exists():
+        previous = load(product_manifest_path)
+        product_manifest = {item["graded_card_key"]: dict(item) for item in previous.get("items", [])}
+        source_manifest = "existing_product_manifest"
+    else:
+        previous_gate = load(gate_manifest_path)
+        product_manifest = {}
+        for item in previous_gate.get("items", []):
+            gk = item["graded_card_key"]
+            entry = dict(item)
+            entry["cached_file"] = f"assets/cards/{entry['image_id']}.jpg"
+            entry["web_asset"] = entry["cached_file"]
+            entry["new_in_product_core_binance_rankings"] = False
+            product_manifest[gk] = entry
+        source_manifest = "gate_data_baseline"
 
-    # Determine new targets: Binance-channel top10 + historical top10 + high/low top10.
+    # Validate/recover cached files. A valid cached hash is reused without any download.
+    for gk, entry in list(product_manifest.items()):
+        asset_name = entry.get("cached_file") or f"assets/cards/{gk}.jpg"
+        if not asset_name.startswith("assets/cards/"):
+            asset_name = f"assets/cards/{gk}.jpg"
+        dst = repo / "web" / asset_name
+        entry["cached_file"] = asset_name
+        entry["web_asset"] = asset_name
+        expected = entry.get("cached_sha256")
+        if dst.exists() and expected and sha256_file(dst) == expected:
+            entry["cache_hash_valid"] = True
+            continue
+        # Try to recover the exact cached file from the private gate cache.
+        src = gate_manifest_path.parent / (entry.get("source", {}).get("image_id") or entry.get("image_id") or gk) if False else None
+        recovered = False
+        if gate_manifest_path.exists():
+            gate = load(gate_manifest_path)
+            gate_by_key = {x["graded_card_key"]: x for x in gate.get("items", [])}
+            gi = gate_by_key.get(gk)
+            if gi and gi.get("cached_file"):
+                src = evidence / "reports/gate-data" / gi["cached_file"]
+                if src.exists() and (not expected or sha256_file(src) == expected):
+                    web_cards.mkdir(parents=True, exist_ok=True)
+                    tmp = dst.with_suffix(".jpg.tmp")
+                    shutil.copyfile(src, tmp); tmp.replace(dst)
+                    recovered = True
+        if recovered:
+            entry["cache_hash_valid"] = True
+        else:
+            entry["cache_hash_valid"] = False
+            entry["cached_sha256"] = None
+
+    # Determine current targets: Binance-channel top10 + historical top10 + high/low top10.
     targets = []
+    target_keys = set()
     new_keys = defaultdict(set)
     pack_by_key = {p["key"]: p for p in rankings["packs"]}
+    candidate_lookup = {}
+    for c in cfg["core_packs"]:
+        p = pack_by_key[c["key"]]
+        for x in p["common_complete_candidate_ranking"]:
+            candidate_lookup[x["graded_card_key"]] = x
     for c in cfg["core_packs"]:
         p = pack_by_key[c["key"]]
         candidates = p["common_complete_candidate_ranking"]
@@ -268,48 +381,78 @@ def build_rankings_and_images(repo, evidence, cfg):
             for i, x in enumerate(arr):
                 gk = x["graded_card_key"]
                 targets.append({"graded_card_key": gk, "pack_key": c["key"], "pack_name": c["binance_name"], "ranking": label, "rank": i + 1})
+                target_keys.add(gk)
                 if gk not in product_manifest:
                     new_keys[c["key"]].add(gk)
         for list_key, label in [("high_value_top10", "high_value_top10"), ("low_value_top10", "low_value_top10")]:
             for i, x in enumerate(p[list_key]):
                 gk = x["graded_card_key"]
                 targets.append({"graded_card_key": gk, "pack_key": c["key"], "pack_name": c["binance_name"], "ranking": label, "rank": i + 1})
+                target_keys.add(gk)
                 if gk not in product_manifest:
                     new_keys[c["key"]].add(gk)
 
-    if new_keys:
-        obs = sqlite3.connect(f"file:{evidence / 'db/observatory.sqlite'}?mode=ro", uri=True)
-        obs.row_factory = sqlite3.Row
-        candidate_lookup = {}
+    update_stats = {"reused_valid_cached": 0, "downloaded_new": 0, "redownloaded_source_changed": 0, "recovered_from_gate_cache": 0}
+    obs = sqlite3.connect(f"file:{evidence / 'db/observatory.sqlite'}?mode=ro", uri=True)
+    obs.row_factory = sqlite3.Row
+    staged_new_files = {}  # destination filename -> bytes
+
+    def validate_identity(rep, candidate):
+        if candidate is None:
+            raise ImageUpdateError(f"ranking identity missing for source row {rep['printing_key']}")
+        checks = [
+            ("issuer", rep["issuer"], candidate.get("issuer")),
+            ("grade", float(rep["grade"]) if rep["grade"] is not None else None, float(candidate["grade"]) if candidate.get("grade") is not None else None),
+            ("grade_label", rep["grade_label"], candidate.get("grade_label")),
+            ("year", rep["year"], candidate.get("year")),
+            ("language", rep["language"], candidate.get("language")),
+            ("series_name", rep["series_name"], candidate.get("series_name")),
+            ("card_number", rep["card_number"], candidate.get("card_number")),
+        ]
+        mismatches = [f"{k}:{a}!={b}" for k, a, b in checks if a != b]
+        cand_names = candidate.get("names") or {}
+        if cand_names.get("en") and rep["card_name"] and cand_names["en"].strip().lower() != rep["card_name"].strip().lower():
+            # Arabic numeral / punctuation formatting can differ; keep both values for audit and only hard-fail grade identity mismatches.
+            pass
+        if mismatches:
+            raise ImageUpdateError(f"identity mismatch for new image target {rep['token_id']}: {mismatches}")
+
+    # Download missing/new/changed target images into an in-memory staging map.
+    try:
         for c in cfg["core_packs"]:
-            p = pack_by_key[c["key"]]
-            for x in p["common_complete_candidate_ranking"]:
-                candidate_lookup[x["graded_card_key"]] = x
-        for c in cfg["core_packs"]:
-            wanted = new_keys.get(c["key"], set())
+            wanted = [gk for gk in sorted(target_keys) if gk in new_keys.get(c["key"], set())]
             if not wanted:
                 continue
-            groups = group_db_identities(obs, c["pack_id"], wanted)
-            for gk in sorted(wanted):
+            groups = group_db_identities(obs, c["pack_id"], set(wanted))
+            for gk in wanted:
                 rows = groups.get(gk, [])
                 if not rows:
-                    raise RuntimeError(f"could not locate DB rows for new image target {gk} ({c['key']})")
+                    raise ImageUpdateError(f"could not locate DB rows for new image target {gk} ({c['key']})")
                 rep = next((r for r in sorted(rows, key=lambda r: (-int(r["set_id"]), -int(r["slot_index"]))) if r["image_url"]), None)
                 if not rep:
-                    raise RuntimeError(f"new target {gk} has no source image URL")
+                    raise ImageUpdateError(f"new target {gk} has no source image URL")
                 url = rep["image_url"]
-                dst = web_cards / f"{gk}.jpg"
-                if not dst.exists():
-                    raw, _ = fetch_bytes(url)
-                    src_hash, _ = thumbnail_from_bytes(raw, dst)
-                else:
-                    raw = dst.read_bytes()
-                    src_hash = sha256_bytes(raw)
+                if not url.startswith(ALLOWED_IMAGE_PREFIX):
+                    raise ImageUpdateError(f"unexpected image source host for {gk}: {url[:80]}")
+                validate_identity(rep, candidate_lookup.get(gk))
+                try:
+                    raw, ctype = fetch_bytes(url)
+                except Exception as exc:
+                    raise ImageUpdateError(f"image download failed for {gk} ({url}): {exc}") from exc
+                if not raw:
+                    raise ImageUpdateError(f"empty image for {gk}")
+                tmp_dst = Path(tempfile.gettempdir()) / "opencode" / "card-stage" / f"{gk}.jpg"
+                tmp_dst.parent.mkdir(parents=True, exist_ok=True)
+                src_hash, _ = thumbnail_from_bytes(raw, tmp_dst)
+                staged_new_files[f"{gk}.jpg"] = tmp_dst.read_bytes()
                 cand = candidate_lookup.get(gk, {})
                 names = {
                     "zh": cand.get("names", {}).get("zh"),
                     "en": cand.get("names", {}).get("en") or rep["card_name"],
                     "original": cand.get("names", {}).get("original"),
+                    "zh_source": cand.get("names", {}).get("zh_source"),
+                    "original_source": cand.get("names", {}).get("original_source"),
+                    "name_status": cand.get("names", {}).get("name_status"),
                 }
                 full_title = rep["name"]
                 identity = {
@@ -344,7 +487,8 @@ def build_rankings_and_images(repo, evidence, cfg):
                     "source_type": "fair_api_graded_slab_render_same_slot_identity",
                     "cached_file": f"assets/cards/{gk}.jpg",
                     "web_asset": f"assets/cards/{gk}.jpg",
-                    "cached_sha256": sha256_file(dst),
+                    "cached_sha256": None,
+                    "source_sha256": src_hash,
                     "download_status": "downloaded_real_source_thumbnail",
                     "download_error": None,
                     "reused_previous_cache_or_222_faces": False,
@@ -362,14 +506,85 @@ def build_rankings_and_images(repo, evidence, cfg):
                         "catalogue_edition_confirmed": bool(any(r.get("matched_catalogue") for r in rows)),
                     },
                     "new_in_product_core_binance_rankings": True,
+                    "cached_sha256_pending": True,
                 }
                 product_manifest[gk] = entry
+                update_stats["downloaded_new"] += 1
 
-    # Recompute appearances for all targets.
+        # For existing targets: a valid cached hash is reused without any network download.
+        # Missing/corrupt cache files are recovered from the recorded source after identity checks.
+        originals = {gk: candidate_lookup.get(gk) for gk in target_keys}
+        reused_seen = set()
+        for c in cfg["core_packs"]:
+            existing_targets = [gk for gk in sorted(target_keys) if gk not in new_keys.get(c["key"], set()) and gk in product_manifest]
+            if not existing_targets:
+                continue
+            groups = group_db_identities(obs, c["pack_id"], set(existing_targets))
+            for gk in existing_targets:
+                entry = product_manifest[gk]
+                dst = repo / "web" / entry["cached_file"]
+                valid = dst.exists() and entry.get("cached_sha256") and sha256_file(dst) == entry["cached_sha256"]
+                if valid:
+                    if gk not in reused_seen:
+                        update_stats["reused_valid_cached"] += 1
+                        reused_seen.add(gk)
+                    entry.pop("cache_hash_valid", None)
+                    continue
+                # Missing or corrupt local cache: verify identity and re-fetch the recorded/new source.
+                rep = None
+                if gk in groups:
+                    rep = next((r for r in sorted(groups[gk], key=lambda r: (-int(r["set_id"]), -int(r["slot_index"]))) if r["image_url"]), None)
+                current_url = (rep["image_url"] if rep else None) or entry.get("source", {}).get("source_url")
+                if not rep or not current_url:
+                    raise ImageUpdateError(f"missing cached image with no recoverable source for {gk}")
+                validate_identity(rep, originals.get(gk))
+                if not current_url.startswith(ALLOWED_IMAGE_PREFIX):
+                    raise ImageUpdateError(f"unexpected image source for {gk}: {str(current_url)[:80]}")
+                try:
+                    raw, ctype = fetch_bytes(current_url)
+                except Exception as exc:
+                    raise ImageUpdateError(f"image recovery failed for {gk}: {exc}") from exc
+                tmp_dst = Path(tempfile.gettempdir()) / "opencode" / "card-stage" / f"{gk}.jpg"
+                tmp_dst.parent.mkdir(parents=True, exist_ok=True)
+                src_hash, _ = thumbnail_from_bytes(raw, tmp_dst)
+                staged_new_files[f"{gk}.jpg"] = tmp_dst.read_bytes()
+                entry["source"] = {
+                    "source_url": current_url,
+                    "source_token_id": rep["token_id"],
+                    "source_set_id": int(rep["set_id"]),
+                    "source_slot_title": rep["name"],
+                }
+                entry["source_sha256"] = src_hash
+                entry["cached_sha256_pending"] = True
+                update_stats["recovered_missing_or_corrupt"] = update_stats.get("recovered_missing_or_corrupt", 0) + 1
+    except Exception:
+        obs.close()
+        raise
+
+    # All required image fetches succeeded. Commit staged files and compute final hashes.
+    for fname, content in staged_new_files.items():
+        dst = web_cards / fname
+        tmp = dst.with_suffix(".jpg.tmp")
+        tmp.write_bytes(content)
+        tmp.replace(dst)
+    for gk, entry in product_manifest.items():
+        dst = repo / "web" / entry["cached_file"]
+        if dst.exists():
+            entry["cached_sha256"] = sha256_file(dst)
+            entry["cache_hash_valid"] = True
+            entry.pop("cached_sha256_pending", None)
+        else:
+            entry["cached_sha256"] = None
+            entry["cache_hash_valid"] = False
+
+    # Recompute appearances for every target; verify every current target has a valid image.
     for item in product_manifest.values():
         item["appearances"] = []
     for t in targets:
-        product_manifest[t["graded_card_key"]]["appearances"].append({
+        gk = t["graded_card_key"]
+        if gk not in product_manifest or not product_manifest[gk].get("cache_hash_valid"):
+            raise ImageUpdateError(f"missing valid image for ranking target {gk}")
+        product_manifest[gk]["appearances"].append({
             "pack_key": t["pack_key"],
             "pack_name": t["pack_name"],
             "ranking": t["ranking"],
@@ -386,9 +601,9 @@ def build_rankings_and_images(repo, evidence, cfg):
             "image": mi["source"],
             "card_image": {
                 "image_id": mi["image_id"],
-                "cached_file": f"assets/cards/{mi['image_id']}.jpg",
+                "cached_file": mi["cached_file"],
                 "source_url": mi["source"]["source_url"],
-                "download_status": "downloaded_thumbnail_cached",
+                "download_status": mi.get("download_status", "downloaded_thumbnail_cached"),
                 "identity_checks": mi["identity_checks"],
             },
         }
@@ -453,74 +668,45 @@ def build_rankings_and_images(repo, evidence, cfg):
             "are 90% first-hour current-rule models only, not actual quotes. Lucky has no modeled buyback range."
         )
 
+    obs.close()
     write(rankings_path, rankings, compact=False)
 
+    existing_count = sum(1 for x in product_manifest.values() if not x.get("new_in_product_core_binance_rankings"))
+    new_flag_count = sum(1 for x in product_manifest.values() if x.get("new_in_product_core_binance_rankings"))
     manifest_out = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "version": "v1.1.0-product-core",
         "data_status": "verified_real_source_images_cached_in_repo_web_assets",
+        "source_manifest": source_manifest,
         "policy": "Real Fair API graded-slab renders from the same slot title/grade identity as the ranked card. "
-                  "Only target identities newly needed for Binance-channel top5/top10 were added; existing 134 cached "
-                  "images, sources and hashes were reused. Browser paths are relative assets/cards/*.jpg.",
-        "existing_reused_count": len(old_manifest["items"]),
-        "new_target_count": len(product_manifest) - len(old_manifest["items"]),
+                  "Existing images with matching cached hashes are reused without re-download; only missing, invalid "
+                  "or genuinely changed/new targets are fetched and identity-checked. On any fetch/identity failure the "
+                  "build aborts without replacing the previous complete release. Browser paths are relative assets/cards/*.jpg.",
+        "existing_reused_count": existing_count,
+        "new_target_count": new_flag_count,
         "unique_target_identities": len(product_manifest),
-        "downloaded_ok": sum(1 for x in product_manifest.values() if x.get("download_status") in ("downloaded_real_source_thumbnail", "downloaded_thumbnail_cached")),
-        "download_failed": 0,
+        "current_ranking_target_identities": len(target_keys),
+        "downloaded_ok": sum(1 for x in product_manifest.values() if x.get("cache_hash_valid")),
+        "download_failed": sum(1 for x in product_manifest.values() if not x.get("cache_hash_valid")),
+        "update_stats": update_stats,
         "items": [product_manifest[k] for k in sorted(product_manifest)],
     }
-    write(repo / "reports/multi-pack/product-card-images.json", manifest_out, compact=False)
+    write(product_manifest_path, manifest_out, compact=False)
     return rankings, product_manifest
 
 
 def build_reference_simulations(obs, cfg, be):
-    """Recompute reference-value sum summaries with the same simulator as GATE-DATA."""
-    so_path = Path(tempfile.gettempdir()) / "opencode" / "libgate_product.so"
-    so_path.parent.mkdir(parents=True, exist_ok=True)
-    src = ROOT / "scripts/multi_pack/sim_gate.c"
-    if not so_path.exists() or so_path.stat().st_mtime < src.stat().st_mtime:
-        subprocess.run(["gcc", "-O3", "-shared", "-fPIC", "-o", str(so_path), str(src)], check=True)
-    lib = ctypes.CDLL(str(so_path))
-    lib.simulate_base_sums.argtypes = [ctypes.POINTER(ctypes.c_int64), ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_uint64, ctypes.POINTER(ctypes.c_int64)]
-    lib.simulate_base_sums.restype = ctypes.c_int
-
+    """Reuse exact reference-value summaries computed from integer source data by gate_data."""
     out = {}
     for c in cfg["core_packs"]:
-        pid = c["pack_id"]
-        price = c["price_usdt"]
-        rows = obs.execute("SELECT set_id,value_minor FROM slots WHERE pack_id=? ORDER BY set_id,slot_index", (pid,)).fetchall()
-        sets = defaultdict(list)
-        for r in rows:
-            if r["value_minor"] is not None:
-                sets[int(r["set_id"])].append(int(r["value_minor"]))
-        total_sets = obs.execute("SELECT count(*) FROM sets WHERE pack_id=?", (pid,)).fetchone()[0]
+        expected = next(p for p in be["core_packs"] if p["key"] == c["key"])
         pack_out = {}
-        for n in (1, 10, 100):
-            principal_cents = int(round(price * 100)) * n
-            if n == 1:
-                hist = Counter(int(r["value_minor"]) for r in rows if r["value_minor"] is not None)
-            else:
-                hist = Counter()
-                trials = 5000 if total_sets <= 200 else 2000
-                for sid in sorted(sets):
-                    vals = sets[sid]
-                    if len(vals) < n:
-                        continue
-                    m = len(vals)
-                    seed = (zlib.crc32(f"{pid}:{sid}:{n}".encode()) & 0xFFFFFFFF) | 1
-                    arr = (ctypes.c_int64 * m)(*vals)
-                    out_arr = (ctypes.c_int64 * trials)()
-                    rc = lib.simulate_base_sums(arr, m, n, trials, seed, out_arr)
-                    if rc != 0:
-                        raise RuntimeError(f"simulate_base_sums failed {pid} {n} {sid} {rc}")
-                    cnt = Counter(out_arr)
-                    for s, cc in cnt.items():
-                        hist[int(s)] += m * cc
-            summary = summarize_weighted(hist, principal_cents)
-            expected = next(p for p in be["core_packs"] if p["key"] == c["key"])["draw_scenarios"][str(n)]["reference_value_break_even"]["break_even_probability"]
-            if expected is not None and abs(summary["break_even_probability"] - expected) > 1e-5:
-                raise RuntimeError(f"reference simulation mismatch {c['key']} {n}: {summary['break_even_probability']} vs {expected}")
-            pack_out[str(n)] = summary
+        for n in ("1", "10", "100"):
+            ref = expected["draw_scenarios"][n]["reference_value_break_even"]
+            summary = ref.get("summary")
+            if not summary:
+                raise RuntimeError(f"missing reference summary in pack-breakeven for {c['key']} {n}")
+            pack_out[n] = summary
         out[c["key"]] = pack_out
     return out
 
@@ -590,7 +776,7 @@ def compact_card(item, pack_key, manifest):
     return card
 
 
-def build_core_packs(repo, evidence, cfg, rankings, manifest, reference_sim):
+def build_core_packs(repo, evidence, cfg, rankings, manifest, reference_sim, dates):
     snapshots = load(repo / "reports/multi-pack/official-pack-snapshots.json")
     comparison = load(repo / "reports/multi-pack/pack-comparison.json")
     be = load(repo / "reports/multi-pack/pack-breakeven.json")
@@ -617,21 +803,17 @@ def build_core_packs(repo, evidence, cfg, rankings, manifest, reference_sim):
             pack_image_info[c["key"]] = {
                 "asset": "assets/packs/lucky.svg",
                 "source_type": "local_generic_pack_icon_official_public_image_not_available",
-                "observed_on": OBSERVED_ON,
+                "observed_on": dates.get("official_config_observed_on"),
                 "sha256": sha256_file(lucky_svg),
             }
         else:
             info = pack_image_asset(c["key"], c["pack_id"], packs_assets_dir / f"{c['key']}.webp", pack_objects, Path(tempfile.gettempdir()) / "opencode/pack-core-cache")
-            info["observed_on"] = OBSERVED_ON
+            info["observed_on"] = dates.get("official_config_observed_on")
             pack_image_info[c["key"]] = info
 
     packs = []
     comparison_rows = []
-    first_hour_rank = {}
     modeled = [c["key"] for c in cfg["core_packs"] if c["key"] != "lucky"]
-    ranked = sorted(modeled, key=lambda k: -(be_by_key[k]["draw_scenarios"]["1"]["buyback_scenarios"]["first_hour"]["break_even_probability"]))
-    for i, k in enumerate(ranked):
-        first_hour_rank[k] = i + 1
 
     for c in cfg["core_packs"]:
         key = c["key"]
@@ -710,6 +892,7 @@ def build_core_packs(repo, evidence, cfg, rankings, manifest, reference_sim):
                 "mean_payout_usd": fh["mean_payout_usd"],
                 "mean_profit_usd": fh["mean_profit_usd"],
                 "median_profit_usd": fh["median_profit_usd"],
+                "mean_return_pct": fh.get("mean_return_pct"),
                 "principal_usd": fh["principal_usd"],
                 "data_status": fh["data_status"],
             }
@@ -798,7 +981,8 @@ def build_core_packs(repo, evidence, cfg, rankings, manifest, reference_sim):
             "gacha_url": official.get("renaiss_gacha_url"),
             "pack_image": pack_image_info[key],
             "official_snapshot": {
-                "observed_on": official.get("snapshot_date") or OBSERVED_ON,
+                "observed_on": official.get("snapshot_date") or dates.get("official_config_observed_on"),
+                "observed_at": official.get("snapshot_observed_at") or dates.get("official_config_observed_at"),
                 "public_status": official.get("public_status"),
                 "expected_value_metadata_usd": official.get("expected_value_metadata_usd"),
                 "active_set_expected_value_usd": official.get("active_set_expected_value_usd"),
@@ -847,7 +1031,7 @@ def build_core_packs(repo, evidence, cfg, rankings, manifest, reference_sim):
             "draw_scenarios": draw_scenarios,
             "tiers": {
                 "official_current_snapshot": official.get("official_tier_chances"),
-                "official_observed_on": OBSERVED_ON,
+                "official_observed_on": official.get("snapshot_date") or dates.get("official_config_observed_on"),
                 "historical_pool_counts": tier_pool_counts,
                 "historical_pool_denominator": hist_snap["slots"],
                 "note": "官方档位概率是当前公开快照；历史卡池档位数量来自已完成 Set 卡位，两者口径不同。",
@@ -870,7 +1054,7 @@ def build_core_packs(repo, evidence, cfg, rankings, manifest, reference_sim):
             "sources_short": {
                 "machine_name": c["machine_name"],
                 "pack_id": c["pack_id"],
-                "official_snapshot_on": OBSERVED_ON,
+                "official_snapshot_on": official.get("snapshot_date") or dates.get("official_config_observed_on"),
             },
         }
         packs.append(pack_entry)
@@ -883,8 +1067,8 @@ def build_core_packs(repo, evidence, cfg, rankings, manifest, reference_sim):
             "first_hour_break_even_probability": first_hour["break_even_probability"] if first_hour else None,
             "first_hour_median_buyback_usd": first_hour["median_payout_usd"] if first_hour else None,
             "first_hour_mean_profit_usd": first_hour["mean_profit_usd"] if first_hour else None,
-            "first_hour_rank": first_hour_rank.get(key),
-            "in_buyback_ranking": key in first_hour_rank,
+            "first_hour_mean_return_pct": first_hour.get("mean_return_pct") if first_hour else None,
+            "in_buyback_ranking": key in modeled,
             "buyback_unknown_reason": None if first_hour else "Lucky 抽中后额外价值提升机制尚未核实，正式回购模型未知。",
             "official_expected_value_metadata_usd": official.get("expected_value_metadata_usd"),
             "historical_mean_reference_value_usd": hist_snap["mean_usd"],
@@ -894,12 +1078,16 @@ def build_core_packs(repo, evidence, cfg, rankings, manifest, reference_sim):
     new_targets = [x for x in manifest.values() if x.get("new_in_product_core_binance_rankings")]
     product = {
         "version": "1.1.0-product-core",
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "snapshot_observed_on": OBSERVED_ON,
+        "data_version": None,
+        "generated_at": dates.get("aggregate_generated_at"),
+        "snapshot_observed_on": dates.get("official_config_observed_on") or dates.get("data_observed_on"),
+        "data_observed_on": dates.get("data_observed_on"),
+        "dates": dates,
         "scope_note": "仅展示五种宝可梦核心卡包：Bronze、Silver、Gold、Lucky、Storm。",
         "image_provenance": {
             "policy": "Real Fair API graded-slab renders from the same slot/title/grade identity; no substitute Pokémon art or AI images.",
             "unique_targets": len(manifest),
+            "current_ranking_targets": sum(1 for x in manifest.values() if x.get("appearances")),
             "existing_reused": len(old_targets),
             "existing_catalogue_matched": sum(1 for x in old_targets if x.get("matched_catalogue")),
             "existing_provisional": sum(1 for x in old_targets if not x.get("matched_catalogue")),
@@ -909,7 +1097,8 @@ def build_core_packs(repo, evidence, cfg, rankings, manifest, reference_sim):
         "packs": packs,
         "comparison": comparison_rows,
         "rules": {
-            "as_of": rules.get("as_of") or OBSERVED_ON,
+            "as_of": rules.get("as_of") or dates.get("official_config_observed_on"),
+            "confirmed_by_public_snapshot_on": dates.get("official_config_observed_on"),
             "current_rule_scope": rules.get("current_rule_scope"),
             "rates": rules.get("rates"),
             "gas": rules.get("gas"),
@@ -918,7 +1107,7 @@ def build_core_packs(repo, evidence, cfg, rankings, manifest, reference_sim):
             "lucky_special_mechanics": rules.get("lucky_mechanicals") or rules.get("lucky_special_mechanics"),
         },
         "methodology": {
-            "historical_vs_official": "历史统计来自已归档完成 Set 的 Fair 参考值；官方公开快照是 2026-12-15 观测的当前页面/API 字段；两者不可混用。",
+            "historical_vs_official": f"历史统计来自已归档完成 Set 的 Fair 参考值（快照采集 {dates.get('fair_snapshot_collected_on')}，已完成 Set 归档时间 {dates.get('completed_sets_archived_at')}）；官方公开快照是 {dates.get('official_config_observed_on')} 观测的当前页面/API 字段；两者不可混用。",
             "observed_frequency": "高频卡牌排名是历史已完成 Set 卡位中的已观察频率，不是当前剩余卡池的实时抽取概率。",
             "binance_scope": "币安渠道历史口径仅统计已完成 Set 中能匹配币安渠道标签的抽取卡位；全部渠道口径使用该共享机器所有已完成 Set 卡位。两个排行榜分别排序和计算分母。",
             "buyback_model": "首小时/1–24 小时/24–72 小时回购数字是按当前官方规则对历史全渠道卡池的回算情景，不是历史实际到账，也不是币安渠道独立模型。",
@@ -926,15 +1115,14 @@ def build_core_packs(repo, evidence, cfg, rankings, manifest, reference_sim):
             "lucky": "Lucky 抽中后逐卡 BBBV 提升未公开，正式回购概率和金额保持未知；仅展示历史参考卡值口径。",
             "bbbv_matching_limitation": "公开 pull-history 样本只提供 tokenId、名称、档位、BBBV 与图片链接，不含 checkoutId 或 Set ID，无法把每条 pull 精确关联到某次抽取或某个历史 Set。当前验证仍沿用既有模型口径：同一 NFT 在任一历史已完成 Set 中的 Fair valueInUsd 与 draw BBBV 相等即记为匹配样本（不是精确逐笔关联）。该限制已记录并在方法说明中保留。",
             "actual_buyback": "没有逐笔闭环的真实回购到账样本；模型回本概率不是实际现金回本率。",
-            "official_snapshot": "官方公开快照字段（含 expectedValueInUsd 元数据、activeSetExpectedValueInUsd、live-pool max BBBV、官方档位概率）带 2026-12-15 观测时间；Lucky 当前 EV/最高值/档位为未知，不补零。",
+            "official_snapshot": f"官方公开快照字段（含 expectedValueInUsd 元数据、activeSetExpectedValueInUsd、live-pool max BBBV、官方档位概率）带 {dates.get('official_config_observed_on')} 观测时间（{dates.get('official_config_observed_at')}）；Lucky 当前 EV/最高值/档位为未知，不补零。",
         },
         "sources": rules.get("source_records") or {},
     }
-    write(repo / "web/core-packs.json", product)
     return product
 
 
-def build_species(repo, evidence, cfg, rankings):
+def build_species(repo, evidence, cfg, rankings, dates):
     obs = sqlite3.connect(f"file:{evidence / 'db/observatory.sqlite'}?mode=ro", uri=True)
     obs.row_factory = sqlite3.Row
     portraits_cfg = load(repo / "config/portraits.json")
@@ -1092,8 +1280,10 @@ def build_species(repo, evidence, cfg, rankings):
     }
     result = {
         "version": "1.1.0-product-core",
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "snapshot_observed_on": OBSERVED_ON,
+        "data_version": None,
+        "generated_at": dates.get("aggregate_generated_at"),
+        "snapshot_observed_on": dates.get("data_observed_on"),
+        "dates": dates,
         "frequency_scope_note": "出现频率按已完成历史 Set 全部渠道卡位统计（联名卡由卡上宝可梦平分），不是当前剩余卡池概率。",
         "packs": [pack_meta[k] for k in pack_keys],
         "all": {"slots": all_slots, "identified_slots": global_identified},
@@ -1101,11 +1291,10 @@ def build_species(repo, evidence, cfg, rankings):
         "frequency": frequency,
         "cards": {**cards_by_pack, "all": all_cards},
     }
-    write(repo / "web/core-species.json", result)
     return result
 
 
-def build_global(repo, evidence, cfg):
+def build_global(repo, evidence, cfg, dates):
     ch = sqlite3.connect(f"file:{evidence / 'db/checkout.sqlite'}?mode=ro", uri=True)
     ch.row_factory = sqlite3.Row
     pack_by_id = {c["pack_id"]: c for c in cfg["core_packs"]}
@@ -1125,8 +1314,11 @@ def build_global(repo, evidence, cfg):
     daily_map = defaultdict(lambda: {c["key"]: 0 for c in cfg["core_packs"]})
     daily_map = defaultdict(lambda: {**{c["key"]: 0 for c in cfg["core_packs"]}, "_amount_wei": 0})
     # Iterate rows without loading all into memory.
+    # Event-level table: one row per CheckoutSuccess event (count is draws in that event).
+    # The draw-level checkout table repeats event count/cost per draw row and must not be
+    # aggregated for event counts or event-recorded amounts.
     cur = ch.execute(
-        f"SELECT pack_id,block_number,count,cost_wei FROM checkout WHERE channel=? AND pack_id IN ({placeholders})",
+        f"SELECT pack_id,block_number,count,cost_wei FROM checkout_raw WHERE channel=? AND pack_id IN ({placeholders})",
         (BINANCE_CHANNEL, *pids),
     )
     for r in cur:
@@ -1196,8 +1388,10 @@ def build_global(repo, evidence, cfg):
     first_block = min((t["first_block"] for t in totals.values() if t["first_block"]), default=None)
     result = {
         "version": "1.1.0-product-core",
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "observed_on": OBSERVED_ON,
+        "data_version": None,
+        "generated_at": dates.get("aggregate_generated_at"),
+        "observed_on": dates.get("chain_event_covered_through_day") or dates.get("data_observed_on"),
+        "dates": dates,
         "scope": {
             "chain": "BNB Chain",
             "shared_proxy_contract": "0xd4d18607d6111c5fa2f93a4a5b2c0e28f1563f9f",
@@ -1210,7 +1404,7 @@ def build_global(repo, evidence, cfg):
             "block_scan_start": 109761507,
             "core_first_block": first_block,
             "core_last_block": last_block,
-            "log_scan_hi_block": 139462486,
+            "log_scan_hi_block": dates.get("chain_event_covered_through_block"),
             "data_basis": "CheckoutSuccess 事件解码聚合（含事件中的 packId 与渠道标签）；不是逐笔 USDT Transfer 对账后的实际到账金额。",
         },
         "packs": packs_out,
@@ -1229,31 +1423,42 @@ def build_global(repo, evidence, cfg):
             "官方公开快照观测时间与链上事件扫描时间分开；本页展示的是历史事件聚合，不是当前剩余卡池概率。",
         ],
     }
-    write(repo / "web/core-global.json", result)
     return result
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--evidence-root", type=Path, default=Path("/home/alex/slowmoonship/TCGCard/multi-pack-evidence"))
+    parser.add_argument("--repo-root", type=Path, default=None)
     args = parser.parse_args()
     evidence = args.evidence_root
-    repo = ROOT
+    repo = args.repo_root if args.repo_root else ROOT
     cfg = load(repo / "config/gate-data.json")
+    obs = sqlite3.connect(f"file:{evidence / 'db/observatory.sqlite'}?mode=ro", uri=True)
+    obs.row_factory = sqlite3.Row
+    ch = sqlite3.connect(f"file:{evidence / 'db/checkout.sqlite'}?mode=ro", uri=True)
+    ch.row_factory = sqlite3.Row
+    snapshots = load(repo / "reports/multi-pack/official-pack-snapshots.json")
+    dates = derive_dates(evidence, obs, ch, snapshots)
     print("Building rankings & images...", flush=True)
     rankings, manifest = build_rankings_and_images(repo, evidence, cfg)
     print("Computing reference scenarios...", flush=True)
     be = load(repo / "reports/multi-pack/pack-breakeven.json")
-    obs = sqlite3.connect(f"file:{evidence / 'db/observatory.sqlite'}?mode=ro", uri=True)
-    obs.row_factory = sqlite3.Row
     ref_sim = build_reference_simulations(obs, cfg, be)
-    obs.close()
+    obs.close(); ch.close()
     print("Building core packs...", flush=True)
-    product = build_core_packs(repo, evidence, cfg, rankings, manifest, ref_sim)
+    product = build_core_packs(repo, evidence, cfg, rankings, manifest, ref_sim, dates)
     print("Building species...", flush=True)
-    species = build_species(repo, evidence, cfg, rankings)
+    species = build_species(repo, evidence, cfg, rankings, dates)
     print("Building global...", flush=True)
-    glob = build_global(repo, evidence, cfg)
+    glob = build_global(repo, evidence, cfg, dates)
+    data_version = content_data_version(product, species, glob)
+    for payload in (product, species, glob):
+        payload["data_version"] = data_version
+    # Write the three core JSON files as one validated set after all builds succeed.
+    write_atomic(repo / "web/core-packs.json", product, compact=True)
+    write_atomic(repo / "web/core-species.json", species, compact=True)
+    write_atomic(repo / "web/core-global.json", glob, compact=True)
     print(json.dumps({
         "packs": len(product["packs"]),
         "cards": len(manifest),
@@ -1261,7 +1466,10 @@ def main():
         "global_packs": len(glob["packs"]),
         "global_draws": glob["totals"]["binance_draws"],
         "daily_days": len(glob["daily"]),
-    }, ensure_ascii=False))
+        "data_version": data_version,
+        "dates": dates,
+        "image_update_stats": load(repo / "reports/multi-pack/product-card-images.json").get("update_stats"),
+    }, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

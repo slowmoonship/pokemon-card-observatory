@@ -1,11 +1,12 @@
 {
- "generated_at": "2026-12-15T12:29:51+00:00",
+ "generated_at": "2026-12-16T02:34:54+00:00",
  "data_window": {
   "chain_scan_start_block": 109761507,
+  "chain_scan_covered_to_block": 139601675,
   "chain_scan_head_block": 139465068,
-  "fair_snapshot_fetched_at": "2026-12-15",
-  "fair_sets_archived": 3716,
-  "fair_slots_archived": 889881
+  "fair_snapshot_fetched_at": "2026-12-16",
+  "fair_sets_archived": 3734,
+  "fair_slots_archived": 895998
  },
  "comparison_pokemon": [
   {
@@ -14,24 +15,24 @@
    "name_zh": "Pandora Pro 184（潘多拉 Pro 184）",
    "kind": "perpetual",
    "price_usdt": 184.0,
-   "complete_sets": 102,
-   "sample_slots": 39970,
-   "distinct_nfts": 4500,
-   "mean_value_usd": 188.09817363022268,
+   "complete_sets": 104,
+   "sample_slots": 40918,
+   "distinct_nfts": 4658,
+   "mean_value_usd": 188.0976685077472,
    "median_value_usd": 81.0,
    "max_value_usd": 6300.0,
-   "value_to_principal": 1.0222726827729494,
-   "single_draw_breakeven": 0.19402051538653992,
-   "ten_draw_breakeven": 0.3123945659244433,
-   "hundred_draw_breakeven": 0.5172867900925695,
-   "species_count": 373,
+   "value_to_principal": 1.0222699375421043,
+   "single_draw_breakeven": 0.19375336037929516,
+   "ten_draw_breakeven": 0.31236757417273575,
+   "hundred_draw_breakeven": 0.5171157583459602,
+   "species_count": 377,
    "data_window": {
     "first_day": "2026-11-26",
-    "last_day": "2026-12-14",
+    "last_day": "2026-12-15",
     "genesis_min": "2026-11-26T14:42:31.568Z",
-    "genesis_max": "2026-12-12T16:21:38.170Z",
+    "genesis_max": "2026-12-14T21:48:23.605Z",
     "chain_payment_first_day": "2026-11-26",
-    "chain_payment_last_day": "2026-12-15"
+    "chain_payment_last_day": "2026-12-16"
    },
    "reliable_for_comparison": true,
    "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API.",
@@ -64,7 +65,7 @@
     "genesis_min": "2026-08-13T10:50:23.609Z",
     "genesis_max": "2026-11-22T18:28:07.628Z",
     "chain_payment_first_day": "2026-08-13",
-    "chain_payment_last_day": "2026-12-13"
+    "chain_payment_last_day": "2026-12-15"
    },
    "reliable_for_comparison": true,
    "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API."
@@ -75,24 +76,24 @@
    "name_zh": "BW x Renaiss 128（Lucky）",
    "kind": "perpetual",
    "price_usdt": 128.0,
-   "complete_sets": 171,
-   "sample_slots": 55709,
-   "distinct_nfts": 4776,
-   "mean_value_usd": 130.8435789549265,
-   "median_value_usd": 95.49,
+   "complete_sets": 173,
+   "sample_slots": 56163,
+   "distinct_nfts": 4805,
+   "mean_value_usd": 130.84352901376351,
+   "median_value_usd": 95.33,
    "max_value_usd": 1275.91,
-   "value_to_principal": 1.0222154605853633,
-   "single_draw_breakeven": 0.36389093324238453,
-   "ten_draw_breakeven": 0.37091252400868796,
-   "hundred_draw_breakeven": 0.6073583586135095,
-   "species_count": 324,
+   "value_to_principal": 1.0222150704200275,
+   "single_draw_breakeven": 0.36379823015152324,
+   "ten_draw_breakeven": 0.3705552018232644,
+   "hundred_draw_breakeven": 0.6073778679913823,
+   "species_count": 327,
    "data_window": {
     "first_day": "2026-11-24",
-    "last_day": "2026-12-13",
+    "last_day": "2026-12-15",
     "genesis_min": "2026-11-24T19:31:31.458Z",
-    "genesis_max": "2026-12-12T09:18:55.365Z",
+    "genesis_max": "2026-12-13T05:18:34.128Z",
     "chain_payment_first_day": "2026-11-24",
-    "chain_payment_last_day": "2026-12-15"
+    "chain_payment_last_day": "2026-12-16"
    },
    "reliable_for_comparison": true,
    "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API.",
@@ -108,24 +109,24 @@
    "name_zh": "潘多拉 48",
    "kind": "perpetual",
    "price_usdt": 48.0,
-   "complete_sets": 1663,
-   "sample_slots": 342759,
-   "distinct_nfts": 15233,
-   "mean_value_usd": 50.56030082361076,
+   "complete_sets": 1664,
+   "sample_slots": 343104,
+   "distinct_nfts": 15248,
+   "mean_value_usd": 50.558828547612386,
    "median_value_usd": 48.0,
    "max_value_usd": 1617.96,
-   "value_to_principal": 1.053339600491891,
-   "single_draw_breakeven": 0.5056643297477236,
-   "ten_draw_breakeven": 0.44632949827721524,
-   "hundred_draw_breakeven": 0.7354790765892598,
+   "value_to_principal": 1.0533089280752579,
+   "single_draw_breakeven": 0.5056105437418392,
+   "ten_draw_breakeven": 0.44618939884116765,
+   "hundred_draw_breakeven": 0.7353255995398178,
    "species_count": 679,
    "data_window": {
     "first_day": "2026-08-20",
-    "last_day": "2026-12-14",
+    "last_day": "2026-12-15",
     "genesis_min": "2026-08-20T07:25:40.790Z",
-    "genesis_max": "2026-12-13T14:04:30.953Z",
+    "genesis_max": "2026-12-14T06:48:22.980Z",
     "chain_payment_first_day": "2026-08-20",
-    "chain_payment_last_day": "2026-12-15"
+    "chain_payment_last_day": "2026-12-16"
    },
    "reliable_for_comparison": true,
    "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API.",
@@ -133,7 +134,7 @@
    "machine_name": "PANDORA 48",
    "core_product": true,
    "official_current_expected_value_usd": 48.0,
-   "official_current_max_value_usd": 480.96
+   "official_current_max_value_usd": 477.52
   },
   {
    "pack_id": "0x6c2cb6f547d4470786186cac4808dd04ef30f1eb71a94347129d20f5770fb403",
@@ -141,24 +142,24 @@
    "name_zh": "潘多拉 88 Plus",
    "kind": "perpetual",
    "price_usdt": 88.0,
-   "complete_sets": 182,
-   "sample_slots": 38128,
-   "distinct_nfts": 7054,
-   "mean_value_usd": 89.93922156945027,
-   "median_value_usd": 65.0,
+   "complete_sets": 184,
+   "sample_slots": 38611,
+   "distinct_nfts": 7082,
+   "mean_value_usd": 89.93983709305638,
+   "median_value_usd": 64.8,
    "max_value_usd": 3407.48,
-   "value_to_principal": 1.0220366087437531,
-   "single_draw_breakeven": 0.4452370960973563,
-   "ten_draw_breakeven": 0.33530691879983215,
-   "hundred_draw_breakeven": 0.6356577685690307,
+   "value_to_principal": 1.022043603330186,
+   "single_draw_breakeven": 0.44533941104866487,
+   "ten_draw_breakeven": 0.3353201989070472,
+   "hundred_draw_breakeven": 0.6353499676258061,
    "species_count": 545,
    "data_window": {
     "first_day": "2026-10-30",
-    "last_day": "2026-12-14",
+    "last_day": "2026-12-15",
     "genesis_min": "2026-10-30T19:48:24.539Z",
-    "genesis_max": "2026-12-13T11:41:44.047Z",
+    "genesis_max": "2026-12-14T07:52:23.868Z",
     "chain_payment_first_day": "2026-10-30",
-    "chain_payment_last_day": "2026-12-15"
+    "chain_payment_last_day": "2026-12-16"
    },
    "reliable_for_comparison": true,
    "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API.",
@@ -174,24 +175,24 @@
    "name_zh": "潘多拉 28",
    "kind": "perpetual",
    "price_usdt": 28.0,
-   "complete_sets": 1504,
-   "sample_slots": 383961,
-   "distinct_nfts": 11686,
-   "mean_value_usd": 29.15992418500837,
+   "complete_sets": 1509,
+   "sample_slots": 385894,
+   "distinct_nfts": 11738,
+   "mean_value_usd": 29.157325509077623,
    "median_value_usd": 24.0,
    "max_value_usd": 916.55,
-   "value_to_principal": 1.0414258637502989,
-   "single_draw_breakeven": 0.3115003867580301,
-   "ten_draw_breakeven": 0.38159942806691305,
-   "hundred_draw_breakeven": 0.6632540781846652,
+   "value_to_principal": 1.0413330538956294,
+   "single_draw_breakeven": 0.3121971318548617,
+   "ten_draw_breakeven": 0.38153560044986445,
+   "hundred_draw_breakeven": 0.6630323001123126,
    "species_count": 656,
    "data_window": {
     "first_day": "2026-08-28",
     "last_day": "2026-12-15",
     "genesis_min": "2026-08-28T06:05:07.382Z",
-    "genesis_max": "2026-12-14T16:44:55.411Z",
+    "genesis_max": "2026-12-15T13:47:31.342Z",
     "chain_payment_first_day": "2026-08-28",
-    "chain_payment_last_day": "2026-12-15"
+    "chain_payment_last_day": "2026-12-16"
    },
    "reliable_for_comparison": true,
    "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API.",
@@ -199,7 +200,7 @@
    "machine_name": "PANDORA 28",
    "core_product": true,
    "official_current_expected_value_usd": 28.3,
-   "official_current_max_value_usd": 279.04
+   "official_current_max_value_usd": 280.0
   },
   {
    "pack_id": "0xfe35d4de033fa6ffd14fb4e6a74ffef5ea2fc3ae6666a78d33c4bfb860e056fe",
@@ -237,7 +238,7 @@
    "sets": 30,
    "slots": 7839,
    "price_usdt": 68.0,
-   "mean_value_usd": 69.52000765403751,
+   "mean_value_usd": 69.53010426770126,
    "median_value_usd": 56.12,
    "max_value_usd": 675.07,
    "breakeven": {
@@ -256,7 +257,27 @@
     "100_draw_probability_max_set": 0.707,
     "100_draw_probability_median_set": 0.6151
    },
-   "is_pokemon_pack": false
+   "is_pokemon_pack": false,
+   "name_zh": "ODYSSEY 68（奥德赛 68）",
+   "kind": "perpetual",
+   "complete_sets": 32,
+   "sample_slots": 8248,
+   "distinct_nfts": 1430,
+   "value_to_principal": 1.0225015333485479,
+   "single_draw_breakeven": 0.40409796314258,
+   "ten_draw_breakeven": 0.37140688651794374,
+   "hundred_draw_breakeven": 0.6180467749757517,
+   "species_count": 0,
+   "data_window": {
+    "first_day": "2026-12-07",
+    "last_day": "2026-12-15",
+    "genesis_min": "2026-12-02T06:31:33.103Z",
+    "genesis_max": "2026-12-14T09:25:23.491Z",
+    "chain_payment_first_day": "2026-12-07",
+    "chain_payment_last_day": "2026-12-16"
+   },
+   "reliable_for_comparison": false,
+   "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API."
   },
   {
    "pack_id": "0x92c0e85bbbd9a802468abab425f971ad81e78576e772c4cffd3bde46bc6e64cc",
@@ -283,7 +304,27 @@
     "100_draw_probability_max_set": 1.0,
     "100_draw_probability_median_set": 1.0
    },
-   "is_pokemon_pack": false
+   "is_pokemon_pack": false,
+   "name_zh": "奖励包",
+   "kind": "reward",
+   "complete_sets": 3,
+   "sample_slots": 3000,
+   "distinct_nfts": 2230,
+   "value_to_principal": 2350.086333333333,
+   "single_draw_breakeven": 1.0,
+   "ten_draw_breakeven": 1.0,
+   "hundred_draw_breakeven": 1.0,
+   "species_count": 0,
+   "data_window": {
+    "first_day": "2026-12-10",
+    "last_day": "2026-12-10",
+    "genesis_min": "2026-12-10T04:10:39.702Z",
+    "genesis_max": "2026-12-10T13:25:22.032Z",
+    "chain_payment_first_day": "2026-12-10",
+    "chain_payment_last_day": "2026-12-10"
+   },
+   "reliable_for_comparison": false,
+   "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API."
   },
   {
    "pack_id": "0xf6a113c8bac59b7d160f6d548a038bcc346a8371dadaeb44c9d51efafd93a49b",
@@ -291,7 +332,7 @@
    "sets": 25,
    "slots": 9319,
    "price_usdt": 244.0,
-   "mean_value_usd": 249.42929820796223,
+   "mean_value_usd": 249.42928755522829,
    "median_value_usd": 140.3,
    "max_value_usd": 12782.26,
    "breakeven": {
@@ -310,7 +351,27 @@
     "100_draw_probability_max_set": 0.6062,
     "100_draw_probability_median_set": 0.518
    },
-   "is_pokemon_pack": false
+   "is_pokemon_pack": false,
+   "name_zh": "Odyssey Pro 244（奥德赛 Pro 244）",
+   "kind": "perpetual",
+   "complete_sets": 29,
+   "sample_slots": 10864,
+   "distinct_nfts": 1275,
+   "value_to_principal": 1.0222511785050339,
+   "single_draw_breakeven": 0.24309646539027982,
+   "ten_draw_breakeven": 0.38855734536082476,
+   "hundred_draw_breakeven": 0.5194500552282769,
+   "species_count": 0,
+   "data_window": {
+    "first_day": "2026-12-10",
+    "last_day": "2026-12-15",
+    "genesis_min": "2026-12-02T06:30:32.895Z",
+    "genesis_max": "2026-12-15T11:16:47.122Z",
+    "chain_payment_first_day": "2026-12-10",
+    "chain_payment_last_day": "2026-12-16"
+   },
+   "reliable_for_comparison": false,
+   "caveats": "Descriptive merge of multiple historical sets; not a single continuous pool. Reference value = Fair valueInUsd (USD cents) at set creation/fetch; valuation time not supplied by API."
   }
  ],
  "lucky_channel_audit": {
@@ -360,25 +421,25 @@
    },
    "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
     "label": "Binance Wallet",
-    "draws": 55166,
-    "payments": 39222,
-    "usdt": 7061248.0,
-    "buyers": 6745,
+    "draws": 55497,
+    "payments": 39387,
+    "usdt": 7103616.0,
+    "buyers": 6784,
     "first_block": 135582463,
-    "last_block": 139459832,
+    "last_block": 139601674,
     "first_day": "2026-11-25",
-    "last_day": "2026-12-15"
+    "last_day": "2026-12-16"
    },
    "0x39d376db07a68fbc2ebdd7001dd76c0c6c88b0a0f086f19308c293bb0e38e496": {
     "label": "Non-BW tag 0x39d3…e496",
-    "draws": 952,
-    "payments": 952,
-    "usdt": 121856.0,
+    "draws": 953,
+    "payments": 953,
+    "usdt": 121984.0,
     "buyers": 121,
     "first_block": 136203033,
-    "last_block": 139311939,
+    "last_block": 139500327,
     "first_day": "2026-11-28",
-    "last_day": "2026-12-14"
+    "last_day": "2026-12-15"
    }
   },
   "old_scope_difference": "Non-Binance channel draws (topic3 != 0x2e62…) are included in the old 53,881 verified-witness figure; Binance-only draws must be separated. Original research is preserved and not overwritten."
@@ -393,10 +454,10 @@
   "Checkout IDs are namespaced by packId; numeric equality across different packs does not imply the same draw."
  ],
  "asset_identity": {
-  "global_distinct_tokens": 25662,
-  "tokens_in_multiple_packs": 15272,
-  "token_pack_pairs_repeated_within_pack": 37883,
-  "tokens_repeated_across_sets_same_pack": 37883,
+  "global_distinct_tokens": 25839,
+  "tokens_in_multiple_packs": 15347,
+  "token_pack_pairs_repeated_within_pack": 38118,
+  "tokens_repeated_across_sets_same_pack": 38118,
   "max_set_appearances_same_pack": 811,
   "note": "Global asset identity = token_id on shared registry contract 0xf864…5b30. Per-pack distinct_nfts is pack-scoped; cross-pack duplicate tokenIds represent one shared NFT asset appearing in multiple machines/sets, while each slot appearance remains a distinct draw opportunity."
  },
@@ -411,7 +472,7 @@
    "official_current_expected_value_usd": 28.3,
    "official_current_expected_value_status": "verified_public_metadata",
    "official_active_set_expected_value_usd": 28.64,
-   "official_current_max_value_usd": 279.04,
+   "official_current_max_value_usd": 280.0,
    "official_current_max_status": "verified_public_snapshot",
    "user_observed_values": {
     "observed_on": "2026-12-15",
@@ -420,29 +481,33 @@
     "expected_value_usd": 28.3,
     "community_buyback_pct": 90
    },
-   "historical_mean_reference_value_usd": 29.1599,
+   "historical_mean_reference_value_usd": 29.1573,
    "historical_median_reference_value_usd": 24.0,
    "historical_max_reference_value_usd": 916.55,
    "historical_min_reference_value_usd": 17.23,
-   "historical_sets": 1504,
-   "historical_slots": 383961,
-   "historical_value_slots": 383961,
+   "historical_sets": 1509,
+   "historical_slots": 385894,
+   "historical_value_slots": 385894,
    "historical_mean_reference_value_status": "verified_fair_valueInUsd_historical_merge",
    "historical_statistics_note": "Historical stats merge all completed sets of the shared machine (all channels), pre-buyback valueInUsd; not current remaining pool. Lucky historical values are pre-bonus base values.",
    "data_dates": {
     "pool_draw_first_day": "2026-08-28",
     "pool_draw_last_day": "2026-12-15",
     "set_formation_trigger_min": "2026-08-28T06:05:07.382Z",
-    "set_formation_trigger_max": "2026-12-14T16:44:55.411Z",
+    "set_formation_trigger_max": "2026-12-15T13:47:31.342Z",
     "valuation_date": "unknown",
     "valuation_date_note": "Fair API does not provide a per-card valuation timestamp; set genesis trigger time is not a valuation timestamp.",
-    "fair_snapshot_collected_on": "2026-12-15",
-    "onchain_chain_head_day": "2026-12-15",
-    "public_product_config_snapshot_on": "2026-12-15"
+    "fair_snapshot_collected_on": "2026-12-16",
+    "completed_sets_archived_at": "2026-12-16T02:29:04+00:00",
+    "completed_sets_latest_draw_day": "2026-12-15",
+    "onchain_chain_head_day": "2026-12-16",
+    "onchain_chain_covered_through_block": 139601675,
+    "public_product_config_snapshot_on": "2026-12-16",
+    "public_product_config_observed_at": "2026-12-16T02:30:49+00:00"
    },
    "payment_dates": {
     "first_day": "2026-08-28",
-    "last_day": "2026-12-15"
+    "last_day": "2026-12-16"
    }
   },
   {
@@ -455,7 +520,7 @@
    "official_current_expected_value_usd": 48.0,
    "official_current_expected_value_status": "verified_public_metadata",
    "official_active_set_expected_value_usd": 49.1,
-   "official_current_max_value_usd": 480.96,
+   "official_current_max_value_usd": 477.52,
    "official_current_max_status": "verified_public_snapshot",
    "user_observed_values": {
     "observed_on": "2026-12-15",
@@ -464,29 +529,33 @@
     "expected_value_usd": 48.0,
     "community_buyback_pct": 90
    },
-   "historical_mean_reference_value_usd": 50.5603,
+   "historical_mean_reference_value_usd": 50.5588,
    "historical_median_reference_value_usd": 48.0,
    "historical_max_reference_value_usd": 1617.96,
    "historical_min_reference_value_usd": 24.0,
-   "historical_sets": 1663,
-   "historical_slots": 342759,
-   "historical_value_slots": 342759,
+   "historical_sets": 1664,
+   "historical_slots": 343104,
+   "historical_value_slots": 343104,
    "historical_mean_reference_value_status": "verified_fair_valueInUsd_historical_merge",
    "historical_statistics_note": "Historical stats merge all completed sets of the shared machine (all channels), pre-buyback valueInUsd; not current remaining pool. Lucky historical values are pre-bonus base values.",
    "data_dates": {
     "pool_draw_first_day": "2026-08-20",
-    "pool_draw_last_day": "2026-12-14",
+    "pool_draw_last_day": "2026-12-15",
     "set_formation_trigger_min": "2026-08-20T07:25:40.790Z",
-    "set_formation_trigger_max": "2026-12-13T14:04:30.953Z",
+    "set_formation_trigger_max": "2026-12-14T06:48:22.980Z",
     "valuation_date": "unknown",
     "valuation_date_note": "Fair API does not provide a per-card valuation timestamp; set genesis trigger time is not a valuation timestamp.",
-    "fair_snapshot_collected_on": "2026-12-15",
-    "onchain_chain_head_day": "2026-12-15",
-    "public_product_config_snapshot_on": "2026-12-15"
+    "fair_snapshot_collected_on": "2026-12-16",
+    "completed_sets_archived_at": "2026-12-16T02:29:04+00:00",
+    "completed_sets_latest_draw_day": "2026-12-15",
+    "onchain_chain_head_day": "2026-12-16",
+    "onchain_chain_covered_through_block": 139601675,
+    "public_product_config_snapshot_on": "2026-12-16",
+    "public_product_config_observed_at": "2026-12-16T02:30:49+00:00"
    },
    "payment_dates": {
     "first_day": "2026-08-20",
-    "last_day": "2026-12-15"
+    "last_day": "2026-12-16"
    }
   },
   {
@@ -508,29 +577,33 @@
     "expected_value_usd": 88.97,
     "community_buyback_pct": 90
    },
-   "historical_mean_reference_value_usd": 89.9392,
-   "historical_median_reference_value_usd": 65.0,
+   "historical_mean_reference_value_usd": 89.9398,
+   "historical_median_reference_value_usd": 64.8,
    "historical_max_reference_value_usd": 3407.48,
    "historical_min_reference_value_usd": 44.0,
-   "historical_sets": 182,
-   "historical_slots": 38128,
-   "historical_value_slots": 38128,
+   "historical_sets": 184,
+   "historical_slots": 38611,
+   "historical_value_slots": 38611,
    "historical_mean_reference_value_status": "verified_fair_valueInUsd_historical_merge",
    "historical_statistics_note": "Historical stats merge all completed sets of the shared machine (all channels), pre-buyback valueInUsd; not current remaining pool. Lucky historical values are pre-bonus base values.",
    "data_dates": {
     "pool_draw_first_day": "2026-10-30",
-    "pool_draw_last_day": "2026-12-14",
+    "pool_draw_last_day": "2026-12-15",
     "set_formation_trigger_min": "2026-10-30T19:48:24.539Z",
-    "set_formation_trigger_max": "2026-12-13T11:41:44.047Z",
+    "set_formation_trigger_max": "2026-12-14T07:52:23.868Z",
     "valuation_date": "unknown",
     "valuation_date_note": "Fair API does not provide a per-card valuation timestamp; set genesis trigger time is not a valuation timestamp.",
-    "fair_snapshot_collected_on": "2026-12-15",
-    "onchain_chain_head_day": "2026-12-15",
-    "public_product_config_snapshot_on": "2026-12-15"
+    "fair_snapshot_collected_on": "2026-12-16",
+    "completed_sets_archived_at": "2026-12-16T02:29:04+00:00",
+    "completed_sets_latest_draw_day": "2026-12-15",
+    "onchain_chain_head_day": "2026-12-16",
+    "onchain_chain_covered_through_block": 139601675,
+    "public_product_config_snapshot_on": "2026-12-16",
+    "public_product_config_observed_at": "2026-12-16T02:30:49+00:00"
    },
    "payment_dates": {
     "first_day": "2026-10-30",
-    "last_day": "2026-12-15"
+    "last_day": "2026-12-16"
    }
   },
   {
@@ -546,29 +619,33 @@
    "official_current_max_value_usd": null,
    "official_current_max_status": "unknown_builder_gated",
    "user_observed_values": null,
-   "historical_mean_reference_value_usd": 130.8436,
-   "historical_median_reference_value_usd": 95.49,
+   "historical_mean_reference_value_usd": 130.8435,
+   "historical_median_reference_value_usd": 95.33,
    "historical_max_reference_value_usd": 1275.91,
    "historical_min_reference_value_usd": 85.0,
-   "historical_sets": 171,
-   "historical_slots": 55709,
-   "historical_value_slots": 55709,
+   "historical_sets": 173,
+   "historical_slots": 56163,
+   "historical_value_slots": 56163,
    "historical_mean_reference_value_status": "verified_fair_valueInUsd_historical_merge",
    "historical_statistics_note": "Historical stats merge all completed sets of the shared machine (all channels), pre-buyback valueInUsd; not current remaining pool. Lucky historical values are pre-bonus base values.",
    "data_dates": {
     "pool_draw_first_day": "2026-11-24",
-    "pool_draw_last_day": "2026-12-13",
+    "pool_draw_last_day": "2026-12-15",
     "set_formation_trigger_min": "2026-11-24T19:31:31.458Z",
-    "set_formation_trigger_max": "2026-12-12T09:18:55.365Z",
+    "set_formation_trigger_max": "2026-12-13T05:18:34.128Z",
     "valuation_date": "unknown",
     "valuation_date_note": "Fair API does not provide a per-card valuation timestamp; set genesis trigger time is not a valuation timestamp.",
-    "fair_snapshot_collected_on": "2026-12-15",
-    "onchain_chain_head_day": "2026-12-15",
-    "public_product_config_snapshot_on": "2026-12-15"
+    "fair_snapshot_collected_on": "2026-12-16",
+    "completed_sets_archived_at": "2026-12-16T02:29:04+00:00",
+    "completed_sets_latest_draw_day": "2026-12-15",
+    "onchain_chain_head_day": "2026-12-16",
+    "onchain_chain_covered_through_block": 139601675,
+    "public_product_config_snapshot_on": "2026-12-16",
+    "public_product_config_observed_at": "2026-12-16T02:30:49+00:00"
    },
    "payment_dates": {
     "first_day": "2026-11-24",
-    "last_day": "2026-12-15"
+    "last_day": "2026-12-16"
    }
   },
   {
@@ -590,29 +667,33 @@
     "expected_value_usd": 188.0,
     "community_buyback_pct": 90
    },
-   "historical_mean_reference_value_usd": 188.0982,
+   "historical_mean_reference_value_usd": 188.0977,
    "historical_median_reference_value_usd": 81.0,
    "historical_max_reference_value_usd": 6300.0,
    "historical_min_reference_value_usd": 73.0,
-   "historical_sets": 102,
-   "historical_slots": 39970,
-   "historical_value_slots": 39970,
+   "historical_sets": 104,
+   "historical_slots": 40918,
+   "historical_value_slots": 40918,
    "historical_mean_reference_value_status": "verified_fair_valueInUsd_historical_merge",
    "historical_statistics_note": "Historical stats merge all completed sets of the shared machine (all channels), pre-buyback valueInUsd; not current remaining pool. Lucky historical values are pre-bonus base values.",
    "data_dates": {
     "pool_draw_first_day": "2026-11-26",
-    "pool_draw_last_day": "2026-12-14",
+    "pool_draw_last_day": "2026-12-15",
     "set_formation_trigger_min": "2026-11-26T14:42:31.568Z",
-    "set_formation_trigger_max": "2026-12-12T16:21:38.170Z",
+    "set_formation_trigger_max": "2026-12-14T21:48:23.605Z",
     "valuation_date": "unknown",
     "valuation_date_note": "Fair API does not provide a per-card valuation timestamp; set genesis trigger time is not a valuation timestamp.",
-    "fair_snapshot_collected_on": "2026-12-15",
-    "onchain_chain_head_day": "2026-12-15",
-    "public_product_config_snapshot_on": "2026-12-15"
+    "fair_snapshot_collected_on": "2026-12-16",
+    "completed_sets_archived_at": "2026-12-16T02:29:04+00:00",
+    "completed_sets_latest_draw_day": "2026-12-15",
+    "onchain_chain_head_day": "2026-12-16",
+    "onchain_chain_covered_through_block": 139601675,
+    "public_product_config_snapshot_on": "2026-12-16",
+    "public_product_config_observed_at": "2026-12-16T02:30:49+00:00"
    },
    "payment_dates": {
     "first_day": "2026-11-26",
-    "last_day": "2026-12-15"
+    "last_day": "2026-12-16"
    }
   }
  ],
@@ -621,8 +702,14 @@
  "date_conventions": {
   "historical_pool_draw_dates": "chain_first_day/chain_last_day of matched draws",
   "payment_dates": "CheckoutSuccess archive first/last day",
-  "fair_snapshot_collected_on": "2026-12-15",
+  "chain_event_covered_through_block": 139601675,
+  "chain_event_covered_through_day": "2026-12-16",
+  "completed_sets_archived_at": "2026-12-16T02:29:04+00:00",
+  "completed_sets_latest_draw_day": "2026-12-15",
+  "fair_snapshot_collected_on": "2026-12-16",
   "valuation_date": "unknown",
-  "public_product_config_snapshot_on": "2026-12-15"
+  "public_product_config_snapshot_on": "2026-12-16",
+  "public_product_config_observed_at": "2026-12-16T02:30:49+00:00",
+  "aggregate_generated_at": "2026-12-16T02:34:54+00:00"
  }
 }

@@ -91,7 +91,6 @@ h3 { font-size: 1rem; color: var(--ink); }
 .compare-table tbody tr.current { background: #f1f7ec; }
 .compare-table tbody tr.current td, .compare-table tbody tr.current th { background: #f1f7ec; }
 .compare-table td small { display: block; color: var(--muted); font-size: .64rem; font-weight: 500; white-space: normal; }
-.compare-table .rank-badge { display: inline-block; padding: 0 5px; border-radius: 6px; background: var(--green); color: var(--leaf); font-size: .66rem; font-weight: 800; }
 
 /* Folds */
 .fold { margin-top: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
@@ -278,15 +277,15 @@ code { padding: 1px 4px; border-radius: 4px; background: #f1f2e9; font-size: .75
   .scope-toggle { padding: 2px; border-radius: 8px; }
   .scope-toggle .pill-button { min-height: 26px; padding: 3px 6px; font-size: .66rem; }
   .scope-line { margin: 4px 0 6px; font-size: .69rem; }
-  .card-row { gap: 4px; }
-  .card-tile { gap: 2px; padding: 3px; border-radius: 9px; }
-  .card-rank { left: 2px; top: 2px; padding: 0 3px; font-size: .54rem; line-height: 1.5; }
-  .card-name { min-height: 2.45em; font-size: .64rem; line-height: 1.2; }
-  .card-grade { font-size: .52rem; }
-  .card-share b { font-size: .69rem; }
-  .card-share small { font-size: .48rem; }
-  .card-ref { gap: 1px; font-size: .52rem; line-height: 1.2; }
-  .card-ref b { font-size: .59rem; }
+  .top-cards .card-row { display: flex; gap: 7px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; padding: 2px 0 7px; scrollbar-width: thin; }
+  .top-cards .card-tile { flex: 0 0 calc((100% - 16px) / 3.25); scroll-snap-align: start; gap: 3px; padding: 5px; border-radius: 11px; }
+  .top-cards .card-rank { left: 3px; top: 3px; padding: 0 4px; font-size: .59rem; line-height: 1.5; }
+  .top-cards .card-name { min-height: 2.35em; font-size: .72rem; line-height: 1.2; }
+  .top-cards .card-grade { font-size: .58rem; }
+  .top-cards .card-share b { font-size: .76rem; }
+  .top-cards .card-share small { font-size: .54rem; }
+  .top-cards .card-ref { gap: 1px; font-size: .58rem; line-height: 1.22; }
+  .top-cards .card-ref b { font-size: .66rem; }
   .more-row { margin-top: 6px; gap: 4px; }
   .more-row .fine { font-size: .65rem; }
   .text-link, .text-button { font-size: .74rem; }
@@ -299,18 +298,21 @@ code { padding: 1px 4px; border-radius: 4px; background: #f1f2e9; font-size: .75
   .key-metrics dt { font-size: .59rem; }
   .key-metrics dd { font-size: .79rem; margin-top: 1px; }
   .fine { font-size: .67rem; line-height: 1.38; }
-  .compare-section { padding: 11px 12px; margin-top: 10px; }
-  .compare-scroll { overflow-x: visible; }
-  .compare-table { display: block; font-size: .73rem; }
+  .compare-section { padding: 9px 10px; margin-top: 8px; }
+  .compare-section .section-head h2 { font-size: 1.05rem; }
+  .compare-scroll { overflow-x: visible; margin-top: 4px; }
+  .compare-table { display: block; font-size: .66rem; }
   .compare-table thead { display: none; }
-  .compare-table tbody { display: grid; gap: 6px; }
-  .compare-table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 10px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 10px; background: #fffdf6; }
+  .compare-table tbody { display: grid; gap: 4px; }
+  .compare-table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px 8px; padding: 5px 8px 6px; border: 1px solid var(--line); border-radius: 9px; background: #fffdf6; }
   .compare-table tbody tr.current { background: #f1f7ec; }
-  .compare-table th, .compare-table td { position: static; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 0; border: 0; background: transparent !important; text-align: left; white-space: normal; }
-  .compare-table tbody th { grid-column: 1 / -1; font-size: .84rem; }
-  .compare-table td::before { content: attr(data-label); color: var(--muted); font-size: .59rem; font-weight: 500; line-height: 1.2; }
-  .compare-table td small { display: inline; font-size: .59rem; }
-  .compare-table td.nowrap { white-space: nowrap; }
+  .compare-table th, .compare-table td { position: static; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 5px; padding: 0; border: 0; background: transparent !important; text-align: right; white-space: normal; line-height: 1.18; }
+  .compare-table tbody th { grid-column: 1 / -1; display: flex; justify-content: flex-start; font-size: .78rem; padding-bottom: 1px; }
+  .compare-table td::before { content: attr(data-label); color: var(--muted); font-size: .54rem; font-weight: 500; line-height: 1.18; text-align: left; white-space: normal; }
+  .compare-table td .compare-value { min-width: 0; font-size: .66rem; text-align: right; white-space: normal; overflow-wrap: anywhere; }
+  .compare-table td small { display: inline; font-size: .53rem; white-space: normal; }
+  .compare-table td.nowrap { white-space: normal; }
+  .compare-section .fine { font-size: .61rem; line-height: 1.32; margin-top: 5px; }
   .fold { margin-top: 9px; border-radius: 14px; }
   .fold > summary { padding: 11px 12px; font-size: .83rem; }
   .fold > summary small { display: none; }

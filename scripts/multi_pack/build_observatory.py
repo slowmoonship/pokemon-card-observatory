@@ -134,23 +134,30 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', default=str(ROOT))
     ap.add_argument('--skip-merkle', action='store_true')
+    ap.add_argument('--rebuild', action='store_true', help='rebuild the observatory SQLite from all cached raw sets')
+    ap.add_argument('--metrics-out', default='')
     args = ap.parse_args()
     root = Path(args.root)
     db_path = root / 'db' / 'observatory.sqlite'
-    if db_path.exists(): db_path.unlink()
-    for suf in ('-wal', '-shm'):
-        p = Path(str(db_path) + suf)
-        if p.exists(): p.unlink()
+    rebuild = bool(args.rebuild) or not db_path.exists()
+    if rebuild:
+        if db_path.exists(): db_path.unlink()
+        for suf in ('-wal', '-shm'):
+            p = Path(str(db_path) + suf)
+            if p.exists(): p.unlink()
+    else:
+        # Recover any stale WAL from a previous interrupted process.
+        pass
     out = sqlite3.connect(db_path, timeout=120)
     out.execute('PRAGMA journal_mode=WAL')
     out.execute('PRAGMA synchronous=NORMAL')
     # schema
     out.executescript('''
-    CREATE TABLE packs(pack_id TEXT PRIMARY KEY, fair_name TEXT, dune_name TEXT, name_zh TEXT, kind TEXT,
+    CREATE TABLE IF NOT EXISTS packs(pack_id TEXT PRIMARY KEY, fair_name TEXT, dune_name TEXT, name_zh TEXT, kind TEXT,
       price_usdt REAL, expected_value_usd REAL, pack_type TEXT, stage TEXT, active_from TEXT, active_until TEXT,
       gacha_url TEXT, fair_image_url TEXT, tiers_json TEXT, official_tier_chances_json TEXT, official_chances_observed_at TEXT,
       notes TEXT);
-    CREATE TABLE sets(pack_id TEXT NOT NULL, set_id INTEGER NOT NULL, status TEXT, card_count INTEGER,
+    CREATE TABLE IF NOT EXISTS sets(pack_id TEXT NOT NULL, set_id INTEGER NOT NULL, status TEXT, card_count INTEGER,
       merkle_root_served TEXT, merkle_root_recomputed TEXT, root_match INTEGER,
       genesis_algorithm TEXT, genesis_attempts INTEGER, genesis_trigger_time TEXT, genesis_block INTEGER,
       genesis_block_hash TEXT, genesis_proof TEXT, genesis_pubkey TEXT,
@@ -160,9 +167,9 @@ def main():
       chain_first_block INTEGER, chain_last_block INTEGER, chain_first_day TEXT, chain_last_day TEXT,
       channels_json TEXT, parse_errors INTEGER, merkle_verify_error TEXT,
       PRIMARY KEY(pack_id, set_id));
-    CREATE TABLE active_sets(pack_id TEXT, set_id INTEGER, merkle_root TEXT, algorithm TEXT, captured_at TEXT,
+    CREATE TABLE IF NOT EXISTS active_sets(pack_id TEXT, set_id INTEGER, merkle_root TEXT, algorithm TEXT, captured_at TEXT,
       PRIMARY KEY(pack_id,set_id));
-    CREATE TABLE slots(pack_id TEXT NOT NULL, set_id INTEGER NOT NULL, slot_index INTEGER NOT NULL, slot_uid TEXT NOT NULL,
+    CREATE TABLE IF NOT EXISTS slots(pack_id TEXT NOT NULL, set_id INTEGER NOT NULL, slot_index INTEGER NOT NULL, slot_uid TEXT NOT NULL,
       token_id TEXT NOT NULL, tier TEXT, value_minor INTEGER, merkle_salt TEXT,
       checkout_id INTEGER, witness_block_hash TEXT, randomness TEXT, proof TEXT, pubkey TEXT,
       name TEXT, set_name TEXT, display_name TEXT, image_url TEXT,
@@ -173,18 +180,25 @@ def main():
       chain_matched INTEGER, chain_block_number INTEGER, chain_channel TEXT, chain_unit_wei TEXT,
       chain_buyer TEXT, chain_tx_hash TEXT,
       PRIMARY KEY(pack_id, set_id, slot_index));
-    CREATE TABLE printings(printing_key TEXT PRIMARY KEY, language TEXT, franchise TEXT, series_name TEXT,
+    CREATE TABLE IF NOT EXISTS printings(printing_key TEXT PRIMARY KEY, language TEXT, franchise TEXT, series_name TEXT,
       series_key TEXT, card_number TEXT, card_name TEXT, matched_catalogue_id TEXT, matched_face INTEGER,
       first_year INTEGER, is_provisional INTEGER, slot_appearances INTEGER, distinct_nfts INTEGER,
       min_value_minor INTEGER, max_value_minor INTEGER);
-    CREATE TABLE printing_species(printing_key TEXT NOT NULL, dex INTEGER NOT NULL, species_name TEXT, basis TEXT,
+    CREATE TABLE IF NOT EXISTS printing_species(printing_key TEXT NOT NULL, dex INTEGER NOT NULL, species_name TEXT, basis TEXT,
       PRIMARY KEY(printing_key, dex));
-    CREATE TABLE species(dex INTEGER PRIMARY KEY, en TEXT, zh_cn TEXT, ja TEXT);
-    CREATE TABLE coverage_notes(note_key TEXT PRIMARY KEY, note TEXT);
+    CREATE TABLE IF NOT EXISTS species(dex INTEGER PRIMARY KEY, en TEXT, zh_cn TEXT, ja TEXT);
+    CREATE TABLE IF NOT EXISTS coverage_notes(note_key TEXT PRIMARY KEY, note TEXT);
     ''')
-    out.execute('CREATE INDEX idx_slots_token ON slots(token_id)')
-    out.execute('CREATE INDEX idx_slots_printing ON slots(printing_key)')
-    out.execute('CREATE INDEX idx_slots_checkout ON slots(pack_id, checkout_id)')
+    out.execute('CREATE INDEX IF NOT EXISTS idx_slots_token ON slots(token_id)')
+    out.execute('CREATE INDEX IF NOT EXISTS idx_slots_printing ON slots(printing_key)')
+    out.execute('CREATE INDEX IF NOT EXISTS idx_slots_checkout ON slots(pack_id, checkout_id)')
+
+    existing_sets = set((r[0].lower(), int(r[1])) for r in out.execute('SELECT pack_id, set_id FROM sets'))
+    existing_meta = {}
+    if not rebuild:
+        existing_meta['sets'] = out.execute('SELECT count(*) FROM sets').fetchone()[0]
+        existing_meta['slots'] = out.execute('SELECT count(*) FROM slots').fetchone()[0]
+        existing_meta['printings'] = out.execute('SELECT count(*) FROM printings').fetchone()[0]
 
     # species registry from existing catalogue
     old = sqlite3.connect(f'file:{OLD_CAT}?mode=ro', uri=True)
@@ -219,10 +233,32 @@ def main():
     existing_printing_species = defaultdict(list)
     for pid, dex in old.execute("SELECT a.printing_id, os.dex FROM asset a JOIN occurrence_species os ON os.asset_id=a.id WHERE a.printing_id IS NOT NULL"):
         if dex not in existing_printing_species[pid]: existing_printing_species[pid].append(dex)
+    # In incremental mode, reuse identities already assigned in the existing DB
+    # (including provisional title-parsed editions) in addition to the old catalogue.
+    if not rebuild:
+        for token, pk in out.execute("SELECT DISTINCT token_id, printing_key FROM slots WHERE printing_key IS NOT NULL"):
+            existing_token_printing.setdefault(str(token), pk)
+        # Rebuild title lookup from existing slot identities for newly encountered slots.
+        for r in out.execute("SELECT DISTINCT printing_key, language, series_name, card_number, card_name, matched_catalogue FROM slots WHERE printing_key IS NOT NULL AND parse_status='ok'"):
+            pk0 = r[0]
+            key = (r[1] or 'xx', norm(r[2] or ''), norm_num(r[3] or ''), norm(r[4] or ''))
+            if key not in existing_titles:
+                existing_titles[key] = pk0
+        for r in out.execute("SELECT DISTINCT printing_key, dex FROM printing_species"):
+            existing_printing_species[r[0]].append(r[1])
     old.close()
     faces = json.loads(OLD_FACES.read_text()) if OLD_FACES.exists() else {}
     printings = {}  # printing_key -> record
     printing_species_rows = {}
+    if not rebuild:
+        for r in out.execute("""SELECT printing_key, language, franchise, series_name, series_key,
+                                       card_number, card_name, matched_catalogue_id, matched_face,
+                                       first_year, is_provisional FROM printings"""):
+            pk0 = r[0]
+            printings[pk0] = dict(
+                printing_key=pk0, language=r[1], franchise=r[2], series_name=r[3], series_key=r[4],
+                card_number=r[5], card_name=r[6], matched_catalogue_id=r[7], matched_face=r[8],
+                first_year=r[9], is_provisional=r[10], matched_catalogue=bool(r[7]))
 
     def assign_printing(parsed, token_id):
         lang = parsed['language'] or 'xx'; fkey = parsed['franchise'] or 'other'
@@ -319,23 +355,40 @@ def main():
             else: break
         return ans
 
-    # load lists meta (active sets + sold counts)
+    # load lists meta (active sets + sold counts). Active/sealed sets are a
+    # current snapshot, so replace prior active rows with the refreshed lists.
     metas = {}
-    for mfile in (root / 'raw/fair/lists').glob('*/meta.json'):
+    out.execute('DELETE FROM active_sets')
+    for mfile in sorted((root / 'raw/fair/lists').glob('*/meta.json')):
         meta = json.loads(mfile.read_text())
         metas[meta['pack']['onChainPackId'].lower()] = meta
         for a in meta.get('active', []):
             out.execute('INSERT OR REPLACE INTO active_sets VALUES (?,?,?,?,?)',
                         (meta['pack']['onChainPackId'].lower(), a['setId'], a.get('merkleRoot'), a.get('algorithm'), meta.get('fetched_at') or now_iso()))
 
-    # process all set details
+    # process only set details not already ingested. Existing archived sets are
+    # reused; newly completed sets are verified (Merkle recomputation) and added.
     files = sorted((root / 'raw/fair/sets').glob('*/*.json.gz'))
+    pending = []
+    for fp in files:
+        try:
+            sid_str = fp.name[:-8] if fp.name.endswith('.json.gz') else fp.stem
+            sid = int(sid_str)
+        except Exception:
+            continue
+        pid_key = fp.parent.name.lower()
+        if (pid_key, sid) not in existing_sets:
+            pending.append(fp)
+    files = pending
     t0 = time.time(); total_slots = 0; total_sets = 0; merkle_ok = 0; merkle_bad = 0
+    print(f'[build] mode={"rebuild" if rebuild else "incremental"} pending_new_sets={len(files)}', flush=True)
     for fi, fp in enumerate(files):
         raw_bytes = fp.read_bytes()
         data = json.loads(gzip.decompress(raw_bytes))
         pack_id = fp.parent.name.lower()
         s = data['set']; set_id = s['setId']; cards = s.get('cards') or []
+        if (pack_id, int(set_id)) in existing_sets:
+            continue
         card_map = {c['tokenId']: c for c in (data.get('cards') or [])}
         root_served = (s.get('merkleRoot') or '').lower() or None
         root_recomp = None; root_match = None; merkle_err = None
@@ -354,6 +407,8 @@ def main():
         sha = hashlib.sha256(raw_bytes).hexdigest()
         # slots
         slot_rows = []
+        set_species_pairs = []
+        set_new_printings = set()
         witness = 0; wmatch = 0; wmis = 0; parse_errors = 0
         checkout_ids = []; channel_counter = Counter()
         first_block = last_block = None
@@ -378,9 +433,11 @@ def main():
                     card_name=parsed['card_name'], matched_catalogue_id=pk if matched_cat else None,
                     matched_face=matched_face, first_year=parsed['year'], is_provisional=0 if matched_cat else 1,
                     matched_catalogue=matched_cat)
+                set_new_printings.add(pk)
             for dex, en, basis in sp_rows:
                 if (pk, dex) not in printing_species_rows:
                     printing_species_rows[(pk, dex)] = (pk, dex, en, basis)
+                    set_species_pairs.append((pk, dex, en, basis))
             species_dex = ','.join(str(dex) for dex, _, _ in sp_rows) or None
             species_basis = sp_rows[0][2] if sp_rows else 'no_species_match'
             di = c.get('drawInfo')
@@ -422,11 +479,22 @@ def main():
             min(checkout_ids) if checkout_ids else None, max(checkout_ids) if checkout_ids else None,
             first_block, last_block, block_to_day(first_block), block_to_day(last_block),
             json.dumps(dict(channel_counter)), parse_errors, merkle_err))
+        if set_new_printings:
+            out.executemany('INSERT OR REPLACE INTO printings VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', [
+                (pk, printings[pk]['language'], printings[pk]['franchise'], printings[pk]['series_name'],
+                 printings[pk]['series_key'], printings[pk]['card_number'], printings[pk]['card_name'],
+                 printings[pk]['matched_catalogue_id'], printings[pk]['matched_face'], printings[pk]['first_year'],
+                 printings[pk]['is_provisional'], 0, 0, None, None)
+                for pk in sorted(set_new_printings)
+            ])
+        if set_species_pairs:
+            out.executemany('INSERT OR REPLACE INTO printing_species VALUES (?,?,?,?)', set_species_pairs)
+        existing_sets.add((pack_id, int(set_id)))
+        out.commit()
         if (fi + 1) % 200 == 0:
-            out.commit()
             print(f'[build] sets={fi+1}/{len(files)} slots={total_slots} merkle_ok={merkle_ok} bad={merkle_bad} elapsed={time.time()-t0:.0f}s', flush=True)
     # write printings with aggregates
-    out.executemany('INSERT INTO printing_species VALUES (?,?,?,?)', list(printing_species_rows.values()))
+    out.executemany('INSERT OR REPLACE INTO printing_species VALUES (?,?,?,?)', list(printing_species_rows.values()))
     print('computing printing aggregates...', flush=True)
     for row in out.execute('''SELECT printing_key, count(*), count(distinct token_id), min(value_minor), max(value_minor), min(year)
                               FROM slots WHERE printing_key IS NOT NULL GROUP BY printing_key'''):
@@ -444,11 +512,22 @@ def main():
         'set_effective_time': 'genesis.triggerTime is the set creation trigger; chain_first_day/chain_last_day derive UTC day from matched on-chain checkout block.',
         'nft_contract': 'NFT contract 0xf8646a3ca093e97bb404c3b25e675c0394dd5b30 reused from existing Lucky evidence; Fair API serves tokenId only.',
     }
-    out.executemany('INSERT INTO coverage_notes VALUES (?,?)', list(notes.items()))
+    out.executemany('INSERT OR REPLACE INTO coverage_notes VALUES (?,?)', list(notes.items()))
     out.commit()
-    print(json.dumps(dict(sets=total_sets, slots=total_slots, printings=len(printings), merkle_ok=merkle_ok, merkle_bad=merkle_bad,
-                          witness_slots=out.execute('SELECT count(*) FROM slots WHERE checkout_id IS NOT NULL').fetchone()[0],
-                          chain_matched_slots=out.execute('SELECT count(*) FROM slots WHERE chain_matched=1').fetchone()[0]), indent=1))
+    summary = dict(
+        mode='rebuild' if rebuild else 'incremental',
+        new_sets=total_sets, new_slots=total_slots, merkle_ok=merkle_ok, merkle_bad=merkle_bad,
+        sets_total=out.execute('SELECT count(*) FROM sets').fetchone()[0],
+        slots_total=out.execute('SELECT count(*) FROM slots').fetchone()[0],
+        printings_total=out.execute('SELECT count(*) FROM printings').fetchone()[0],
+        witness_slots=out.execute('SELECT count(*) FROM slots WHERE checkout_id IS NOT NULL').fetchone()[0],
+        chain_matched_slots=out.execute('SELECT count(*) FROM slots WHERE chain_matched=1').fetchone()[0],
+        elapsed_seconds=round(time.time() - t0, 3),
+        preserved_before=existing_meta if not rebuild else None,
+    )
+    print(json.dumps(summary, indent=1))
+    if args.metrics_out:
+        Path(args.metrics_out).write_text(json.dumps(summary, indent=1))
     out.close()
     if chain_db: chain_db.close()
 

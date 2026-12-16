@@ -62,6 +62,20 @@ def main():
             counters[r['pack_id'].lower()] = dict(next_checkout_id=r['next_checkout_id'], block=r['block'], block_hash=r['block_hash'], queried_at=r['queried_at'])
     except Exception: pass
 
+    # chain coverage checkpoint from the incremental RPC archive state
+    rpc_state_path = root / 'raw/chain/rpc-state.json'
+    rpc_state = json.loads(rpc_state_path.read_text()) if rpc_state_path.exists() else {}
+    scan_covered_to = rpc_state.get('covered_to')
+    if scan_covered_to is None:
+        scan_covered_to = rpc_state.get('head') or ch.execute('SELECT max(block_number) FROM checkout').fetchone()[0]
+    fair_meta_dates = []
+    for mf in (root / 'raw/fair/lists').glob('*/meta.json'):
+        try:
+            d = json.loads(mf.read_text()).get('fetched_at')
+            if d: fair_meta_dates.append(d[:10])
+        except Exception:
+            pass
+    fair_snapshot_collected_on = max(fair_meta_dates) if fair_meta_dates else datetime.fromtimestamp((root / 'raw/fair/packs.json').stat().st_mtime, timezone.utc).date().isoformat()
     packs = [dict(r) for r in obs.execute('SELECT * FROM packs ORDER BY pack_id')]
     pack_ids = [p['pack_id'] for p in packs]
     # include any pack appearing in chain logs or curated not in packs
@@ -151,7 +165,7 @@ def main():
             chain['counter_coverage_range'] = (len(obs_ids) / max_id) if max_id > 0 else None
             chain['counter_coverage_vs_counter'] = (len(obs_ids) / expected_ids) if expected_ids > 0 else None
             chain['counter_coverage'] = chain['counter_coverage_range']
-            chain['counter_note'] = f"counter queried at block {counters.get(pid, {}).get('block')}; chain log scan hi block 139462486; trailing IDs after scan height are not unexplained gaps." 
+            chain['counter_note'] = f"counter queried at block {counters.get(pid, {}).get('block')}; chain log scan covered through block {scan_covered_to}; trailing IDs after scan height are not unexplained gaps."
             chain['id_namespace_note'] = 'Checkout IDs are per-pack (packId namespace); same numeric ID in another pack is a different draw.'
             daily_all[pid] = chain['daily']
             # binance share
@@ -418,8 +432,10 @@ def main():
     out = dict(generated_at=iso_now(), chain_id=56, proxy_contract=PROXY, nft_contract=NFT,
                asset_identity=asset_identity,
                binance_channel_tag=BINANCE_CHANNEL, channel_labels=CHANNEL_LABELS,
-               data_window=dict(chain_scan_start_block=109761507, chain_scan_head_block=max([v.get('block') for v in counters.values() if v.get('block')] or [None]),
-                                fair_snapshot_fetched_at=json.loads((root/'raw/fair/packs.json').read_text()) and '2026-12-15',
+               data_window=dict(chain_scan_start_block=109761507,
+                                chain_scan_covered_to_block=scan_covered_to,
+                                chain_scan_head_block=max([v.get('block') for v in counters.values() if v.get('block')] or [None]),
+                                fair_snapshot_fetched_at=fair_snapshot_collected_on,
                                 fair_sets_archived=obs.execute('SELECT count(*) FROM sets').fetchone()[0],
                                 fair_slots_archived=obs.execute('SELECT count(*) FROM slots').fetchone()[0]),
                packs=results, comparison=comp, daily_by_pack=daily_all, lucky_channel_audit=lucky_audit,

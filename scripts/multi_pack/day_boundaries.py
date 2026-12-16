@@ -11,6 +11,7 @@ import threading
 _rr = 0
 _lock = threading.Lock()
 START = 109761507
+_rpc_requests = [0]
 
 def ts_of(block):
     payload = {"jsonrpc":"2.0","id":1,"method":"eth_getBlockByNumber","params":[hex(block), False]}
@@ -18,6 +19,7 @@ def ts_of(block):
     for i in range(6):
         url = RPCS[i % len(RPCS)]
         try:
+            _rpc_requests[0] += 1
             r = requests.post(url, json=payload, timeout=6); j=r.json()
             if 'result' in j and j['result']:
                 return int(j['result']['timestamp'],16)
@@ -30,9 +32,11 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--root', default='/home/alex/slowmoonship/TCGCard/multi-pack-evidence')
     ap.add_argument('--start-day', default='2026-07-13')
-    ap.add_argument('--end-day', default='2026-12-16')
+    ap.add_argument('--end-day', default=None)
     ap.add_argument('--workers', type=int, default=4)
+    ap.add_argument('--metrics-out', default='')
     args=ap.parse_args()
+    _t0 = time.time()
     root=Path(args.root)
     db=sqlite3.connect(root/'db/checkout.sqlite', timeout=120)
     db.execute('CREATE TABLE IF NOT EXISTS day_boundaries(day TEXT PRIMARY KEY, first_block INTEGER, first_ts INTEGER, prev_block INTEGER, prev_ts INTEGER)')
@@ -42,9 +46,10 @@ def main():
         if b in cache: return cache[b]
         t=ts_of(b); cache[b]=t; return t
     payload={"jsonrpc":"2.0","id":1,"method":"eth_getBlockByNumber","params":["latest", False]}
+    _rpc_requests[0] += 1
     head=int(requests.post(RPCS[0],json=payload,timeout=10).json()['result']['number'],16)
     head_ts=ts_of(head); anchor_ts=1783951984; anchor_block=START; rate=(head-anchor_block)/(head_ts-anchor_ts)
-    d=date.fromisoformat(args.start_day); end=date.fromisoformat(args.end_day)
+    d=date.fromisoformat(args.start_day); end=date.fromisoformat(args.end_day) if args.end_day else datetime.now(timezone.utc).date()
     days=[]; days.append(d)
     while d<end:
         d+=timedelta(days=1); days.append(d)
@@ -77,5 +82,8 @@ def main():
     # save cache
     db.executemany('INSERT OR REPLACE INTO block_time_cache VALUES (?,?)', list(cache.items()))
     db.commit(); db.close()
+    if args.metrics_out:
+        from pathlib import Path as _P
+        _P(args.metrics_out).write_text(json.dumps({'elapsed_seconds': round(time.time()-_t0, 3), 'requests': _rpc_requests[0], 'new_days': [d.isoformat() for d in todo]}, indent=1))
 
 if __name__=='__main__': main()

@@ -76,6 +76,11 @@ async function settle(page) {
 async function main() {
   if (out) await mkdir(out, { recursive: true });
   const errors = [];
+  const catalog = await (await fetch(`${base}/core-packs.json`)).json();
+  const observedOn = catalog.data_observed_on;
+  const bronzeHistSlots = catalog.packs.find(p => p.key === "bronze").rankings.denominators.historical_slots.toLocaleString("en-US");
+  const goldSim100 = catalog.packs.find(p => p.key === "gold").draw_scenarios["100"].simulation;
+  const goldSetLabel = `${goldSim100.sets_eligible} / ${goldSim100.sets_total}`;
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM, args: ["--no-sandbox"] });
   try {
     for (const width of WIDTHS) {
@@ -99,8 +104,8 @@ async function main() {
           assert.equal(await page.locator(".card-tile").count(), 5, tag);
           assert.equal(await page.locator("details[open]").count(), 0, `${tag} details must start folded`);
           assert.equal(await page.locator(".top-cards .card-tile img").count(), 5, tag);
-          // Header date and scope disclaimer.
-          assert.equal(await page.locator("#data-date").getAttribute("datetime"), "2026-12-15", tag);
+          // Header date is derived from the current data and matches the catalog cutoff.
+          assert.equal(await page.locator("#data-date").getAttribute("datetime"), observedOn, tag);
           const scopeLine = await page.locator(".top-cards .scope-line").innerText();
           assert.match(scopeLine, lang === "zh" ? /不是当前剩余卡池/ : /not a live remaining-pool probability/, tag);
           // First-screen answer must be non-empty and specific to the pack.
@@ -122,7 +127,29 @@ async function main() {
           const compare = await page.locator("#compare").innerText();
           assert.match(compare, /Lucky/);
           assert.equal(await page.locator("#compare tbody tr").count(), 5, tag);
-          if (key === "lucky") assert.match(compare, lang === "zh" ? /不参与排序|未核实/ : /not ranked|unverified/i, tag);
+          assert.equal(await page.locator("#compare thead th").count(), 7, tag);
+          assert.match(compare, lang === "zh" ? /首小时平均收益率/ : /First-hour average return/, tag);
+          assert.equal(await page.locator("#compare .rank-badge").count(), 0, tag);
+          assert.equal(/#[1-4]\b/.test(await page.locator("#compare tbody").innerText()), false, `${tag} rank marker still present`);
+          assert.match(compare, lang === "zh" ? /首小时平均收益率 = 平均盈亏/ : /First-hour average return = average P&L/, tag);
+          if (key === "lucky") assert.match(compare, lang === "zh" ? /不展示回购概率|未核实/ : /not shown|unverified/i, tag);
+          // Complementary ratio labels must always add up to 100.00%, never 100.01%.
+          const ratioPairs = await page.locator(".ratio-labels").evaluateAll(els => els.map(el => [...el.querySelectorAll("b")].map(b => parseFloat(b.innerText.replace(/[^0-9.]/g, "")))));
+          for (const pair of ratioPairs) {
+            assert.equal(pair.length, 2, tag);
+            assert.ok(Math.abs(pair[0] + pair[1] - 100) < 0.005, `${tag} complementary probabilities sum ${pair[0] + pair[1]}`);
+          }
+          if (width === 390) {
+            const scrollInfo = await page.locator(".top-cards .card-row").evaluate(row => {
+              const card = row.querySelector(".card-tile");
+              return { scrollWidth: row.scrollWidth, clientWidth: row.clientWidth, cardWidth: card.getBoundingClientRect().width, visible: row.clientWidth / card.getBoundingClientRect().width };
+            });
+            assert.ok(scrollInfo.scrollWidth > scrollInfo.clientWidth + 20, `${tag} local horizontal card scroll expected ${JSON.stringify(scrollInfo)}`);
+            assert.ok(scrollInfo.visible >= 2.8 && scrollInfo.visible <= 3.8, `${tag} expected ~3-3.5 cards visible, got ${scrollInfo.visible}`);
+            assert.ok(scrollInfo.cardWidth >= 85, `${tag} mobile card too narrow ${scrollInfo.cardWidth}`);
+            const compareHeight = await page.locator("#compare").evaluate(el => el.getBoundingClientRect().height);
+            assert.ok(compareHeight < 560, `${tag} mobile compare too tall ${compareHeight}`);
+          }
           // No broken images and no layout overflow.
           const settled = await settle(page);
           assert.equal(settled.failed.length, 0, `${tag} images ${JSON.stringify(settled.failed)}`);
@@ -175,7 +202,7 @@ async function main() {
           await page.waitForSelector(".card-tile");
           const after = await page.locator(".card-tile").first().innerText();
           assert.notEqual(before, after, `${lang} scope toggle must change data`);
-          assert.match(after, /383,961/);
+          assert.ok(after.includes(bronzeHistSlots), `${lang} all-channel denominator ${bronzeHistSlots} missing from ${after}`);
           await page.getByRole("link", { name: lang === "zh" ? /TOP 10/ : /TOP 10/ }).first().click();
           await page.waitForURL(/top=10/);
           assert.equal(await page.locator(".card-tile").count(), 10);
@@ -198,7 +225,7 @@ async function main() {
           await page.waitForSelector("#draw-study");
           assert.equal(await page.locator("#draw-study").evaluate(el => el.open), true);
           const drawText = await page.locator("#draw-study").innerText();
-          assert.match(drawText, /182 \/ 182/);
+          assert.ok(drawText.includes(goldSetLabel), `${lang} gold 100-draw scope ${goldSetLabel} missing`);
           assert.match(drawText, lang === "zh" ? /研究情景/ : /research only/);
           assert.equal(await page.locator("#draw-study .metric-grid dd").count(), 4);
           // Lucky multi-draw offers reference-value simulation only.

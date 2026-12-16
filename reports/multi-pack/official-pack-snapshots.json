@@ -1,6 +1,7 @@
 {
- "generated_at": "2026-12-15T12:27:00+00:00",
- "snapshot_date": "2026-12-15",
+ "generated_at": "2026-12-16T02:32:03+00:00",
+ "snapshot_date": "2026-12-16",
+ "snapshot_observed_at": "2026-12-16T02:30:49+00:00",
  "version": "v1.1.0-gate-data",
  "disclosure": "User-observed Binance UI values are point-in-time observations, not permanent guaranteed values. Official current EV/top values and historical Fair statistics are separate fields.",
  "value_definition_notes": {
@@ -34,20 +35,20 @@
    },
    "user_observation_status": "user_reported_snapshot",
    "official_snapshot": {
-    "snapshot_date": "2026-12-15",
+    "snapshot_date": "2026-12-16",
     "renaiss_gacha_url": "https://www.renaiss.xyz/gacha/pandora-28",
     "public_api_pack_url": "https://api.renaiss.xyz/v2/gacha/packs/pandora-28",
     "public_status": "verified_public_gacha_snapshot",
     "machine_name": "PANDORA 28",
     "price_usdt": 28.0,
     "expected_value_metadata_usd": 28.3,
-    "active_set_expected_value_usd": 28.64,
-    "current_live_pool_max_bbbv_usd": 279.04,
-    "current_live_pool_snapshot_count": 239,
+    "active_set_expected_value_usd": 28.61,
+    "current_live_pool_max_bbbv_usd": 280.0,
+    "current_live_pool_snapshot_count": 251,
     "tiers": {
      "S": {
       "min": "18000",
-      "max": "27904"
+      "max": "28000"
      },
      "A": {
       "min": "3600",
@@ -63,7 +64,7 @@
      }
     },
     "official_tier_chances": {
-     "ev": "2865",
+     "ev": "2861",
      "tiers": {
       "S": {
        "tier": "S",
@@ -157,7 +158,9 @@
       "buybackExpiredInSeconds": 259200
      }
     ],
-    "gacha_page_or_meta_active_set_expected_value_usd": 28.65
+    "gacha_page_or_meta_active_set_expected_value_usd": 28.65,
+    "snapshot_observed_at": "2026-12-16T02:30:49+00:00",
+    "observed_result": "refreshed_public_api_and_gacha_page"
    },
    "snapshot_comparison": [
     {
@@ -170,14 +173,14 @@
      "metric": "expected_value_usd",
      "user_observed": 28.3,
      "official_expected_value_metadata_usd": 28.3,
-     "official_active_set_expected_value_usd": 28.64,
+     "official_active_set_expected_value_usd": 28.61,
      "match_stored_metadata": true,
      "matches_gacha_page_active_set_ev": false
     },
     {
      "metric": "max_value_usd",
      "user_observed": 280.0,
-     "official_live_pool_max_bbbv_usd": 279.04,
+     "official_live_pool_max_bbbv_usd": 280.0,
      "official_api_top_tier_range_max_usd": 280.0,
      "match": true
     },
@@ -193,41 +196,45 @@
    ],
    "historical_fair_statistics": {
     "scope": "all archived completed Fair sets of the shared machine (all channels); pre-buyback valueInUsd; not a single continuous pool",
-    "sets": 1504,
-    "slots": 383961,
-    "with_value": 383961,
+    "sets": 1509,
+    "slots": 385894,
+    "with_value": 385894,
     "missing_value": 0,
     "min_usd": 17.23,
     "max_usd": 916.55,
-    "mean_usd": 29.1599,
+    "mean_usd": 29.1573,
     "median_usd": 24.0,
-    "p10_usd": 20.11,
+    "p10_usd": 20.12,
     "p25_usd": 20.68,
     "p75_usd": 31.22,
     "p90_usd": 35.16,
-    "distinct_nfts": 11686,
-    "distinct_graded_printings": 2665,
+    "distinct_nfts": 11738,
+    "distinct_graded_printings": 2675,
     "distinct_species": 656,
-    "parse_ok_slots": 383961,
-    "binance_matched_slots": 132491,
+    "parse_ok_slots": 385894,
+    "binance_matched_slots": 134222,
     "data_dates": {
      "pool_draw_first_day": "2026-08-28",
      "pool_draw_last_day": "2026-12-15",
      "set_formation_trigger_min": "2026-08-28T06:05:07.382Z",
-     "set_formation_trigger_max": "2026-12-14T16:44:55.411Z",
+     "set_formation_trigger_max": "2026-12-15T13:47:31.342Z",
      "valuation_date": "unknown",
      "valuation_date_note": "Fair API does not provide a per-card valuation timestamp; set genesis trigger time is not a valuation timestamp.",
-     "fair_snapshot_collected_on": "2026-12-15",
-     "onchain_chain_head_day": "2026-12-15",
-     "public_product_config_snapshot_on": "2026-12-15"
+     "fair_snapshot_collected_on": "2026-12-16",
+     "completed_sets_archived_at": "2026-12-16T02:29:04+00:00",
+     "completed_sets_latest_draw_day": "2026-12-15",
+     "onchain_chain_head_day": "2026-12-16",
+     "onchain_chain_covered_through_block": 139601675,
+     "public_product_config_snapshot_on": "2026-12-16",
+     "public_product_config_observed_at": "2026-12-16T02:30:49+00:00"
     },
     "data_status": "verified_for_fair_reference_value"
    },
    "chain_channel_context": {
-    "binance_channel_draws": 133102,
-    "all_channel_draws": 384577,
+    "binance_channel_draws": 134615,
+    "all_channel_draws": 386297,
     "payment_first_day": "2026-08-28",
-    "payment_last_day": "2026-12-15",
+    "payment_last_day": "2026-12-16",
     "data_status": "verified_checkoutsuccess_counts"
    },
    "mapping_verification": {
@@ -261,20 +268,20 @@
    },
    "user_observation_status": "user_reported_snapshot",
    "official_snapshot": {
-    "snapshot_date": "2026-12-15",
+    "snapshot_date": "2026-12-16",
     "renaiss_gacha_url": "https://www.renaiss.xyz/gacha/pandora-48",
     "public_api_pack_url": "https://api.renaiss.xyz/v2/gacha/packs/pandora-48",
     "public_status": "verified_public_gacha_snapshot",
     "machine_name": "PANDORA 48",
     "price_usdt": 48.0,
     "expected_value_metadata_usd": 48.0,
-    "active_set_expected_value_usd": 49.1,
-    "current_live_pool_max_bbbv_usd": 480.96,
-    "current_live_pool_snapshot_count": 129,
+    "active_set_expected_value_usd": 49.05,
+    "current_live_pool_max_bbbv_usd": 477.52,
+    "current_live_pool_snapshot_count": 132,
     "tiers": {
      "S": {
       "min": "31000",
-      "max": "48096"
+      "max": "47752"
      },
      "A": {
       "min": "6100",
@@ -290,7 +297,7 @@
      }
     },
     "official_tier_chances": {
-     "ev": "4910",
+     "ev": "4905",
      "tiers": {
       "S": {
        "tier": "S",
@@ -298,7 +305,7 @@
       },
       "A": {
        "tier": "A",
-       "chance": 5
+       "chance": 4
       },
       "B": {
        "tier": "B",
@@ -338,13 +345,13 @@
       "chance": "UNDER-1-PERCENT",
       "priceRangeInUsd": {
        "min": "31000",
-       "max": "48096"
+       "max": "47752"
       }
      },
      {
       "tier": 2,
       "name": "A",
-      "chance": 5,
+      "chance": 4,
       "priceRangeInUsd": {
        "min": "6100",
        "max": "31000"
@@ -384,7 +391,9 @@
       "buybackExpiredInSeconds": 259200
      }
     ],
-    "gacha_page_or_meta_active_set_expected_value_usd": 49.1
+    "gacha_page_or_meta_active_set_expected_value_usd": 49.1,
+    "snapshot_observed_at": "2026-12-16T02:30:49+00:00",
+    "observed_result": "refreshed_public_api_and_gacha_page"
    },
    "snapshot_comparison": [
     {
@@ -397,16 +406,16 @@
      "metric": "expected_value_usd",
      "user_observed": 48.0,
      "official_expected_value_metadata_usd": 48.0,
-     "official_active_set_expected_value_usd": 49.1,
+     "official_active_set_expected_value_usd": 49.05,
      "match_stored_metadata": true,
      "matches_gacha_page_active_set_ev": false
     },
     {
      "metric": "max_value_usd",
      "user_observed": 480.96,
-     "official_live_pool_max_bbbv_usd": 480.96,
-     "official_api_top_tier_range_max_usd": 480.96,
-     "match": true
+     "official_live_pool_max_bbbv_usd": 477.52,
+     "official_api_top_tier_range_max_usd": 477.52,
+     "match": false
     },
     {
      "metric": "community_buyback_pct",
@@ -420,41 +429,45 @@
    ],
    "historical_fair_statistics": {
     "scope": "all archived completed Fair sets of the shared machine (all channels); pre-buyback valueInUsd; not a single continuous pool",
-    "sets": 1663,
-    "slots": 342759,
-    "with_value": 342759,
+    "sets": 1664,
+    "slots": 343104,
+    "with_value": 343104,
     "missing_value": 0,
     "min_usd": 24.0,
     "max_usd": 1617.96,
-    "mean_usd": 50.5603,
+    "mean_usd": 50.5588,
     "median_usd": 48.0,
     "p10_usd": 29.0,
     "p25_usd": 33.55,
     "p75_usd": 55.0,
     "p90_usd": 61.34,
-    "distinct_nfts": 15233,
-    "distinct_graded_printings": 2412,
+    "distinct_nfts": 15248,
+    "distinct_graded_printings": 2417,
     "distinct_species": 679,
-    "parse_ok_slots": 342759,
-    "binance_matched_slots": 53194,
+    "parse_ok_slots": 343104,
+    "binance_matched_slots": 53536,
     "data_dates": {
      "pool_draw_first_day": "2026-08-20",
-     "pool_draw_last_day": "2026-12-14",
+     "pool_draw_last_day": "2026-12-15",
      "set_formation_trigger_min": "2026-08-20T07:25:40.790Z",
-     "set_formation_trigger_max": "2026-12-13T14:04:30.953Z",
+     "set_formation_trigger_max": "2026-12-14T06:48:22.980Z",
      "valuation_date": "unknown",
      "valuation_date_note": "Fair API does not provide a per-card valuation timestamp; set genesis trigger time is not a valuation timestamp.",
-     "fair_snapshot_collected_on": "2026-12-15",
-     "onchain_chain_head_day": "2026-12-15",
-     "public_product_config_snapshot_on": "2026-12-15"
+     "fair_snapshot_collected_on": "2026-12-16",
+     "completed_sets_archived_at": "2026-12-16T02:29:04+00:00",
+     "completed_sets_latest_draw_day": "2026-12-15",
+     "onchain_chain_head_day": "2026-12-16",
+     "onchain_chain_covered_through_block": 139601675,
+     "public_product_config_snapshot_on": "2026-12-16",
+     "public_product_config_observed_at": "2026-12-16T02:30:49+00:00"
     },
     "data_status": "verified_for_fair_reference_value"
    },
    "chain_channel_context": {
-    "binance_channel_draws": 53574,
-    "all_channel_draws": 343142,
+    "binance_channel_draws": 54056,
+    "all_channel_draws": 343668,
     "payment_first_day": "2026-08-20",
-    "payment_last_day": "2026-12-15",
+    "payment_last_day": "2026-12-16",
     "data_status": "verified_checkoutsuccess_counts"
    },
    "mapping_verification": {
@@ -488,7 +501,7 @@
    },
    "user_observation_status": "user_reported_snapshot",
    "official_snapshot": {
-    "snapshot_date": "2026-12-15",
+    "snapshot_date": "2026-12-16",
     "renaiss_gacha_url": "https://www.renaiss.xyz/gacha/pandora-88-plus",
     "public_api_pack_url": "https://api.renaiss.xyz/v2/gacha/packs/pandora-88-plus",
     "public_status": "verified_public_gacha_snapshot",
@@ -497,7 +510,7 @@
     "expected_value_metadata_usd": 88.97,
     "active_set_expected_value_usd": 89.97,
     "current_live_pool_max_bbbv_usd": 879.06,
-    "current_live_pool_snapshot_count": 80,
+    "current_live_pool_snapshot_count": 85,
     "tiers": {
      "S": {
       "min": "56500",
@@ -517,7 +530,7 @@
      }
     },
     "official_tier_chances": {
-     "ev": "8999",
+     "ev": "8997",
      "tiers": {
       "S": {
        "tier": "S",
@@ -611,7 +624,9 @@
       "buybackExpiredInSeconds": 259200
      }
     ],
-    "gacha_page_or_meta_active_set_expected_value_usd": 89.99
+    "gacha_page_or_meta_active_set_expected_value_usd": 89.99,
+    "snapshot_observed_at": "2026-12-16T02:30:49+00:00",
+    "observed_result": "refreshed_public_api_and_gacha_page"
    },
    "snapshot_comparison": [
     {
@@ -647,41 +662,45 @@
    ],
    "historical_fair_statistics": {
     "scope": "all archived completed Fair sets of the shared machine (all channels); pre-buyback valueInUsd; not a single continuous pool",
-    "sets": 182,
-    "slots": 38128,
-    "with_value": 38128,
+    "sets": 184,
+    "slots": 38611,
+    "with_value": 38611,
     "missing_value": 0,
     "min_usd": 44.0,
     "max_usd": 3407.48,
-    "mean_usd": 89.9392,
-    "median_usd": 65.0,
-    "p10_usd": 59.24,
+    "mean_usd": 89.9398,
+    "median_usd": 64.8,
+    "p10_usd": 59.22,
     "p25_usd": 59.98,
     "p75_usd": 100.17,
     "p90_usd": 108.09,
-    "distinct_nfts": 7054,
-    "distinct_graded_printings": 1589,
+    "distinct_nfts": 7082,
+    "distinct_graded_printings": 1595,
     "distinct_species": 545,
-    "parse_ok_slots": 38128,
-    "binance_matched_slots": 29396,
+    "parse_ok_slots": 38611,
+    "binance_matched_slots": 29694,
     "data_dates": {
      "pool_draw_first_day": "2026-10-30",
-     "pool_draw_last_day": "2026-12-14",
+     "pool_draw_last_day": "2026-12-15",
      "set_formation_trigger_min": "2026-10-30T19:48:24.539Z",
-     "set_formation_trigger_max": "2026-12-13T11:41:44.047Z",
+     "set_formation_trigger_max": "2026-12-14T07:52:23.868Z",
      "valuation_date": "unknown",
      "valuation_date_note": "Fair API does not provide a per-card valuation timestamp; set genesis trigger time is not a valuation timestamp.",
-     "fair_snapshot_collected_on": "2026-12-15",
-     "onchain_chain_head_day": "2026-12-15",
-     "public_product_config_snapshot_on": "2026-12-15"
+     "fair_snapshot_collected_on": "2026-12-16",
+     "completed_sets_archived_at": "2026-12-16T02:29:04+00:00",
+     "completed_sets_latest_draw_day": "2026-12-15",
+     "onchain_chain_head_day": "2026-12-16",
+     "onchain_chain_covered_through_block": 139601675,
+     "public_product_config_snapshot_on": "2026-12-16",
+     "public_product_config_observed_at": "2026-12-16T02:30:49+00:00"
     },
     "data_status": "verified_for_fair_reference_value"
    },
    "chain_channel_context": {
-    "binance_channel_draws": 29694,
-    "all_channel_draws": 38486,
+    "binance_channel_draws": 29920,
+    "all_channel_draws": 38917,
     "payment_first_day": "2026-10-30",
-    "payment_last_day": "2026-12-15",
+    "payment_last_day": "2026-12-16",
     "data_status": "verified_checkoutsuccess_counts"
    },
    "mapping_verification": {
@@ -711,7 +730,7 @@
    "user_observation": null,
    "user_observation_status": "not_provided",
    "official_snapshot": {
-    "snapshot_date": "2026-12-15",
+    "snapshot_date": "2026-12-16",
     "renaiss_gacha_url": null,
     "public_api_pack_url": null,
     "public_status": "not_public_without_builder_key",
@@ -769,47 +788,53 @@
       ]
      }
     },
-    "notes": "Official public Gacha API omits this Binance Wallet-exclusive pack without a builder key; no user-provided Lucky screenshot values were supplied. Current EV/top value/odds are not treated as official verified product snapshot."
+    "notes": "Official public Gacha API omits this Binance Wallet-exclusive pack without a builder key; no user-provided Lucky screenshot values were supplied. Current EV/top value/odds are not treated as official verified product snapshot.",
+    "snapshot_observed_at": "2026-12-16T02:30:49+00:00",
+    "observed_result": "not_public_builder_gated_unchanged"
    },
    "snapshot_comparison": [],
    "anomaly_notes": [],
    "historical_fair_statistics": {
     "scope": "all archived completed Fair sets of the shared machine (all channels); pre-buyback valueInUsd; not a single continuous pool",
-    "sets": 171,
-    "slots": 55709,
-    "with_value": 55709,
+    "sets": 173,
+    "slots": 56163,
+    "with_value": 56163,
     "missing_value": 0,
     "min_usd": 85.0,
     "max_usd": 1275.91,
-    "mean_usd": 130.8436,
-    "median_usd": 95.49,
+    "mean_usd": 130.8435,
+    "median_usd": 95.33,
     "p10_usd": 85.0,
-    "p25_usd": 86.76,
+    "p25_usd": 86.54,
     "p75_usd": 154.0,
     "p90_usd": 191.31,
-    "distinct_nfts": 4776,
-    "distinct_graded_printings": 1314,
-    "distinct_species": 324,
-    "parse_ok_slots": 55709,
-    "binance_matched_slots": 54754,
+    "distinct_nfts": 4805,
+    "distinct_graded_printings": 1326,
+    "distinct_species": 327,
+    "parse_ok_slots": 56163,
+    "binance_matched_slots": 55206,
     "data_dates": {
      "pool_draw_first_day": "2026-11-24",
-     "pool_draw_last_day": "2026-12-13",
+     "pool_draw_last_day": "2026-12-15",
      "set_formation_trigger_min": "2026-11-24T19:31:31.458Z",
-     "set_formation_trigger_max": "2026-12-12T09:18:55.365Z",
+     "set_formation_trigger_max": "2026-12-13T05:18:34.128Z",
      "valuation_date": "unknown",
      "valuation_date_note": "Fair API does not provide a per-card valuation timestamp; set genesis trigger time is not a valuation timestamp.",
-     "fair_snapshot_collected_on": "2026-12-15",
-     "onchain_chain_head_day": "2026-12-15",
-     "public_product_config_snapshot_on": "2026-12-15"
+     "fair_snapshot_collected_on": "2026-12-16",
+     "completed_sets_archived_at": "2026-12-16T02:29:04+00:00",
+     "completed_sets_latest_draw_day": "2026-12-15",
+     "onchain_chain_head_day": "2026-12-16",
+     "onchain_chain_covered_through_block": 139601675,
+     "public_product_config_snapshot_on": "2026-12-16",
+     "public_product_config_observed_at": "2026-12-16T02:30:49+00:00"
     },
     "data_status": "verified_for_fair_reference_value"
    },
    "chain_channel_context": {
-    "binance_channel_draws": 55166,
-    "all_channel_draws": 56123,
+    "binance_channel_draws": 55497,
+    "all_channel_draws": 56455,
     "payment_first_day": "2026-11-24",
-    "payment_last_day": "2026-12-15",
+    "payment_last_day": "2026-12-16",
     "data_status": "verified_checkoutsuccess_counts"
    },
    "mapping_verification": {
@@ -841,16 +866,16 @@
    },
    "user_observation_status": "user_reported_snapshot",
    "official_snapshot": {
-    "snapshot_date": "2026-12-15",
+    "snapshot_date": "2026-12-16",
     "renaiss_gacha_url": "https://www.renaiss.xyz/gacha/pandora-pro-184",
     "public_api_pack_url": "https://api.renaiss.xyz/v2/gacha/packs/pandora-pro-184",
     "public_status": "verified_public_gacha_snapshot",
     "machine_name": "Pandora Pro 184",
     "price_usdt": 184.0,
     "expected_value_metadata_usd": 188.0,
-    "active_set_expected_value_usd": 188.07,
+    "active_set_expected_value_usd": 188.08,
     "current_live_pool_max_bbbv_usd": 6300.0,
-    "current_live_pool_snapshot_count": 22,
+    "current_live_pool_snapshot_count": 21,
     "tiers": {
      "legendary": {
       "min": "312000",
@@ -874,7 +899,7 @@
      }
     },
     "official_tier_chances": {
-     "ev": "18807",
+     "ev": "18808",
      "tiers": {
       "legendary": {
        "tier": "legendary",
@@ -882,11 +907,11 @@
       },
       "S": {
        "tier": "S",
-       "chance": 6
+       "chance": 3
       },
       "A": {
        "tier": "A",
-       "chance": 13
+       "chance": 12
       },
       "B": {
        "tier": "B",
@@ -894,7 +919,7 @@
       },
       "C": {
        "tier": "C",
-       "chance": 81
+       "chance": 84
       }
      }
     },
@@ -933,7 +958,7 @@
      {
       "tier": 3,
       "name": "S",
-      "chance": 6,
+      "chance": 3,
       "priceRangeInUsd": {
        "min": "48000",
        "max": "312000"
@@ -942,7 +967,7 @@
      {
       "tier": 2,
       "name": "A",
-      "chance": 13,
+      "chance": 12,
       "priceRangeInUsd": {
        "min": "23000",
        "max": "48000"
@@ -960,7 +985,7 @@
      {
       "tier": 0,
       "name": "C",
-      "chance": 81,
+      "chance": 84,
       "priceRangeInUsd": {
        "min": "7300",
        "max": "14600"
@@ -982,7 +1007,9 @@
       "buybackExpiredInSeconds": 259200
      }
     ],
-    "gacha_page_or_meta_active_set_expected_value_usd": 188.07
+    "gacha_page_or_meta_active_set_expected_value_usd": 188.07,
+    "snapshot_observed_at": "2026-12-16T02:30:49+00:00",
+    "observed_result": "refreshed_public_api_and_gacha_page"
    },
    "snapshot_comparison": [
     {
@@ -995,7 +1022,7 @@
      "metric": "expected_value_usd",
      "user_observed": 188.0,
      "official_expected_value_metadata_usd": 188.0,
-     "official_active_set_expected_value_usd": 188.07,
+     "official_active_set_expected_value_usd": 188.08,
      "match_stored_metadata": true,
      "matches_gacha_page_active_set_ev": false
     },
@@ -1018,41 +1045,45 @@
    ],
    "historical_fair_statistics": {
     "scope": "all archived completed Fair sets of the shared machine (all channels); pre-buyback valueInUsd; not a single continuous pool",
-    "sets": 102,
-    "slots": 39970,
-    "with_value": 39970,
+    "sets": 104,
+    "slots": 40918,
+    "with_value": 40918,
     "missing_value": 0,
     "min_usd": 73.0,
     "max_usd": 6300.0,
-    "mean_usd": 188.0982,
+    "mean_usd": 188.0977,
     "median_usd": 81.0,
-    "p10_usd": 74.0,
-    "p25_usd": 75.43,
-    "p75_usd": 91.08,
+    "p10_usd": 74.17,
+    "p25_usd": 75.48,
+    "p75_usd": 92.07,
     "p90_usd": 351.48,
-    "distinct_nfts": 4500,
-    "distinct_graded_printings": 1317,
-    "distinct_species": 373,
-    "parse_ok_slots": 39970,
-    "binance_matched_slots": 31915,
+    "distinct_nfts": 4658,
+    "distinct_graded_printings": 1365,
+    "distinct_species": 377,
+    "parse_ok_slots": 40918,
+    "binance_matched_slots": 32478,
     "data_dates": {
      "pool_draw_first_day": "2026-11-26",
-     "pool_draw_last_day": "2026-12-14",
+     "pool_draw_last_day": "2026-12-15",
      "set_formation_trigger_min": "2026-11-26T14:42:31.568Z",
-     "set_formation_trigger_max": "2026-12-12T16:21:38.170Z",
+     "set_formation_trigger_max": "2026-12-14T21:48:23.605Z",
      "valuation_date": "unknown",
      "valuation_date_note": "Fair API does not provide a per-card valuation timestamp; set genesis trigger time is not a valuation timestamp.",
-     "fair_snapshot_collected_on": "2026-12-15",
-     "onchain_chain_head_day": "2026-12-15",
-     "public_product_config_snapshot_on": "2026-12-15"
+     "fair_snapshot_collected_on": "2026-12-16",
+     "completed_sets_archived_at": "2026-12-16T02:29:04+00:00",
+     "completed_sets_latest_draw_day": "2026-12-15",
+     "onchain_chain_head_day": "2026-12-16",
+     "onchain_chain_covered_through_block": 139601675,
+     "public_product_config_snapshot_on": "2026-12-16",
+     "public_product_config_observed_at": "2026-12-16T02:30:49+00:00"
     },
     "data_status": "verified_for_fair_reference_value"
    },
    "chain_channel_context": {
-    "binance_channel_draws": 32338,
-    "all_channel_draws": 40513,
+    "binance_channel_draws": 32582,
+    "all_channel_draws": 41413,
     "payment_first_day": "2026-11-26",
-    "payment_last_day": "2026-12-15",
+    "payment_last_day": "2026-12-16",
     "data_status": "verified_checkoutsuccess_counts"
    },
    "mapping_verification": {

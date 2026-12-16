@@ -1,13 +1,21 @@
 {
- "generated_at": "2026-12-15T13:26:23+00:00",
+ "generated_at": "2026-12-16T02:37:22+00:00",
  "version": "v1.1.0-product-core",
  "data_status": "verified_real_source_images_cached_in_repo_web_assets",
- "policy": "Real Fair API graded-slab renders from the same slot title/grade identity as the ranked card. Only target identities newly needed for Binance-channel top5/top10 were added; existing 134 cached images, sources and hashes were reused. Browser paths are relative assets/cards/*.jpg.",
+ "source_manifest": "existing_product_manifest",
+ "policy": "Real Fair API graded-slab renders from the same slot title/grade identity as the ranked card. Existing images with matching cached hashes are reused without re-download; only missing, invalid or genuinely changed/new targets are fetched and identity-checked. On any fetch/identity failure the build aborts without replacing the previous complete release. Browser paths are relative assets/cards/*.jpg.",
  "existing_reused_count": 134,
  "new_target_count": 11,
  "unique_target_identities": 145,
+ "current_ranking_target_identities": 145,
  "downloaded_ok": 145,
  "download_failed": 0,
+ "update_stats": {
+  "reused_valid_cached": 145,
+  "downloaded_new": 0,
+  "redownloaded_source_changed": 0,
+  "recovered_from_gate_cache": 0
+ },
  "items": [
   {
    "image_id": "gc_00f64af5406ded19",
@@ -82,7 +90,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_00f64af5406ded19.jpg"
+   "web_asset": "assets/cards/gc_00f64af5406ded19.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_034688170fcf6737",
@@ -145,7 +154,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_034688170fcf6737.jpg"
+   "web_asset": "assets/cards/gc_034688170fcf6737.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_03538892e939698d",
@@ -214,7 +224,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_03538892e939698d.jpg"
+   "web_asset": "assets/cards/gc_03538892e939698d.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_05f94ea16e554731",
@@ -277,7 +288,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_05f94ea16e554731.jpg"
+   "web_asset": "assets/cards/gc_05f94ea16e554731.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_086554078261559a",
@@ -340,7 +352,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_086554078261559a.jpg"
+   "web_asset": "assets/cards/gc_086554078261559a.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_09e4b061bd4ff50d",
@@ -403,7 +416,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_09e4b061bd4ff50d.jpg"
+   "web_asset": "assets/cards/gc_09e4b061bd4ff50d.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_0a24116337c8b7da",
@@ -472,7 +486,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": true
    },
-   "web_asset": "assets/cards/gc_0a24116337c8b7da.jpg"
+   "web_asset": "assets/cards/gc_0a24116337c8b7da.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_0fd5d2a429aee7aa",
@@ -553,7 +568,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_0fd5d2a429aee7aa.jpg"
+   "web_asset": "assets/cards/gc_0fd5d2a429aee7aa.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_149a37e59707a0eb",
@@ -616,7 +632,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_149a37e59707a0eb.jpg"
+   "web_asset": "assets/cards/gc_149a37e59707a0eb.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_15b1162e68475b87",
@@ -679,7 +696,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_15b1162e68475b87.jpg"
+   "web_asset": "assets/cards/gc_15b1162e68475b87.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_1835b73959ff8a60",
@@ -742,7 +760,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_1835b73959ff8a60.jpg"
+   "web_asset": "assets/cards/gc_1835b73959ff8a60.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_18d5c26d0a5efcd6",
@@ -803,7 +822,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "new_in_product_core_binance_rankings": true
+   "new_in_product_core_binance_rankings": true,
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_19922563eb9d5a07",
@@ -872,7 +892,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_19922563eb9d5a07.jpg"
+   "web_asset": "assets/cards/gc_19922563eb9d5a07.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_1e624320b3aa9b41",
@@ -935,7 +956,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_1e624320b3aa9b41.jpg"
+   "web_asset": "assets/cards/gc_1e624320b3aa9b41.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_1f05cf798c4d8d09",
@@ -998,7 +1020,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": true
    },
-   "web_asset": "assets/cards/gc_1f05cf798c4d8d09.jpg"
+   "web_asset": "assets/cards/gc_1f05cf798c4d8d09.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_1f2d20683b81681f",
@@ -1061,7 +1084,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_1f2d20683b81681f.jpg"
+   "web_asset": "assets/cards/gc_1f2d20683b81681f.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_1fe3915dc057d120",
@@ -1124,7 +1148,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_1fe3915dc057d120.jpg"
+   "web_asset": "assets/cards/gc_1fe3915dc057d120.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_1ffc0689e52deb9b",
@@ -1211,7 +1236,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": true
    },
-   "web_asset": "assets/cards/gc_1ffc0689e52deb9b.jpg"
+   "web_asset": "assets/cards/gc_1ffc0689e52deb9b.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_284bbdc3c6176118",
@@ -1274,7 +1300,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_284bbdc3c6176118.jpg"
+   "web_asset": "assets/cards/gc_284bbdc3c6176118.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_2a5dc7b93abf3a5f",
@@ -1337,7 +1364,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_2a5dc7b93abf3a5f.jpg"
+   "web_asset": "assets/cards/gc_2a5dc7b93abf3a5f.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_2baae206c2417cac",
@@ -1400,7 +1428,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_2baae206c2417cac.jpg"
+   "web_asset": "assets/cards/gc_2baae206c2417cac.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_2d88a2550021c747",
@@ -1461,7 +1490,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "new_in_product_core_binance_rankings": true
+   "new_in_product_core_binance_rankings": true,
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_3083b00d3bf1ff5c",
@@ -1524,7 +1554,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_3083b00d3bf1ff5c.jpg"
+   "web_asset": "assets/cards/gc_3083b00d3bf1ff5c.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_313c802d78127f28",
@@ -1587,7 +1618,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_313c802d78127f28.jpg"
+   "web_asset": "assets/cards/gc_313c802d78127f28.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_331a17b5adb32943",
@@ -1650,7 +1682,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_331a17b5adb32943.jpg"
+   "web_asset": "assets/cards/gc_331a17b5adb32943.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_3406a21c2d8295f0",
@@ -1711,7 +1744,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "new_in_product_core_binance_rankings": true
+   "new_in_product_core_binance_rankings": true,
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_3437c4edcd23147b",
@@ -1774,7 +1808,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_3437c4edcd23147b.jpg"
+   "web_asset": "assets/cards/gc_3437c4edcd23147b.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_35b5ad8a5cad02e4",
@@ -1837,7 +1872,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_35b5ad8a5cad02e4.jpg"
+   "web_asset": "assets/cards/gc_35b5ad8a5cad02e4.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_36b0613f47349385",
@@ -1900,7 +1936,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_36b0613f47349385.jpg"
+   "web_asset": "assets/cards/gc_36b0613f47349385.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_3c20479446f3c75d",
@@ -1963,7 +2000,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_3c20479446f3c75d.jpg"
+   "web_asset": "assets/cards/gc_3c20479446f3c75d.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_3d6441fc354073d2",
@@ -2026,7 +2064,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_3d6441fc354073d2.jpg"
+   "web_asset": "assets/cards/gc_3d6441fc354073d2.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_3df596f7c4cdc120",
@@ -2101,7 +2140,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_3df596f7c4cdc120.jpg"
+   "web_asset": "assets/cards/gc_3df596f7c4cdc120.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_3e0b6f75b981ab38",
@@ -2164,7 +2204,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_3e0b6f75b981ab38.jpg"
+   "web_asset": "assets/cards/gc_3e0b6f75b981ab38.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_3fbb776c2832690d",
@@ -2227,7 +2268,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_3fbb776c2832690d.jpg"
+   "web_asset": "assets/cards/gc_3fbb776c2832690d.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_40206c6ca0232376",
@@ -2290,7 +2332,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_40206c6ca0232376.jpg"
+   "web_asset": "assets/cards/gc_40206c6ca0232376.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_41fa27065f0ffcf2",
@@ -2353,7 +2396,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_41fa27065f0ffcf2.jpg"
+   "web_asset": "assets/cards/gc_41fa27065f0ffcf2.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_420876510e434b78",
@@ -2416,7 +2460,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_420876510e434b78.jpg"
+   "web_asset": "assets/cards/gc_420876510e434b78.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_44dd25475590c597",
@@ -2485,7 +2530,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_44dd25475590c597.jpg"
+   "web_asset": "assets/cards/gc_44dd25475590c597.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_4695febe127db205",
@@ -2548,7 +2594,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_4695febe127db205.jpg"
+   "web_asset": "assets/cards/gc_4695febe127db205.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_49f4672d76f84a57",
@@ -2617,7 +2664,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": true
    },
-   "web_asset": "assets/cards/gc_49f4672d76f84a57.jpg"
+   "web_asset": "assets/cards/gc_49f4672d76f84a57.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_4f16a30061e1822c",
@@ -2680,7 +2728,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_4f16a30061e1822c.jpg"
+   "web_asset": "assets/cards/gc_4f16a30061e1822c.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_4f47a25f8a1b57ef",
@@ -2743,7 +2792,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_4f47a25f8a1b57ef.jpg"
+   "web_asset": "assets/cards/gc_4f47a25f8a1b57ef.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_52a49330c2c00237",
@@ -2812,7 +2862,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_52a49330c2c00237.jpg"
+   "web_asset": "assets/cards/gc_52a49330c2c00237.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_537bc0b2c476651a",
@@ -2875,7 +2926,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_537bc0b2c476651a.jpg"
+   "web_asset": "assets/cards/gc_537bc0b2c476651a.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_563b82746d288610",
@@ -2944,7 +2996,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": true
    },
-   "web_asset": "assets/cards/gc_563b82746d288610.jpg"
+   "web_asset": "assets/cards/gc_563b82746d288610.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_5a183cfa4c7f3baf",
@@ -3007,7 +3060,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": true
    },
-   "web_asset": "assets/cards/gc_5a183cfa4c7f3baf.jpg"
+   "web_asset": "assets/cards/gc_5a183cfa4c7f3baf.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_5ac788c66c9a8c2e",
@@ -3070,7 +3124,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_5ac788c66c9a8c2e.jpg"
+   "web_asset": "assets/cards/gc_5ac788c66c9a8c2e.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_5bde33900f48da17",
@@ -3133,7 +3188,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_5bde33900f48da17.jpg"
+   "web_asset": "assets/cards/gc_5bde33900f48da17.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_5c707078f19a4579",
@@ -3196,7 +3252,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_5c707078f19a4579.jpg"
+   "web_asset": "assets/cards/gc_5c707078f19a4579.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_5f0a277edab51ca4",
@@ -3259,7 +3316,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_5f0a277edab51ca4.jpg"
+   "web_asset": "assets/cards/gc_5f0a277edab51ca4.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_6035dd40aff22660",
@@ -3322,7 +3380,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_6035dd40aff22660.jpg"
+   "web_asset": "assets/cards/gc_6035dd40aff22660.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_6048692762cd8de7",
@@ -3385,7 +3444,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_6048692762cd8de7.jpg"
+   "web_asset": "assets/cards/gc_6048692762cd8de7.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_65596fb80305f50e",
@@ -3448,7 +3508,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_65596fb80305f50e.jpg"
+   "web_asset": "assets/cards/gc_65596fb80305f50e.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_659efc1da1c4a8df",
@@ -3511,7 +3572,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_659efc1da1c4a8df.jpg"
+   "web_asset": "assets/cards/gc_659efc1da1c4a8df.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_66a5374b70251359",
@@ -3574,7 +3636,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_66a5374b70251359.jpg"
+   "web_asset": "assets/cards/gc_66a5374b70251359.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_69234974d2fe6394",
@@ -3643,7 +3706,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_69234974d2fe6394.jpg"
+   "web_asset": "assets/cards/gc_69234974d2fe6394.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_6c45093cf9dac4f1",
@@ -3706,7 +3770,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_6c45093cf9dac4f1.jpg"
+   "web_asset": "assets/cards/gc_6c45093cf9dac4f1.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_6e7f759db67f3c32",
@@ -3769,7 +3834,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_6e7f759db67f3c32.jpg"
+   "web_asset": "assets/cards/gc_6e7f759db67f3c32.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_76194d51d19ec739",
@@ -3838,7 +3904,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_76194d51d19ec739.jpg"
+   "web_asset": "assets/cards/gc_76194d51d19ec739.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_7694249c8d59a270",
@@ -3901,7 +3968,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_7694249c8d59a270.jpg"
+   "web_asset": "assets/cards/gc_7694249c8d59a270.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_7706ba6cdf2efd5b",
@@ -3970,7 +4038,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_7706ba6cdf2efd5b.jpg"
+   "web_asset": "assets/cards/gc_7706ba6cdf2efd5b.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_774fc42e1b152217",
@@ -4051,7 +4120,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_774fc42e1b152217.jpg"
+   "web_asset": "assets/cards/gc_774fc42e1b152217.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_7901875501284c93",
@@ -4114,7 +4184,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_7901875501284c93.jpg"
+   "web_asset": "assets/cards/gc_7901875501284c93.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_7906bc9a377b9f9b",
@@ -4183,7 +4254,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_7906bc9a377b9f9b.jpg"
+   "web_asset": "assets/cards/gc_7906bc9a377b9f9b.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_7b233e046330922b",
@@ -4246,7 +4318,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_7b233e046330922b.jpg"
+   "web_asset": "assets/cards/gc_7b233e046330922b.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_7cfc19486f8aa8c2",
@@ -4309,7 +4382,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_7cfc19486f8aa8c2.jpg"
+   "web_asset": "assets/cards/gc_7cfc19486f8aa8c2.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_7e8906a6ae560078",
@@ -4370,7 +4444,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "new_in_product_core_binance_rankings": true
+   "new_in_product_core_binance_rankings": true,
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_81b04ca15d23fd54",
@@ -4433,7 +4508,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_81b04ca15d23fd54.jpg"
+   "web_asset": "assets/cards/gc_81b04ca15d23fd54.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_83866f0ebee58cd5",
@@ -4494,7 +4570,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "new_in_product_core_binance_rankings": true
+   "new_in_product_core_binance_rankings": true,
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_851aeb9fe16171b4",
@@ -4557,7 +4634,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_851aeb9fe16171b4.jpg"
+   "web_asset": "assets/cards/gc_851aeb9fe16171b4.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_85b66e187dce7007",
@@ -4620,7 +4698,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_85b66e187dce7007.jpg"
+   "web_asset": "assets/cards/gc_85b66e187dce7007.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_86fd7c52384c0157",
@@ -4683,7 +4762,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_86fd7c52384c0157.jpg"
+   "web_asset": "assets/cards/gc_86fd7c52384c0157.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_89bfea3db14767f6",
@@ -4746,7 +4826,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_89bfea3db14767f6.jpg"
+   "web_asset": "assets/cards/gc_89bfea3db14767f6.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_89ca3247458ffa3e",
@@ -4809,7 +4890,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_89ca3247458ffa3e.jpg"
+   "web_asset": "assets/cards/gc_89ca3247458ffa3e.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_8e365e8528fe5d75",
@@ -4872,7 +4954,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_8e365e8528fe5d75.jpg"
+   "web_asset": "assets/cards/gc_8e365e8528fe5d75.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_91e856e7d0f58930",
@@ -4935,7 +5018,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_91e856e7d0f58930.jpg"
+   "web_asset": "assets/cards/gc_91e856e7d0f58930.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_922dead29af47727",
@@ -4998,7 +5082,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_922dead29af47727.jpg"
+   "web_asset": "assets/cards/gc_922dead29af47727.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_9354d9b767e91eb5",
@@ -5067,7 +5152,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_9354d9b767e91eb5.jpg"
+   "web_asset": "assets/cards/gc_9354d9b767e91eb5.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_979f1156ed04f498",
@@ -5136,7 +5222,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": true
    },
-   "web_asset": "assets/cards/gc_979f1156ed04f498.jpg"
+   "web_asset": "assets/cards/gc_979f1156ed04f498.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_98a6eafcd4b98846",
@@ -5211,7 +5298,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_98a6eafcd4b98846.jpg"
+   "web_asset": "assets/cards/gc_98a6eafcd4b98846.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_9c9c8236c6fec4e4",
@@ -5274,7 +5362,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_9c9c8236c6fec4e4.jpg"
+   "web_asset": "assets/cards/gc_9c9c8236c6fec4e4.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_9e56f74acd322b1d",
@@ -5337,7 +5426,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": true
    },
-   "web_asset": "assets/cards/gc_9e56f74acd322b1d.jpg"
+   "web_asset": "assets/cards/gc_9e56f74acd322b1d.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_9ee446b3cc25d729",
@@ -5400,7 +5490,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_9ee446b3cc25d729.jpg"
+   "web_asset": "assets/cards/gc_9ee446b3cc25d729.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_9f639fa28e537416",
@@ -5463,7 +5554,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_9f639fa28e537416.jpg"
+   "web_asset": "assets/cards/gc_9f639fa28e537416.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_9f6edf68a81e87f5",
@@ -5544,7 +5636,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": true
    },
-   "web_asset": "assets/cards/gc_9f6edf68a81e87f5.jpg"
+   "web_asset": "assets/cards/gc_9f6edf68a81e87f5.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_9f758c8fb152320c",
@@ -5607,7 +5700,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_9f758c8fb152320c.jpg"
+   "web_asset": "assets/cards/gc_9f758c8fb152320c.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_a01e6d4cbca7e82e",
@@ -5668,7 +5762,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "new_in_product_core_binance_rankings": true
+   "new_in_product_core_binance_rankings": true,
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_a085d0205aef13a4",
@@ -5731,7 +5826,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_a085d0205aef13a4.jpg"
+   "web_asset": "assets/cards/gc_a085d0205aef13a4.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_a11904a8b126592d",
@@ -5794,7 +5890,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_a11904a8b126592d.jpg"
+   "web_asset": "assets/cards/gc_a11904a8b126592d.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_a3e4aa5babf41eb5",
@@ -5857,7 +5954,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_a3e4aa5babf41eb5.jpg"
+   "web_asset": "assets/cards/gc_a3e4aa5babf41eb5.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_a44d27a5e16b795d",
@@ -5926,7 +6024,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_a44d27a5e16b795d.jpg"
+   "web_asset": "assets/cards/gc_a44d27a5e16b795d.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_a4ff1650d6f8fab2",
@@ -5989,7 +6088,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_a4ff1650d6f8fab2.jpg"
+   "web_asset": "assets/cards/gc_a4ff1650d6f8fab2.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_a5092f4978944f62",
@@ -6052,7 +6152,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_a5092f4978944f62.jpg"
+   "web_asset": "assets/cards/gc_a5092f4978944f62.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_a6d0248659089687",
@@ -6115,7 +6216,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_a6d0248659089687.jpg"
+   "web_asset": "assets/cards/gc_a6d0248659089687.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_a86adbe90e3282ae",
@@ -6202,7 +6304,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": true
    },
-   "web_asset": "assets/cards/gc_a86adbe90e3282ae.jpg"
+   "web_asset": "assets/cards/gc_a86adbe90e3282ae.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_a9b1240c9340c70f",
@@ -6263,7 +6366,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "new_in_product_core_binance_rankings": true
+   "new_in_product_core_binance_rankings": true,
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_aa2d77fd42df08ee",
@@ -6326,7 +6430,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_aa2d77fd42df08ee.jpg"
+   "web_asset": "assets/cards/gc_aa2d77fd42df08ee.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_aa49ec76111464b6",
@@ -6395,7 +6500,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_aa49ec76111464b6.jpg"
+   "web_asset": "assets/cards/gc_aa49ec76111464b6.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_abd4e47ebee43cfd",
@@ -6458,7 +6564,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_abd4e47ebee43cfd.jpg"
+   "web_asset": "assets/cards/gc_abd4e47ebee43cfd.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_aea7d5c7431ad880",
@@ -6527,7 +6634,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_aea7d5c7431ad880.jpg"
+   "web_asset": "assets/cards/gc_aea7d5c7431ad880.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_af03c4f01c6870be",
@@ -6590,7 +6698,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_af03c4f01c6870be.jpg"
+   "web_asset": "assets/cards/gc_af03c4f01c6870be.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_afa2ec69d8fe7abd",
@@ -6659,7 +6768,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_afa2ec69d8fe7abd.jpg"
+   "web_asset": "assets/cards/gc_afa2ec69d8fe7abd.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_b07a26e3df0312e4",
@@ -6722,7 +6832,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_b07a26e3df0312e4.jpg"
+   "web_asset": "assets/cards/gc_b07a26e3df0312e4.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_b13897899f794c70",
@@ -6791,7 +6902,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_b13897899f794c70.jpg"
+   "web_asset": "assets/cards/gc_b13897899f794c70.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_b72c7cb113471f98",
@@ -6854,7 +6966,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": true
    },
-   "web_asset": "assets/cards/gc_b72c7cb113471f98.jpg"
+   "web_asset": "assets/cards/gc_b72c7cb113471f98.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_b850c84102a7a8b6",
@@ -6923,7 +7036,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_b850c84102a7a8b6.jpg"
+   "web_asset": "assets/cards/gc_b850c84102a7a8b6.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_b909019b70e227dd",
@@ -6986,7 +7100,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_b909019b70e227dd.jpg"
+   "web_asset": "assets/cards/gc_b909019b70e227dd.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_bbdbe552ef741921",
@@ -7055,7 +7170,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_bbdbe552ef741921.jpg"
+   "web_asset": "assets/cards/gc_bbdbe552ef741921.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_bd031c11b38d83ad",
@@ -7124,7 +7240,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_bd031c11b38d83ad.jpg"
+   "web_asset": "assets/cards/gc_bd031c11b38d83ad.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_bd33ee86e6dfb946",
@@ -7187,7 +7304,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_bd33ee86e6dfb946.jpg"
+   "web_asset": "assets/cards/gc_bd33ee86e6dfb946.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_bd549d047e23d3c7",
@@ -7250,7 +7368,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_bd549d047e23d3c7.jpg"
+   "web_asset": "assets/cards/gc_bd549d047e23d3c7.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_c10d6bb651268f19",
@@ -7313,7 +7432,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_c10d6bb651268f19.jpg"
+   "web_asset": "assets/cards/gc_c10d6bb651268f19.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_c1e8b3022a918dea",
@@ -7374,7 +7494,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "new_in_product_core_binance_rankings": true
+   "new_in_product_core_binance_rankings": true,
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_c1eed39d820de3b6",
@@ -7437,7 +7558,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_c1eed39d820de3b6.jpg"
+   "web_asset": "assets/cards/gc_c1eed39d820de3b6.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_c1f895c6e3f4abc7",
@@ -7447,7 +7569,7 @@
      "pack_key": "bronze",
      "pack_name": "Bronze",
      "ranking": "binance_common_top10",
-     "rank": 4
+     "rank": 5
     },
     {
      "pack_key": "silver",
@@ -7518,7 +7640,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_c1f895c6e3f4abc7.jpg"
+   "web_asset": "assets/cards/gc_c1f895c6e3f4abc7.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_c7dccb08b9ee2503",
@@ -7587,7 +7710,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": true
    },
-   "web_asset": "assets/cards/gc_c7dccb08b9ee2503.jpg"
+   "web_asset": "assets/cards/gc_c7dccb08b9ee2503.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_cbc9ded83b878959",
@@ -7650,7 +7774,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_cbc9ded83b878959.jpg"
+   "web_asset": "assets/cards/gc_cbc9ded83b878959.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_cd432fb53d6cb654",
@@ -7713,7 +7838,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_cd432fb53d6cb654.jpg"
+   "web_asset": "assets/cards/gc_cd432fb53d6cb654.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_cdce0c5c0e71ea65",
@@ -7723,7 +7849,7 @@
      "pack_key": "bronze",
      "pack_name": "Bronze",
      "ranking": "binance_common_top10",
-     "rank": 5
+     "rank": 4
     }
    ],
    "names": {
@@ -7774,7 +7900,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "new_in_product_core_binance_rankings": true
+   "new_in_product_core_binance_rankings": true,
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_cfd6ea66ffbce7fc",
@@ -7849,7 +7976,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_cfd6ea66ffbce7fc.jpg"
+   "web_asset": "assets/cards/gc_cfd6ea66ffbce7fc.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_d41aa4c30d2b56b8",
@@ -7910,7 +8038,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "new_in_product_core_binance_rankings": true
+   "new_in_product_core_binance_rankings": true,
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_d43f18cbce301dc4",
@@ -7979,7 +8108,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_d43f18cbce301dc4.jpg"
+   "web_asset": "assets/cards/gc_d43f18cbce301dc4.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_d736e568a5c082db",
@@ -8042,7 +8172,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_d736e568a5c082db.jpg"
+   "web_asset": "assets/cards/gc_d736e568a5c082db.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_d9cf9ea599455623",
@@ -8105,7 +8236,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_d9cf9ea599455623.jpg"
+   "web_asset": "assets/cards/gc_d9cf9ea599455623.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_da9fb44224a52627",
@@ -8168,7 +8300,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_da9fb44224a52627.jpg"
+   "web_asset": "assets/cards/gc_da9fb44224a52627.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_db9d3f7537464ad5",
@@ -8231,7 +8364,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_db9d3f7537464ad5.jpg"
+   "web_asset": "assets/cards/gc_db9d3f7537464ad5.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_e351272e750f5c84",
@@ -8294,7 +8428,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_e351272e750f5c84.jpg"
+   "web_asset": "assets/cards/gc_e351272e750f5c84.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_e4126c1d827ac829",
@@ -8357,7 +8492,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_e4126c1d827ac829.jpg"
+   "web_asset": "assets/cards/gc_e4126c1d827ac829.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_e64dc9cd46ffc76c",
@@ -8420,7 +8556,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_e64dc9cd46ffc76c.jpg"
+   "web_asset": "assets/cards/gc_e64dc9cd46ffc76c.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_e69a01ad80b66da4",
@@ -8483,7 +8620,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_e69a01ad80b66da4.jpg"
+   "web_asset": "assets/cards/gc_e69a01ad80b66da4.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_ea32618bd1efbfa4",
@@ -8552,7 +8690,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": true
    },
-   "web_asset": "assets/cards/gc_ea32618bd1efbfa4.jpg"
+   "web_asset": "assets/cards/gc_ea32618bd1efbfa4.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_ee2d1473bbd1ce1e",
@@ -8615,7 +8754,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_ee2d1473bbd1ce1e.jpg"
+   "web_asset": "assets/cards/gc_ee2d1473bbd1ce1e.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_eeafa50bf094c73c",
@@ -8684,7 +8824,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": true
    },
-   "web_asset": "assets/cards/gc_eeafa50bf094c73c.jpg"
+   "web_asset": "assets/cards/gc_eeafa50bf094c73c.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_ef422891d803d028",
@@ -8747,7 +8888,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_ef422891d803d028.jpg"
+   "web_asset": "assets/cards/gc_ef422891d803d028.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_ef6a03ce71abd0a4",
@@ -8808,7 +8950,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": true
    },
-   "new_in_product_core_binance_rankings": true
+   "new_in_product_core_binance_rankings": true,
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_efbce66c42844c63",
@@ -8871,7 +9014,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_efbce66c42844c63.jpg"
+   "web_asset": "assets/cards/gc_efbce66c42844c63.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_f06ef1379d355898",
@@ -8940,7 +9084,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_f06ef1379d355898.jpg"
+   "web_asset": "assets/cards/gc_f06ef1379d355898.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_f2403e6ca5e338c6",
@@ -9003,7 +9148,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_f2403e6ca5e338c6.jpg"
+   "web_asset": "assets/cards/gc_f2403e6ca5e338c6.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_fa7ba7c9abcbba44",
@@ -9066,7 +9212,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_fa7ba7c9abcbba44.jpg"
+   "web_asset": "assets/cards/gc_fa7ba7c9abcbba44.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_fc45b9e187b53a8d",
@@ -9129,7 +9276,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_fc45b9e187b53a8d.jpg"
+   "web_asset": "assets/cards/gc_fc45b9e187b53a8d.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_fcb7fb8fae92774c",
@@ -9192,7 +9340,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_fcb7fb8fae92774c.jpg"
+   "web_asset": "assets/cards/gc_fcb7fb8fae92774c.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_fd34b3b2354f3c7f",
@@ -9255,7 +9404,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_fd34b3b2354f3c7f.jpg"
+   "web_asset": "assets/cards/gc_fd34b3b2354f3c7f.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_fdc4983158e42d28",
@@ -9318,7 +9468,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_fdc4983158e42d28.jpg"
+   "web_asset": "assets/cards/gc_fdc4983158e42d28.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_fef0868e1c386284",
@@ -9387,7 +9538,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_fef0868e1c386284.jpg"
+   "web_asset": "assets/cards/gc_fef0868e1c386284.jpg",
+   "cache_hash_valid": true
   },
   {
    "image_id": "gc_ff7718475f5da4d1",
@@ -9450,7 +9602,8 @@
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "web_asset": "assets/cards/gc_ff7718475f5da4d1.jpg"
+   "web_asset": "assets/cards/gc_ff7718475f5da4d1.jpg",
+   "cache_hash_valid": true
   }
  ]
 }

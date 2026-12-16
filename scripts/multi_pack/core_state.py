@@ -1,0 +1,485 @@
+#!/usr/bin/env python3
+"""Five-pack public state builder, strict validator and candidate publisher.
+
+The state tree is intentionally small and self-contained:
+  core-packs.json, core-species.json, core-global.json,
+  image-index.json, manifest.json, assets/cards/*.jpg, assets/packs/*.
+
+Validation is field-aware, not extension-based: it rejects private keys,
+local absolute paths, RPC/API secrets, unexpected files, mismatched data
+versions/dates and any hash/size inconsistency. Publishing creates one atomic
+git commit on the candidate branch only after the complete tree validates.
+"""
+import argparse, hashlib, json, re, shutil, subprocess, sys, tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+CORE_FILES = ("core-packs.json", "core-species.json", "core-global.json")
+ALLOWED_TOP = set(CORE_FILES) | {"manifest.json", "image-index.json"}
+ASSET_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp", ".avif", ".svg"}
+SENSITIVE_KEYS = {
+    "buyer", "buyer_address", "tx_from", "tx_hash", "wallet", "wallet_address",
+    "raw_logs", "receipts", "private_key", "rpc_key", "rpc_endpoints", "api_key",
+    "secret", "authorization", "cookie", "password", "token_secret",
+}
+FORBIDDEN_VALUE_PATTERNS = [
+    (re.compile(r"/home/"), "ubuntu/home absolute path"),
+    (re.compile(r"/Users/"), "local absolute path"),
+    (re.compile(r"/root/"), "local absolute path"),
+    (re.compile(r"file://"), "local file URI"),
+    (re.compile(r"https?://(?:127\.0\.0\.1|localhost)\b"), "local URL"),
+    (re.compile(r"gh[pousr]_[A-Za-z0-9_]{10,}"), "GitHub credential"),
+    (re.compile(r"github_pat_[A-Za-z0-9_]{10,}"), "GitHub credential"),
+    (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"), "private key"),
+    (re.compile(r"64a9df0874fb4a93b9d0a3849de012d3"), "RPC credential"),
+    (re.compile(r"bsc-mainnet\.nodereal\.io/v1/"), "RPC endpoint with credential"),
+]
+SAFE_PUBLIC_URL_PREFIXES = (
+    "https://",
+)
+
+def now_iso():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+def sha256_bytes(data):
+    return hashlib.sha256(data).hexdigest()
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+def load(path):
+    return json.loads(Path(path).read_text())
+
+def write_atomic(path, obj, compact=False):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(obj, ensure_ascii=False, separators=(",", ":") if compact else None,
+                      indent=None if compact else 1, allow_nan=False)
+    tmp = path.with_suffix(path.suffix + ".partial")
+    tmp.write_text(text)
+    tmp.replace(path)
+
+def _validate_public_value(value, path="$"):
+    problems = []
+    if isinstance(value, dict):
+        for key, child in value.items():
+            if str(key).lower() in SENSITIVE_KEYS:
+                problems.append(f"sensitive key {path}.{key}")
+            problems.extend(_validate_public_value(child, f"{path}.{key}"))
+    elif isinstance(value, list):
+        for i, child in enumerate(value):
+            problems.extend(_validate_public_value(child, f"{path}[{i}]"))
+    elif isinstance(value, str):
+        for pattern, label in FORBIDDEN_VALUE_PATTERNS:
+            if pattern.search(value):
+                problems.append(f"forbidden {label} at {path}")
+                break
+    return problems
+
+def _validate_image_ref(ref, path, problems):
+    if not isinstance(ref, str) or not ref.startswith("assets/"):
+        problems.append(f"invalid asset path at {path}: {ref!r}")
+    elif "/home/" in ref or ".." in ref.split("/"):
+        problems.append(f"unsafe asset path at {path}: {ref}")
+
+def validate_document_set(documents, manifest=None, files=None):
+    """Validate core JSON documents and optional manifest/file map."""
+    problems = []
+    if set(documents) != set(CORE_FILES):
+        problems.append(f"unexpected core documents: {sorted(documents)}")
+        return problems
+    for name, doc in documents.items():
+        if not isinstance(doc, dict):
+            problems.append(f"{name} is not an object")
+            continue
+        problems.extend(_validate_public_value(doc, name))
+        if not doc.get("data_version"):
+            problems.append(f"{name} missing data_version")
+        if doc.get("version") != "1.1.0-product-core":
+            problems.append(f"{name} unexpected schema version")
+    versions = {name: doc.get("data_version") for name, doc in documents.items() if isinstance(doc, dict)}
+    if len(set(versions.values())) != 1 or None in versions.values():
+        problems.append(f"core data_version mismatch: {versions}")
+    packs = documents["core-packs.json"]
+    species = documents["core-species.json"]
+    glob = documents["core-global.json"]
+    if len(packs.get("packs", [])) != 5:
+        problems.append("core-packs must contain five packs")
+    pack_keys = [p.get("key") for p in sorted(packs.get("packs", []), key=lambda x: x.get("price_usdt", 0))]
+    if pack_keys != ["bronze", "silver", "gold", "lucky", "storm"]:
+        problems.append(f"bad pack order/keys: {pack_keys}")
+    for p in packs.get("packs", []):
+        key = p.get("key")
+        if key == "lucky":
+            if p.get("first_hour") is not None:
+                problems.append("Lucky must not expose a formal buyback model")
+        elif not isinstance(p.get("first_hour"), dict):
+            problems.append(f"missing first_hour model for {key}")
+        if not isinstance(p.get("official_snapshot"), dict):
+            problems.append(f"missing official snapshot for {key}")
+        ranks = p.get("rankings") or {}
+        for group in ("binance", "historical", "high_value", "low_value"):
+            top10 = (ranks.get(group) or {}).get("top10")
+            if not isinstance(top10, list) or len(top10) != 10:
+                problems.append(f"bad top10 for {key} {group}")
+                continue
+            for i, card in enumerate(top10):
+                _validate_image_ref(card.get("image"), f"core-packs.packs[{key}].rankings.{group}.top10[{i}].image", problems)
+        pack_img = (p.get("pack_image") or {}).get("asset")
+        _validate_image_ref(pack_img, f"core-packs.packs[{key}].pack_image.asset", problems)
+        for field in ("first_hour",):
+            val = p.get(field)
+            if isinstance(val, dict) and val.get("mean_return_pct") is not None and not isinstance(val.get("mean_return_pct"), (int, float)):
+                problems.append(f"bad mean return for {key}")
+    for row in packs.get("comparison", []):
+        if "first_hour_rank" in row:
+            problems.append("comparison must not expose ranking marker field")
+    if len(species.get("packs", [])) != 5 or not species.get("species"):
+        problems.append("bad species projection")
+    for row in species.get("species", []):
+        if row.get("portrait"):
+            _validate_image_ref(row["portrait"], f"core-species.species[{row.get('dex')}].portrait", problems)
+    if len(glob.get("packs", [])) != 5 or not glob.get("daily"):
+        problems.append("bad global projection")
+    if sum(p.get("binance_draws", 0) for p in glob.get("packs", [])) != (glob.get("totals") or {}).get("binance_draws"):
+        problems.append("global totals mismatch")
+    # dates must be distinguishable and derived, not a single fixed placeholder
+    dates = packs.get("dates") or {}
+    required_dates = ("chain_event_covered_through_block", "chain_event_covered_through_day",
+                      "completed_sets_archived_at", "official_config_observed_on",
+                      "aggregate_generated_at", "valuation_date")
+    for key in required_dates:
+        if key not in dates:
+            problems.append(f"core-packs.dates missing {key}")
+    if dates.get("valuation_date") != "unknown":
+        problems.append("valuation_date must remain unknown")
+    if not dates.get("chain_event_covered_through_block") or not dates.get("official_config_observed_on"):
+        problems.append("missing derived data cutoff dates")
+    if packs.get("data_observed_on") and dates.get("data_observed_on") and packs.get("data_observed_on") != dates.get("data_observed_on"):
+        problems.append("core-packs data_observed_on mismatch")
+    if species.get("dates") != dates or glob.get("dates") != dates:
+        problems.append("core JSON files expose inconsistent dates")
+    if species.get("data_version") != packs.get("data_version") or glob.get("data_version") != packs.get("data_version"):
+        problems.append("core JSON data_version mismatch")
+    if manifest is not None:
+        if manifest.get("component") != "core-five-packs-public-state":
+            problems.append("bad manifest component")
+        if manifest.get("data_version") != packs.get("data_version"):
+            problems.append("manifest/core data_version mismatch")
+        if manifest.get("dates") != dates:
+            problems.append("manifest/core dates mismatch")
+        if files is not None:
+            listed = {f["path"]: f for f in manifest.get("files", [])}
+            if set(listed) != set(files):
+                problems.append(f"manifest file list mismatch: extra={sorted(set(files)-set(listed))[:5]} missing={sorted(set(listed)-set(files))[:5]}")
+            for rel, f in listed.items():
+                data = files.get(rel)
+                if data is None:
+                    continue
+                if len(data) != f.get("bytes") or sha256_bytes(data) != f.get("sha256"):
+                    problems.append(f"hash/size mismatch for {rel}")
+            resources = manifest.get("resources") or []
+            for res in resources:
+                rel = res.get("path")
+                if rel not in files:
+                    problems.append(f"resource missing from files: {rel}")
+                else:
+                    if sha256_bytes(files[rel]) != res.get("sha256"):
+                        problems.append(f"resource hash mismatch: {rel}")
+                if res.get("kind") == "card_image":
+                    if not str(rel).startswith("assets/cards/"):
+                        problems.append(f"bad card resource path: {rel}")
+                if res.get("kind") == "pack_image":
+                    if not str(rel).startswith("assets/packs/"):
+                        problems.append(f"bad pack resource path: {rel}")
+            # referenced images must exist
+            for p in packs.get("packs", []):
+                refs = [(p.get("pack_image") or {}).get("asset")]
+                ranks = p.get("rankings") or {}
+                for group in ("binance", "historical", "high_value", "low_value"):
+                    refs.extend(c.get("image") for c in ((ranks.get(group) or {}).get("top10") or []))
+                for ref in refs:
+                    if ref and ref not in files:
+                        problems.append(f"referenced image missing from state: {ref}")
+    # consistency between page/global/species observed dates and manifest dates
+    return problems
+
+def verify_state_dir(directory, expected_sha=None):
+    directory = Path(directory)
+    files = {}
+    if not directory.is_dir():
+        raise ValueError(f"state directory not found: {directory}")
+    for path in sorted(directory.rglob("*")):
+        if path.is_symlink():
+            raise ValueError(f"symlink not allowed in state: {path}")
+        if not path.is_file():
+            continue
+        rel = path.relative_to(directory).as_posix()
+        if rel == "manifest.json":
+            continue
+        parts = rel.split("/")
+        if len(parts) == 1:
+            if rel not in ALLOWED_TOP or rel == "manifest.json":
+                raise ValueError(f"unexpected top-level state file: {rel}")
+        elif parts[0] == "assets":
+            if len(parts) < 3 or parts[1] not in ("cards", "packs") or Path(rel).suffix.lower() not in ASSET_SUFFIXES:
+                raise ValueError(f"unexpected state asset: {rel}")
+        else:
+            raise ValueError(f"unexpected state file: {rel}")
+        files[rel] = path.read_bytes()
+    if "manifest.json" not in (p.name for p in directory.iterdir()):
+        raise ValueError("missing manifest.json")
+    manifest = json.loads((directory / "manifest.json").read_text())
+    problems = _validate_public_value(manifest, "manifest.json")
+    if problems:
+        raise ValueError("; ".join(problems[:20]))
+    docs = {name: json.loads(files[name].decode()) for name in CORE_FILES if name in files}
+    if set(docs) != set(CORE_FILES):
+        raise ValueError("missing one or more core JSON files")
+    if "image-index.json" not in files:
+        raise ValueError("missing image-index.json")
+    try:
+        image_index = json.loads(files["image-index.json"].decode())
+    except Exception as exc:
+        raise ValueError(f"invalid image-index.json: {exc}")
+    problems = validate_document_set(docs, manifest, files)
+    if problems:
+        raise ValueError("; ".join(problems[:30]))
+    # image-index must agree with manifest resource hashes and files
+    idx_entries = image_index.get("images", [])
+    if not isinstance(idx_entries, list):
+        raise ValueError("image-index images must be a list")
+    for entry in idx_entries:
+        rel = entry.get("path")
+        if rel not in files or sha256_bytes(files[rel]) != entry.get("sha256"):
+            raise ValueError(f"image-index entry mismatch: {rel}")
+    summary = {
+        "ok": True,
+        "data_version": manifest["data_version"],
+        "dates": manifest["dates"],
+        "schema_version": manifest.get("schema_version"),
+        "files": len(manifest.get("files", [])) + 1,
+        "resources": len(manifest.get("resources", [])),
+        "core_packs": len(docs["core-packs.json"].get("packs", [])),
+        "expected_sha": expected_sha,
+    }
+    return summary
+
+def build_state_tree(repo, out_dir):
+    repo = Path(repo)
+    out_dir = Path(out_dir)
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
+    out_dir.mkdir(parents=True)
+    docs = {}
+    for name in CORE_FILES:
+        src = repo / "web" / name
+        if not src.exists():
+            raise ValueError(f"missing {src}")
+        docs[name] = load(src)
+    problems = validate_document_set(docs)
+    if problems:
+        raise ValueError("; ".join(problems[:30]))
+    product_manifest = {}
+    pm_path = repo / "reports/multi-pack/product-card-images.json"
+    if pm_path.exists():
+        product_manifest = {x["graded_card_key"]: x for x in load(pm_path).get("items", [])}
+    # Copy the three core JSONs.
+    for name in CORE_FILES:
+        write_atomic(out_dir / name, docs[name], compact=True)
+    resources = []
+    copied = {}
+    def add_resource(kind, key, rel, source_path, extra=None):
+        rel = rel.replace("\\", "/")
+        dst = out_dir / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if rel not in copied:
+            if not source_path.exists():
+                raise ValueError(f"missing referenced asset: {rel}")
+            data = source_path.read_bytes()
+            tmp = dst.with_suffix(dst.suffix + ".partial")
+            tmp.write_bytes(data); tmp.replace(dst)
+            copied[rel] = sha256_bytes(data)
+        entry = {"kind": kind, "key": key, "path": rel, "sha256": copied[rel], "bytes": (out_dir / rel).stat().st_size}
+        if extra:
+            entry.update(extra)
+        resources.append(entry)
+    for p in docs["core-packs.json"]["packs"]:
+        key = p["key"]
+        pack_img = p["pack_image"]["asset"]
+        add_resource("pack_image", key, pack_img, repo / "web" / pack_img,
+                     {"source_type": p["pack_image"].get("source_type"), "source_url": p["pack_image"].get("source_url")})
+        ranks = p["rankings"]
+        for group in ("binance", "historical", "high_value", "low_value"):
+            for card in (ranks.get(group) or {}).get("top10", []):
+                gk = card["key"]
+                rel = card["image"]
+                pm = product_manifest.get(gk, {})
+                if pm:
+                    if pm.get("cached_file") != rel:
+                        raise ValueError(f"product manifest path mismatch for {gk}")
+                    expected = pm.get("cached_sha256")
+                    actual = sha256_file(repo / "web" / rel)
+                    if expected and actual != expected:
+                        raise ValueError(f"cached image hash mismatch for {gk}")
+                    if not (pm.get("identity_checks") or {}).get("grade_identity_matches_ranking"):
+                        raise ValueError(f"identity check not passed for {gk}")
+                extra = {"graded_card_key": gk, "pack_key": key,
+                         "identity_checks": (pm.get("identity_checks") if pm else None),
+                         "source_url": (pm.get("source") or {}).get("source_url") if pm else card.get("image_source_url")}
+                add_resource("card_image", gk, rel, repo / "web" / rel, extra)
+    # image-index.json: public verifiable resource index
+    image_index = {
+        "schema_version": "1.0",
+        "data_version": docs["core-packs.json"]["data_version"],
+        "generated_at": docs["core-packs.json"]["dates"]["aggregate_generated_at"],
+        "policy": "Real Fair graded-slab renders from the same slot/title/grade identity, plus four official public pack assets and one local generic Lucky icon. Hashes bind every browser asset to this state.",
+        "images": sorted(resources, key=lambda x: (x["kind"], x["path"], x["key"])),
+    }
+    write_atomic(out_dir / "image-index.json", image_index)
+    # Manifest file hashes (manifest excluded itself).
+    files = []
+    for path in sorted(out_dir.rglob("*")):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(out_dir).as_posix()
+        files.append({"path": rel, "sha256": sha256_file(path), "bytes": path.stat().st_size})
+    dates = docs["core-packs.json"]["dates"]
+    manifest = {
+        "schema_version": "1.0",
+        "component": "core-five-packs-public-state",
+        "generated_at": now_iso(),
+        "data_version": docs["core-packs.json"]["data_version"],
+        "dates": dates,
+        "publication_status": "candidate_not_deployed",
+        "files": files,
+        "resources": sorted(resources, key=lambda x: (x["kind"], x["path"], x["key"])),
+        "totals": {"files": len(files) + 1, "bytes": sum(f["bytes"] for f in files),
+                   "card_images": sum(1 for r in resources if r["kind"] == "card_image"),
+                   "pack_images": sum(1 for r in resources if r["kind"] == "pack_image")},
+        "public_field_validation": {
+            "performed": True,
+            "policy": "private keys, wallet/payment details, credentials, local absolute paths and unexpected caches are rejected before commit",
+        },
+    }
+    write_atomic(out_dir / "manifest.json", manifest)
+    summary = verify_state_dir(out_dir)
+    return manifest, summary
+
+def _git(cwd, *args, raw=None, env=None):
+    base_env = dict(__import__("os").environ)
+    base_env.setdefault("GIT_TERMINAL_PROMPT", "0")
+    base_env.setdefault("GIT_AUTHOR_NAME", "pokemon-card-observatory-bot")
+    base_env.setdefault("GIT_AUTHOR_EMAIL", "41898282+github-actions[bot]@users.noreply.github.com")
+    base_env.setdefault("GIT_COMMITTER_NAME", base_env["GIT_AUTHOR_NAME"])
+    base_env.setdefault("GIT_COMMITTER_EMAIL", base_env["GIT_AUTHOR_EMAIL"])
+    base_env.update(env or {})
+    return subprocess.check_output(["git", *args], cwd=cwd, input=raw, env=base_env, timeout=90).decode().strip()
+
+def publish_state(repo, branch, remote, message=None, out_dir=None, allow_production=False):
+    repo = Path(repo)
+    if not re.fullmatch(r"[A-Za-z0-9._/-]+", branch) or branch in ("main", "master", "binance-state", "obs-state"):
+        raise ValueError(f"candidate branch name not allowed: {branch}")
+    if branch == "core-state" and not allow_production:
+        raise ValueError("publishing production core-state requires explicit --allow-production-switch authorization")
+    with tempfile.TemporaryDirectory(prefix="core-state-publish-") as tmp:
+        tmp = Path(tmp)
+        tree_dir = Path(out_dir) if out_dir else tmp / "tree"
+        manifest, summary = build_state_tree(repo, tree_dir)
+        new_version = manifest["data_version"]
+        work = tmp / "git"
+        work.mkdir()
+        _git(work, "init", "-q")
+        remote_ref = f"refs/heads/{branch}"
+        remote_target = remote
+        try:
+            resolved = subprocess.check_output(["git", "-C", str(repo), "remote", "get-url", remote]).decode().strip()
+            if resolved:
+                remote_target = resolved
+        except Exception:
+            pass
+        ls = _git(work, "ls-remote", "--heads", remote_target, remote_ref)
+        parent = None
+        if ls.strip():
+            _git(work, "fetch", "-q", "--no-tags", "--depth=1", remote_target, remote_ref)
+            parent = _git(work, "rev-parse", "FETCH_HEAD")
+            old_manifest_raw = subprocess.check_output(["git", "-C", str(work), "show", f"{parent}:manifest.json"])
+            old_manifest = json.loads(old_manifest_raw)
+            if old_manifest.get("data_version") == new_version:
+                # Idempotent: same data version must imply identical data content.
+                old_listed = {f["path"]: (f.get("sha256"), f.get("bytes")) for f in old_manifest.get("files", [])}
+                new_listed = {f["path"]: (f.get("sha256"), f.get("bytes")) for f in manifest.get("files", [])}
+                same = (old_listed == new_listed and old_manifest.get("dates") == manifest.get("dates")
+                        and old_manifest.get("resources") == manifest.get("resources"))
+                if same:
+                    return {"pushed": False, "reason": "unchanged_data_version", "sha": parent, "branch": branch, "manifest": manifest, "summary": summary}
+                raise ValueError("same data_version with different data content; refusing to publish inconsistent candidate")
+        # Build one tree containing every file, then commit once.
+        env = {"GIT_INDEX_FILE": str(tmp / "index")}
+        _git(work, "read-tree", "--empty", env=env)
+        for path in sorted(tree_dir.rglob("*")):
+            if not path.is_file():
+                continue
+            rel = path.relative_to(tree_dir).as_posix()
+            blob = subprocess.check_output(["git", "-C", str(work), "hash-object", "-w", str(path)]).decode().strip()
+            _git(work, "update-index", "--add", "--cacheinfo", f"100644,{blob},{rel}", env=env)
+        tree = _git(work, "write-tree", env=env)
+        args = ["commit-tree", tree]
+        if parent:
+            args += ["-p", parent]
+        args += ["-m", message or f"Publish five-pack public state {new_version}"]
+        commit = _git(work, *args)
+        _git(work, "push", remote_target, f"{commit}:{remote_ref}")
+        # Verify remote by fetching exact commit and validating its tree.
+        verify_dir = tmp / "remote-verify"
+        verify_dir.mkdir()
+        archive = subprocess.check_output(["git", "-C", str(work), "archive", commit])
+        subprocess.run(["tar", "-x", "-C", str(verify_dir)], input=archive, check=True)
+        remote_summary = verify_state_dir(verify_dir, expected_sha=commit)
+        return {"pushed": True, "sha": commit, "parent": parent, "branch": branch, "manifest": manifest,
+                "summary": remote_summary, "remote_state_verified": True}
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    sub = ap.add_subparsers(dest="command", required=True)
+    b = sub.add_parser("build")
+    b.add_argument("--repo", default=str(ROOT)); b.add_argument("--out", required=True); b.add_argument("--metrics-out", default="")
+    v = sub.add_parser("verify")
+    v.add_argument("--dir", required=True); v.add_argument("--expected-sha", default=""); v.add_argument("--metrics-out", default="")
+    p = sub.add_parser("publish")
+    p.add_argument("--repo", default=str(ROOT)); p.add_argument("--branch", default="core-state-candidate")
+    p.add_argument("--remote", default="origin"); p.add_argument("--message", default="")
+    p.add_argument("--save-dir", default=""); p.add_argument("--metrics-out", default="")
+    p.add_argument("--allow-production-switch", action="store_true")
+    args = ap.parse_args()
+    try:
+        if args.command == "build":
+            manifest, summary = build_state_tree(args.repo, args.out)
+            result = {"ok": True, "data_version": manifest["data_version"], "dates": manifest["dates"],
+                      "summary": summary, "manifest": manifest}
+        elif args.command == "verify":
+            summary = verify_state_dir(args.dir, expected_sha=args.expected_sha or None)
+            result = {"ok": True, **summary}
+        else:
+            result = publish_state(args.repo, args.branch, args.remote, message=args.message or None,
+                                   out_dir=args.save_dir or None, allow_production=args.allow_production_switch)
+            result = {k: v for k, v in result.items() if k != "manifest"}
+            result["ok"] = True
+        print(json.dumps(result, ensure_ascii=False, indent=1))
+        if getattr(args, "metrics_out", ""):
+            Path(args.metrics_out).write_text(json.dumps(result, ensure_ascii=False, indent=1))
+        return 0
+    except Exception as exc:
+        result = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+        print(json.dumps(result, ensure_ascii=False, indent=1))
+        if getattr(args, "metrics_out", ""):
+            Path(args.metrics_out).write_text(json.dumps(result, ensure_ascii=False, indent=1))
+        return 1
+
+if __name__ == "__main__":
+    raise SystemExit(main())

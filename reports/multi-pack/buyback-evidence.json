@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T12:29:51+00:00",
+ "generated_at": "2026-12-16T02:34:54+00:00",
  "data_status": "partial_real_payouts_linked_samples_zero",
  "separate_from_simulation": true,
  "actual_buyback_samples": {
@@ -8,7 +8,7 @@
   "reason": "604 old BuybackSuccess identifiers have zero intersection with 889,881 new draw-witness token IDs, slot IDs, salts, randomness, proofs, block hashes or tx hashes; they are opaque settlement keys and no BW order mapping is available."
  },
  "old_buyback_events": {
-  "source": "/home/alex/slowmoonship/TCGCard/binance-v1-evidence/round3/assets/buybacks.json (local restricted original)",
+  "source": "local restricted original buyback archive (not published)",
   "buyback_success_txs": 595,
   "unique_identifiers": 604,
   "identifiers_are_32byte_opaque_settlement_keys_not_token_ids": true,
@@ -23,7 +23,7 @@
   "status": "verified_onchain_payouts_but_order_token_mapping_unknown"
  },
  "new_witness_intersection": {
-  "witnesses_checked": 889881,
+  "witnesses_checked": 895998,
   "intersection_counts": {
    "token_id": 0,
    "slot_uid": 0,

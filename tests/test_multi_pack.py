@@ -41,12 +41,14 @@ class MultiPackArtifacts(unittest.TestCase):
         packs = self.cov['packs']
         fair = [p for p in packs if p['fair']['discovered_sold_sets'] > 0]
         self.assertEqual(len(fair), 10)
-        self.assertEqual(sum(p['fair']['discovered_sold_sets'] for p in fair), 3716)
-        self.assertEqual(sum(p['fair']['acquired_slots'] for p in fair), 889881)
+        # New completed sets may only add cumulative data; never regress below frozen baseline.
+        self.assertGreaterEqual(sum(p['fair']['discovered_sold_sets'] for p in fair), 3716)
+        self.assertGreaterEqual(sum(p['fair']['acquired_slots'] for p in fair), 889881)
+        self.assertEqual(sum(p['fair']['discovered_sold_sets'] for p in fair), sum(p['fair']['complete_composition_sets'] for p in fair))
+        self.assertEqual(sum(p['fair']['acquired_slots'] for p in fair), sum(p['fair']['known_slots'] for p in fair))
         self.assertTrue(all(p['fair']['root_verified_sets'] == p['fair']['complete_composition_sets'] for p in fair))
         self.assertTrue(all(p['fair']['witness_slots'] == p['fair']['acquired_slots'] for p in fair))
         self.assertTrue(all(p['value']['missing_value_slots'] == 0 for p in fair))
-        # Set IDs have no gaps in the Fair-published completed range
         self.assertTrue(all(p['fair']['missing_sold_set_ids'] == 0 for p in fair))
 
     def test_active_sets_are_not_counted_as_historical_composition(self):
@@ -81,6 +83,8 @@ class MultiPackArtifacts(unittest.TestCase):
             text = (ROOT / rel).read_text()
             self.assertNotIn('buyer_address', text)
             self.assertNotIn('raw_logs', text)
+            self.assertNotIn('/home/', text)
+            self.assertNotIn('64a9df0874fb4a93b9d0a3849de012d3', text)
             self.assertNotIn('private', text.lower()) if 'private_test' not in text else None
 
 if __name__ == '__main__':

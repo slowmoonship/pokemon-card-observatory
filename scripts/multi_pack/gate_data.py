@@ -20,6 +20,50 @@ SENSITIVE_KEYS = {'buyer', 'tx_from', 'tx_hash', 'wallet', 'wallet_address', 'ra
 def now_iso():
     return datetime.now(timezone.utc).isoformat(timespec='seconds')
 
+def derive_dates(root, obs, ch, cfg):
+    """Derive every displayed date from real sources; never substitute 'today'."""
+    root = Path(root)
+    st_path = root / 'raw/chain/rpc-state.json'
+    st = json.loads(st_path.read_text()) if st_path.exists() else {}
+    covered_block = st.get('covered_to')
+    if covered_block is None:
+        covered_block = st.get('head') or ch.execute('SELECT max(block_number) FROM checkout').fetchone()[0]
+    chain_day = None
+    try:
+        rows = ch.execute('SELECT day, first_block FROM day_boundaries ORDER BY first_block').fetchall()
+        eligible = [r['day'] for r in rows if r['first_block'] <= int(covered_block)]
+        chain_day = eligible[-1] if eligible else (rows[0]['day'] if rows else None)
+    except Exception:
+        pass
+    fair_meta_dates = []
+    for mf in (root / 'raw/fair/lists').glob('*/meta.json'):
+        try:
+            d = json.loads(mf.read_text()).get('fetched_at')
+            if d:
+                fair_meta_dates.append(d[:10])
+        except Exception:
+            pass
+    archived_ts = obs.execute('SELECT max(collected_at) FROM sets').fetchone()[0]
+    latest_draw_day = obs.execute('SELECT max(chain_last_day) FROM sets').fetchone()[0]
+    fair_collected_on = max(fair_meta_dates) if fair_meta_dates else (archived_ts[:10] if archived_ts else None)
+    official_on = (cfg.get('dates') or {}).get('official_gacha_snapshot_date')
+    official_at = (cfg.get('dates') or {}).get('official_snapshot_observed_at')
+    if not official_on:
+        snaps = [c.get('official_snapshot', {}).get('snapshot_date') for c in cfg.get('core_packs', [])]
+        snaps = [x for x in snaps if x]
+        official_on = max(snaps) if snaps else None
+    return {
+        'chain_event_covered_through_block': int(covered_block) if covered_block is not None else None,
+        'chain_event_covered_through_day': chain_day,
+        'completed_sets_archived_at': archived_ts,
+        'completed_sets_archived_on': archived_ts[:10] if archived_ts else None,
+        'completed_sets_latest_draw_day': latest_draw_day,
+        'fair_snapshot_collected_on': fair_collected_on,
+        'official_config_observed_on': official_on,
+        'official_config_observed_at': official_at,
+        'valuation_date': 'unknown',
+    }
+
 def sanitize(obj):
     if isinstance(obj, dict):
         out = {}
@@ -116,8 +160,9 @@ def hist_bins(hist, principal, scale, bins=24):
             {'bin_edges_usd': [round(x / scale, 4) for x in pnl_edges], 'probability': [round(x, 6) for x in pnl_probs]})
 
 def compile_gate_lib(root):
-    src = REPO / 'scripts/multi_pack/sim_gate.c'
+    src = Path(__file__).resolve().parents[2] / 'scripts/multi_pack/sim_gate.c'
     so = root / 'scripts/libgate.so'
+    so.parent.mkdir(parents=True, exist_ok=True)
     if not so.exists() or so.stat().st_mtime < src.stat().st_mtime:
         subprocess.run(['gcc', '-O3', '-shared', '-fPIC', '-o', str(so), str(src)], check=True)
     lib = ctypes.CDLL(str(so))
@@ -128,7 +173,8 @@ def compile_gate_lib(root):
 def get_core_ids(cfg):
     return [p['pack_id'] for p in cfg['core_packs']]
 
-def pack_historical(obs, pid):
+def pack_historical(obs, pid, dates=None):
+    dates = dates or {}
     rows = obs.execute('SELECT value_minor, tier, token_id, printing_key, species_dex, set_id, slot_index, card_name, image_url, chain_channel, chain_matched, parse_status FROM slots WHERE pack_id=?', (pid,)).fetchall()
     vals = sorted(int(r['value_minor']) for r in rows if r['value_minor'] is not None)
     sets = obs.execute('SELECT set_id,card_count,slot_count,genesis_trigger_time,chain_first_day,chain_last_day,chain_first_block,chain_last_block FROM sets WHERE pack_id=? ORDER BY set_id', (pid,)).fetchall()
@@ -157,14 +203,19 @@ def pack_historical(obs, pid):
             'set_formation_trigger_max': max((s['genesis_trigger_time'] for s in sets if s['genesis_trigger_time']), default=None),
             'valuation_date': 'unknown',
             'valuation_date_note': 'Fair API does not provide a per-card valuation timestamp; set genesis trigger time is not a valuation timestamp.',
-            'fair_snapshot_collected_on': '2026-12-15',
-            'onchain_chain_head_day': '2026-12-15',
-            'public_product_config_snapshot_on': '2026-12-15',
+            'fair_snapshot_collected_on': dates.get('fair_snapshot_collected_on'),
+            'completed_sets_archived_at': dates.get('completed_sets_archived_at'),
+            'completed_sets_latest_draw_day': dates.get('completed_sets_latest_draw_day'),
+            'onchain_chain_head_day': dates.get('chain_event_covered_through_day'),
+            'onchain_chain_covered_through_block': dates.get('chain_event_covered_through_block'),
+            'public_product_config_snapshot_on': dates.get('official_config_observed_on'),
+            'public_product_config_observed_at': dates.get('official_config_observed_at'),
         },
     }
 
-def build_official_snapshots(cfg, obs, ch, hist_by_pid):
-    out = {'generated_at': now_iso(), 'snapshot_date': '2026-12-15', 'version': 'v1.1.0-gate-data',
+def build_official_snapshots(cfg, obs, ch, hist_by_pid, dates=None):
+    dates = dates or {}
+    out = {'generated_at': now_iso(), 'snapshot_date': dates.get('official_config_observed_on'), 'snapshot_observed_at': dates.get('official_config_observed_at'), 'version': 'v1.1.0-gate-data',
            'disclosure': 'User-observed Binance UI values are point-in-time observations, not permanent guaranteed values. Official current EV/top values and historical Fair statistics are separate fields.',
            'value_definition_notes': {
                'official_expected_value_metadata': 'Renaiss public pack expectedValueInUsd (USD cents): stored pack EV metadata.',
@@ -248,7 +299,8 @@ def build_field_audit(cfg, obs, hist_by_pid):
                 if any(int(r['value_minor']) == int(x['buybackBaseValueInUsd']) for r in rows): exact += 1
                 elif len(mismatch_examples) < 3: mismatch_examples.append({'name': x['name'], 'draw_bbbv_cents': int(x['buybackBaseValueInUsd']), 'fair_values_by_latest_sets': [[int(r['set_id']), int(r['value_minor'])] for r in rows[:3]]})
             else: absent += 1
-        hist_samples.append({'pack': c['binance_name'], 'pack_id': c['pack_id'], 'sample_size': len(pulls), 'present_in_completed_fair_sets': present, 'exact_valueInUsd_equals_draw_bbbv': exact, 'value_differs_from_all_historical_sets': present - exact, 'not_yet_in_completed_fair_sets': absent, 'mismatch_examples': mismatch_examples, 'match_method': 'same_token_id_value_equal_in_any_completed_historical_set', 'limitation': 'Public pull-history has no checkoutId or Set ID; matching against any historical set with equal value is field-relation support, not an exact per-draw/per-set link.', 'source': f'GET /v2/gacha/packs/{slug}/pull-history?limit=100 snapshot 2026-12-15'})
+        sample_date = datetime.fromtimestamp(p.stat().st_mtime, timezone.utc).date().isoformat()
+        hist_samples.append({'pack': c['binance_name'], 'pack_id': c['pack_id'], 'sample_size': len(pulls), 'present_in_completed_fair_sets': present, 'exact_valueInUsd_equals_draw_bbbv': exact, 'value_differs_from_all_historical_sets': present - exact, 'not_yet_in_completed_fair_sets': absent, 'mismatch_examples': mismatch_examples, 'match_method': 'same_token_id_value_equal_in_any_completed_historical_set', 'limitation': 'Public pull-history has no checkoutId or Set ID; matching against any historical set with equal value is field-relation support, not an exact per-draw/per-set link.', 'source': f'GET /v2/gacha/packs/{slug}/pull-history?limit=100 snapshot {sample_date}'})
     content_samples = []
     for slug, c in slug_map.items():
         p = ROOT / f'raw/gate-data/content-sample-{slug}.json'
@@ -347,7 +399,7 @@ def build_rules(cfg, snapshots):
 def build_buyback_evidence(cfg, obs):
     old = json.loads(Path('/home/alex/slowmoonship/TCGCard/binance-v1-evidence/round3/assets/buybacks.json').read_text())
     keys = [k for v in old.values() for k in v.get('keys', [])]
-    old_summary = {'source': '/home/alex/slowmoonship/TCGCard/binance-v1-evidence/round3/assets/buybacks.json (local restricted original)', 'buyback_success_txs': len(old), 'unique_identifiers': len(set(keys)), 'identifiers_are_32byte_opaque_settlement_keys_not_token_ids': True, 'total_usdt': round(sum(int(v['amountWei']) for v in old.values()) / 1e18, 6), 'recipients': len({v['recipient'] for v in old.values()}), 'multi_identifier_txs': sum(1 for v in old.values() if len(v.get('keys', [])) > 1), 'txs_with_nft_transfer': sum(1 for v in old.values() if v.get('nftTransfer')), 'window_blocks': [137374611, 137382611], 'status': 'verified_onchain_payouts_but_order_token_mapping_unknown'}
+    old_summary = {'source': 'local restricted original buyback archive (not published)', 'buyback_success_txs': len(old), 'unique_identifiers': len(set(keys)), 'identifiers_are_32byte_opaque_settlement_keys_not_token_ids': True, 'total_usdt': round(sum(int(v['amountWei']) for v in old.values()) / 1e18, 6), 'recipients': len({v['recipient'] for v in old.values()}), 'multi_identifier_txs': sum(1 for v in old.values() if len(v.get('keys', [])) > 1), 'txs_with_nft_transfer': sum(1 for v in old.values() if v.get('nftTransfer')), 'window_blocks': [137374611, 137382611], 'status': 'verified_onchain_payouts_but_order_token_mapping_unknown'}
     intersections = {}
     K = set(keys)
     for col in ['token_id', 'slot_uid', 'merkle_salt', 'randomness', 'proof', 'witness_block_hash', 'chain_tx_hash']:
@@ -374,7 +426,90 @@ def build_buyback_evidence(cfg, obs):
         'fields_not_verified': ['quoted_buyback_amount per historical draw', 'actual_net_received per historical draw', 'buyback acceptance probability by pack/time window'],
     }
 
-def build_registry(cfg, obs, roots):
+
+def load_metrics(root):
+    mp = Path(root) / 'reports/metrics.json'
+    if not mp.exists():
+        return None
+    return json.loads(mp.read_text())
+
+def metrics_by_pid(metrics):
+    if not metrics:
+        return {}
+    return {p['pack_id'].lower(): p for p in metrics.get('packs', [])}
+
+def apply_metrics_to_registry(base, metrics):
+    by_pid = metrics_by_pid(metrics)
+    for p in base.get('packs', []):
+        m = by_pid.get(p.get('pack_id', '').lower())
+        if not m:
+            continue
+        p['fair_sets'] = m['fair'].get('discovered_sold_sets')
+        p['active_sets'] = m['fair'].get('active_sealed_sets')
+        p['chain_draws'] = m['chain'].get('draws')
+        p['binance_draws'] = m['chain'].get('binance_draws')
+        p['binance_confirmed'] = bool(m['chain'].get('has_binance_channel'))
+        p['binance_exclusive'] = bool(m.get('binance_exclusive'))
+        p['shared_machine'] = bool(m.get('shared_machine'))
+        p['is_pokemon_pack'] = bool(m['value'].get('is_pokemon_pack'))
+        p['channels'] = {k: {kk: vv for kk, vv in v.items() if kk not in ('buyer', 'tx_hash')} for k, v in (m['chain'].get('channels') or {}).items()}
+    return base
+
+def apply_metrics_to_coverage(base, metrics):
+    by_pid = metrics_by_pid(metrics)
+    for p in base.get('packs', []):
+        m = by_pid.get(p.get('pack_id', '').lower())
+        if not m:
+            continue
+        p['fair'] = m['fair']
+        p['value'] = {k: m['value'].get(k) for k in ('slots_with_value', 'missing_value_slots', 'min_usd', 'max_usd', 'mean_usd', 'median_usd', 'quantiles_usd', 'distinct_nfts', 'distinct_printings', 'distinct_species', 'is_pokemon_pack')}
+        chain = p.setdefault('chain', {})
+        mc = m['chain']
+        for k in ('payments', 'transactions', 'draws', 'buyers', 'usdt_total', 'channels', 'observed_id_min', 'observed_id_max',
+                  'counter_next_checkout_id', 'counter_block', 'counter_observed_draws', 'counter_expected_draws',
+                  'counter_internal_missing_ids', 'counter_trailing_unscanned_ids', 'counter_missing_ids',
+                  'counter_coverage_range', 'counter_coverage_vs_counter', 'counter_coverage', 'counter_note', 'id_namespace_note',
+                  'binance_draws', 'binance_payments', 'binance_usdt', 'binance_share_draws', 'has_binance_channel',
+                  'non_binance_draws', 'shared_channels'):
+            if k in mc:
+                chain[k] = mc[k]
+        if mc.get('first'):
+            chain['first_payment_day'] = mc['first'].get('day')
+            chain['first_payment_block'] = mc['first'].get('block')
+            chain['first_payment_channel'] = mc['first'].get('channel_label')
+            chain['first_payment_unit_usdt'] = mc['first'].get('unit_usdt')
+        if mc.get('last'):
+            chain['last_payment_day'] = mc['last'].get('day')
+            chain['last_payment_block'] = mc['last'].get('block')
+        if mc.get('first_binance'):
+            fb = mc['first_binance']
+            chain['first_binance'] = {k: fb.get(k) for k in ('block', 'day', 'block_time', 'unit_usdt', 'count', 'ids_min', 'ids_max')}
+            chain['first_binance_payment_day'] = fb.get('day')
+        chain['channel_breakdown'] = {v.get('label', k): {kk: v.get(kk) for kk in ('draws', 'payments', 'usdt', 'buyers', 'first_day', 'last_day')} for k, v in (mc.get('channels') or {}).items()}
+        chain['price_changes_usdt'] = [{k: v for k, v in x.items() if k not in ('buyer', 'tx_hash', 'first_time', 'last_time')} for x in (mc.get('price_changes') or [])]
+    return base
+
+def apply_metrics_to_comparison(base, metrics):
+    if not metrics:
+        return base
+    by_pid = {p.get('pack_id', '').lower(): p for p in metrics.get('comparison', [])}
+    for key in ('comparison_pokemon', 'non_pokemon_packs'):
+        for row in base.get(key, []):
+            m = by_pid.get(row.get('pack_id', '').lower())
+            if not m:
+                continue
+            for k in ('name', 'name_zh', 'kind', 'price_usdt', 'complete_sets', 'sample_slots', 'distinct_nfts',
+                      'mean_value_usd', 'median_value_usd', 'max_value_usd', 'value_to_principal',
+                      'single_draw_breakeven', 'ten_draw_breakeven', 'hundred_draw_breakeven', 'species_count',
+                      'data_window', 'reliable_for_comparison', 'caveats'):
+                if k in m:
+                    row[k] = m[k]
+    base['data_window'] = metrics.get('data_window')
+    base['lucky_channel_audit'] = metrics.get('lucky_channel_audit')
+    base['asset_identity'] = metrics.get('asset_identity')
+    return base
+
+def build_registry(cfg, obs, roots, metrics=None):
     base = json.loads((ROOT / 'reports/public/pack-registry.json').read_text())
     core_by_pid = {p['pack_id']: p for p in cfg['core_packs']}
     for p in base['packs']:
@@ -396,11 +531,12 @@ def build_registry(cfg, obs, roots):
     base['core_pokemon_pack_ids'] = [p['pack_id'] for p in cfg['core_packs']]
     base['excluded_reference_packs'] = cfg['excluded_reference_packs']
     base['chain_ids'] = {'chain_id': 56, 'contract': base.get('contract')}
+    base = apply_metrics_to_registry(base, metrics)
     base['verification_summary'] = {'merkle_local_vs_api_match': roots['local_vs_api_match'], 'merkle_onchain_direct_match': roots['onchain_root_match'], 'merkle_sets_total': roots['sets_total'], 'onchain_pinned_block': roots['block_number'], 'onchain_block_hash': roots['block_hash']}
     base['public_privacy_note'] = 'No wallet addresses, buyer addresses, raw receipts or restricted raw dumps are included in this public aggregate. Aggregate buyer counts (counts only) are retained where already public.'
     return sanitize(base)
 
-def build_coverage(cfg, obs, roots):
+def build_coverage(cfg, obs, roots, metrics=None, dates=None):
     base = json.loads((ROOT / 'reports/public/coverage-matrix.json').read_text())
     core_by_pid = {p['pack_id']: p for p in cfg['core_packs']}
     root_sets = roots['sets']
@@ -420,13 +556,27 @@ def build_coverage(cfg, obs, roots):
             pending = ['Lucky formal buyback quote/actual receipt unknown', 'actual buyback closed-loop records not linked', 'current public EV/max snapshot builder-gated for Lucky', 'valuation date unknown', 'card-level reference value changes across sets', 'provisional printing identity for unmatched catalogue cards']
             p['gate_data_gaps'] = pending if c['key'] == 'lucky' else [x for x in pending if 'Lucky' not in x]
             p['gate_data_data_status'] = {'registry': 'verified', 'fair_pool': 'verified', 'merkle_onchain': 'verified', 'historical_reference_value': 'verified', 'bbbv_relation': 'partial' if c['key'] == 'lucky' else 'verified', 'buyback_scenario': 'unknown' if c['key'] == 'lucky' else 'modeled', 'actual_buyback': 'unknown'}
+    base = apply_metrics_to_coverage(base, metrics)
     base['generated_at'] = now_iso(); base['gate_data_version'] = 'v1.1.0-gate-data'
     base['merkle_root_summary'] = {'sets_total': roots['sets_total'], 'local_vs_api_match': roots['local_vs_api_match'], 'direct_onchain_checked': roots['sets_total'], 'direct_onchain_match': roots['onchain_root_match'], 'direct_onchain_mismatch_or_unavailable': roots['onchain_root_mismatch_or_unavailable'], 'pinned_block': roots['block_number'], 'block_hash': roots['block_hash'], 'note': 'Three separate evidence levels: local recomputation, Fair API served root, and direct on-chain merkleRoots(packId,setId) read at a pinned block.'}
     base['payment_evidence_summary'] = {'level_1_checkout_success_events': 'full decoded archive; counts are events/draws, not reconciled bank receipts', 'level_2_usdt_transfer_reconciliation': 'not performed for full history in this round; targeted 25-tx sample (5 per core pack) matched CheckoutSuccess totalCost to USDT Transfer 25/25', 'level_3_independently_verified_payments': '25 targeted receipts only; full-history USDT Transfer coverage unknown', 'sample_source': 'reports/payment_evidence_sample.json (local restricted evidence; public output contains aggregate only)'}
-    base['date_conventions'] = {'historical_pool_draw_date': 'chain_first_day / chain_last_day from matched on-chain draws per completed set', 'chain_payment_date': 'payment first/last day from CheckoutSuccess archive', 'data_scrape_date': '2026-12-15 (Fair/Gacha public snapshots)', 'valuation_date': 'unknown; Fair API supplies no per-card valuation timestamp', 'current_public_product_config_date': '2026-12-15'}
+    dates = dates or {}
+    base['date_conventions'] = {
+        'historical_pool_draw_date': 'chain_first_day / chain_last_day from matched on-chain draws per completed set',
+        'chain_payment_date': 'payment first/last day from CheckoutSuccess archive',
+        'chain_event_covered_through_block': dates.get('chain_event_covered_through_block'),
+        'chain_event_covered_through_day': dates.get('chain_event_covered_through_day'),
+        'completed_sets_archived_at': dates.get('completed_sets_archived_at'),
+        'completed_sets_latest_draw_day': dates.get('completed_sets_latest_draw_day'),
+        'data_scrape_date': str(dates.get('fair_snapshot_collected_on')) + ' (Fair public snapshot)',
+        'valuation_date': 'unknown; Fair API supplies no per-card valuation timestamp',
+        'current_public_product_config_date': dates.get('official_config_observed_on'),
+        'current_public_product_config_observed_at': dates.get('official_config_observed_at'),
+        'aggregate_generated_at': base['generated_at'],
+    }
     return sanitize(base)
 
-def build_pack_comparison(cfg, obs, hist_by_pid, snapshots):
+def build_pack_comparison(cfg, obs, hist_by_pid, snapshots, metrics=None, dates=None):
     base = json.loads((ROOT / 'reports/public/pack-comparison.json').read_text())
     core_rows = []
     for c in cfg['core_packs']:
@@ -456,10 +606,24 @@ def build_pack_comparison(cfg, obs, hist_by_pid, snapshots):
                 cr['binance_name'] = c['binance_name']; cr['machine_name'] = c['machine_name']; cr['core_product'] = True
                 cr['official_current_expected_value_usd'] = row['official_current_expected_value_usd']
                 cr['official_current_max_value_usd'] = row['official_current_max_value_usd']
+    base = apply_metrics_to_comparison(base, metrics)
     base['core_packs'] = core_rows
     base['generated_at'] = now_iso(); base['gate_data_version'] = 'v1.1.0-gate-data'
     base['table_definition'] = 'Table 1 core comparison: five Pokemon packs only. Excluded: Navigator/Captain (One Piece), PANDORA 248 (no reliable Binance access evidence), legacy PANDORA 88 (not primary Binance machine).'
-    base['date_conventions'] = {'historical_pool_draw_dates': 'chain_first_day/chain_last_day of matched draws', 'payment_dates': 'CheckoutSuccess archive first/last day', 'fair_snapshot_collected_on': '2026-12-15', 'valuation_date': 'unknown', 'public_product_config_snapshot_on': '2026-12-15'}
+    dates = dates or {}
+    base['date_conventions'] = {
+        'historical_pool_draw_dates': 'chain_first_day/chain_last_day of matched draws',
+        'payment_dates': 'CheckoutSuccess archive first/last day',
+        'chain_event_covered_through_block': dates.get('chain_event_covered_through_block'),
+        'chain_event_covered_through_day': dates.get('chain_event_covered_through_day'),
+        'completed_sets_archived_at': dates.get('completed_sets_archived_at'),
+        'completed_sets_latest_draw_day': dates.get('completed_sets_latest_draw_day'),
+        'fair_snapshot_collected_on': dates.get('fair_snapshot_collected_on'),
+        'valuation_date': 'unknown',
+        'public_product_config_snapshot_on': dates.get('official_config_observed_on'),
+        'public_product_config_observed_at': dates.get('official_config_observed_at'),
+        'aggregate_generated_at': base['generated_at'],
+    }
     return sanitize(base)
 
 def build_breakeven(cfg, obs, lib, hist_by_pid):
@@ -513,8 +677,11 @@ def build_breakeven(cfg, obs, lib, hist_by_pid):
                     total_w += w * trials
                 detail = {'draw_count': n, 'method': 'without_replacement_monte_carlo_inside_each_set', 'sets_total': all_sets_count, 'sets_eligible': elig, 'sets_excluded': len(excl_ids), 'excluded_set_ids': excl_ids, 'eligible_set_slots': elig_slots, 'trials_per_set': trials_used, 'total_simulated_trials': elig * (trials_used or 0), 'seed_policy': f'seed = crc32("{pid}:<set_id>:{n}") & 0xffffffff | 1', 'weighting': 'slot-weighted across eligible sets: each trial of a set with m slots carries weight m; effective denominator = trials_per_set * eligible_set_slots', 'effective_denominator': total_w, 'set_slot_count_min': min_m, 'set_slot_count_max': max_m, 'xorshift_note': 'xorshift64* partial Fisher-Yates, same simulator as prior V1.1 reference-value model'}
             W = sum(base_hist.values())
-            ref_prob = sum(w for s, w in base_hist.items() if s >= n * int(round(price * 100))) / W if W else None
-            reference = {'break_even_probability': round(ref_prob, 6) if ref_prob is not None else None, 'status': 'verified_historical_reference_value' if c['key'] != 'lucky' else 'verified_historical_pre_bonus_reference_value', 'definition': 'P(sum of Fair valueInUsd >= draw_count * price_usdt); book value break-even, not cash.'}
+            principal_cents = n * int(round(price * 100))
+            ref_prob = sum(w for s, w in base_hist.items() if s >= principal_cents) / W if W else None
+            ref_summary_raw = weighted_summary(base_hist, principal_cents, 100.0) if W else None
+            ref_summary = {k: v for k, v in (ref_summary_raw or {}).items() if not k.startswith('_')}
+            reference = {'break_even_probability': round(ref_prob, 6) if ref_prob is not None else None, 'status': 'verified_historical_reference_value' if c['key'] != 'lucky' else 'verified_historical_pre_bonus_reference_value', 'definition': 'P(sum of Fair valueInUsd >= draw_count * price_usdt); book value break-even, not cash.', 'summary': ref_summary}
             scenarios = {}; conditional = None
             for rate, window, secs in rates:
                 if c['key'] == 'lucky':
@@ -524,8 +691,9 @@ def build_breakeven(cfg, obs, lib, hist_by_pid):
                 for base_cents, wt in base_hist.items(): pay_hist[base_cents * rate] += wt
                 s = weighted_summary(pay_hist, principal, 10000.0)
                 pay_dist, pnl_dist = hist_bins(pay_hist, principal, 10000.0)
+                exact_mean_return_pct = round((s['_mean_u'] - principal) / principal * 100, 6) if principal else None
                 s = {k: v for k, v in s.items() if not k.startswith('_')}
-                s.update({'buyback_pct': rate, 'window_seconds': secs, 'window_label': {'first_hour': '首小时 90%', 'hours_1_24': '1–24 小时 85%', 'hours_24_72': '24–72 小时 50%'}[window], 'data_status': 'modeled_retrospective_current_rule_not_actual_cash', 'principal_usd': round(price * n, 2), 'payout_distribution': pay_dist, 'profit_distribution': pnl_dist})
+                s.update({'buyback_pct': rate, 'window_seconds': secs, 'window_label': {'first_hour': '首小时 90%', 'hours_1_24': '1–24 小时 85%', 'hours_24_72': '24–72 小时 50%'}[window], 'data_status': 'modeled_retrospective_current_rule_not_actual_cash', 'principal_usd': round(price * n, 2), 'mean_return_pct': exact_mean_return_pct, 'payout_distribution': pay_dist, 'profit_distribution': pnl_dist})
                 scenarios[window] = s
             if c['key'] == 'lucky':
                 # Conditional single-draw first-hour 90% bounds only. No midpoint is treated as real.
@@ -726,7 +894,7 @@ def fetch_images(cfg, obs, rankings, image_targets, local_dir):
         'reused_previous_cache_count': sum(1 for x in manifest_items if x['reused_previous_cache_or_222_faces']),
         'catalogue_matched_targets': sum(1 for x in manifest_items if x['matched_catalogue']),
         'unmatched_catalogue_provisional_targets': sum(1 for x in manifest_items if not x['matched_catalogue']),
-        'local_cache_directory': str(cache_dir),
+        'local_cache_directory': 'private-local-cache-not-shipped',
         'items': manifest_items,
     }
     by_gk = {x['graded_card_key']: x for x in manifest_items}
@@ -755,16 +923,18 @@ def main():
     ch = sqlite3.connect(f'file:{ROOT}/db/checkout.sqlite?mode=ro', uri=True); ch.row_factory = sqlite3.Row
     roots = json.loads((ROOT / 'reports/onchain_roots.json').read_text())
     lib = compile_gate_lib(ROOT)
-    hist_by_pid = {c['pack_id']: pack_historical(obs, c['pack_id']) for c in cfg['core_packs']}
+    dates = derive_dates(ROOT, obs, ch, cfg)
+    metrics = load_metrics(ROOT)
+    hist_by_pid = {c['pack_id']: pack_historical(obs, c['pack_id'], dates) for c in cfg['core_packs']}
     print('historical packs computed', flush=True)
-    snapshots = build_official_snapshots(cfg, obs, ch, hist_by_pid)
+    snapshots = build_official_snapshots(cfg, obs, ch, hist_by_pid, dates)
     write_json(out / 'official-pack-snapshots.json', snapshots)
     rules = build_rules(cfg, snapshots); write_json(out / 'buyback-rules.json', rules)
     audit = build_field_audit(cfg, obs, hist_by_pid); write_json(out / 'valuation-field-audit.json', audit)
     buyback_ev = build_buyback_evidence(cfg, obs); write_json(out / 'buyback-evidence.json', buyback_ev)
-    write_json(out / 'pack-registry.json', build_registry(cfg, obs, roots))
-    write_json(out / 'coverage-matrix.json', build_coverage(cfg, obs, roots))
-    comparison = build_pack_comparison(cfg, obs, hist_by_pid, snapshots); write_json(out / 'pack-comparison.json', comparison)
+    write_json(out / 'pack-registry.json', build_registry(cfg, obs, roots, metrics))
+    write_json(out / 'coverage-matrix.json', build_coverage(cfg, obs, roots, metrics, dates))
+    comparison = build_pack_comparison(cfg, obs, hist_by_pid, snapshots, metrics, dates); write_json(out / 'pack-comparison.json', comparison)
     print('registry/audit/rules/comparison written', flush=True)
     breakeven = build_breakeven(cfg, obs, lib, hist_by_pid); write_json(out / 'pack-breakeven.json', breakeven)
     print('breakeven written', flush=True)

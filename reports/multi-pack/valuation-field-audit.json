@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T12:29:23+00:00",
+ "generated_at": "2026-12-16T02:34:27+00:00",
  "data_status": "verified_with_documented_limits",
  "field_definitions": {
   "fair_reference_value": {
@@ -43,12 +43,12 @@
    "rule": "leaf = keccak256(abi.encode(tokenId, salt, valueInUsd)); root compared with vending-machine merkleRoots(packId,setId)"
   },
   "merkle_roots": {
-   "sets_total": 3716,
-   "local_vs_api_match": 3716,
-   "direct_onchain_match": 3716,
+   "sets_total": 3734,
+   "local_vs_api_match": 3734,
+   "direct_onchain_match": 3734,
    "onchain_mismatch_or_unavailable": 0,
-   "pinned_block": 139482388,
-   "block_hash": "0x4f0ea8043a6924559e6cafb2c9e14b4e289ef1f930cd2a27d6e69e419d341e5a",
+   "pinned_block": 139601764,
+   "block_hash": "0x3933dc857e6fd41b90bad713b94d105d873021d0d3045f1463a44b0db94f53df",
    "status": "verified_all_three_levels"
   },
   "public_docs": {
@@ -69,9 +69,9 @@
     "value_differs_from_all_historical_sets": 0,
     "not_yet_in_completed_fair_sets": 0,
     "mismatch_examples": [],
-    "source": "GET /v2/gacha/packs/pandora-28/pull-history?limit=100 snapshot 2026-12-15",
     "match_method": "same_token_id_value_equal_in_any_completed_historical_set",
-    "limitation": "Public pull-history has no checkoutId or Set ID; matching against any historical set with equal value is field-relation support, not an exact per-draw/per-set link."
+    "limitation": "Public pull-history has no checkoutId or Set ID; matching against any historical set with equal value is field-relation support, not an exact per-draw/per-set link.",
+    "source": "GET /v2/gacha/packs/pandora-28/pull-history?limit=100 snapshot 2026-12-15"
    },
    {
     "pack": "Silver",
@@ -82,93 +82,46 @@
     "value_differs_from_all_historical_sets": 0,
     "not_yet_in_completed_fair_sets": 0,
     "mismatch_examples": [],
-    "source": "GET /v2/gacha/packs/pandora-48/pull-history?limit=100 snapshot 2026-12-15",
     "match_method": "same_token_id_value_equal_in_any_completed_historical_set",
-    "limitation": "Public pull-history has no checkoutId or Set ID; matching against any historical set with equal value is field-relation support, not an exact per-draw/per-set link."
+    "limitation": "Public pull-history has no checkoutId or Set ID; matching against any historical set with equal value is field-relation support, not an exact per-draw/per-set link.",
+    "source": "GET /v2/gacha/packs/pandora-48/pull-history?limit=100 snapshot 2026-12-15"
    },
    {
     "pack": "Gold",
     "pack_id": "0x6c2cb6f547d4470786186cac4808dd04ef30f1eb71a94347129d20f5770fb403",
     "sample_size": 100,
-    "present_in_completed_fair_sets": 98,
-    "exact_valueInUsd_equals_draw_bbbv": 96,
-    "value_differs_from_all_historical_sets": 2,
-    "not_yet_in_completed_fair_sets": 2,
-    "mismatch_examples": [
-     {
-      "name": "#331 Charizard ex",
-      "draw_bbbv_cents": 11041,
-      "fair_values_by_latest_sets": [
-       [
-        165,
-        10699
-       ],
-       [
-        157,
-        10699
-       ],
-       [
-        147,
-        10699
-       ]
-      ]
-     },
-     {
-      "name": "#76 Galarian Zapdos V",
-      "draw_bbbv_cents": 12054,
-      "fair_values_by_latest_sets": [
-       [
-        151,
-        10006
-       ],
-       [
-        147,
-        10318
-       ],
-       [
-        144,
-        10318
-       ]
-      ]
-     }
-    ],
-    "source": "GET /v2/gacha/packs/pandora-88-plus/pull-history?limit=100 snapshot 2026-12-15",
+    "present_in_completed_fair_sets": 100,
+    "exact_valueInUsd_equals_draw_bbbv": 100,
+    "value_differs_from_all_historical_sets": 0,
+    "not_yet_in_completed_fair_sets": 0,
+    "mismatch_examples": [],
     "match_method": "same_token_id_value_equal_in_any_completed_historical_set",
-    "limitation": "Public pull-history has no checkoutId or Set ID; matching against any historical set with equal value is field-relation support, not an exact per-draw/per-set link."
+    "limitation": "Public pull-history has no checkoutId or Set ID; matching against any historical set with equal value is field-relation support, not an exact per-draw/per-set link.",
+    "source": "GET /v2/gacha/packs/pandora-88-plus/pull-history?limit=100 snapshot 2026-12-15"
    },
    {
     "pack": "Storm",
     "pack_id": "0x08279a1a8f3e2c9e913f736d19af3c373360e1dd53fbb07f303dd4433dba56e2",
     "sample_size": 100,
     "present_in_completed_fair_sets": 100,
-    "exact_valueInUsd_equals_draw_bbbv": 99,
-    "value_differs_from_all_historical_sets": 1,
+    "exact_valueInUsd_equals_draw_bbbv": 100,
+    "value_differs_from_all_historical_sets": 0,
     "not_yet_in_completed_fair_sets": 0,
-    "mismatch_examples": [
-     {
-      "name": "#84 Acerola's Mischief",
-      "draw_bbbv_cents": 7510,
-      "fair_values_by_latest_sets": [
-       [
-        15,
-        8757
-       ]
-      ]
-     }
-    ],
-    "source": "GET /v2/gacha/packs/pandora-pro-184/pull-history?limit=100 snapshot 2026-12-15",
+    "mismatch_examples": [],
     "match_method": "same_token_id_value_equal_in_any_completed_historical_set",
-    "limitation": "Public pull-history has no checkoutId or Set ID; matching against any historical set with equal value is field-relation support, not an exact per-draw/per-set link."
+    "limitation": "Public pull-history has no checkoutId or Set ID; matching against any historical set with equal value is field-relation support, not an exact per-draw/per-set link.",
+    "source": "GET /v2/gacha/packs/pandora-pro-184/pull-history?limit=100 snapshot 2026-12-15"
    }
   ],
+  "public_draw_history_match_limitation": "Public pull-history samples expose tokenId/name/tier/BBBV but no checkoutId or Set ID. The existing sample check counts a match when the same tokenId has an equal Fair valueInUsd in any completed historical set; this is not an exact per-draw or per-set linkage and is retained as a documented model limitation.",
   "public_catalog_content_samples": [
    {
     "pack": "Bronze",
     "pack_id": "0xcf11308cc7c642554a781b039a63a542c2f20b36f904b5b6981d48a2f76a5f90",
     "sample_size": 100,
     "sample_description": "first 100 entries of public pack-content catalog preview (not full 5k-16k catalog)",
-    "present_in_completed_fair_sets": 62,
-    "catalog_bbbv_equals_some_historical_valueInUsd": 49,
+    "present_in_completed_fair_sets": 63,
+    "catalog_bbbv_equals_some_historical_valueInUsd": 50,
     "note": "Current catalog BBBV can refresh when a token re-enters a later set; set-time Fair valueInUsd stays fixed per set."
    },
    {
@@ -176,8 +129,8 @@
     "pack_id": "0x4de1e3c158c8630faa2db4e6c5250933188c4990ba30640a44a41eb6732d257d",
     "sample_size": 100,
     "sample_description": "first 100 entries of public pack-content catalog preview (not full 5k-16k catalog)",
-    "present_in_completed_fair_sets": 66,
-    "catalog_bbbv_equals_some_historical_valueInUsd": 50,
+    "present_in_completed_fair_sets": 68,
+    "catalog_bbbv_equals_some_historical_valueInUsd": 52,
     "note": "Current catalog BBBV can refresh when a token re-enters a later set; set-time Fair valueInUsd stays fixed per set."
    },
    {
@@ -185,8 +138,8 @@
     "pack_id": "0x6c2cb6f547d4470786186cac4808dd04ef30f1eb71a94347129d20f5770fb403",
     "sample_size": 100,
     "sample_description": "first 100 entries of public pack-content catalog preview (not full 5k-16k catalog)",
-    "present_in_completed_fair_sets": 62,
-    "catalog_bbbv_equals_some_historical_valueInUsd": 50,
+    "present_in_completed_fair_sets": 63,
+    "catalog_bbbv_equals_some_historical_valueInUsd": 52,
     "note": "Current catalog BBBV can refresh when a token re-enters a later set; set-time Fair valueInUsd stays fixed per set."
    },
    {
@@ -194,8 +147,8 @@
     "pack_id": "0x08279a1a8f3e2c9e913f736d19af3c373360e1dd53fbb07f303dd4433dba56e2",
     "sample_size": 100,
     "sample_description": "first 100 entries of public pack-content catalog preview (not full 5k-16k catalog)",
-    "present_in_completed_fair_sets": 86,
-    "catalog_bbbv_equals_some_historical_valueInUsd": 73,
+    "present_in_completed_fair_sets": 88,
+    "catalog_bbbv_equals_some_historical_valueInUsd": 78,
     "note": "Current catalog BBBV can refresh when a token re-enters a later set; set-time Fair valueInUsd stays fixed per set."
    }
   ],
@@ -212,8 +165,7 @@
     "Storm": 5
    },
    "status": "verified_targeted_sample_only"
-  },
-  "public_draw_history_match_limitation": "Public pull-history samples expose tokenId/name/tier/BBBV but no checkoutId or Set ID. The existing sample check counts a match when the same tokenId has an equal Fair valueInUsd in any completed historical set; this is not an exact per-draw or per-set linkage and is retained as a documented model limitation."
+  }
  },
  "pack_conclusions": [
   {

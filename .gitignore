@@ -6,3 +6,4 @@ __pycache__/
 *.parquet
 raw-check.json
 *.ipynb
+scripts/multi_pack/*.so
