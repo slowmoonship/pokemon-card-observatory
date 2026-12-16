@@ -302,17 +302,34 @@ def main():
                 and repo_version == last.get("data_version") and not args.dry_run):
             existing_state = last.get("state") or {}
             published_state = existing_state if (existing_state.get("sha") and existing_state.get("branch") == args.state_branch) else None
-            if not args.no_publish and published_state is None:
-                pub_cmd = [sys.executable, "-B", str(SCRIPTS / "core_state.py"), "publish",
-                           "--repo", str(repo), "--branch", args.state_branch, "--remote", args.remote,
-                           "--metrics-out", str(run_dir / "state-publish.json")]
-                if args.allow_production_switch:
-                    pub_cmd += ["--allow-production-switch"]
-                r = step("core_state_publish", pub_cmd, 300)
-                if r["rc"] != 0:
-                    log_tail = (run_dir / "core_state_publish.log").read_text(errors="replace")[-1200:]
-                    return fail("core_state_publish", f"candidate state publish failed: {log_tail}", 5, "candidate_state_publish_failed")
-                published_state = load(run_dir / "state-publish.json")
+            if not args.no_publish:
+                if published_state is None:
+                    pub_cmd = [sys.executable, "-B", str(SCRIPTS / "core_state.py"), "publish",
+                               "--repo", str(repo), "--branch", args.state_branch, "--remote", args.remote,
+                               "--metrics-out", str(run_dir / "state-publish.json")]
+                    if args.allow_production_switch:
+                        pub_cmd += ["--allow-production-switch"]
+                    r = step("core_state_publish", pub_cmd, 300)
+                    if r["rc"] != 0:
+                        log_tail = (run_dir / "core_state_publish.log").read_text(errors="replace")[-1200:]
+                        return fail("core_state_publish", f"candidate state publish failed: {log_tail}", 5, "candidate_state_publish_failed")
+                    published_state = load(run_dir / "state-publish.json")
+                else:
+                    # Idempotent skip still independently verifies the remote branch SHA,
+                    # manifest and full state tree instead of trusting local Git objects.
+                    verify_cmd = [sys.executable, "-B", str(SCRIPTS / "core_state.py"), "verify-remote",
+                                  "--repo", str(repo), "--branch", args.state_branch, "--remote", args.remote,
+                                  "--expected-sha", str(published_state.get("sha") or ""),
+                                  "--expected-data-version", str(last.get("data_version") or ""),
+                                  "--metrics-out", str(run_dir / "state-publish.json")]
+                    r = step("core_state_verify_remote", verify_cmd, 300)
+                    if r["rc"] != 0:
+                        log_tail = (run_dir / "core_state_verify_remote.log").read_text(errors="replace")[-1200:]
+                        return fail("core_state_verify_remote", f"remote state verification failed: {log_tail}", 5, "candidate_state_remote_verification_failed")
+                    checked = load(run_dir / "state-publish.json")
+                    published_state = {**published_state, "remote_state_verified": True,
+                                       "sha": checked.get("sha", published_state.get("sha")),
+                                       "remote_summary": checked.get("summary")}
                 last["state"] = published_state
                 write_json(last_path, last)
             report["unchanged"] = True
@@ -320,6 +337,7 @@ def main():
             report["dates"] = last.get("dates")
             report["previous_state"] = published_state or existing_state
             report["state"] = published_state or existing_state
+            report["remote_state_verified"] = bool((published_state or existing_state).get("remote_state_verified")) if not args.no_publish else None
             report["message"] = "no data changes since last verified update; idempotent no-op"
             write_json(run_dir / "run-report.json", report)
             if args.metrics_out:

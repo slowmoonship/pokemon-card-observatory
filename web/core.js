@@ -585,15 +585,26 @@ function renderGlobal(data) {
   const days = data.daily || [];
   const maxDay = Math.max(1, ...days.map(d => d.total || 0));
   const colors = { bronze: "#6f8f73", silver: "#8aa5b8", gold: "#caa25d", lucky: "#91495d", storm: "#7c6f9c" };
+  const incompleteDay = day => day.incomplete === true || day.complete === false;
+  const incompleteNoteZh = "不完整当日（UTC 尚未结束）";
+  const incompleteNoteEn = "Incomplete UTC day (not ended)";
   const bars = days.map(day => {
     const total = day.total || 0;
     const h = Math.max(total ? 2 : 0, total / maxDay * 100);
+    const partial = incompleteDay(day);
+    const partialNote = partial ? ` · ${tr(incompleteNoteZh, incompleteNoteEn)}` : "";
     const segments = packs.map(pack => `<span style="height:${total ? (day[pack.key] / total * h).toFixed(2) : 0}%;background:${colors[pack.key]}" title="${text(day.date)} · ${text(pack.binance_name)}: ${num(day[pack.key])}"></span>`).join("");
-    return `<span class="day-bar" title="${text(day.date)} · ${num(total)} ${tr("抽", "draws")} · ${num(day.event_recorded_usdt, 2)} USDT" aria-label="${text(day.date)} ${num(total)} ${tr("抽", "draws")}">${segments}</span>`;
+    return `<span class="day-bar${partial ? " incomplete-day" : ""}" title="${text(day.date)} · ${num(total)} ${tr("抽", "draws")} · ${num(day.event_recorded_usdt, 2)} USDT${partialNote}" aria-label="${text(day.date)} ${num(total)} ${tr("抽", "draws")}${partialNote}">${segments}</span>`;
   }).join("");
   const legend = packs.map(pack => `<span class="legend-item"><i style="background:${colors[pack.key]}"></i>${text(pack.binance_name)}</span>`).join("");
   const dayLabels = days.length ? `${days[0].date} → ${days[days.length - 1].date}` : "—";
-  const dailyTable = days.map(day => `<tr><th>${text(day.date)}</th>${packs.map(pack => `<td>${num(day[pack.key])}</td>`).join("")}<td>${num(day.total)}</td><td>${num(day.event_recorded_usdt, 2)}</td></tr>`).join("");
+  const hasIncompleteDay = days.some(incompleteDay);
+  const incompleteScope = hasIncompleteDay ? ` · ${tr("最后一根柱为尚未结束的 UTC 日期（不完整当日），不代表完整日数据。", "The final bar is the ongoing UTC day (incomplete), not a full-day total.")}` : "";
+  const dailyTable = days.map(day => {
+    const partial = incompleteDay(day);
+    const dateCell = `<th>${text(day.date)}${partial ? ` <span class="incomplete-tag">${tr(incompleteNoteZh, incompleteNoteEn)}</span>` : ""}</th>`;
+    return `<tr${partial ? ' class="incomplete-row"' : ""}>${dateCell}${packs.map(pack => `<td>${num(day[pack.key])}</td>`).join("")}<td>${num(day.total)}</td><td>${num(day.event_recorded_usdt, 2)}</td></tr>`;
+  }).join("");
   document.querySelector("#main").innerHTML = `<div class="page-heading"><div><h1>${tr("全局统计", "Global Stats")}</h1><p class="scope">${tr("五个核心宝可梦卡包 · Binance Wallet 渠道 · CheckoutSuccess 事件 · 观测 " + data.observed_on, "Five core Pokémon packs · Binance Wallet channel · CheckoutSuccess events · observed " + data.observed_on)}</p></div></div>
     <dl class="metric-grid global-metrics">
       <div><dt>${tr("币安渠道历史抽取", "Binance-channel historical draws")}</dt><dd>${num(data.totals.binance_draws)}</dd></div>
@@ -619,7 +630,7 @@ function renderGlobal(data) {
     </div>
     <section class="panel daily-panel">
       <div class="section-head"><div><p class="eyebrow">${tr("每日抽取趋势", "Daily draw trend")}</p><h2>${tr("每天抽了多少？", "How many draws per day?")}</h2></div></div>
-      <p class="scope-line">${dayLabels} · ${tr("按 UTC 日期汇总 CheckoutSuccess 事件里的抽取数量；悬浮或展开表格看具体数字。", "UTC daily totals of draws in CheckoutSuccess events; hover or open the table for exact numbers.")}</p>
+      <p class="scope-line">${dayLabels} · ${tr("按 UTC 日期汇总 CheckoutSuccess 事件里的抽取数量；悬浮或展开表格看具体数字。", "UTC daily totals of draws in CheckoutSuccess events; hover or open the table for exact numbers.")}${incompleteScope}</p>
       <div class="legend-row">${legend}</div>
       <div class="daily-chart" role="img" aria-label="${tr("每日抽取趋势图", "Daily draw trend chart")}">${bars}</div>
       <details class="fold secondary compact-fold"><summary><span>${tr("查看每日明细表", "Show daily table")}</span><small>${days.length} ${tr("天", "days")}</small></summary><div class="fold-body table-scroll" tabindex="0"><table class="evidence-table daily-table"><thead><tr><th>${tr("日期", "Date")}</th>${packs.map(p => `<th>${text(p.binance_name)}</th>`).join("")}<th>${tr("合计", "Total")}</th><th>${tr("事件金额", "Event amount")}</th></tr></thead><tbody>${dailyTable}</tbody></table></div></details>

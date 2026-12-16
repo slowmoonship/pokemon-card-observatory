@@ -148,6 +148,19 @@ def validate_document_set(documents, manifest=None, files=None):
         problems.append("bad global projection")
     if sum(p.get("binance_draws", 0) for p in glob.get("packs", [])) != (glob.get("totals") or {}).get("binance_draws"):
         problems.append("global totals mismatch")
+    daily_rows = glob.get("daily") or []
+    for i, row in enumerate(daily_rows):
+        if not isinstance(row.get("incomplete"), bool) or not isinstance(row.get("complete"), bool) or row.get("incomplete") == row.get("complete"):
+            problems.append(f"core-global.daily[{i}] missing incomplete/complete flags")
+        if i < len(daily_rows) - 1 and row.get("incomplete"):
+            problems.append("only the final UTC day may be marked incomplete")
+    if daily_rows:
+        covered_day = (packs.get("dates") or {}).get("chain_event_covered_through_day")
+        last_row = daily_rows[-1]
+        if last_row.get("incomplete") and last_row.get("date") != covered_day:
+            problems.append("incomplete day must match chain_event_covered_through_day")
+        if not last_row.get("incomplete") and last_row.get("date") == covered_day:
+            problems.append("ongoing UTC day must be marked incomplete")
     # dates must be distinguishable and derived, not a single fixed placeholder
     dates = packs.get("dates") or {}
     required_dates = ("chain_event_covered_through_block", "chain_event_covered_through_day",
@@ -386,6 +399,66 @@ def _git(cwd, *args, raw=None, env=None):
     base_env.update(env or {})
     return subprocess.check_output(["git", *args], cwd=cwd, input=raw, env=base_env, timeout=90).decode().strip()
 
+def _resolve_remote(repo, remote):
+    try:
+        resolved = subprocess.check_output(["git", "-C", str(repo), "remote", "get-url", remote], stderr=subprocess.DEVNULL).decode().strip()
+        if resolved:
+            return resolved
+    except Exception:
+        pass
+    return remote
+
+
+def _manifest_listing(manifest):
+    return {f["path"]: (f.get("sha256"), f.get("bytes")) for f in manifest.get("files", [])}
+
+
+def verify_remote_state(repo, branch, remote, expected_sha=None, expected_data_version=None, expected_manifest=None):
+    """Independently read the remote branch SHA/tree/manifest and validate the fetched state.
+
+    This never trusts local Git objects or the working tree: it resolves the remote ref,
+    fetches it into a fresh temporary repository, extracts the fetched tree and runs the
+    full field/hash/size/date validation on those bytes.
+    """
+    if not re.fullmatch(r"[A-Za-z0-9._/-]+", branch):
+        raise ValueError(f"invalid state branch name: {branch}")
+    remote_target = _resolve_remote(repo, remote)
+    remote_ref = f"refs/heads/{branch}"
+    with tempfile.TemporaryDirectory(prefix="core-state-remote-verify-") as td:
+        td = Path(td)
+        work = td / "git"
+        work.mkdir()
+        _git(work, "init", "-q")
+        ls = _git(work, "ls-remote", "--heads", remote_target, remote_ref)
+        rows = [line.split() for line in ls.splitlines() if line.strip()]
+        match = next((r for r in rows if len(r) >= 2 and r[1] == remote_ref), None)
+        if not match:
+            raise ValueError(f"remote state branch missing: {remote_ref}")
+        remote_sha = match[0]
+        if expected_sha and remote_sha != expected_sha:
+            raise ValueError(f"remote state sha mismatch: expected {expected_sha}, got {remote_sha}")
+        _git(work, "fetch", "-q", "--no-tags", "--depth=1", remote_target, remote_ref)
+        fetched = _git(work, "rev-parse", "FETCH_HEAD")
+        if fetched != remote_sha:
+            raise ValueError(f"remote branch moved while verifying: ls-remote {remote_sha}, fetched {fetched}")
+        verify_dir = td / "remote-tree"
+        verify_dir.mkdir()
+        archive = subprocess.check_output(["git", "-C", str(work), "archive", fetched])
+        subprocess.run(["tar", "-x", "-C", str(verify_dir)], input=archive, check=True)
+        remote_summary = verify_state_dir(verify_dir, expected_sha=remote_sha)
+        remote_manifest = load(verify_dir / "manifest.json")
+        if expected_data_version and remote_manifest.get("data_version") != expected_data_version:
+            raise ValueError(f"remote data_version mismatch: expected {expected_data_version}, got {remote_manifest.get('data_version')}")
+        if expected_manifest is not None:
+            if (remote_manifest.get("data_version") != expected_manifest.get("data_version")
+                    or remote_manifest.get("dates") != expected_manifest.get("dates")
+                    or remote_manifest.get("resources") != expected_manifest.get("resources")
+                    or _manifest_listing(remote_manifest) != _manifest_listing(expected_manifest)):
+                raise ValueError("remote manifest does not match the verified local state")
+        return {"remote_sha": remote_sha, "branch": branch, "manifest": remote_manifest,
+                "summary": remote_summary, "remote_state_verified": True}
+
+
 def publish_state(repo, branch, remote, message=None, out_dir=None, allow_production=False):
     repo = Path(repo)
     if not re.fullmatch(r"[A-Za-z0-9._/-]+", branch) or branch in ("main", "master", "binance-state", "obs-state"):
@@ -401,13 +474,7 @@ def publish_state(repo, branch, remote, message=None, out_dir=None, allow_produc
         work.mkdir()
         _git(work, "init", "-q")
         remote_ref = f"refs/heads/{branch}"
-        remote_target = remote
-        try:
-            resolved = subprocess.check_output(["git", "-C", str(repo), "remote", "get-url", remote], stderr=subprocess.DEVNULL).decode().strip()
-            if resolved:
-                remote_target = resolved
-        except Exception:
-            pass
+        remote_target = _resolve_remote(repo, remote)
         ls = _git(work, "ls-remote", "--heads", remote_target, remote_ref)
         parent = None
         if ls.strip():
@@ -417,12 +484,17 @@ def publish_state(repo, branch, remote, message=None, out_dir=None, allow_produc
             old_manifest = json.loads(old_manifest_raw)
             if old_manifest.get("data_version") == new_version:
                 # Idempotent: same data version must imply identical data content.
-                old_listed = {f["path"]: (f.get("sha256"), f.get("bytes")) for f in old_manifest.get("files", [])}
-                new_listed = {f["path"]: (f.get("sha256"), f.get("bytes")) for f in manifest.get("files", [])}
+                old_listed = _manifest_listing(old_manifest)
+                new_listed = _manifest_listing(manifest)
                 same = (old_listed == new_listed and old_manifest.get("dates") == manifest.get("dates")
                         and old_manifest.get("resources") == manifest.get("resources"))
                 if same:
-                    return {"pushed": False, "reason": "unchanged_data_version", "sha": parent, "branch": branch, "manifest": manifest, "summary": summary}
+                    # Even when skipping the push, confirm the remote branch/SHA/manifest is valid.
+                    remote_check = verify_remote_state(repo, branch, remote, expected_sha=parent,
+                                                       expected_data_version=new_version, expected_manifest=manifest)
+                    return {"pushed": False, "reason": "unchanged_data_version", "sha": remote_check["remote_sha"],
+                            "branch": branch, "manifest": remote_check["manifest"], "summary": remote_check["summary"],
+                            "remote_state_verified": True}
                 # The three core JSON files and all image assets must be byte-identical for the
                 # same data_version. Only derived manifest/image-index metadata may be refreshed.
                 core_same = all(old_listed.get(name) == new_listed.get(name) for name in CORE_FILES)
@@ -446,14 +518,12 @@ def publish_state(repo, branch, remote, message=None, out_dir=None, allow_produc
         args += ["-m", message or f"Publish five-pack public state {new_version}"]
         commit = _git(work, *args)
         _git(work, "push", remote_target, f"{commit}:{remote_ref}")
-        # Verify remote by fetching exact commit and validating its tree.
-        verify_dir = tmp / "remote-verify"
-        verify_dir.mkdir()
-        archive = subprocess.check_output(["git", "-C", str(work), "archive", commit])
-        subprocess.run(["tar", "-x", "-C", str(verify_dir)], input=archive, check=True)
-        remote_summary = verify_state_dir(verify_dir, expected_sha=commit)
-        return {"pushed": True, "sha": commit, "parent": parent, "branch": branch, "manifest": manifest,
-                "summary": remote_summary, "remote_state_verified": True}
+        # Read the branch SHA, manifest and full tree back from the remote independently.
+        remote_check = verify_remote_state(repo, branch, remote, expected_sha=commit,
+                                           expected_data_version=new_version, expected_manifest=manifest)
+        return {"pushed": True, "sha": remote_check["remote_sha"], "parent": parent, "branch": branch,
+                "manifest": remote_check["manifest"], "summary": remote_check["summary"],
+                "remote_state_verified": True}
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
@@ -462,6 +532,10 @@ def main():
     b.add_argument("--repo", default=str(ROOT)); b.add_argument("--out", required=True); b.add_argument("--metrics-out", default="")
     v = sub.add_parser("verify")
     v.add_argument("--dir", required=True); v.add_argument("--expected-sha", default=""); v.add_argument("--metrics-out", default="")
+    vr = sub.add_parser("verify-remote")
+    vr.add_argument("--repo", default=str(ROOT)); vr.add_argument("--branch", default="core-state-candidate")
+    vr.add_argument("--remote", default="origin"); vr.add_argument("--expected-sha", default="")
+    vr.add_argument("--expected-data-version", default=""); vr.add_argument("--metrics-out", default="")
     p = sub.add_parser("publish")
     p.add_argument("--repo", default=str(ROOT)); p.add_argument("--branch", default="core-state-candidate")
     p.add_argument("--remote", default="origin"); p.add_argument("--message", default="")
@@ -476,6 +550,12 @@ def main():
         elif args.command == "verify":
             summary = verify_state_dir(args.dir, expected_sha=args.expected_sha or None)
             result = {"ok": True, **summary}
+        elif args.command == "verify-remote":
+            checked = verify_remote_state(args.repo, args.branch, args.remote, expected_sha=args.expected_sha or None,
+                                          expected_data_version=args.expected_data_version or None)
+            result = {"ok": True, "remote_state_verified": True, "sha": checked["remote_sha"],
+                      "branch": checked["branch"], "summary": checked["summary"],
+                      "data_version": checked["manifest"].get("data_version")}
         else:
             result = publish_state(args.repo, args.branch, args.remote, message=args.message or None,
                                    out_dir=args.save_dir or None, allow_production=args.allow_production_switch)

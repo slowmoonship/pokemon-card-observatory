@@ -204,6 +204,9 @@ code { padding: 1px 4px; border-radius: 4px; background: #f1f2e9; font-size: .75
 .daily-chart { display: flex; align-items: flex-end; gap: 2px; height: 168px; padding: 6px 2px 0; border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; background: linear-gradient(#fbfaf4, #fffdf6); overflow: hidden; }
 .day-bar { flex: 1 1 0; min-width: 2px; height: 100%; display: flex; flex-direction: column-reverse; justify-content: flex-start; overflow: hidden; border-radius: 2px 2px 0 0; background: #ecefe4; }
 .day-bar span { display: block; width: 100%; min-height: 0; }
+.day-bar.incomplete-day { outline: 1px dashed #b9772f; outline-offset: -1px; opacity: .72; }
+.incomplete-tag { display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 999px; background: #fbefd9; color: #8a5318; font-size: .68rem; font-weight: 600; white-space: nowrap; }
+.incomplete-row th { color: #8a5318; }
 .scope-panel { margin-top: 16px; }
 .note-list { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: .77rem; line-height: 1.45; }
 

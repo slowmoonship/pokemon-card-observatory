@@ -133,6 +133,30 @@ class DynamicArtifactTest(unittest.TestCase):
         date_only = {dates[k] for k in ("chain_event_covered_through_day", "completed_sets_latest_draw_day", "fair_snapshot_collected_on", "official_config_observed_on") if dates.get(k)}
         self.assertGreaterEqual(len(date_only), 2)
 
+    def test_daily_trend_marks_ongoing_utc_day_as_incomplete(self):
+        days = self.glob["daily"]
+        self.assertTrue(days)
+        covered_day = self.glob["dates"]["chain_event_covered_through_day"]
+        for i, row in enumerate(days):
+            self.assertIsInstance(row["incomplete"], bool)
+            self.assertIsInstance(row["complete"], bool)
+            self.assertNotEqual(row["incomplete"], row["complete"])
+            if i < len(days) - 1:
+                self.assertFalse(row["incomplete"], row["date"])
+                self.assertTrue(row["complete"], row["date"])
+        last = days[-1]
+        if last["date"] == covered_day:
+            self.assertTrue(last["incomplete"])
+            self.assertFalse(last["complete"])
+        else:
+            self.assertTrue(last["complete"])
+        self.assertTrue(any("不完整当日" in n for n in self.glob["notes"]))
+        frontend = (ROOT / "web/core.js").read_text()
+        self.assertIn("incomplete-day", frontend)
+        self.assertIn("不完整当日", frontend)
+        self.assertIn("Incomplete UTC day", frontend)
+        self.assertIn("incompleteScope", frontend)
+
     def test_mean_return_uses_raw_precision_not_rounded_display_amounts(self):
         for row in self.product["comparison"]:
             if row["key"] == "lucky":

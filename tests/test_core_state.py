@@ -97,6 +97,15 @@ class CoreStateTest(unittest.TestCase):
         (d / "notes.txt").write_text("unrelated cache")
         with self.assertRaises(ValueError):
             core_state.verify_state_dir(d)
+        # 7. ongoing UTC day without incomplete marking is rejected
+        d = self.copy_state("missing-incomplete-flag")
+        doc = json.loads((d / "core-global.json").read_text())
+        if doc["daily"] and doc["daily"][-1]["date"] == doc["dates"]["chain_event_covered_through_day"]:
+            doc["daily"][-1]["incomplete"] = False
+            doc["daily"][-1]["complete"] = True
+            (d / "core-global.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
+            with self.assertRaises(ValueError):
+                core_state.verify_state_dir(d)
 
     def test_offline_prepare_from_pinned_state_and_date_consistency(self):
         with tempfile.TemporaryDirectory() as td:
@@ -138,8 +147,32 @@ class CoreStateTest(unittest.TestCase):
             self.assertFalse(second["pushed"])
             self.assertEqual(second["reason"], "unchanged_data_version")
             self.assertEqual(second["sha"], first["sha"])
+            self.assertTrue(second["remote_state_verified"])
             head = subprocess.check_output(["git", "-C", str(remote), "rev-parse", "core-state-candidate"]).decode().strip()
             self.assertEqual(head, first["sha"])
+            # Independent remote verification works directly too.
+            checked = core_state.verify_remote_state(ROOT, "core-state-candidate", str(remote), expected_sha=first["sha"])
+            self.assertTrue(checked["remote_state_verified"])
+            self.assertEqual(checked["manifest"]["data_version"], first["summary"]["data_version"])
+            # If the remote tree is tampered with while keeping the same data_version,
+            # both the idempotent skip path and remote verification must fail.
+            work = Path(td) / "tamper"
+            work.mkdir()
+            subprocess.run(["git", "init", "-q"], cwd=work, check=True)
+            subprocess.run(["git", "fetch", "-q", "--depth=1", str(remote), "core-state-candidate"], cwd=work, check=True)
+            subprocess.run(["git", "checkout", "-q", "FETCH_HEAD"], cwd=work, check=True)
+            core = work / "core-packs.json"
+            data = core.read_bytes()
+            core.write_bytes(data[:-1] + b" ")
+            subprocess.run(["git", "config", "user.email", "test@example.invalid"], cwd=work, check=True)
+            subprocess.run(["git", "config", "user.name", "test"], cwd=work, check=True)
+            subprocess.run(["git", "add", "-A"], cwd=work, check=True)
+            subprocess.run(["git", "commit", "-q", "-m", "tamper"], cwd=work, check=True)
+            subprocess.run(["git", "push", "-q", str(remote), "HEAD:refs/heads/core-state-candidate"], cwd=work, check=True)
+            with self.assertRaises(ValueError):
+                core_state.publish_state(ROOT, "core-state-candidate", str(remote))
+            with self.assertRaises(ValueError):
+                core_state.verify_remote_state(ROOT, "core-state-candidate", str(remote))
             # Production core-state branch remains guarded behind an explicit switch flag.
             with self.assertRaises(ValueError):
                 core_state.publish_state(ROOT, "core-state", str(remote))

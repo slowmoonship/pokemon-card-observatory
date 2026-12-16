@@ -1363,11 +1363,17 @@ def build_global(repo, evidence, cfg, dates):
             "first_day": t["first_day"],
             "last_day": t["last_day"],
         })
-    # full date range from earliest to latest day present
+    # full date range from earliest to latest day present.
+    # The UTC day containing the latest scanned block is still ongoing unless coverage
+    # has moved beyond it; mark it explicitly so partial-day totals are never read as
+    # a complete UTC day.
+    covered_day = dates.get("chain_event_covered_through_day")
     if daily_map:
         from datetime import date, timedelta
         first = date.fromisoformat(min(daily_map))
         last = date.fromisoformat(max(daily_map))
+        if not covered_day:
+            covered_day = last.isoformat()
         daily = []
         day = first
         while day <= last:
@@ -1381,6 +1387,9 @@ def build_global(repo, evidence, cfg, dates):
                 total += n
             item["total"] = total
             item["event_recorded_usdt"] = round(row["_amount_wei"] / 10**18, 4) if row else 0
+            incomplete = ds >= covered_day
+            item["incomplete"] = incomplete
+            item["complete"] = not incomplete
             daily.append(item)
             day += timedelta(days=1)
     else:
@@ -1421,6 +1430,7 @@ def build_global(repo, evidence, cfg, dates):
             "事件记录金额来自 CheckoutSuccess 的 cost 字段，未逐笔与 USDT Transfer 对账，不等同于已核验的实际付款到账。",
             "共享付款代理合约同时服务多个卡包与渠道；这里明确限定为五个核心卡包与 Binance Wallet 渠道标签。",
             "抽取数量按事件中的 count（抽数）汇总；付款笔数按 CheckoutSuccess 事件条数汇总。",
+            "尚未结束的 UTC 当日标记为不完整当日（incomplete=true），该日数据不代表完整日数据。",
             "官方公开快照观测时间与链上事件扫描时间分开；本页展示的是历史事件聚合，不是当前剩余卡池概率。",
         ],
     }
