@@ -1,6 +1,6 @@
 # V1.1.0 RELEASE-READY 运维与发布手册（五卡包）
 
-状态：V1.1.0 RELEASE-FINAL 上线修正完成，待执行正式 core-state 发布、PR #9 合并与 Pages 部署（本轮执行记录随后更新）。上线修正前正式站为 V1.0.1（`main f6aaebc` / `binance-state 9239ec4`）。
+状态：V1.1.0 已正式发布并转入日常维护。正式网站 https://slowmoonship.github.io/pokemon-card-observatory/ ，Release https://github.com/slowmoonship/pokemon-card-observatory/releases/tag/v1.1.0 。初始发布 core-state `28f8c649a41b8befd971e98f487bbba05f68bf3d`（`data_version=v1.1.0-8d024fe52ddc1fec`）；首次真实每日更新后最新状态与截止时间见第 9 节。
 
 ## 1. 旧版自动更新链路核对（2026-12-16 实际检查）
 
@@ -43,7 +43,7 @@ scripts/update_core.sh run --state-branch core-state-candidate
 - 只从已验证检查点增量续跑：Fair 仅刷新头部列表并下载缺失的已完成 Set；BSC 仅扫描 `covered_to+1..head-64`；SQLite 仅追加新 Set/新 CheckoutSuccess 行并更新受影响分区；不会重扫历史区块或重下全部历史数据。
 - 每步有独立超时、请求预算、重试/退避、本地锁；运行日志与指标保存在 `multi-pack-evidence/release-ready/runs/<run_id>/`，异常追加到 `release-ready/anomalies.jsonl`，最近成功状态在 `release-ready/last-update.json`。
 - Ubuntu 关机期间允许暂停；下次运行从检查点自动补齐遗漏区间。若没有数据变化（同检查点重复运行），返回幂等 no-op，不重复追加记录、不产生新状态提交。
-- 日常无人值守时可复用现有 Paseo Script 机制（不新增 Docker/常驻服务/第二套定时器）：在正式切换获批后，把旧任务命令改为固定目录下的 `scripts/update_core.sh run --state-branch core-state --allow-production-switch`（cwd 为审核后的固定 detached 目录；超时 3600 秒；退出码 3=锁冲突、4=图片/产品构建失败、5=候选状态校验或发布失败，均保留上一有效版本并写异常日志）。**本轮未修改 Paseo 任务，也未启用新命令**。AI 仅用于异常分析：数据源接口变化、卡牌身份无法匹配、官方回购规则变化、连续更新失败。
+- 日常无人值守采用现有 Paseo Automations Script 机制（不新增 Docker/常驻服务/系统定时器，不启动 AI Agent）：新任务 `job_263b5ff92c3f3f78`（每天 09:00 Asia/Shanghai，enabled=true，稳定生产目录 `/home/alex/slowmoonship/TCGCard/observatory-production`）执行 `/bin/bash scripts/update_core_scheduled.sh run`，内部固定调用正式入口 `scripts/update_core.sh run --state-branch core-state --allow-production-switch`。超时 3600000ms；退出码 0=成功/no-op，20=当日已完成跳过，3=并发锁冲突，1=有限重试耗尽失败；均写 `release-ready/anomalies.jsonl` 与运行日志。Paseo 设置 `catchUpWindowMinutes=10080`（插件原生上限 7 天）支持开机立即补跑。旧任务 `job_305faef56cfaed96` 保持 enabled=false，配置备份在 `multi-pack-evidence/release-final/paseo-rollback/`。
 
 ## 3. 数据状态保护与公开候选
 
@@ -75,14 +75,12 @@ flowchart TD
 - 过期数据防护：失败或重复 no-op 不会推进日期或推送新状态；构建只从固定 SHA 的已验证状态取数，并要求页面 `data_version`、`data_observed_on` 与 manifest 一致。
 - 回滚上一候选/正式状态：选择已验证的历史 `core-state*` commit 或状态目录，用 `core_state.py verify` 核验后以普通 revert/回退提交恢复（禁止 force push），再触发 Pages/候选构建；网站代码回滚使用 `git revert`，不使用 reset/强推。修改前数据/快照保存在 `multi-pack-evidence/release-ready/pre-snapshot/`（仓库 bundle、DB 备份、原报告与核心 JSON/SHA-256），恢复演练在隔离目录验证。
 
-## 5. 正式切换及回滚步骤（本轮未执行）
+## 5. 正式上线与回滚（已完成）
 
-1. 用户明确授权后合并 PR #9；确认候选 CI 与 `review.yml` 均通过。
-2. 将已验证状态发布为正式 `core-state`（当前脚本默认只允许候选分支，正式分支需要显式 `--allow-production-switch` 授权参数；本轮未调用），确认远端 `core-state` 可独立校验。
-3. 合并后的 `main` 运行 `pages.yml`：读取固定 SHA 的 `core-state`、`binance-state` 与 `obs-state`；`core-state` 缺失/损坏/版本不一致时 prepare 失败且不部署。
-4. 手动触发一次 Pages 发布并核对 HTTP、页面数据版本、截止日期与资源哈希；保留 `core-state` 与新页面的回滚点。
-5. 另行获批后更新 Paseo Script 任务为确定性 `update_core.sh` 命令并启用；本轮保留旧任务原样（当前暂停）。
-6. 回滚：把 `core-state` 普通回退到上一已校验提交（新提交，不强推），或回退 PR/发布提交；重新触发 Pages；如需恢复采集数据库，在隔离副本中按 `pre-snapshot` 清单恢复后重新审计。
+1. 上线前快照保存于 `multi-pack-evidence/release-final/pre-snapshot/`（代码 bundle、候选/正式公开状态、旧 Paseo 配置、旧站页面）。
+2. 上线修正后候选状态 `c216b04ad7ec83750daea2f4733e789733ac4562`（`v1.1.0-8d024fe52ddc1fec`）通过双候选 CI；正式 `core-state` `28f8c649a41b8befd971e98f487bbba05f68bf3d` 与候选 154 个数据文件/150 资源逐字节一致并从远端独立校验。
+3. PR #9 合并提交 `0d12c956a3c1ebcbd826a5f316397caf9d7edb54`；正式 Pages 部署运行 `49714735732` 成功；V1.1.0 Release 标签 `v1.1.0` 指向合并提交。
+4. 回滚：把 `core-state` 普通回退到已验证历史提交（新提交，不强推；禁止 force push），例如初始发布状态 `28f8c649a41b8befd971e98f487bbba05f68bf3d`，或 revert 代码提交；再手动触发 `pages.yml`；采集数据库恢复使用 `pre-snapshot/` 的数据库备份在隔离副本核对后重放。Paseo 回滚：禁用 `job_263b5ff92c3f3f78`，从 `paseo-rollback/jobs.before.json` 恢复旧任务配置；`config.json` 与任务配置备份均保留。
 
 ## 6. 已知数据限制
 
@@ -120,3 +118,12 @@ RELEASE-FINAL 上线修正后候选状态分支：`core-state-candidate`，commi
 - **旧统计口径修正**：全局统计统一使用事件级 `checkout_raw` 口径；当前五包 Binance Wallet 渠道为 **306,670 抽、241,300 CheckoutSuccess 事件、22,095,572 USDT 事件记录金额**（非逐笔 USDT Transfer 对账）。此前按抽展开 `checkout` 表重复计权产生的旧抽取数量、金额与事件计数不再使用；PR #9 描述与本运维文档已同步修正。
 - **每日更新与补跑**：Paseo Automations Script 任务（非 AI Agent）按 Asia/Shanghai 每天 09:00 执行稳定生产目录中的 `scripts/update_core.sh run --state-branch core-state --allow-production-switch` 入口；插件原生 catch-up 窗口用于开机立即补跑错过的运行，脚本外层负责同日成功去重、失败有限重试、并发锁与异常日志；无数据变化 no-op 计为当日完成。旧 `job_305faef56cfaed96` 暂停配置保留为回滚证据，确认新机制正常后不再启用。
 - **网站发布联动**：数据更新成功后若当日既有 Pages 构建已完成且线上仍是旧数据版本，按版本去重触发一次必要 Pages 构建；Pages 部署端按 `data_version` 跳过同版本重复部署。网站继续独立运行，不依赖 Ubuntu 在线。
+
+
+## 9. 正式运维验收结果（2026-12-16）
+
+- **首次真实每日更新**：稳定生产目录 `/home/alex/slowmoonship/TCGCard/observatory-production` 执行与 Paseo 任务相同的 `/bin/bash scripts/update_core_scheduled.sh run`；采集/构建/远端校验/Pages 触发全部成功。最新 `data_version=v1.1.0-329ed01e90926752`，正式 `core-state=2dd4177a4172e1c25397c565841c22d3faca3a3d`。数据截止：链上区块 `139627466`（`2026-12-16` UTC，未结束当日 `incomplete=true`），已完成 Set 归档 `2026-12-16`，最新抽取日 `2026-12-15`，官方配置观测 `2026-12-16T05:44:48+00:00`，聚合生成 `2026-12-16T05:49:20+00:00`。全局事件级口径：307,102 抽 / 241,654 事件 / 22,118,264 USDT。
+- **真实失败与重试记录**：首次真实执行在 `core_state_publish` 暴露 staging 目录无 `.git`/origin 解析缺陷，3 次有限尝试均失败并写入异常日志、未推进任何公开状态/页面；修复 `core_state.py` 远端解析后重跑成功（`multi-pack-evidence/release-final/acceptance/failed-attempts-state-1.json` 保留失败状态，`real-run-2.log` 保留成功记录）。
+- **Pages 联动**：真实更新后自动 `repository_dispatch` 触发运行 `49729657252`；修复 job output 映射后运行 `49729870927` 成功部署最新数据版本；再次手动触发 `49730283799` 确认同版本 `deploy` 被跳过（`deploy_needed=false`），无重复部署。
+- **Paseo 隔离验收**：`tests/test_update_schedule.py` 与全量 160 项 Python 测试、`node tests/history.mjs` 通过；Paseo 原生 `getMostRecentDueAt` 实测正常 09:00 为 `schedule`、11:30 开机为 `catch_up`、同日后重复 tick 为 null、连续 10/30 天关机后开机仍立即 `catch_up` 一次；脚本层同日再次执行真实返回 20 且 core-state/schedule-state 不变。所有验收日志位于 `multi-pack-evidence/release-final/acceptance/`。
+- **数据限制**：见第 6 节；Lucky 正式回购概率/金额保持 unknown，真实回购到账闭环样本 0，公开 pull-history 无 checkoutId/Set ID，展示卡面部分为标题解析临时版别，历史估值日期 unknown，事件记录金额未逐笔与 USDT Transfer 对账。
