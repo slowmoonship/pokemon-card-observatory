@@ -64,3 +64,11 @@ python3 -m http.server 8769 --directory _site
 - 390px 高频卡牌改为本地横向滚动（默认露出约三张至三张半），桌面保持五列；移动端比较表压缩高度且无横向溢出；删除冗余装饰文案。
 - 修正全局统计口径：使用事件级 `checkout_raw` 汇总 CheckoutSuccess 事件/抽取/事件记录金额（当前五包 Binance Wallet 渠道：306,670 抽、241,300 事件、22,095,572 USDT）；此前页面数字误用了按抽展开的 `checkout` 表导致重复计权，现与事件级口径一致。
 - 日期改为从真实来源派生：链上覆盖区块/日期、已完成 Set 归档时间/最新抽取日、Fair 快照采集日、官方配置观测时间、聚合生成时间分开记录；`site_published_at` 仅由真实部署记录写入，历史估值时间保持 `unknown`。固定 145 张图片 / 182 Gold Set 等旧常量保留在冻结基线测试中，新增动态测试覆盖增量、幂等、排序分母、图片更新与缺失未知值。
+
+
+## RELEASE-FINAL V1.1.0 上线修正（2026-12-16）
+
+- 每日抽取趋势为每个 UTC 日增加 `complete` / `incomplete`；尚未结束的 UTC 当日明确标记为不完整当日，页面与校验器均不将其视为完整日数据。
+- `core_state.py` 推送后及幂等跳过时均重新从远端读取 SHA、manifest 与完整状态树并独立校验；`update_core.py` 幂等跳过同样验证远端状态。
+- 全局统计当前口径：五包 Binance Wallet 渠道事件级 `checkout_raw` 汇总 **306,670 抽 / 241,300 事件 / 22,095,572 USDT**（事件记录金额，非逐笔 Transfer 对账）；旧重复计权数量不再传播。
+- 上线修正后公开状态 `data_version=v1.1.0-8d024fe52ddc1fec`，候选分支 `core-state-candidate` commit `c216b04ad7ec83750daea2f4733e789733ac4562`；完整回归 150 项 Python 测试与 `node tests/history.mjs` 通过。

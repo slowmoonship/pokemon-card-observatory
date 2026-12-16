@@ -1,6 +1,6 @@
 # V1.1.0 RELEASE-READY 运维与发布手册（五卡包）
 
-状态：候选版本说明。正式站仍是 V1.0.1（`main f6aaebc` / `binance-state 9239ec4`），PR #9 未合并、未部署生产、未切换正式 Paseo 自动化任务。本轮只使用候选状态分支 `core-state-candidate`。
+状态：V1.1.0 RELEASE-FINAL 上线修正完成，待执行正式 core-state 发布、PR #9 合并与 Pages 部署（本轮执行记录随后更新）。上线修正前正式站为 V1.0.1（`main f6aaebc` / `binance-state 9239ec4`）。
 
 ## 1. 旧版自动更新链路核对（2026-12-16 实际检查）
 
@@ -108,4 +108,15 @@ flowchart TD
 | 8 候选公开状态 Actions 独立构建 | PASS | `core-state-candidate` 固定 SHA + `core-candidate.yml` 离线校验/构建（不调用私有库、AI、实时图片下载，不部署） |
 | 9 恢复修改前数据与网站版本 | PASS | `pre-snapshot/` 的 7ab9e61 bundle、DB 快照、核心 JSON 与报告；隔离重建旧站核心 JSON 哈希逐字节一致，恢复 DB 为 3,716 Set / 889,881 卡位 / 950,998 事件 |
 
-候选状态分支：`core-state-candidate`，commit `4ba9aa0877d2e1e242463de59742b0991f18c7fb`，`data_version=v1.1.0-f543ca6d807416ae`；正式 `binance-state`、`obs-state`、`main` 均未切换，生产站点未部署。
+RELEASE-FINAL 上线修正后候选状态分支：`core-state-candidate`，commit `c216b04ad7ec83750daea2f4733e789733ac4562`，`data_version=v1.1.0-8d024fe52ddc1fec`（正式 core-state 与 merge/部署结果见最终报告）。修正前候选快照保留在 `multi-pack-evidence/release-final/pre-snapshot/`。
+
+
+## 8. RELEASE-FINAL 上线修正与正式运行约定（2026-12-16）
+
+仅处理三项上线修正，未增加页面功能或重建视觉体系：
+
+- **不完整 UTC 当日标注**：`build_product_data.py` 为 `core-global.json` 每个每日行写入 `complete` / `incomplete`。最新已扫描区块所在 UTC 日期 `chain_event_covered_through_day` 尚未结束，标记 `incomplete=true`、`complete=false`；历史日期为完整日。页面每日趋势柱、悬浮提示、明细表与口径说明均显示“不完整当日（UTC 尚未结束）/ Incomplete UTC day (not ended)”，明确不视为完整日数据。`core_state.py verify` 强制校验该标记与日期一致。
+- **远端状态独立校验**：`core_state.py` 推送后与幂等跳过时均通过全新临时 Git 仓库重新读取远端分支 SHA、fetch 远端树、校验 manifest、逐文件哈希/大小、资源引用、版本与日期；不再只读本地对象。新增 `core_state.py verify-remote`，`update_core.py` 幂等跳过同样调用远端独立校验。
+- **旧统计口径修正**：全局统计统一使用事件级 `checkout_raw` 口径；当前五包 Binance Wallet 渠道为 **306,670 抽、241,300 CheckoutSuccess 事件、22,095,572 USDT 事件记录金额**（非逐笔 USDT Transfer 对账）。此前按抽展开 `checkout` 表重复计权产生的旧抽取数量、金额与事件计数不再使用；PR #9 描述与本运维文档已同步修正。
+- **每日更新与补跑**：Paseo Automations Script 任务（非 AI Agent）按 Asia/Shanghai 每天 09:00 执行稳定生产目录中的 `scripts/update_core.sh run --state-branch core-state --allow-production-switch` 入口；插件原生 catch-up 窗口用于开机立即补跑错过的运行，脚本外层负责同日成功去重、失败有限重试、并发锁与异常日志；无数据变化 no-op 计为当日完成。旧 `job_305faef56cfaed96` 暂停配置保留为回滚证据，确认新机制正常后不再启用。
+- **网站发布联动**：数据更新成功后若当日既有 Pages 构建已完成且线上仍是旧数据版本，按版本去重触发一次必要 Pages 构建；Pages 部署端按 `data_version` 跳过同版本重复部署。网站继续独立运行，不依赖 Ubuntu 在线。
