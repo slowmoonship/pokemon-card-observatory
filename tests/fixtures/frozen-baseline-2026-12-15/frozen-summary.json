@@ -1,0 +1,298 @@
+{
+ "frozen_at": "2026-12-15",
+ "git_commit": "7ab9e617030a067f6973d26e9a80c29fa8c2b6ab",
+ "core_sets": {
+  "Bronze": 1504,
+  "Silver": 1663,
+  "Gold": 182,
+  "Lucky": 171,
+  "Storm": 102
+ },
+ "core_slots": {
+  "Bronze": 383961,
+  "Silver": 342759,
+  "Gold": 38128,
+  "Lucky": 55709,
+  "Storm": 39970
+ },
+ "total_fair_sets": 3716,
+ "total_fair_slots": 889881,
+ "official_observed_on": {
+  "Bronze": "2026-12-15",
+  "Silver": "2026-12-15",
+  "Gold": "2026-12-15",
+  "Lucky": "2026-12-15",
+  "Storm": "2026-12-15"
+ },
+ "active_set_ev": {
+  "Bronze": 28.64,
+  "Silver": 49.1,
+  "Gold": 89.97,
+  "Lucky": null,
+  "Storm": 188.07
+ },
+ "live_pool_max": {
+  "Bronze": 279.04,
+  "Silver": 480.96,
+  "Gold": 879.06,
+  "Lucky": null,
+  "Storm": 6300.0
+ },
+ "image_provenance": {
+  "policy": "Real Fair API graded-slab renders from the same slot/title/grade identity; no substitute Pokémon art or AI images.",
+  "unique_targets": 145,
+  "existing_reused": 134,
+  "existing_catalogue_matched": 14,
+  "existing_provisional": 120,
+  "new_targets": 11,
+  "all_targets_cached_in_repo_web_assets": 145
+ },
+ "product_manifest": {
+  "existing_reused_count": 134,
+  "new_target_count": 11,
+  "unique_target_identities": 145,
+  "downloaded_ok": 145,
+  "download_failed": 0
+ },
+ "rankings_top5": {
+  "bronze": {
+   "common_top5": [
+    "gc_03538892e939698d",
+    "gc_0fd5d2a429aee7aa",
+    "gc_aa2d77fd42df08ee",
+    "gc_40206c6ca0232376",
+    "gc_efbce66c42844c63"
+   ],
+   "high_value_top5": [
+    "gc_7694249c8d59a270",
+    "gc_cfd6ea66ffbce7fc",
+    "gc_ee2d1473bbd1ce1e",
+    "gc_4f47a25f8a1b57ef",
+    "gc_db9d3f7537464ad5"
+   ],
+   "low_value_top5": [
+    "gc_e4126c1d827ac829",
+    "gc_ef422891d803d028",
+    "gc_fcb7fb8fae92774c",
+    "gc_851aeb9fe16171b4",
+    "gc_abd4e47ebee43cfd"
+   ]
+  },
+  "silver": {
+   "common_top5": [
+    "gc_c1f895c6e3f4abc7",
+    "gc_3df596f7c4cdc120",
+    "gc_9f639fa28e537416",
+    "gc_0fd5d2a429aee7aa",
+    "gc_313c802d78127f28"
+   ],
+   "high_value_top5": [
+    "gc_a4ff1650d6f8fab2",
+    "gc_1fe3915dc057d120",
+    "gc_aa49ec76111464b6",
+    "gc_3fbb776c2832690d",
+    "gc_52a49330c2c00237"
+   ],
+   "low_value_top5": [
+    "gc_fd34b3b2354f3c7f",
+    "gc_ff7718475f5da4d1",
+    "gc_09e4b061bd4ff50d",
+    "gc_65596fb80305f50e",
+    "gc_3e0b6f75b981ab38"
+   ]
+  },
+  "gold": {
+   "common_top5": [
+    "gc_7706ba6cdf2efd5b",
+    "gc_9f6edf68a81e87f5",
+    "gc_69234974d2fe6394",
+    "gc_d43f18cbce301dc4",
+    "gc_bd031c11b38d83ad"
+   ],
+   "high_value_top5": [
+    "gc_034688170fcf6737",
+    "gc_52a49330c2c00237",
+    "gc_659efc1da1c4a8df",
+    "gc_cfd6ea66ffbce7fc",
+    "gc_afa2ec69d8fe7abd"
+   ],
+   "low_value_top5": [
+    "gc_a6d0248659089687",
+    "gc_3c20479446f3c75d",
+    "gc_c1f895c6e3f4abc7",
+    "gc_149a37e59707a0eb",
+    "gc_05f94ea16e554731"
+   ]
+  },
+  "lucky": {
+   "common_top5": [
+    "gc_1ffc0689e52deb9b",
+    "gc_a86adbe90e3282ae",
+    "gc_b13897899f794c70",
+    "gc_9f6edf68a81e87f5",
+    "gc_49f4672d76f84a57"
+   ],
+   "high_value_top5": [
+    "gc_9f758c8fb152320c",
+    "gc_afa2ec69d8fe7abd",
+    "gc_0a24116337c8b7da",
+    "gc_284bbdc3c6176118",
+    "gc_81b04ca15d23fd54"
+   ],
+   "low_value_top5": [
+    "gc_1ffc0689e52deb9b",
+    "gc_a86adbe90e3282ae",
+    "gc_00f64af5406ded19",
+    "gc_331a17b5adb32943",
+    "gc_1f2d20683b81681f"
+   ]
+  },
+  "storm": {
+   "common_top5": [
+    "gc_19922563eb9d5a07",
+    "gc_98a6eafcd4b98846",
+    "gc_aea7d5c7431ad880",
+    "gc_1ffc0689e52deb9b",
+    "gc_44dd25475590c597"
+   ],
+   "high_value_top5": [
+    "gc_fc45b9e187b53a8d",
+    "gc_86fd7c52384c0157",
+    "gc_c10d6bb651268f19",
+    "gc_3d6441fc354073d2",
+    "gc_fa7ba7c9abcbba44"
+   ],
+   "low_value_top5": [
+    "gc_e69a01ad80b66da4",
+    "gc_bd549d047e23d3c7",
+    "gc_5a183cfa4c7f3baf",
+    "gc_922dead29af47727",
+    "gc_af03c4f01c6870be"
+   ]
+  }
+ },
+ "rankings_denominators": {
+  "bronze": {
+   "historical_slots": 383961,
+   "historical_completed_sets": 1504,
+   "binance_observed_slots": 132491,
+   "all_chain_binance_draws": null
+  },
+  "silver": {
+   "historical_slots": 342759,
+   "historical_completed_sets": 1663,
+   "binance_observed_slots": 53194,
+   "all_chain_binance_draws": null
+  },
+  "gold": {
+   "historical_slots": 38128,
+   "historical_completed_sets": 182,
+   "binance_observed_slots": 29396,
+   "all_chain_binance_draws": null
+  },
+  "lucky": {
+   "historical_slots": 55709,
+   "historical_completed_sets": 171,
+   "binance_observed_slots": 54754,
+   "all_chain_binance_draws": null
+  },
+  "storm": {
+   "historical_slots": 39970,
+   "historical_completed_sets": 102,
+   "binance_observed_slots": 31915,
+   "all_chain_binance_draws": null
+  }
+ },
+ "comparison_keys": [
+  "bronze",
+  "silver",
+  "gold",
+  "lucky",
+  "storm"
+ ],
+ "comparison_rows": [
+  {
+   "key": "bronze",
+   "binance_name": "Bronze",
+   "price_usdt": 28.0,
+   "median_reference_value_usd": 24.0,
+   "first_hour_break_even_probability": 0.298463,
+   "first_hour_median_buyback_usd": 21.6,
+   "first_hour_mean_profit_usd": -1.7561,
+   "first_hour_rank": 3,
+   "in_buyback_ranking": true,
+   "buyback_unknown_reason": null,
+   "official_expected_value_metadata_usd": 28.3,
+   "historical_mean_reference_value_usd": 29.1599
+  },
+  {
+   "key": "silver",
+   "binance_name": "Silver",
+   "price_usdt": 48.0,
+   "median_reference_value_usd": 48.0,
+   "first_hour_break_even_probability": 0.344715,
+   "first_hour_median_buyback_usd": 43.2,
+   "first_hour_mean_profit_usd": -2.4957,
+   "first_hour_rank": 2,
+   "in_buyback_ranking": true,
+   "buyback_unknown_reason": null,
+   "official_expected_value_metadata_usd": 48.0,
+   "historical_mean_reference_value_usd": 50.5603
+  },
+  {
+   "key": "gold",
+   "binance_name": "Gold",
+   "price_usdt": 88.0,
+   "median_reference_value_usd": 65.0,
+   "first_hour_break_even_probability": 0.44285,
+   "first_hour_median_buyback_usd": 58.5,
+   "first_hour_mean_profit_usd": -7.0547,
+   "first_hour_rank": 1,
+   "in_buyback_ranking": true,
+   "buyback_unknown_reason": null,
+   "official_expected_value_metadata_usd": 88.97,
+   "historical_mean_reference_value_usd": 89.9392
+  },
+  {
+   "key": "lucky",
+   "binance_name": "Lucky",
+   "price_usdt": 128.0,
+   "median_reference_value_usd": 95.49,
+   "first_hour_break_even_probability": null,
+   "first_hour_median_buyback_usd": null,
+   "first_hour_mean_profit_usd": null,
+   "first_hour_rank": null,
+   "in_buyback_ranking": false,
+   "buyback_unknown_reason": "Lucky 抽中后额外价值提升机制尚未核实，正式回购模型未知。",
+   "official_expected_value_metadata_usd": null,
+   "historical_mean_reference_value_usd": 130.8436
+  },
+  {
+   "key": "storm",
+   "binance_name": "Storm",
+   "price_usdt": 184.0,
+   "median_reference_value_usd": 81.0,
+   "first_hour_break_even_probability": 0.194021,
+   "first_hour_median_buyback_usd": 72.9,
+   "first_hour_mean_profit_usd": -14.7116,
+   "first_hour_rank": 4,
+   "in_buyback_ranking": true,
+   "buyback_unknown_reason": null,
+   "official_expected_value_metadata_usd": 188.0,
+   "historical_mean_reference_value_usd": 188.0982
+  }
+ ],
+ "files_sha256": {
+  "buyback-rules.json": "7fe96a027d692ed76733105f3c0f712585bf3fb1420118e07acde1281d194f8c",
+  "core-global.json": "19885cc29cbfe3931b03ee8962f9d1d1921533c5bd690cae4f47e6bd5c995ac9",
+  "core-packs.json": "eb8b297d61c8bbec15a878532a9aa76f5e27de8dc6b3d1d5784db083146e428d",
+  "core-species.json": "a414b9842a1e22808c1d165a368eaf4833045d9be5ffbe31d255c6c9ca995e70",
+  "coverage-matrix.json": "c24be2aae01368130560530dd0dbab3de20bba358079c71e0530a46be7b5809c",
+  "official-pack-snapshots.json": "2349c8cbd78185ad9aad122a37de8782495080acae37609434ce7b6d315f1340",
+  "pack-breakeven.json": "1045ecdc9b43cb5f1720e243f0aee908538722767044f22dd7d7f3e3b35562a7",
+  "pack-comparison.json": "18ef3a32b638216ec46e819cc8aca8c829d2fdfd4ab73ddbc0ffd7ebe0174bf6",
+  "pack-registry.json": "f4bfb6b639a43b677807d2b6b2efb634babf995724315ba296e9f06c0dfac4da",
+  "product-card-images.json": "003ff1f382db567c993183b2a3aa7c41dfea673c5a3d8ba586db68d396471844",
+  "valuation-field-audit.json": "b1766b578c2893da24b5a7d64188ec5cd87db41a490d83909dcc6c978db48774"
+ }
+}

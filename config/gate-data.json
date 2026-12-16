@@ -1,0 +1,895 @@
+{
+ "version": "1.0.0-gate-data",
+ "generated_at": "2026-12-16",
+ "scope": {
+  "core_pokemon_packs": [
+   "bronze",
+   "silver",
+   "gold",
+   "lucky",
+   "storm"
+  ],
+  "excluded_from_core": {
+   "navigator_68": "One Piece; retain raw data only",
+   "captain_244": "One Piece; retain raw data only",
+   "pandora_248": "Fair research pack; no reliable Binance Wallet access evidence; not core",
+   "pandora_88_v1": "legacy $88 pack; Binance Wallet channel only 7 draws/6,254 (0.1%) vs PANDORA 88 Plus 29,694/38,486; no longer primary Binance Gold machine"
+  }
+ },
+ "core_packs": [
+  {
+   "key": "bronze",
+   "binance_name": "Bronze",
+   "binance_name_zh": "青铜包",
+   "machine_name": "PANDORA 28",
+   "machine_name_zh": "潘多拉 28",
+   "pack_id": "0xcf11308cc7c642554a781b039a63a542c2f20b36f904b5b6981d48a2f76a5f90",
+   "price_usdt": 28.0,
+   "gacha_slug": "pandora-28",
+   "historical_aliases": [
+    "PANDORA 28",
+    "潘多拉 28"
+   ],
+   "user_observation": {
+    "observed_on": "2026-12-15",
+    "price_usdt": 28.0,
+    "max_value_usd": 280.0,
+    "expected_value_usd": 28.3,
+    "community_buyback_pct": 90
+   },
+   "official_snapshot": {
+    "snapshot_date": "2026-12-16",
+    "renaiss_gacha_url": "https://www.renaiss.xyz/gacha/pandora-28",
+    "public_api_pack_url": "https://api.renaiss.xyz/v2/gacha/packs/pandora-28",
+    "public_status": "verified_public_gacha_snapshot",
+    "machine_name": "PANDORA 28",
+    "price_usdt": 28.0,
+    "expected_value_metadata_usd": 28.3,
+    "active_set_expected_value_usd": 28.61,
+    "current_live_pool_max_bbbv_usd": 280.0,
+    "current_live_pool_snapshot_count": 251,
+    "tiers": {
+     "S": {
+      "min": "18000",
+      "max": "28000"
+     },
+     "A": {
+      "min": "3600",
+      "max": "18000"
+     },
+     "B": {
+      "min": "3112",
+      "max": "3600"
+     },
+     "C": {
+      "min": "1900",
+      "max": "3112"
+     }
+    },
+    "official_tier_chances": {
+     "ev": "2861",
+     "tiers": {
+      "S": {
+       "tier": "S",
+       "chance": "UNDER-1-PERCENT"
+      },
+      "A": {
+       "tier": "A",
+       "chance": 4
+      },
+      "B": {
+       "tier": "B",
+       "chance": 40
+      },
+      "C": {
+       "tier": "C",
+       "chance": 55
+      }
+     }
+    },
+    "tier_floors_bbbv_usd": {
+     "0": 19.0,
+     "1": 31.12,
+     "2": 36.0,
+     "3": 180.0
+    },
+    "buyback_config": [
+     {
+      "buybackPercentage": 90,
+      "buybackExpiredInSeconds": 3600
+     },
+     {
+      "buybackPercentage": 85,
+      "buybackExpiredInSeconds": 86400
+     },
+     {
+      "buybackPercentage": 50,
+      "buybackExpiredInSeconds": 259200
+     }
+    ],
+    "instant_buyback_pct": 90,
+    "public_api_tiers": [
+     {
+      "tier": 3,
+      "name": "S",
+      "chance": "UNDER-1-PERCENT",
+      "priceRangeInUsd": {
+       "min": "18000",
+       "max": "28000"
+      }
+     },
+     {
+      "tier": 2,
+      "name": "A",
+      "chance": 4,
+      "priceRangeInUsd": {
+       "min": "3600",
+       "max": "18000"
+      }
+     },
+     {
+      "tier": 1,
+      "name": "B",
+      "chance": 40,
+      "priceRangeInUsd": {
+       "min": "3112",
+       "max": "3600"
+      }
+     },
+     {
+      "tier": 0,
+      "name": "C",
+      "chance": 55,
+      "priceRangeInUsd": {
+       "min": "1900",
+       "max": "3112"
+      }
+     }
+    ],
+    "public_api_active_set_expected_value_usd": 28.64,
+    "public_api_buyback_config": [
+     {
+      "buybackPercentage": 90,
+      "buybackExpiredInSeconds": 3600
+     },
+     {
+      "buybackPercentage": 85,
+      "buybackExpiredInSeconds": 86400
+     },
+     {
+      "buybackPercentage": 50,
+      "buybackExpiredInSeconds": 259200
+     }
+    ],
+    "gacha_page_or_meta_active_set_expected_value_usd": 28.65,
+    "snapshot_observed_at": "2026-12-16T02:30:49+00:00",
+    "observed_result": "refreshed_public_api_and_gacha_page"
+   }
+  },
+  {
+   "key": "silver",
+   "binance_name": "Silver",
+   "binance_name_zh": "白银包",
+   "machine_name": "PANDORA 48",
+   "machine_name_zh": "潘多拉 48",
+   "pack_id": "0x4de1e3c158c8630faa2db4e6c5250933188c4990ba30640a44a41eb6732d257d",
+   "price_usdt": 48.0,
+   "gacha_slug": "pandora-48",
+   "historical_aliases": [
+    "PANDORA 48",
+    "潘多拉 48"
+   ],
+   "user_observation": {
+    "observed_on": "2026-12-15",
+    "price_usdt": 48.0,
+    "max_value_usd": 480.96,
+    "expected_value_usd": 48.0,
+    "community_buyback_pct": 90
+   },
+   "official_snapshot": {
+    "snapshot_date": "2026-12-16",
+    "renaiss_gacha_url": "https://www.renaiss.xyz/gacha/pandora-48",
+    "public_api_pack_url": "https://api.renaiss.xyz/v2/gacha/packs/pandora-48",
+    "public_status": "verified_public_gacha_snapshot",
+    "machine_name": "PANDORA 48",
+    "price_usdt": 48.0,
+    "expected_value_metadata_usd": 48.0,
+    "active_set_expected_value_usd": 49.05,
+    "current_live_pool_max_bbbv_usd": 477.52,
+    "current_live_pool_snapshot_count": 132,
+    "tiers": {
+     "S": {
+      "min": "31000",
+      "max": "47752"
+     },
+     "A": {
+      "min": "6100",
+      "max": "31000"
+     },
+     "B": {
+      "min": "5334",
+      "max": "6100"
+     },
+     "C": {
+      "min": "3200",
+      "max": "5334"
+     }
+    },
+    "official_tier_chances": {
+     "ev": "4905",
+     "tiers": {
+      "S": {
+       "tier": "S",
+       "chance": "UNDER-1-PERCENT"
+      },
+      "A": {
+       "tier": "A",
+       "chance": 4
+      },
+      "B": {
+       "tier": "B",
+       "chance": 40
+      },
+      "C": {
+       "tier": "C",
+       "chance": 55
+      }
+     }
+    },
+    "tier_floors_bbbv_usd": {
+     "0": 32.0,
+     "1": 53.34,
+     "2": 61.0,
+     "3": 310.0
+    },
+    "buyback_config": [
+     {
+      "buybackPercentage": 90,
+      "buybackExpiredInSeconds": 3600
+     },
+     {
+      "buybackPercentage": 85,
+      "buybackExpiredInSeconds": 86400
+     },
+     {
+      "buybackPercentage": 50,
+      "buybackExpiredInSeconds": 259200
+     }
+    ],
+    "instant_buyback_pct": 90,
+    "public_api_tiers": [
+     {
+      "tier": 3,
+      "name": "S",
+      "chance": "UNDER-1-PERCENT",
+      "priceRangeInUsd": {
+       "min": "31000",
+       "max": "47752"
+      }
+     },
+     {
+      "tier": 2,
+      "name": "A",
+      "chance": 4,
+      "priceRangeInUsd": {
+       "min": "6100",
+       "max": "31000"
+      }
+     },
+     {
+      "tier": 1,
+      "name": "B",
+      "chance": 40,
+      "priceRangeInUsd": {
+       "min": "5334",
+       "max": "6100"
+      }
+     },
+     {
+      "tier": 0,
+      "name": "C",
+      "chance": 55,
+      "priceRangeInUsd": {
+       "min": "3200",
+       "max": "5334"
+      }
+     }
+    ],
+    "public_api_active_set_expected_value_usd": 49.1,
+    "public_api_buyback_config": [
+     {
+      "buybackPercentage": 90,
+      "buybackExpiredInSeconds": 3600
+     },
+     {
+      "buybackPercentage": 85,
+      "buybackExpiredInSeconds": 86400
+     },
+     {
+      "buybackPercentage": 50,
+      "buybackExpiredInSeconds": 259200
+     }
+    ],
+    "gacha_page_or_meta_active_set_expected_value_usd": 49.1,
+    "snapshot_observed_at": "2026-12-16T02:30:49+00:00",
+    "observed_result": "refreshed_public_api_and_gacha_page"
+   }
+  },
+  {
+   "key": "gold",
+   "binance_name": "Gold",
+   "binance_name_zh": "黄金包",
+   "machine_name": "PANDORA 88 Plus",
+   "machine_name_zh": "潘多拉 88 Plus",
+   "pack_id": "0x6c2cb6f547d4470786186cac4808dd04ef30f1eb71a94347129d20f5770fb403",
+   "price_usdt": 88.0,
+   "gacha_slug": "pandora-88-plus",
+   "historical_aliases": [
+    "PANDORA 88 Plus",
+    "潘多拉 88 Plus"
+   ],
+   "user_observation": {
+    "observed_on": "2026-12-15",
+    "price_usdt": 88.0,
+    "max_value_usd": 879.06,
+    "expected_value_usd": 88.97,
+    "community_buyback_pct": 90
+   },
+   "official_snapshot": {
+    "snapshot_date": "2026-12-16",
+    "renaiss_gacha_url": "https://www.renaiss.xyz/gacha/pandora-88-plus",
+    "public_api_pack_url": "https://api.renaiss.xyz/v2/gacha/packs/pandora-88-plus",
+    "public_status": "verified_public_gacha_snapshot",
+    "machine_name": "PANDORA 88 Plus",
+    "price_usdt": 88.0,
+    "expected_value_metadata_usd": 88.97,
+    "active_set_expected_value_usd": 89.97,
+    "current_live_pool_max_bbbv_usd": 879.06,
+    "current_live_pool_snapshot_count": 85,
+    "tiers": {
+     "S": {
+      "min": "56500",
+      "max": "87906"
+     },
+     "A": {
+      "min": "11200",
+      "max": "56500"
+     },
+     "B": {
+      "min": "9778",
+      "max": "11200"
+     },
+     "C": {
+      "min": "5900",
+      "max": "9778"
+     }
+    },
+    "official_tier_chances": {
+     "ev": "8997",
+     "tiers": {
+      "S": {
+       "tier": "S",
+       "chance": "UNDER-1-PERCENT"
+      },
+      "A": {
+       "tier": "A",
+       "chance": 4
+      },
+      "B": {
+       "tier": "B",
+       "chance": 40
+      },
+      "C": {
+       "tier": "C",
+       "chance": 55
+      }
+     }
+    },
+    "tier_floors_bbbv_usd": {
+     "0": 59.0,
+     "1": 97.78,
+     "2": 112.0,
+     "3": 565.0
+    },
+    "buyback_config": [
+     {
+      "buybackPercentage": 90,
+      "buybackExpiredInSeconds": 3600
+     },
+     {
+      "buybackPercentage": 85,
+      "buybackExpiredInSeconds": 86400
+     },
+     {
+      "buybackPercentage": 50,
+      "buybackExpiredInSeconds": 259200
+     }
+    ],
+    "instant_buyback_pct": 90,
+    "public_api_tiers": [
+     {
+      "tier": 3,
+      "name": "S",
+      "chance": "UNDER-1-PERCENT",
+      "priceRangeInUsd": {
+       "min": "56500",
+       "max": "87906"
+      }
+     },
+     {
+      "tier": 2,
+      "name": "A",
+      "chance": 4,
+      "priceRangeInUsd": {
+       "min": "11200",
+       "max": "56500"
+      }
+     },
+     {
+      "tier": 1,
+      "name": "B",
+      "chance": 40,
+      "priceRangeInUsd": {
+       "min": "9778",
+       "max": "11200"
+      }
+     },
+     {
+      "tier": 0,
+      "name": "C",
+      "chance": 55,
+      "priceRangeInUsd": {
+       "min": "5900",
+       "max": "9778"
+      }
+     }
+    ],
+    "public_api_active_set_expected_value_usd": 89.97,
+    "public_api_buyback_config": [
+     {
+      "buybackPercentage": 90,
+      "buybackExpiredInSeconds": 3600
+     },
+     {
+      "buybackPercentage": 85,
+      "buybackExpiredInSeconds": 86400
+     },
+     {
+      "buybackPercentage": 50,
+      "buybackExpiredInSeconds": 259200
+     }
+    ],
+    "gacha_page_or_meta_active_set_expected_value_usd": 89.99,
+    "snapshot_observed_at": "2026-12-16T02:30:49+00:00",
+    "observed_result": "refreshed_public_api_and_gacha_page"
+   }
+  },
+  {
+   "key": "lucky",
+   "binance_name": "Lucky",
+   "binance_name_zh": "幸运包",
+   "machine_name": "BW x Renaiss 128",
+   "machine_name_zh": "BW x Renaiss 128（Lucky）",
+   "pack_id": "0x3ae077b5fe295582972b50943e3efd4f3110d01b1aa1ec9032e56a2579b02611",
+   "price_usdt": 128.0,
+   "gacha_slug": null,
+   "historical_aliases": [
+    "Lucky $128 (Binance Wallet Exclusive)",
+    "Lucky 128",
+    "PANDORA 128 (渠道)",
+    "BW x Renaiss 128"
+   ],
+   "user_observation": null,
+   "official_snapshot": {
+    "snapshot_date": "2026-12-16",
+    "renaiss_gacha_url": null,
+    "public_api_pack_url": null,
+    "public_status": "not_public_without_builder_key",
+    "machine_name": "BW x Renaiss 128",
+    "price_usdt": 128.0,
+    "expected_value_metadata_usd": null,
+    "active_set_expected_value_usd": null,
+    "current_live_pool_max_bbbv_usd": null,
+    "current_live_pool_snapshot_count": 0,
+    "tiers": null,
+    "official_tier_chances": null,
+    "buyback_config": [
+     {
+      "buybackPercentage": 90,
+      "buybackExpiredInSeconds": 3600
+     },
+     {
+      "buybackPercentage": 85,
+      "buybackExpiredInSeconds": 86400
+     },
+     {
+      "buybackPercentage": 50,
+      "buybackExpiredInSeconds": 259200
+     }
+    ],
+    "buyback_config_status": "official_rates_confirmed_by_Renaiss_X_thread_2026-11-25_pack_config_not_public",
+    "instant_buyback_pct": 90,
+    "secondary_observation": {
+     "source": "https://renaiss-guide.netlify.app/ (community guide, updated 2026-12-10; not official)",
+     "price_usdt": 128.0,
+     "expected_value_usd": 132.27,
+     "max_value_usd": 1279.41,
+     "tier_odds": {
+      "S": 1,
+      "A": 1,
+      "B": 33,
+      "C": 65
+     },
+     "tier_bbbv_ranges_usd": {
+      "S": [
+       825,
+       1279.41
+      ],
+      "A": [
+       220,
+       825
+      ],
+      "B": [
+       142,
+       220
+      ],
+      "C": [
+       85,
+       142
+      ]
+     }
+    },
+    "notes": "Official public Gacha API omits this Binance Wallet-exclusive pack without a builder key; no user-provided Lucky screenshot values were supplied. Current EV/top value/odds are not treated as official verified product snapshot.",
+    "snapshot_observed_at": "2026-12-16T02:30:49+00:00",
+    "observed_result": "not_public_builder_gated_unchanged"
+   }
+  },
+  {
+   "key": "storm",
+   "binance_name": "Storm",
+   "binance_name_zh": "风暴包",
+   "machine_name": "Pandora Pro 184",
+   "machine_name_zh": "潘多拉 Pro 184",
+   "pack_id": "0x08279a1a8f3e2c9e913f736d19af3c373360e1dd53fbb07f303dd4433dba56e2",
+   "price_usdt": 184.0,
+   "gacha_slug": "pandora-pro-184",
+   "historical_aliases": [
+    "Pandora Pro 184",
+    "STORM $184 PACK",
+    "Storm 184"
+   ],
+   "user_observation": {
+    "observed_on": "2026-12-15",
+    "price_usdt": 184.0,
+    "max_value_usd": 6300.0,
+    "expected_value_usd": 188.0,
+    "community_buyback_pct": 90
+   },
+   "official_snapshot": {
+    "snapshot_date": "2026-12-16",
+    "renaiss_gacha_url": "https://www.renaiss.xyz/gacha/pandora-pro-184",
+    "public_api_pack_url": "https://api.renaiss.xyz/v2/gacha/packs/pandora-pro-184",
+    "public_status": "verified_public_gacha_snapshot",
+    "machine_name": "Pandora Pro 184",
+    "price_usdt": 184.0,
+    "expected_value_metadata_usd": 188.0,
+    "active_set_expected_value_usd": 188.08,
+    "current_live_pool_max_bbbv_usd": 6300.0,
+    "current_live_pool_snapshot_count": 21,
+    "tiers": {
+     "legendary": {
+      "min": "312000",
+      "max": "630000"
+     },
+     "S": {
+      "min": "48000",
+      "max": "312000"
+     },
+     "A": {
+      "min": "23000",
+      "max": "48000"
+     },
+     "B": {
+      "min": "14600",
+      "max": "23000"
+     },
+     "C": {
+      "min": "7300",
+      "max": "14600"
+     }
+    },
+    "official_tier_chances": {
+     "ev": "18808",
+     "tiers": {
+      "legendary": {
+       "tier": "legendary",
+       "chance": "UNDER-1-PERCENT"
+      },
+      "S": {
+       "tier": "S",
+       "chance": 3
+      },
+      "A": {
+       "tier": "A",
+       "chance": 12
+      },
+      "B": {
+       "tier": "B",
+       "chance": 0
+      },
+      "C": {
+       "tier": "C",
+       "chance": 84
+      }
+     }
+    },
+    "tier_floors_bbbv_usd": {
+     "0": 73.0,
+     "1": 146.0,
+     "2": 230.0,
+     "3": 480.0,
+     "4": 3120.0
+    },
+    "buyback_config": [
+     {
+      "buybackPercentage": 90,
+      "buybackExpiredInSeconds": 3600
+     },
+     {
+      "buybackPercentage": 85,
+      "buybackExpiredInSeconds": 86400
+     },
+     {
+      "buybackPercentage": 50,
+      "buybackExpiredInSeconds": 259200
+     }
+    ],
+    "instant_buyback_pct": 90,
+    "public_api_tiers": [
+     {
+      "tier": 4,
+      "name": "legendary",
+      "chance": "UNDER-1-PERCENT",
+      "priceRangeInUsd": {
+       "min": "312000",
+       "max": "630000"
+      }
+     },
+     {
+      "tier": 3,
+      "name": "S",
+      "chance": 3,
+      "priceRangeInUsd": {
+       "min": "48000",
+       "max": "312000"
+      }
+     },
+     {
+      "tier": 2,
+      "name": "A",
+      "chance": 12,
+      "priceRangeInUsd": {
+       "min": "23000",
+       "max": "48000"
+      }
+     },
+     {
+      "tier": 1,
+      "name": "B",
+      "chance": 0,
+      "priceRangeInUsd": {
+       "min": "14600",
+       "max": "23000"
+      }
+     },
+     {
+      "tier": 0,
+      "name": "C",
+      "chance": 84,
+      "priceRangeInUsd": {
+       "min": "7300",
+       "max": "14600"
+      }
+     }
+    ],
+    "public_api_active_set_expected_value_usd": 188.07,
+    "public_api_buyback_config": [
+     {
+      "buybackPercentage": 90,
+      "buybackExpiredInSeconds": 3600
+     },
+     {
+      "buybackPercentage": 85,
+      "buybackExpiredInSeconds": 86400
+     },
+     {
+      "buybackPercentage": 50,
+      "buybackExpiredInSeconds": 259200
+     }
+    ],
+    "gacha_page_or_meta_active_set_expected_value_usd": 188.07,
+    "snapshot_observed_at": "2026-12-16T02:30:49+00:00",
+    "observed_result": "refreshed_public_api_and_gacha_page"
+   }
+  }
+ ],
+ "excluded_reference_packs": [
+  {
+   "key": "navigator",
+   "binance_name": "Navigator",
+   "price_usdt": 68.0,
+   "ip": "One Piece",
+   "machine_candidate": "ODYSSEY 68",
+   "pack_id": "0x73e14bf1722b724335bae656200677e6d3c9e8b925d4977c192e4f1bdc25bb96",
+   "user_observation": null,
+   "status": "excluded_from_pokemon_core"
+  },
+  {
+   "key": "captain",
+   "binance_name": "Captain",
+   "price_usdt": 244.0,
+   "ip": "One Piece",
+   "machine_candidate": "Odyssey Pro 244",
+   "pack_id": "0xf6a113c8bac59b7d160f6d548a038bcc346a8371dadaeb44c9d51efafd93a49b",
+   "user_observation": {
+    "observed_on": "2026-12-15",
+    "price_usdt": 244.0,
+    "max_value_usd": 12560.76,
+    "expected_value_usd": 249.0,
+    "community_buyback_pct": 90
+   },
+   "status": "excluded_from_pokemon_core"
+  },
+  {
+   "key": "pandora_248",
+   "binance_name": null,
+   "price_usdt": 248.0,
+   "ip": "Pokemon",
+   "machine_name": "PANDORA 248",
+   "pack_id": "0x347ba3e1d2875a0e9e09a378369f6105a6a5f3d2a5c0a51b6837da4beb52dd7d",
+   "status": "research_only_no_reliable_binance_access_evidence"
+  },
+  {
+   "key": "pandora_88_v1",
+   "binance_name": null,
+   "price_usdt": 88.0,
+   "ip": "Pokemon",
+   "machine_name": "PANDORA 88",
+   "pack_id": "0xfe35d4de033fa6ffd14fb4e6a74ffef5ea2fc3ae6666a78d33c4bfb860e056fe",
+   "status": "legacy_not_primary_binance_gold"
+  }
+ ],
+ "buyback_rules": {
+  "as_of": "2026-12-15",
+  "current_rule_scope": "Current public rule snapshot; applying it to historical Fair pools is a retrospective scenario, not proof of the historical rule in force for each old draw.",
+  "official_faq": {
+   "url": "https://www.binance.com/zh-CN/support/faq/detail/af510e3b056d47df8eaf78de98d0abbb",
+   "published": "2026-11-19",
+   "retrieval": "Direct page timed out on 2026-12-15; text read via search index and cross-checked against official Renaiss docs and public Gacha config.",
+   "points": [
+    "BBBV is set when the card set is formed and stays the same for the life of the set.",
+    "Every card opened in Binance Wallet Gacha is eligible for a Community Offer for a limited time after opening.",
+    "Community Offer quote = card BBBV multiplied by a rate that depends on elapsed time since opening.",
+    "No gas fee for Community Offer.",
+    "Quote changes over time; expired offer does not complete; completed offer is irreversible and paid in USDT."
+   ]
+  },
+  "official_renaiss_docs": {
+   "urls": [
+    "https://docs.renaiss.xyz/gacha.md",
+    "https://docs.renaiss.xyz/api-reference/gacha/get-pack.md",
+    "https://docs.renaiss.xyz/api-reference/gacha/list-buybacks.md"
+   ],
+   "points": [
+    "Package buybackConfig: 90% for 3600s, 85% for 86400s, 50% for 259200s; first unexpired tier applies; tier still applies at that second.",
+    "Window starts when the draw resolves; length is from buybackConfig at draw time; later changes apply to future draws only.",
+    "amountInUsdt has 18 decimals; buyback percentage is of the card base value.",
+    "For cards with a bonus, returned base values and tier amounts already include the bonus; buybackBonus.originalBuybackBaseValueInUSD is pre-bonus; bonusBps is bonus rate in basis points."
+   ],
+   "status": "verified_public_docs"
+  },
+  "renaiss_x_thread": {
+   "url": "https://x.com/renaissCLTB/status/2125472123045150731",
+   "published": "2026-11-25",
+   "points": [
+    "Bronze $28, Silver $48, Gold $88, Lucky $128 (Binance Wallet Exclusive).",
+    "Community Offer window starts when card is revealed: first hour 90%, 1–24h 85%, 24–72h 50%; expires at 72h.",
+    "Lucky eligible cards receive BBBV increase when pulled; quote uses increased BBBV and applicable rate; windows/rates unchanged."
+   ],
+   "retrieval": "Read via public search-indexed mirror; direct x.com not fetched."
+  },
+  "rates": [
+   {
+    "window": "first_hour",
+    "label": "首小时 90%",
+    "seconds": 3600,
+    "buyback_pct": 90,
+    "boundary": "0 <= elapsed <= 3600s; tier still applies at expiresAt"
+   },
+   {
+    "window": "hours_1_24",
+    "label": "1–24 小时 85%",
+    "seconds": 86400,
+    "buyback_pct": 85,
+    "boundary": "3600s < elapsed <= 86400s"
+   },
+   {
+    "window": "hours_24_72",
+    "label": "24–72 小时 50%",
+    "seconds": 259200,
+    "buyback_pct": 50,
+    "boundary": "86400s < elapsed <= 259200s"
+   },
+   {
+    "window": "expired",
+    "label": "72 小时后失效",
+    "seconds": 259200,
+    "buyback_pct": null,
+    "boundary": "elapsed > 259200s: offer expired; card delivered to wallet"
+   }
+  ],
+  "currency": "USDT",
+  "gas": "No gas fee for Community Offer per Binance FAQ and Binance announcement; any network gas for opening packs is separate.",
+  "fees": "FAQ states no gas fee for Community Offer; no other Community Offer fee is stated. Actual user receipt net of any other charges not independently verified from order-level records.",
+  "rounding": "Official FAQ/docs do not state an explicit quantity rounding rule; buybackTiers.amountInUsdt is served with 18 decimals. Scenario calculations use exact integer arithmetic at 0.0001 USD precision (value_minor cents * rate / 100); actual quoted amount must be read from a fresh offer.",
+  "historical_rule_changes": [
+   "Older limited packs (Aug–early Oct 2026) used a shorter 90% offer window; CHRONO PACK had 93% first hour and 90% within 24h. These are not the current five-pack core rules.",
+   "For the four public core machines, current buybackConfig is 90/85/50 at 3600/86400/259200s in the 2026-12-15 public snapshot. The Lucky rate windows are confirmed by the official 2026-11-25 X thread; its pack config is not public without a builder key.",
+   "Historical actual rules for each individual old draw are not recovered from pack config history unless receipt/offer evidence exists; all historical buyback figures in this round are explicitly current-rule retrospective scenarios."
+  ],
+  "same_rules_for_packs": "Yes for the three time windows/rates across the five core packs per official X thread and current public config; BBBV/bonus differs by pack and Lucky has card-level bonus. Excluded limited packs can differ."
+ },
+ "lucky_mechanics": {
+  "status": "partial",
+  "official_threshold": "Eligible cards receive a BBBV increase when pulled; increase varies by card; quote uses increased BBBV and standard windows/rates (official Renaiss X thread 2026-11-25; docs confirm buybackBonus.originalBuybackBaseValueInUSD and bonusBps fields).",
+  "secondary_guide": {
+   "url": "https://renaiss-guide.netlify.app/",
+   "updated": "2026-12-10",
+   "eligibility": "Cards with Pikachu in the name (community guide; official eligible-card list not publicly retrieved without builder key)",
+   "tier_bonus_pct_ranges": {
+    "C": [
+     30,
+     40
+    ],
+    "B": [
+     20,
+     30
+    ],
+    "A": [
+     10,
+     15
+    ],
+    "S": [
+     5,
+     10
+    ]
+   },
+   "corroboration": "Public Flap/Pikachu vault page and multiple community reports state up to +40% for qualifying Pikachu pulls; official Medium guide was referenced by official X but could not be fetched directly on 2026-12-15."
+  },
+  "quantified_rule_status": "partial_not_sufficient_for_formal_buyback_probability",
+  "fair_value_relation": "Fair valueInUsd is the set-construction base value committed in the Merkle leaf. Do not multiply it by the Lucky boost to invent a quote. Post-draw boosted BBBV and payout depend on card-specific bonusBps, which is not present in Fair archived slots. Conditional bounds only; no midpoint is used as real."
+ },
+ "sources": {
+  "fair_repo": {
+   "url": "https://github.com/Renaiss-Protocol/renaiss-fair",
+   "commit": "2693a0a178b1d48a1946f4699c0d969c71bf90b4",
+   "commit_date": "2026-10-07T20:01:59+08:00",
+   "files": [
+    "apps/web/lib/merkle.ts",
+    "apps/web/lib/onchain.ts",
+    "apps/web/README.md"
+   ]
+  },
+  "fair_api_docs": [
+   "https://docs.renaiss.xyz/gacha.md",
+   "https://docs.renaiss.xyz/api-reference/gacha/list-pack-history.md",
+   "https://docs.renaiss.xyz/api-reference/gacha/list-pack-contents.md"
+  ],
+  "official_gacha_snapshot_date": "2026-12-15",
+  "user_observation_date": "2026-12-15"
+ },
+ "dates": {
+  "official_gacha_snapshot_date": "2026-12-16",
+  "official_snapshot_observed_at": "2026-12-16T02:30:49+00:00"
+ }
+}

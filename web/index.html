@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f5eb">
-<meta name="description" content="看看 Binance Wallet × Renaiss 已售罄卡池里有哪些宝可梦，比较卡值和抽卡记录。">
+<link rel="icon" href="./assets/slowbro-mark.webp">
+<meta name="description" content="看看五种宝可梦卡包最容易抽到什么卡，以及抽完首小时回购的历史模型结果。">
 <title>卡包统计 · 呆河马的卡牌研究所</title>
 <meta property="og:title" content="卡包统计 · 呆河马的卡牌研究所">
-<meta property="og:description" content="翻看已售罄的宝可梦卡池，看看哪些宝可梦最常见、哪些卡最值钱。">
+<meta property="og:description" content="五种宝可梦卡包：最容易抽到的卡、首小时回购模型、多抽分析和卡包比较。">
 <link rel="stylesheet" href="./styles.css">
-<link rel="stylesheet" href="./binance.css">
-<script type="module" src="./binance.js"></script>
-<link rel="stylesheet" href="./bw_faces.css">
+<link rel="stylesheet" href="./core.css">
+<script type="module" src="./core.js"></script>
 </head>
-<body class="observatory">
+<body class="observatory core">
 <a class="skip" id="skip" href="#main">跳至正文</a>
 <header class="header">
   <div class="shell head">
@@ -21,14 +21,20 @@
       <span class="lab-mark"><img src="./assets/slowbro-mark.webp" alt="" width="43" height="43"></span>
       <span><strong id="site-name">呆河马的卡牌研究所</strong><small>Binance Wallet × Renaiss</small></span>
     </a>
-    <nav id="binance-nav" aria-label="主要导航">
+    <nav id="core-nav" aria-label="主要导航">
       <a href="./">卡包统计</a><a href="?view=pokemon">宝可梦统计</a><a href="?view=global">全局统计</a>
     </nav>
     <div class="head-meta"><time id="data-date"></time><a class="button language" id="language" href="?lang=en" lang="en">English</a></div>
   </div>
 </header>
-<main class="shell dashboard" id="main" tabindex="-1"><p role="status">正在翻开卡牌记录…</p></main>
-<footer class="footer"><div class="shell observatory-footer" id="binance-footer"><a href="./archive.html">收藏档案</a></div>
+<main class="shell core-main" id="main" tabindex="-1"><p role="status">正在翻开卡牌记录…</p></main>
+<footer class="footer">
+  <div class="shell observatory-footer" id="core-footer">
+    <a href="./archive.html">收藏档案</a>
+    <a href="./methodology.html">档案数据说明</a>
+    <a href="./BINANCE-METHODS.md">统计怎么算？</a>
+    <a href="./archive.html?view=archive">旧版 Collector Crypt 档案</a>
+  </div>
   <div class="author-links shell">
     <a href="https://x.com/slowmoonship" target="_blank" rel="noopener noreferrer" aria-label="关注我的 X" title="关注我的 X">
       <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
@@ -42,6 +48,7 @@
     </a>
   </div>
 </footer>
+<dialog id="card-dialog" class="card-dialog" aria-labelledby="dialog-title"></dialog>
 <noscript><p>此统计页面需要 JavaScript。<a href="./methodology.html">数据说明</a></p></noscript>
 </body>
 </html>

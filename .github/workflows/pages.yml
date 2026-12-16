@@ -46,6 +46,21 @@ jobs:
             cp config/seed.json "$RUNNER_TEMP/state.json"
             echo "Bootstrapped from the audited seed"
           fi
+      - name: Pin verified five-pack public state
+        id: core-state
+        run: |
+          ref=refs/heads/core-state
+          if ! git ls-remote --exit-code --heads origin "$ref" >/dev/null; then
+            echo "missing verified five-pack state branch: $ref" >&2
+            exit 1
+          fi
+          git fetch --no-tags origin "$ref"
+          sha=$(git rev-parse FETCH_HEAD)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          rm -rf "$RUNNER_TEMP/core-state"
+          mkdir -p "$RUNNER_TEMP/core-state"
+          git archive "$sha" | tar -x -C "$RUNNER_TEMP/core-state"
+          python3 -B scripts/multi_pack/core_state.py verify --dir "$RUNNER_TEMP/core-state" --expected-sha "$sha"
       - name: Check finalized transactions
         env:
           SIMULATE_FAILURE: ${{ inputs.simulate_failure || false }}
@@ -57,7 +72,7 @@ jobs:
         run: |
           python3 -B -m unittest discover -s tests
           node tests/history.mjs
-          python3 -B scripts/prepare.py --binance-ref "$(cat "$RUNNER_TEMP/binance-sha")" --state "$RUNNER_TEMP/state.json" --out _site
+          python3 -B scripts/prepare.py --binance-ref "$(cat "$RUNNER_TEMP/binance-sha")" --state "$RUNNER_TEMP/state.json" --core-state-dir "$RUNNER_TEMP/core-state" --core-state-sha "${{ steps.core-state.outputs.sha }}" --out _site
       - name: Persist validated checkpoint
         env:
           GIT_AUTHOR_NAME: github-actions[bot]

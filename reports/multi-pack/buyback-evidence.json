@@ -1,0 +1,93 @@
+{
+ "generated_at": "2026-12-16T02:34:54+00:00",
+ "data_status": "partial_real_payouts_linked_samples_zero",
+ "separate_from_simulation": true,
+ "actual_buyback_samples": {
+  "linked_complete_records": 0,
+  "status": "unknown",
+  "reason": "604 old BuybackSuccess identifiers have zero intersection with 889,881 new draw-witness token IDs, slot IDs, salts, randomness, proofs, block hashes or tx hashes; they are opaque settlement keys and no BW order mapping is available."
+ },
+ "old_buyback_events": {
+  "source": "local restricted original buyback archive (not published)",
+  "buyback_success_txs": 595,
+  "unique_identifiers": 604,
+  "identifiers_are_32byte_opaque_settlement_keys_not_token_ids": true,
+  "total_usdt": 32550.129,
+  "recipients": 65,
+  "multi_identifier_txs": 2,
+  "txs_with_nft_transfer": 0,
+  "window_blocks": [
+   137374611,
+   137382611
+  ],
+  "status": "verified_onchain_payouts_but_order_token_mapping_unknown"
+ },
+ "new_witness_intersection": {
+  "witnesses_checked": 895998,
+  "intersection_counts": {
+   "token_id": 0,
+   "slot_uid": 0,
+   "merkle_salt": 0,
+   "randomness": 0,
+   "proof": 0,
+   "witness_block_hash": 0,
+   "chain_tx_hash": 0
+  },
+  "conclusion": "The new 889,881 draw witnesses do not close the old 604-identifier gap; zero direct matches. Not-matched must not be reported as not-bought-back."
+ },
+ "public_pull_history_samples": [
+  {
+   "pack": "Bronze",
+   "sample_size": 100,
+   "collectible_token_and_bbbv_only": true,
+   "contains_payout_or_buyback_status": false,
+   "note": "Public pull history returns token/name/tier/BBBV/bonus fields; no wallet order, quote acceptance or USDT receipt, so it cannot prove actual buyback completion.",
+   "source": "https://api.renaiss.xyz/v2/gacha/packs/pandora-28/pull-history?limit=100"
+  },
+  {
+   "pack": "Silver",
+   "sample_size": 100,
+   "collectible_token_and_bbbv_only": true,
+   "contains_payout_or_buyback_status": false,
+   "note": "Public pull history returns token/name/tier/BBBV/bonus fields; no wallet order, quote acceptance or USDT receipt, so it cannot prove actual buyback completion.",
+   "source": "https://api.renaiss.xyz/v2/gacha/packs/pandora-48/pull-history?limit=100"
+  },
+  {
+   "pack": "Gold",
+   "sample_size": 100,
+   "collectible_token_and_bbbv_only": true,
+   "contains_payout_or_buyback_status": false,
+   "note": "Public pull history returns token/name/tier/BBBV/bonus fields; no wallet order, quote acceptance or USDT receipt, so it cannot prove actual buyback completion.",
+   "source": "https://api.renaiss.xyz/v2/gacha/packs/pandora-88-plus/pull-history?limit=100"
+  },
+  {
+   "pack": "Storm",
+   "sample_size": 100,
+   "collectible_token_and_bbbv_only": true,
+   "contains_payout_or_buyback_status": false,
+   "note": "Public pull history returns token/name/tier/BBBV/bonus fields; no wallet order, quote acceptance or USDT receipt, so it cannot prove actual buyback completion.",
+   "source": "https://api.renaiss.xyz/v2/gacha/packs/pandora-pro-184/pull-history?limit=100"
+  }
+ ],
+ "targeted_payment_receipt_sample": {
+  "sample_size": 25,
+  "receipt_status_ok": 25,
+  "checkout_decoded_match": 25,
+  "usdt_transfer_reconciled": 25,
+  "per_pack": {
+   "Bronze": 5,
+   "Silver": 5,
+   "Gold": 5,
+   "Lucky": 5,
+   "Storm": 5
+  },
+  "purpose": "Independent receipt-level USDT Transfer check for recent Binance-channel CheckoutSuccess transactions; this is payment evidence, not buyback evidence.",
+  "status": "verified_sample_only"
+ },
+ "selection_bias_warning": "Selection bias: people who choose to accept a buyback are self-selected and not representative of all draw outcomes. Do not extrapolate actual buyback acceptance or profit rates from realized buyback records to all players.",
+ "fields_not_verified": [
+  "quoted_buyback_amount per historical draw",
+  "actual_net_received per historical draw",
+  "buyback acceptance probability by pack/time window"
+ ]
+}

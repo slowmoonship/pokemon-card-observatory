@@ -25,6 +25,8 @@ python3 -B scripts/ledger.py --state /tmp/pco-public-state.json --out /tmp/pco-p
 
 GitHub Actions builds the Pages artifact directly. The public `obs-state` branch stores only allowlisted on-chain facts and the cursor. It is restored on each run. The proposed Pages schedule is daily at 02:00 UTC, subject to GitHub queueing and Solana public endpoint availability. Binance aggregates are verified independently from `binance-state`. See the [operations guide](docs/operations.md) for activation and recovery. The weekly archive workflow independently rechecks the original signatures. It neither queries the vendor nor broadens the cohort.
 
+For the V1.1.0 five-pack candidate data pipeline, deterministic update entry, candidate public state and release/recovery steps, see the [five-pack operations guide](docs/core-operations-v1.1.md).
+
 ## Attribution and disclaimer
 
 Pokémon names are used to identify the subject of the research. Pokémon and related marks belong to their respective owners. SlowMoonShip is independent and unaffiliated with Nintendo, The Pokémon Company, Collector Crypt or their partners. The field-station scenery is original AI-generated artwork. [Illustration provenance and briefs](docs/ui-illustrations.md). Species reference fields are attributed to [PokéAPI](https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv). [BSD-3-Clause notice](docs/POKEAPI-LICENSE.md).

@@ -1,0 +1,253 @@
+{
+ "generated_at": "2026-12-16T02:32:03+00:00",
+ "data_status": "verified_rules_with_documented_limits",
+ "as_of": "2026-12-15",
+ "current_rule_scope": "Current public rule snapshot; applying it to historical Fair pools is a retrospective scenario, not proof of the historical rule in force for each old draw.",
+ "bbbv_definition": {
+  "name_en": "BBBV / Base Buyback Value",
+  "name_zh": "回购基础价值（BBBV）",
+  "definition": "Reference base value set when a card set is formed; stays fixed for the life of that set; can differ from current FMV; Community Offer quote = BBBV * applicable time rate.",
+  "sources": [
+   "Binance FAQ af510e3b056d47df8eaf78de98d0abbb (published 2026-11-19)",
+   "Renaiss docs https://docs.renaiss.xyz/gacha.md",
+   "Renaiss Gacha ValueTag tooltip in public page snapshot 2026-12-15"
+  ],
+  "status": "verified"
+ },
+ "timing": {
+  "start": "When the draw resolves/is revealed (card reveal time), not payment submission time.",
+  "window_uses_pack_config_at_draw_time": true,
+  "later_rule_changes_apply_to_future_draws_only": true,
+  "source": "Renaiss docs list-pack-buys/gacha; Binance FAQ; Renaiss X thread 2026-11-25",
+  "status": "verified_docs"
+ },
+ "rates": [
+  {
+   "window": "first_hour",
+   "label": "首小时 90%",
+   "seconds": 3600,
+   "buyback_pct": 90,
+   "boundary": "0 <= elapsed <= 3600s; tier still applies at expiresAt"
+  },
+  {
+   "window": "hours_1_24",
+   "label": "1–24 小时 85%",
+   "seconds": 86400,
+   "buyback_pct": 85,
+   "boundary": "3600s < elapsed <= 86400s"
+  },
+  {
+   "window": "hours_24_72",
+   "label": "24–72 小时 50%",
+   "seconds": 259200,
+   "buyback_pct": 50,
+   "boundary": "86400s < elapsed <= 259200s"
+  },
+  {
+   "window": "expired",
+   "label": "72 小时后失效",
+   "seconds": 259200,
+   "buyback_pct": null,
+   "boundary": "elapsed > 259200s: offer expired; card delivered to wallet"
+  }
+ ],
+ "currency": "USDT",
+ "gas": "No gas fee for Community Offer per Binance FAQ and Binance announcement; any network gas for opening packs is separate.",
+ "fees": "FAQ states no gas fee for Community Offer; no other Community Offer fee is stated. Actual user receipt net of any other charges not independently verified from order-level records.",
+ "rounding": "Official FAQ/docs do not state an explicit quantity rounding rule; buybackTiers.amountInUsdt is served with 18 decimals. Scenario calculations use exact integer arithmetic at 0.0001 USD precision (value_minor cents * rate / 100); actual quoted amount must be read from a fresh offer.",
+ "expiry_and_failure_conditions": [
+  {
+   "condition": "72-hour window elapsed",
+   "effect": "Community Offer expires; card is delivered to wallet; no buyback",
+   "status": "verified"
+  },
+  {
+   "condition": "Offer expires while user is confirming",
+   "effect": "Sale does not go through; card sent to wallet",
+   "status": "verified_binance_faq"
+  },
+  {
+   "condition": "Completed Community Offer",
+   "effect": "Irreversible; card ownership transferred; paid in USDT",
+   "status": "verified_binance_faq"
+  },
+  {
+   "condition": "Tier boundary",
+   "effect": "First unexpired tier applies; a tier still applies at its expiresAt second",
+   "status": "verified_renaiss_docs"
+  }
+ ],
+ "pack_applicability": {
+  "same_rules_for_five_core_packs": "Yes for the three time windows/rates across the five core packs per official X thread and current public config; BBBV/bonus differs by pack and Lucky has card-level bonus. Excluded limited packs can differ.",
+  "current_public_buyback_config": {
+   "Bronze": [
+    {
+     "buybackPercentage": 90,
+     "buybackExpiredInSeconds": 3600
+    },
+    {
+     "buybackPercentage": 85,
+     "buybackExpiredInSeconds": 86400
+    },
+    {
+     "buybackPercentage": 50,
+     "buybackExpiredInSeconds": 259200
+    }
+   ],
+   "Silver": [
+    {
+     "buybackPercentage": 90,
+     "buybackExpiredInSeconds": 3600
+    },
+    {
+     "buybackPercentage": 85,
+     "buybackExpiredInSeconds": 86400
+    },
+    {
+     "buybackPercentage": 50,
+     "buybackExpiredInSeconds": 259200
+    }
+   ],
+   "Gold": [
+    {
+     "buybackPercentage": 90,
+     "buybackExpiredInSeconds": 3600
+    },
+    {
+     "buybackPercentage": 85,
+     "buybackExpiredInSeconds": 86400
+    },
+    {
+     "buybackPercentage": 50,
+     "buybackExpiredInSeconds": 259200
+    }
+   ],
+   "Lucky": [
+    {
+     "buybackPercentage": 90,
+     "buybackExpiredInSeconds": 3600
+    },
+    {
+     "buybackPercentage": 85,
+     "buybackExpiredInSeconds": 86400
+    },
+    {
+     "buybackPercentage": 50,
+     "buybackExpiredInSeconds": 259200
+    }
+   ],
+   "Storm": [
+    {
+     "buybackPercentage": 90,
+     "buybackExpiredInSeconds": 3600
+    },
+    {
+     "buybackPercentage": 85,
+     "buybackExpiredInSeconds": 86400
+    },
+    {
+     "buybackPercentage": 50,
+     "buybackExpiredInSeconds": 259200
+    }
+   ]
+  },
+  "lucky_rates_confirmed": true,
+  "lucky_pack_config_public": false,
+  "note": "Four public packs have buybackConfig in public Gacha snapshot/API; Lucky has the same time/rate windows confirmed by official 2026-11-25 X thread but its pack config is builder-gated."
+ },
+ "historical_rule_changes": [
+  "Older limited packs (Aug–early Oct 2026) used a shorter 90% offer window; CHRONO PACK had 93% first hour and 90% within 24h. These are not the current five-pack core rules.",
+  "For the four public core machines, current buybackConfig is 90/85/50 at 3600/86400/259200s in the 2026-12-15 public snapshot. The Lucky rate windows are confirmed by the official 2026-11-25 X thread; its pack config is not public without a builder key.",
+  "Historical actual rules for each individual old draw are not recovered from pack config history unless receipt/offer evidence exists; all historical buyback figures in this round are explicitly current-rule retrospective scenarios."
+ ],
+ "source_records": [
+  {
+   "source": "Binance Wallet Gacha FAQ",
+   "url": "https://www.binance.com/zh-CN/support/faq/detail/af510e3b056d47df8eaf78de98d0abbb",
+   "published": "2026-11-19",
+   "scope": "BBBV, Community Offer, 72h, no gas, quote calculation, irreversible completion",
+   "retrieval_note": "Direct page timed out on 2026-12-15; text read via search index and cross-checked against official Renaiss docs and public Gacha config.",
+   "status": "official_secondary_text_access"
+  },
+  {
+   "source": "Renaiss Builder docs",
+   "urls": [
+    "https://docs.renaiss.xyz/gacha.md",
+    "https://docs.renaiss.xyz/api-reference/gacha/get-pack.md",
+    "https://docs.renaiss.xyz/api-reference/gacha/list-buybacks.md"
+   ],
+   "scope": "buybackConfig tiers, bonus fields, window start, amountInUsdt",
+   "status": "fetched_2026-12-15"
+  },
+  {
+   "source": "Renaiss official X @renaissCLTB",
+   "url": "https://x.com/renaissCLTB/status/2125472123045150731",
+   "published": "2026-11-25",
+   "scope": "90/85/50 windows, Lucky BBBV boost with standard rates",
+   "retrieval_note": "Read via public search-indexed mirror; direct x.com not fetched.",
+   "status": "official_social_search_mirror"
+  },
+  {
+   "source": "Renaiss Fair site / repo",
+   "url": "https://fair.renaiss.xyz/ and https://github.com/Renaiss-Protocol/renaiss-fair",
+   "commit": "2693a0a178b1d48a1946f4699c0d969c71bf90b4",
+   "scope": "set formation, Merkle commitment, draw verification",
+   "status": "fetched_2026-12-15"
+  }
+ ],
+ "lucky_special_mechanics": {
+  "status": "partial",
+  "official_threshold": "Eligible cards receive a BBBV increase when pulled; increase varies by card; quote uses increased BBBV and standard windows/rates (official Renaiss X thread 2026-11-25; docs confirm buybackBonus.originalBuybackBaseValueInUSD and bonusBps fields).",
+  "secondary_guide": {
+   "url": "https://renaiss-guide.netlify.app/",
+   "updated": "2026-12-10",
+   "eligibility": "Cards with Pikachu in the name (community guide; official eligible-card list not publicly retrieved without builder key)",
+   "tier_bonus_pct_ranges": {
+    "C": [
+     30,
+     40
+    ],
+    "B": [
+     20,
+     30
+    ],
+    "A": [
+     10,
+     15
+    ],
+    "S": [
+     5,
+     10
+    ]
+   },
+   "corroboration": "Public Flap/Pikachu vault page and multiple community reports state up to +40% for qualifying Pikachu pulls; official Medium guide was referenced by official X but could not be fetched directly on 2026-12-15."
+  },
+  "quantified_rule_status": "partial_not_sufficient_for_formal_buyback_probability",
+  "fair_value_relation": "Fair valueInUsd is the set-construction base value committed in the Merkle leaf. Do not multiply it by the Lucky boost to invent a quote. Post-draw boosted BBBV and payout depend on card-specific bonusBps, which is not present in Fair archived slots. Conditional bounds only; no midpoint is used as real."
+ },
+ "recommended_public_labels": {
+  "verified": [
+   "price",
+   "official current max where snapshot available",
+   "BBBV definition",
+   "time windows/rates",
+   "historical Fair reference values",
+   "non-Lucky historical value-to-principal break-even"
+  ],
+  "modeled": [
+   "historical current-rule buyback scenarios",
+   "profit/loss distributions",
+   "recovery ratios"
+  ],
+  "partial": [
+   "Lucky conditional bonus bounds",
+   "official EV metadata vs active-set EV distinction"
+  ],
+  "unknown": [
+   "Lucky formal buyback probability/payout",
+   "actual quoted amount per historical draw",
+   "actual net USDT received per historical buyback",
+   "historical actual rule for every old draw"
+  ]
+ }
+}
