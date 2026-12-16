@@ -398,7 +398,7 @@ def publish_state(repo, branch, remote, message=None, out_dir=None, allow_produc
         remote_ref = f"refs/heads/{branch}"
         remote_target = remote
         try:
-            resolved = subprocess.check_output(["git", "-C", str(repo), "remote", "get-url", remote]).decode().strip()
+            resolved = subprocess.check_output(["git", "-C", str(repo), "remote", "get-url", remote], stderr=subprocess.DEVNULL).decode().strip()
             if resolved:
                 remote_target = resolved
         except Exception:

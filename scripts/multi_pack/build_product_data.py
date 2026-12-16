@@ -25,7 +25,6 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 BINANCE_CHANNEL = "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501"
@@ -197,6 +196,7 @@ def fetch_bytes(url, attempts=4, timeout=60):
 
 
 def thumbnail_from_bytes(raw, destination, max_width=320, max_height=480):
+    from PIL import Image
     im = Image.open(io.BytesIO(raw)).convert("RGB")
     w, h = im.size
     nw = max_width
@@ -232,6 +232,7 @@ def pack_image_asset(pack_key, pack_id, destination, pack_objects_path, cache_di
     if not cached.exists():
         raw, _ = fetch_bytes(url)
         cached.write_bytes(raw)
+    from PIL import Image
     im = Image.open(cached)
     frames, durations = [], []
     for index in range(getattr(im, "n_frames", 1)):

@@ -151,10 +151,15 @@ class DynamicArtifactTest(unittest.TestCase):
 class ImageUpdateSafetyTest(unittest.TestCase):
     @staticmethod
     def _jpeg():
-        from PIL import Image
-        buf = io.BytesIO()
-        Image.new("RGB", (24, 24), (180, 180, 170)).save(buf, "JPEG")
-        return buf.getvalue()
+        # Minimal bytes; thumbnail conversion is patched in the test so Pillow is not required in CI.
+        return b"\xff\xd8\xff\xe0" + b"fake-jpeg-payload" + b"\xff\xd9"
+
+    @staticmethod
+    def _fake_thumbnail(raw, destination, max_width=320, max_height=480):
+        destination = Path(destination)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(raw)
+        return bpd.sha256_bytes(raw), (24, 24)
 
     def _make_fixture(self, root):
         repo = root / "repo"
@@ -224,7 +229,7 @@ class ImageUpdateSafetyTest(unittest.TestCase):
             def fake_fetch(url, attempts=4, timeout=60):
                 calls.append(url)
                 return self._jpeg(), "image/jpeg"
-            with mock.patch.object(bpd, "fetch_bytes", side_effect=fake_fetch):
+            with mock.patch.object(bpd, "fetch_bytes", side_effect=fake_fetch), mock.patch.object(bpd, "thumbnail_from_bytes", side_effect=self._fake_thumbnail):
                 rankings, manifest = bpd.build_rankings_and_images(repo, evidence, cfg)
             self.assertEqual(len(calls), 10)
             self.assertEqual(len(manifest), 10)
@@ -236,7 +241,7 @@ class ImageUpdateSafetyTest(unittest.TestCase):
                 self.assertTrue(item["identity_checks"]["grade_identity_matches_ranking"])
             # Repeating with the same ranking reuses all valid hashes without network requests.
             calls.clear()
-            with mock.patch.object(bpd, "fetch_bytes", side_effect=fake_fetch):
+            with mock.patch.object(bpd, "fetch_bytes", side_effect=fake_fetch), mock.patch.object(bpd, "thumbnail_from_bytes", side_effect=self._fake_thumbnail):
                 _, manifest2 = bpd.build_rankings_and_images(repo, evidence, cfg)
             self.assertEqual(calls, [])
             manifest_out2 = load(manifest_path)
@@ -251,7 +256,7 @@ class ImageUpdateSafetyTest(unittest.TestCase):
                                   "high_value_top10": changed[:10], "low_value_top10": changed[:10]}]}
             rankings_path.write_text(json.dumps(ranking, ensure_ascii=False, indent=1))
             calls.clear()
-            with mock.patch.object(bpd, "fetch_bytes", side_effect=fake_fetch):
+            with mock.patch.object(bpd, "fetch_bytes", side_effect=fake_fetch), mock.patch.object(bpd, "thumbnail_from_bytes", side_effect=self._fake_thumbnail):
                 _, manifest3 = bpd.build_rankings_and_images(repo, evidence, cfg)
             self.assertEqual(len(calls), 1)
             new_key = self.cards[10]["graded_card_key"]
