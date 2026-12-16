@@ -400,12 +400,15 @@ def _git(cwd, *args, raw=None, env=None):
     return subprocess.check_output(["git", *args], cwd=cwd, input=raw, env=base_env, timeout=90).decode().strip()
 
 def _resolve_remote(repo, remote):
-    try:
-        resolved = subprocess.check_output(["git", "-C", str(repo), "remote", "get-url", remote], stderr=subprocess.DEVNULL).decode().strip()
-        if resolved:
-            return resolved
-    except Exception:
-        pass
+    # update_core.py publishes from a validation-only staging copy without .git;
+    # fall back to this repository's own remote configuration so origin resolves.
+    for candidate in (repo, ROOT):
+        try:
+            resolved = subprocess.check_output(["git", "-C", str(candidate), "remote", "get-url", remote], stderr=subprocess.DEVNULL).decode().strip()
+            if resolved:
+                return resolved
+        except Exception:
+            continue
     return remote
 
 

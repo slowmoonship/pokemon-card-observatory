@@ -126,6 +126,11 @@ class CoreStateTest(unittest.TestCase):
             self.assertEqual(packs["data_version"], manifest["data_version"])
             self.assertEqual(packs["dates"]["data_observed_on"], manifest["dates"]["data_observed_on"])
 
+    def test_remote_resolution_from_staging_dir_without_git(self):
+        # Production updates publish from a stage copy that has no .git directory.
+        with tempfile.TemporaryDirectory() as td:
+            self.assertTrue(core_state._resolve_remote(Path(td), "origin") != "origin")
+
     def test_publish_is_atomic_and_idempotent(self):
         if shutil.which("git") is None:
             self.skipTest("git not available")
