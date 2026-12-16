@@ -7,6 +7,8 @@ on:
         description: Verify retention by simulating an RPC outage
         type: boolean
         default: false
+  repository_dispatch:
+    types: [core-state-updated]
   schedule:
     - cron: '0 2 * * *'
       timezone: 'Etc/UTC'
@@ -19,7 +21,7 @@ permissions: {}
 
 jobs:
   prepare:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.event_name == 'repository_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
@@ -89,11 +91,29 @@ jobs:
           if test -f "$RUNNER_TEMP/state-parent"; then args+=(-p "$(cat "$RUNNER_TEMP/state-parent")"); fi
           snapshot=$(git commit-tree "$tree" "${args[@]}" -m "Record public state for run $GITHUB_RUN_ID")
           git push origin "$snapshot:refs/heads/obs-state"
+      - name: Check whether this data version is already live
+        id: deploy-check
+        run: |
+          version=$(python3 - <<'PY'
+          import json
+          print(json.load(open("_site/core-state-build.json"))["data_version"])
+          PY
+          )
+          live=$(curl -fsSL --max-time 20 "https://slowmoonship.github.io/pokemon-card-observatory/core-state-build.json" 2>/dev/null \
+            | python3 -c 'import json,sys; print(json.load(sys.stdin).get("data_version",""))' 2>/dev/null || true)
+          if [ "$live" = "$version" ]; then
+            echo "deploy_needed=false" >> "$GITHUB_OUTPUT"
+            echo "Live site already serves data_version=$version; skipping duplicate deployment."
+          else
+            echo "deploy_needed=true" >> "$GITHUB_OUTPUT"
+            echo "Live site data_version=${live:-unknown}; deployment needed for $version."
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
   deploy:
     needs: prepare
+    if: needs.prepare.outputs.deploy_needed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
