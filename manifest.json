@@ -1,8 +1,8 @@
 {
  "schema_version": "1.0",
  "component": "core-five-packs-public-state",
- "generated_at": "2026-12-16T02:54:10+00:00",
- "data_version": "v1.1.0-f543ca6d807416ae",
+ "generated_at": "2026-12-16T03:57:03+00:00",
+ "data_version": "v1.1.0-8d024fe52ddc1fec",
  "dates": {
   "chain_event_covered_through_block": 139601675,
   "chain_event_covered_through_day": "2026-12-16",
@@ -12,7 +12,7 @@
   "fair_snapshot_collected_on": "2026-12-16",
   "official_config_observed_on": "2026-12-16",
   "official_config_observed_at": "2026-12-16T02:30:49+00:00",
-  "aggregate_generated_at": "2026-12-16T02:37:13+00:00",
+  "aggregate_generated_at": "2026-12-16T03:53:31+00:00",
   "site_published_at": null,
   "site_published_at_note": "Set only when a site build/deployment record is published; candidate state does not claim publication.",
   "valuation_date": "unknown",
@@ -772,22 +772,22 @@
   },
   {
    "path": "core-global.json",
-   "sha256": "c818ed572040f5922ca007ba750f81fa59299bb9fdf8f0d8c7ee4d5908f91641",
-   "bytes": 10893
+   "sha256": "38c8653f5b54ce07db5c7ba9da7e3b486ddaa5c5b982fc9e4bf4975fb5555fec",
+   "bytes": 12969
   },
   {
    "path": "core-packs.json",
-   "sha256": "657c62f6ffb08fc78a76273030c0a90eba81b59ba3a15135949d42c17ebe0f59",
+   "sha256": "6024ab273e902b4cfda298cf907bd63d2e8df20a040419f2054371b8f5e6ad3c",
    "bytes": 456989
   },
   {
    "path": "core-species.json",
-   "sha256": "6c6deb4fe6392121dfa8ca6657aa8fc0f60f0f2694a8bbfde3f9b6d311151192",
+   "sha256": "9042f40ce8bd43f2519ce186b96771a3093e937b2fd69c30d5bf992180806964",
    "bytes": 2440449
   },
   {
    "path": "image-index.json",
-   "sha256": "6db7b3fafcddb49fa527da78c377d28d64bf52b08d9680a123a53d495100ea66",
+   "sha256": "5ef65efe41e5a6c0b75c36ccd6e9a18fe782fe629015aa8408f76ec9ab8226f1",
    "bytes": 124977
   }
  ],
@@ -4175,7 +4175,7 @@
  ],
  "totals": {
   "files": 155,
-  "bytes": 6536317,
+  "bytes": 6538393,
   "card_images": 145,
   "pack_images": 5
  },
