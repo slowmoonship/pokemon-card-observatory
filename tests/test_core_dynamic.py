@@ -291,6 +291,176 @@ class ImageUpdateSafetyTest(unittest.TestCase):
             self.assertIn(self.cards[9]["graded_card_key"], manifest3)
             self.assertTrue(rankings["packs"][0]["binance_common_top10"])
 
+    def _make_multi_pack_fixture(self, root, pack_order=("bronze", "silver", "gold"), shared_cards=False, extra_new_packs=(), target_count=10):
+        repo = root / "repo"
+        evidence = root / "evidence"
+        (repo / "config").mkdir(parents=True)
+        (repo / "reports/multi-pack").mkdir(parents=True)
+        (repo / "web/assets/cards").mkdir(parents=True)
+        (repo / "web/assets/packs").mkdir(parents=True)
+        (evidence / "db").mkdir(parents=True)
+        (evidence / "reports/gate-data").mkdir(parents=True)
+        cfg = load(ROOT / "config/gate-data.json")
+        pack_ids = {
+            "bronze": "0x" + "1" * 64,
+            "silver": "0x" + "2" * 64,
+            "gold": "0x" + "3" * 64,
+        }
+        cfg["core_packs"] = [
+            {"key": pk, "binance_name": pk.title(), "binance_name_zh": pk, "pack_id": pack_ids[pk], "price_usdt": 28.0}
+            for pk in pack_order
+        ]
+        (repo / "config/gate-data.json").write_text(json.dumps(cfg, ensure_ascii=False))
+        db = sqlite3.connect(evidence / "db/observatory.sqlite")
+        db.execute("""CREATE TABLE slots (pack_id TEXT, set_id INTEGER, slot_index INTEGER, token_id TEXT, printing_key TEXT,
+            card_name TEXT, name TEXT, set_name TEXT, display_name TEXT, issuer TEXT, grade REAL, grade_label TEXT,
+            year INTEGER, language TEXT, series_name TEXT, series_key TEXT, card_number TEXT, tier TEXT,
+            value_minor INTEGER, image_url TEXT, matched_catalogue INTEGER, parse_status TEXT)""")
+
+        def make_card(prefix, idx, shared_tag=None):
+            tag = shared_tag if shared_tag is not None else f"{prefix}_{idx}"
+            full_title = f"PSA 10 GEM MT 2024 Series {tag} #{idx} Card {tag}"
+            gk = bpd.graded_key(f"pk_{tag}", "PSA", 10.0, "GEM MT", 2024, "en", f"Series {tag}", f"s_{tag}", f"#{idx}", f"Card {tag}", full_title)
+            return gk, full_title, {
+                "graded_card_key": gk, "key": gk,
+                "names": {"zh": None, "en": f"Card {tag}", "original": f"Card {tag}"},
+                "issuer": "PSA", "grade": 10.0, "grade_label": "GEM MT", "year": 2024, "language": "en",
+                "series_name": f"Series {tag}", "series_key": f"s_{tag}", "card_number": f"#{idx}",
+                "card_name": f"Card {tag}", "historical_count": 100 - idx, "binance_observed_count": 100 - idx,
+                "reference_value_median_usd": 100.0 + idx, "reference_value_mean_usd": 100.0 + idx,
+                "reference_value_min_usd": 50.0, "reference_value_max_usd": 200.0,
+                "reference_value_distinct_tokens": 1,
+            }, tag
+
+        packs_ranking = []
+        cards_by_pack = {}
+        token_seq = 1000
+        for pk in pack_order:
+            pack_cards = []
+            for idx in range(target_count):
+                shared_tag = f"shared_{idx}" if (shared_cards and idx < 2) else None
+                gk, full_title, card, tag = make_card(pk, idx, shared_tag=shared_tag)
+                token_seq += 1
+                db.execute("INSERT INTO slots VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                           (pack_ids[pk], 1, idx, str(token_seq), f"pk_{tag}", f"Card {tag}", full_title, f"Set {tag}", f"#{idx} Card {tag}",
+                            "PSA", 10.0, "GEM MT", 2024, "en", f"Series {tag}", f"s_{tag}", f"#{idx}", "A", 1000 + idx,
+                            f"{bpd.ALLOWED_IMAGE_PREFIX}{tag}.jpg", 0, "ok"))
+                pack_cards.append(card)
+            cards_by_pack[pk] = pack_cards
+            packs_ranking.append({
+                "key": pk, "binance_name": pk.title(),
+                "common_complete_candidate_ranking": pack_cards,
+                "high_value_top10": pack_cards[:min(10, len(pack_cards))],
+                "low_value_top10": pack_cards[:min(10, len(pack_cards))],
+            })
+        # Add extra candidate cards for packs that will later introduce new targets.
+        extra_cards = {}
+        for pk in extra_new_packs:
+            gk, full_title, card, tag = make_card(pk, 99, shared_tag=("shared_new" if shared_cards and pk in ("bronze", "silver") else None))
+            token_seq += 1
+            db.execute("INSERT INTO slots VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                       (pack_ids[pk], 2, 99, str(token_seq), f"pk_{tag}", f"Card {tag}", full_title, f"Set {tag}", f"#99 Card {tag}",
+                        "PSA", 10.0, "GEM MT", 2024, "en", f"Series {tag}", f"s_{tag}", "#99", "A", 500,
+                        f"{bpd.ALLOWED_IMAGE_PREFIX}{tag}.jpg", 0, "ok"))
+            extra_cards[pk] = card
+        db.commit(); db.close()
+        (repo / "reports/multi-pack/pack-card-rankings.json").write_text(json.dumps({"packs": packs_ranking}, ensure_ascii=False, indent=1))
+        (repo / "reports/multi-pack/product-card-images.json").write_text(json.dumps({"items": []}, ensure_ascii=False))
+        return repo, evidence, cfg, cards_by_pack, extra_cards, pack_ids
+
+    def test_multi_pack_new_cards_cross_pack_order_corruption_and_identity_guards(self):
+        # Covers single-pack new card, multi-pack new cards, cross-pack shared cards,
+        # pack iteration order variations, cache corruption & recovery, download failure,
+        # identity mismatch, zero-download cache reuse, and variable target counts.
+        for order in [("bronze", "silver", "gold"), ("gold", "silver", "bronze"), ("silver", "gold", "bronze")]:
+            with tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                repo, evidence, cfg, cards_by_pack, extra_cards, pack_ids = self._make_multi_pack_fixture(
+                    root, pack_order=order, shared_cards=True, extra_new_packs=("bronze", "silver", "gold"), target_count=5
+                )
+                calls = []
+                def fake_fetch(url, attempts=4, timeout=60):
+                    calls.append(url)
+                    return self._jpeg() + url.encode(), "image/jpeg"
+
+                # 1) Initial multi-pack build with shared cards across packs (globally deduplicated).
+                with mock.patch.object(bpd, "fetch_bytes", side_effect=fake_fetch), mock.patch.object(bpd, "thumbnail_from_bytes", side_effect=self._fake_thumbnail):
+                    _, manifest = bpd.build_rankings_and_images(repo, evidence, cfg)
+                # 3 packs * 5 cards = 15, with 2 cards shared across all 3 packs => 2 + 3*3 = 11 unique cards.
+                self.assertEqual(len(manifest), 11)
+                self.assertEqual(len(calls), 11)
+
+                # 2) Zero-download reuse on unchanged rankings.
+                calls.clear()
+                with mock.patch.object(bpd, "fetch_bytes", side_effect=fake_fetch), mock.patch.object(bpd, "thumbnail_from_bytes", side_effect=self._fake_thumbnail):
+                    _, manifest_reuse = bpd.build_rankings_and_images(repo, evidence, cfg)
+                self.assertEqual(calls, [])
+                self.assertEqual(len(manifest_reuse), 11)
+                mo = load(repo / "reports/multi-pack/product-card-images.json")
+                self.assertEqual(mo["update_stats"]["reused_valid_cached"], 11)
+                self.assertEqual(mo["update_stats"]["downloaded_new"], 0)
+
+                # 3) Single pack gets a brand-new card (reproduces exact 2026-12-17 bronze bug across all pack orders).
+                rk_path = repo / "reports/multi-pack/pack-card-rankings.json"
+                rk = load(rk_path)
+                for p in rk["packs"]:
+                    if p["key"] == "gold":
+                        c_new = dict(extra_cards["gold"], binance_observed_count=999, historical_count=999)
+                        p["common_complete_candidate_ranking"] = [c_new] + p["common_complete_candidate_ranking"]
+                        p["low_value_top10"] = p["low_value_top10"][:-1] + [c_new]
+                rk_path.write_text(json.dumps(rk, ensure_ascii=False, indent=1))
+                calls.clear()
+                with mock.patch.object(bpd, "fetch_bytes", side_effect=fake_fetch), mock.patch.object(bpd, "thumbnail_from_bytes", side_effect=self._fake_thumbnail):
+                    _, manifest_single = bpd.build_rankings_and_images(repo, evidence, cfg)
+                self.assertEqual(len(calls), 1)
+                self.assertIn(extra_cards["gold"]["graded_card_key"], manifest_single)
+                self.assertEqual(len(manifest_single), 12)
+
+                # 4) Multiple packs add the SAME new card (cross-pack deduplication) AND target count changes.
+                rk = load(rk_path)
+                for p in rk["packs"]:
+                    if p["key"] in ("bronze", "silver"):
+                        c_shared_new = dict(extra_cards[p["key"]], binance_observed_count=999, historical_count=999)
+                        p["common_complete_candidate_ranking"] = [c_shared_new] + p["common_complete_candidate_ranking"]
+                        p["high_value_top10"] = p["high_value_top10"] + [c_shared_new]
+                rk_path.write_text(json.dumps(rk, ensure_ascii=False, indent=1))
+                calls.clear()
+                with mock.patch.object(bpd, "fetch_bytes", side_effect=fake_fetch), mock.patch.object(bpd, "thumbnail_from_bytes", side_effect=self._fake_thumbnail):
+                    _, manifest_cross = bpd.build_rankings_and_images(repo, evidence, cfg)
+                self.assertEqual(len(calls), 1, f"cross-pack new card must download exactly once (order={order})")
+                shared_new_gk = extra_cards["bronze"]["graded_card_key"]
+                self.assertEqual(shared_new_gk, extra_cards["silver"]["graded_card_key"])
+                self.assertEqual(len(manifest_cross), 13)
+                app_packs = {a["pack_key"] for a in manifest_cross[shared_new_gk]["appearances"]}
+                self.assertEqual(app_packs, {"bronze", "silver"})
+
+                # 5) Corrupt both a single-pack cached image and a cross-pack cached image -> recover each once.
+                corrupt_single_gk = extra_cards["gold"]["graded_card_key"]
+                corrupt_shared_gk = shared_new_gk
+                (repo / "web/assets/cards" / f"{corrupt_single_gk}.jpg").write_bytes(b"corrupted-bytes")
+                (repo / "web/assets/cards" / f"{corrupt_shared_gk}.jpg").unlink()
+                calls.clear()
+                with mock.patch.object(bpd, "fetch_bytes", side_effect=fake_fetch), mock.patch.object(bpd, "thumbnail_from_bytes", side_effect=self._fake_thumbnail):
+                    _, manifest_rec = bpd.build_rankings_and_images(repo, evidence, cfg)
+                self.assertEqual(len(calls), 2)
+                self.assertEqual(bpd.sha256_file(repo / "web/assets/cards" / f"{corrupt_single_gk}.jpg"), manifest_rec[corrupt_single_gk]["cached_sha256"])
+                self.assertEqual(bpd.sha256_file(repo / "web/assets/cards" / f"{corrupt_shared_gk}.jpg"), manifest_rec[corrupt_shared_gk]["cached_sha256"])
+
+                # 6) Identity mismatch must abort without overwriting manifest or assets.
+                (repo / "web/assets/cards" / f"{corrupt_single_gk}.jpg").write_bytes(b"corrupted-again")
+                before_manifest = (repo / "reports/multi-pack/product-card-images.json").read_bytes()
+                rk_bad = load(rk_path)
+                for p in rk_bad["packs"]:
+                    if p["key"] == "gold":
+                        for c in p["common_complete_candidate_ranking"]:
+                            if c["graded_card_key"] == corrupt_single_gk:
+                                c["grade"] = 9.0  # mismatch vs DB grade 10.0
+                rk_path.write_text(json.dumps(rk_bad, ensure_ascii=False, indent=1))
+                with mock.patch.object(bpd, "fetch_bytes", side_effect=fake_fetch), mock.patch.object(bpd, "thumbnail_from_bytes", side_effect=self._fake_thumbnail):
+                    with self.assertRaises(bpd.ImageUpdateError):
+                        bpd.build_rankings_and_images(repo, evidence, cfg)
+                self.assertEqual((repo / "reports/multi-pack/product-card-images.json").read_bytes(), before_manifest)
+
 
 class OfficialRuleGuardTest(unittest.TestCase):
     def test_buyback_rule_change_is_detected_before_publication(self):

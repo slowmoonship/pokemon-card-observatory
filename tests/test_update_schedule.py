@@ -233,6 +233,133 @@ class UpdateScheduleTest(unittest.TestCase):
         self.assertIn("if: needs.prepare.outputs.deploy_needed == 'true'", workflow)
         self.assertIn("core-state-build.json", workflow)
 
+    def test_sigterm_terminates_child_group_and_persists_failed_state_and_anomaly(self):
+        import signal
+        child_pid_file = self.fake_dir / "child.pid"
+        entry = self.base / "sleep-and-record.sh"
+        entry.write_text(
+            "#!/usr/bin/env python3\n"
+            "import os, time\n"
+            "from pathlib import Path\n"
+            f"Path({str(child_pid_file)!r}).parent.mkdir(parents=True, exist_ok=True)\n"
+            f"Path({str(child_pid_file)!r}).write_text(str(os.getpid()))\n"
+            "time.sleep(30)\n"
+        )
+        entry.chmod(entry.stat().st_mode | stat.S_IXUSR)
+        proc = subprocess.Popen(
+            [str(ROOT / "scripts/update_core_scheduled.sh"), "run"],
+            cwd=ROOT,
+            env=self.env("2026-12-17T09:00:00+08:00", CORE_SCHEDULE_UPDATE_ENTRY=str(entry)),
+            text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
+        deadline = time.time() + 10
+        while not child_pid_file.exists() and time.time() < deadline:
+            time.sleep(0.05)
+        self.assertTrue(child_pid_file.exists(), "child did not start")
+        child_pid = int(child_pid_file.read_text().strip())
+        proc.send_signal(signal.SIGTERM)
+        out, err = proc.communicate(timeout=15)
+        self.assertEqual(proc.returncode, 128 + signal.SIGTERM, out + err)
+        # Child process group must also be terminated (no orphan left behind).
+        time.sleep(0.2)
+        self.assertFalse(update_schedule.is_pid_alive(child_pid))
+        st = self.state()
+        self.assertEqual(st["status"], "failed")
+        self.assertEqual(st["attempts_today"], 1)
+        self.assertIsNone(st.get("runner_pid"))
+        self.assertIn("SIGTERM", st.get("last_error") or "")
+        anomalies = self.anomalies()
+        self.assertEqual(len(anomalies), 1)
+        self.assertEqual(anomalies[0]["type"], "scheduled_update_failed")
+        self.assertTrue(anomalies[0]["interrupted"])
+
+    def test_stale_running_state_detected_and_safely_recovered_when_locks_released(self):
+        # Reproduce exact 2026-12-17 stale running state left by an abnormal parent exit (e.g. SIGKILL).
+        (self.evidence / "release-ready").mkdir(parents=True, exist_ok=True)
+        self.state_path.write_text(json.dumps({
+            "version": 1,
+            "attempt_date": "2026-12-17",
+            "attempts_today": 2,
+            "status": "running",
+            "last_attempt_at": "2026-12-17T01:07:01+00:00",
+            "last_attempt": 2,
+            "last_success_date": "2026-12-16",
+            "runner_pid": 999999,
+            "history": [
+                {"date": "2026-12-17", "attempt": 1, "status": "failed", "exit_code": 4}
+            ],
+        }, indent=1))
+        # status reports stale_running without mutating state.
+        st_proc = subprocess.run(
+            [str(ROOT / "scripts/update_core_scheduled.sh"), "status"],
+            cwd=ROOT, env=self.env("2026-12-17T09:55:00+08:00"),
+            text=True, capture_output=True, timeout=30,
+        )
+        self.assertEqual(st_proc.returncode, 0)
+        st_doc = json.loads(st_proc.stdout)
+        self.assertTrue(st_doc["stale_running"])
+        self.assertEqual(st_doc["effective_status"], "stale_running")
+        self.assertFalse(st_doc["locks"]["schedule_lock_held"])
+        self.assertFalse(st_doc["locks"]["update_lock_held"])
+
+        # Running recovers stale attempt 2, records anomaly/history, and executes attempt 3 -> success.
+        res = self.run_guard("2026-12-17T09:56:00+08:00")
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        self.assertEqual(len(self.calls()), 1)
+        st = self.state()
+        self.assertEqual(st["status"], "success")
+        self.assertEqual(st["last_success_date"], "2026-12-17")
+        self.assertEqual(st["attempts_today"], 3)
+        self.assertEqual(st["attempts_used"], 3)
+        anomalies = self.anomalies()
+        self.assertTrue(any(a.get("reason") == "stale_running_recovered" and a.get("attempt") == 2 for a in anomalies))
+        # Repeat on same day skips with exit 20.
+        again = self.run_guard("2026-12-17T10:00:00+08:00")
+        self.assertEqual(again.returncode, 20)
+        self.assertEqual(len(self.calls()), 1)
+
+    def test_stale_running_does_not_bypass_held_update_lock(self):
+        import fcntl
+        rel = self.evidence / "release-ready"
+        rel.mkdir(parents=True, exist_ok=True)
+        self.state_path.write_text(json.dumps({
+            "version": 1,
+            "attempt_date": "2026-12-17",
+            "attempts_today": 2,
+            "status": "running",
+            "last_attempt": 2,
+            "last_success_date": "2026-12-16",
+        }))
+        lock_file = rel / "update.lock"
+        with lock_file.open("a") as fh:
+            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            try:
+                res = self.run_guard("2026-12-17T09:56:00+08:00")
+                self.assertEqual(res.returncode, 3, res.stdout + res.stderr)
+                self.assertEqual(len(self.calls()), 0)
+                # State remains untouched and lock file is never deleted.
+                self.assertTrue(lock_file.exists())
+                self.assertEqual(self.state()["status"], "running")
+            finally:
+                fcntl.flock(fh, fcntl.LOCK_UN)
+
+    def test_broken_pipe_stdout_does_not_abort_state_persistence(self):
+        # Close stdout reader immediately so print() hits BrokenPipeError.
+        proc = subprocess.Popen(
+            [str(ROOT / "scripts/update_core_scheduled.sh"), "run"],
+            cwd=ROOT,
+            env=self.env("2026-12-17T09:00:00+08:00", FAKE_MODE="fail_always"),
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
+        proc.stdout.close()
+        proc.stderr.close()
+        rc = proc.wait(timeout=30)
+        self.assertEqual(rc, 1)
+        st = self.state()
+        self.assertEqual(st["status"], "failed")
+        self.assertEqual(st["attempts_today"], 3)
+        self.assertEqual(len(self.anomalies()), 3)
+
 
 if __name__ == "__main__":
     unittest.main()

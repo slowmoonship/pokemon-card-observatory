@@ -325,6 +325,14 @@ def build_rankings_and_images(repo, evidence, cfg):
             product_manifest[gk] = entry
         source_manifest = "gate_data_baseline"
 
+    update_stats = {"reused_valid_cached": 0, "downloaded_new": 0, "redownloaded_source_changed": 0, "recovered_from_gate_cache": 0}
+    staged_new_files = {}  # destination filename -> bytes
+    staged_keys = set()
+    gate_by_key = {}
+    if gate_manifest_path.exists():
+        gate = load(gate_manifest_path)
+        gate_by_key = {x["graded_card_key"]: x for x in gate.get("items", [])}
+
     # Validate/recover cached files. A valid cached hash is reused without any download.
     for gk, entry in list(product_manifest.items()):
         asset_name = entry.get("cached_file") or f"assets/cards/{gk}.jpg"
@@ -337,20 +345,17 @@ def build_rankings_and_images(repo, evidence, cfg):
         if dst.exists() and expected and sha256_file(dst) == expected:
             entry["cache_hash_valid"] = True
             continue
-        # Try to recover the exact cached file from the private gate cache.
-        src = gate_manifest_path.parent / (entry.get("source", {}).get("image_id") or entry.get("image_id") or gk) if False else None
+        # Try to recover the exact cached file from the private gate cache (staged until all checks pass).
         recovered = False
-        if gate_manifest_path.exists():
-            gate = load(gate_manifest_path)
-            gate_by_key = {x["graded_card_key"]: x for x in gate.get("items", [])}
-            gi = gate_by_key.get(gk)
-            if gi and gi.get("cached_file"):
-                src = evidence / "reports/gate-data" / gi["cached_file"]
-                if src.exists() and (not expected or sha256_file(src) == expected):
-                    web_cards.mkdir(parents=True, exist_ok=True)
-                    tmp = dst.with_suffix(".jpg.tmp")
-                    shutil.copyfile(src, tmp); tmp.replace(dst)
-                    recovered = True
+        gi = gate_by_key.get(gk)
+        if gi and gi.get("cached_file"):
+            src = evidence / "reports/gate-data" / gi["cached_file"]
+            if src.exists() and (not expected or sha256_file(src) == expected):
+                staged_new_files[Path(asset_name).name] = src.read_bytes()
+                staged_keys.add(gk)
+                entry["cached_sha256"] = sha256_file(src)
+                update_stats["recovered_from_gate_cache"] += 1
+                recovered = True
         if recovered:
             entry["cache_hash_valid"] = True
         else:
@@ -360,13 +365,16 @@ def build_rankings_and_images(repo, evidence, cfg):
     # Determine current targets: Binance-channel top10 + historical top10 + high/low top10.
     targets = []
     target_keys = set()
+    pack_targets = defaultdict(set)
     new_keys = defaultdict(set)
     pack_by_key = {p["key"]: p for p in rankings["packs"]}
     candidate_lookup = {}
+    pack_candidate_lookup = {}
     for c in cfg["core_packs"]:
         p = pack_by_key[c["key"]]
         for x in p["common_complete_candidate_ranking"]:
             candidate_lookup[x["graded_card_key"]] = x
+            pack_candidate_lookup[(c["key"], x["graded_card_key"])] = x
     for c in cfg["core_packs"]:
         p = pack_by_key[c["key"]]
         candidates = p["common_complete_candidate_ranking"]
@@ -383,6 +391,7 @@ def build_rankings_and_images(repo, evidence, cfg):
                 gk = x["graded_card_key"]
                 targets.append({"graded_card_key": gk, "pack_key": c["key"], "pack_name": c["binance_name"], "ranking": label, "rank": i + 1})
                 target_keys.add(gk)
+                pack_targets[c["key"]].add(gk)
                 if gk not in product_manifest:
                     new_keys[c["key"]].add(gk)
         for list_key, label in [("high_value_top10", "high_value_top10"), ("low_value_top10", "low_value_top10")]:
@@ -390,13 +399,12 @@ def build_rankings_and_images(repo, evidence, cfg):
                 gk = x["graded_card_key"]
                 targets.append({"graded_card_key": gk, "pack_key": c["key"], "pack_name": c["binance_name"], "ranking": label, "rank": i + 1})
                 target_keys.add(gk)
+                pack_targets[c["key"]].add(gk)
                 if gk not in product_manifest:
                     new_keys[c["key"]].add(gk)
 
-    update_stats = {"reused_valid_cached": 0, "downloaded_new": 0, "redownloaded_source_changed": 0, "recovered_from_gate_cache": 0}
     obs = sqlite3.connect(f"file:{evidence / 'db/observatory.sqlite'}?mode=ro", uri=True)
     obs.row_factory = sqlite3.Row
-    staged_new_files = {}  # destination filename -> bytes
 
     def validate_identity(rep, candidate):
         if candidate is None:
@@ -420,144 +428,163 @@ def build_rankings_and_images(repo, evidence, cfg):
 
     # Download missing/new/changed target images into an in-memory staging map.
     try:
-        for c in cfg["core_packs"]:
-            wanted = [gk for gk in sorted(target_keys) if gk in new_keys.get(c["key"], set())]
-            if not wanted:
-                continue
-            groups = group_db_identities(obs, c["pack_id"], set(wanted))
-            for gk in wanted:
-                rows = groups.get(gk, [])
-                if not rows:
-                    raise ImageUpdateError(f"could not locate DB rows for new image target {gk} ({c['key']})")
-                rep = next((r for r in sorted(rows, key=lambda r: (-int(r["set_id"]), -int(r["slot_index"]))) if r["image_url"]), None)
-                if not rep:
-                    raise ImageUpdateError(f"new target {gk} has no source image URL")
-                url = rep["image_url"]
-                if not url.startswith(ALLOWED_IMAGE_PREFIX):
-                    raise ImageUpdateError(f"unexpected image source host for {gk}: {url[:80]}")
-                validate_identity(rep, candidate_lookup.get(gk))
-                try:
-                    raw, ctype = fetch_bytes(url)
-                except Exception as exc:
-                    raise ImageUpdateError(f"image download failed for {gk} ({url}): {exc}") from exc
-                if not raw:
-                    raise ImageUpdateError(f"empty image for {gk}")
-                tmp_dst = Path(tempfile.gettempdir()) / "opencode" / "card-stage" / f"{gk}.jpg"
-                tmp_dst.parent.mkdir(parents=True, exist_ok=True)
-                src_hash, _ = thumbnail_from_bytes(raw, tmp_dst)
-                staged_new_files[f"{gk}.jpg"] = tmp_dst.read_bytes()
-                cand = candidate_lookup.get(gk, {})
-                names = {
-                    "zh": cand.get("names", {}).get("zh"),
-                    "en": cand.get("names", {}).get("en") or rep["card_name"],
-                    "original": cand.get("names", {}).get("original"),
-                    "zh_source": cand.get("names", {}).get("zh_source"),
-                    "original_source": cand.get("names", {}).get("original_source"),
-                    "name_status": cand.get("names", {}).get("name_status"),
-                }
-                full_title = rep["name"]
-                identity = {
-                    "printing_key": rep["printing_key"],
-                    "issuer": rep["issuer"],
-                    "grade": float(rep["grade"]) if rep["grade"] is not None else None,
-                    "grade_label": rep["grade_label"],
-                    "year": rep["year"],
-                    "language": rep["language"],
-                    "series_name": rep["series_name"],
-                    "series_key": rep["series_key"],
-                    "card_number": rep["card_number"],
-                    "card_name": rep["card_name"],
-                    "full_title": full_title,
-                    "set_title": rep["set_name"],
-                    "display_name": rep["display_name"],
-                    "most_common_tier": str(Counter(str(r["tier"]) for r in rows).most_common(1)[0][0]),
-                }
-                entry = {
-                    "image_id": gk,
-                    "graded_card_key": gk,
-                    "appearances": [],
-                    "names": names,
-                    "identity": identity,
-                    "matched_catalogue": any(bool(r.get("matched_catalogue")) for r in rows),
-                    "source": {
-                        "source_url": url,
-                        "source_token_id": rep["token_id"],
-                        "source_set_id": int(rep["set_id"]),
-                        "source_slot_title": rep["name"],
-                    },
-                    "source_type": "fair_api_graded_slab_render_same_slot_identity",
-                    "cached_file": f"assets/cards/{gk}.jpg",
-                    "web_asset": f"assets/cards/{gk}.jpg",
-                    "cached_sha256": None,
-                    "source_sha256": src_hash,
-                    "download_status": "downloaded_real_source_thumbnail",
-                    "download_error": None,
-                    "reused_previous_cache_or_222_faces": False,
-                    "identity_checks": {
-                        "title_from_same_fair_slot": rep["name"],
-                        "card_name_en": rep["card_name"],
+        with tempfile.TemporaryDirectory(prefix="card-stage-") as stage_tmp:
+            stage_tmp_path = Path(stage_tmp)
+            for c in cfg["core_packs"]:
+                wanted = [
+                    gk for gk in sorted(new_keys.get(c["key"], set()))
+                    if gk not in staged_keys and gk not in product_manifest
+                ]
+                if not wanted:
+                    continue
+                groups = group_db_identities(obs, c["pack_id"], set(wanted))
+                for gk in wanted:
+                    rows = groups.get(gk, [])
+                    if not rows:
+                        raise ImageUpdateError(f"could not locate DB rows for new image target {gk} ({c['key']})")
+                    rep = next((r for r in sorted(rows, key=lambda r: (-int(r["set_id"]), -int(r["slot_index"]))) if r["image_url"]), None)
+                    if not rep:
+                        raise ImageUpdateError(f"new target {gk} has no source image URL")
+                    url = rep["image_url"]
+                    if not url.startswith(ALLOWED_IMAGE_PREFIX):
+                        raise ImageUpdateError(f"unexpected image source host for {gk}: {url[:80]}")
+                    cand = pack_candidate_lookup.get((c["key"], gk)) or candidate_lookup.get(gk)
+                    validate_identity(rep, cand)
+                    try:
+                        raw, ctype = fetch_bytes(url)
+                    except Exception as exc:
+                        raise ImageUpdateError(f"image download failed for {gk} ({url}): {exc}") from exc
+                    if not raw:
+                        raise ImageUpdateError(f"empty image for {gk}")
+                    tmp_dst = stage_tmp_path / f"{gk}.jpg"
+                    src_hash, _ = thumbnail_from_bytes(raw, tmp_dst)
+                    staged_new_files[f"{gk}.jpg"] = tmp_dst.read_bytes()
+                    staged_keys.add(gk)
+                    cand = cand or {}
+                    names = {
+                        "zh": cand.get("names", {}).get("zh"),
+                        "en": cand.get("names", {}).get("en") or rep["card_name"],
+                        "original": cand.get("names", {}).get("original"),
+                        "zh_source": cand.get("names", {}).get("zh_source"),
+                        "original_source": cand.get("names", {}).get("original_source"),
+                        "name_status": cand.get("names", {}).get("name_status"),
+                    }
+                    full_title = rep["name"]
+                    identity = {
+                        "printing_key": rep["printing_key"],
                         "issuer": rep["issuer"],
                         "grade": float(rep["grade"]) if rep["grade"] is not None else None,
                         "grade_label": rep["grade_label"],
                         "year": rep["year"],
                         "language": rep["language"],
-                        "series": rep["series_name"],
+                        "series_name": rep["series_name"],
+                        "series_key": rep["series_key"],
                         "card_number": rep["card_number"],
-                        "grade_identity_matches_ranking": True,
-                        "catalogue_edition_confirmed": bool(any(r.get("matched_catalogue") for r in rows)),
-                    },
-                    "new_in_product_core_binance_rankings": True,
-                    "cached_sha256_pending": True,
-                }
-                product_manifest[gk] = entry
-                update_stats["downloaded_new"] += 1
+                        "card_name": rep["card_name"],
+                        "full_title": full_title,
+                        "set_title": rep["set_name"],
+                        "display_name": rep["display_name"],
+                        "most_common_tier": str(Counter(str(r["tier"]) for r in rows).most_common(1)[0][0]),
+                    }
+                    entry = {
+                        "image_id": gk,
+                        "graded_card_key": gk,
+                        "appearances": [],
+                        "names": names,
+                        "identity": identity,
+                        "matched_catalogue": any(bool(r.get("matched_catalogue")) for r in rows),
+                        "source": {
+                            "source_url": url,
+                            "source_token_id": rep["token_id"],
+                            "source_set_id": int(rep["set_id"]),
+                            "source_slot_title": rep["name"],
+                        },
+                        "source_type": "fair_api_graded_slab_render_same_slot_identity",
+                        "cached_file": f"assets/cards/{gk}.jpg",
+                        "web_asset": f"assets/cards/{gk}.jpg",
+                        "cached_sha256": None,
+                        "source_sha256": src_hash,
+                        "download_status": "downloaded_real_source_thumbnail",
+                        "download_error": None,
+                        "reused_previous_cache_or_222_faces": False,
+                        "identity_checks": {
+                            "title_from_same_fair_slot": rep["name"],
+                            "card_name_en": rep["card_name"],
+                            "issuer": rep["issuer"],
+                            "grade": float(rep["grade"]) if rep["grade"] is not None else None,
+                            "grade_label": rep["grade_label"],
+                            "year": rep["year"],
+                            "language": rep["language"],
+                            "series": rep["series_name"],
+                            "card_number": rep["card_number"],
+                            "grade_identity_matches_ranking": True,
+                            "catalogue_edition_confirmed": bool(any(r.get("matched_catalogue") for r in rows)),
+                        },
+                        "new_in_product_core_binance_rankings": True,
+                        "cached_sha256_pending": True,
+                    }
+                    product_manifest[gk] = entry
+                    update_stats["downloaded_new"] += 1
 
-        # For existing targets: a valid cached hash is reused without any network download.
-        # Missing/corrupt cache files are recovered from the recorded source after identity checks.
-        originals = {gk: candidate_lookup.get(gk) for gk in target_keys}
-        reused_seen = set()
-        for c in cfg["core_packs"]:
-            existing_targets = [gk for gk in sorted(target_keys) if gk not in new_keys.get(c["key"], set()) and gk in product_manifest]
-            if not existing_targets:
-                continue
-            groups = group_db_identities(obs, c["pack_id"], set(existing_targets))
-            for gk in existing_targets:
-                entry = product_manifest[gk]
-                dst = repo / "web" / entry["cached_file"]
-                valid = dst.exists() and entry.get("cached_sha256") and sha256_file(dst) == entry["cached_sha256"]
-                if valid:
-                    if gk not in reused_seen:
+            # For existing targets: inspect only targets belonging to each pack, skipping any
+            # already-staged or already-verified targets (globally deduplicated across packs).
+            reused_seen = set()
+            for c in cfg["core_packs"]:
+                existing_targets = [
+                    gk for gk in sorted(pack_targets.get(c["key"], set()))
+                    if gk not in new_keys.get(c["key"], set())
+                    and gk not in staged_keys
+                    and gk not in reused_seen
+                    and gk in product_manifest
+                ]
+                if not existing_targets:
+                    continue
+                need_recovery = []
+                for gk in existing_targets:
+                    entry = product_manifest[gk]
+                    dst = repo / "web" / entry["cached_file"]
+                    valid = dst.exists() and entry.get("cached_sha256") and sha256_file(dst) == entry["cached_sha256"]
+                    if valid:
                         update_stats["reused_valid_cached"] += 1
                         reused_seen.add(gk)
-                    entry.pop("cache_hash_valid", None)
+                        entry.pop("cache_hash_valid", None)
+                    else:
+                        need_recovery.append(gk)
+                if not need_recovery:
                     continue
-                # Missing or corrupt local cache: verify identity and re-fetch the recorded/new source.
-                rep = None
-                if gk in groups:
-                    rep = next((r for r in sorted(groups[gk], key=lambda r: (-int(r["set_id"]), -int(r["slot_index"]))) if r["image_url"]), None)
-                current_url = (rep["image_url"] if rep else None) or entry.get("source", {}).get("source_url")
-                if not rep or not current_url:
-                    raise ImageUpdateError(f"missing cached image with no recoverable source for {gk}")
-                validate_identity(rep, originals.get(gk))
-                if not current_url.startswith(ALLOWED_IMAGE_PREFIX):
-                    raise ImageUpdateError(f"unexpected image source for {gk}: {str(current_url)[:80]}")
-                try:
-                    raw, ctype = fetch_bytes(current_url)
-                except Exception as exc:
-                    raise ImageUpdateError(f"image recovery failed for {gk}: {exc}") from exc
-                tmp_dst = Path(tempfile.gettempdir()) / "opencode" / "card-stage" / f"{gk}.jpg"
-                tmp_dst.parent.mkdir(parents=True, exist_ok=True)
-                src_hash, _ = thumbnail_from_bytes(raw, tmp_dst)
-                staged_new_files[f"{gk}.jpg"] = tmp_dst.read_bytes()
-                entry["source"] = {
-                    "source_url": current_url,
-                    "source_token_id": rep["token_id"],
-                    "source_set_id": int(rep["set_id"]),
-                    "source_slot_title": rep["name"],
-                }
-                entry["source_sha256"] = src_hash
-                entry["cached_sha256_pending"] = True
-                update_stats["recovered_missing_or_corrupt"] = update_stats.get("recovered_missing_or_corrupt", 0) + 1
+                groups = group_db_identities(obs, c["pack_id"], set(need_recovery))
+                for gk in need_recovery:
+                    entry = product_manifest[gk]
+                    # Missing or corrupt local cache: verify identity and re-fetch the recorded/new source.
+                    rep = None
+                    if gk in groups:
+                        rep = next((r for r in sorted(groups[gk], key=lambda r: (-int(r["set_id"]), -int(r["slot_index"]))) if r["image_url"]), None)
+                    current_url = (rep["image_url"] if rep else None) or entry.get("source", {}).get("source_url")
+                    if not rep or not current_url:
+                        raise ImageUpdateError(f"missing cached image with no recoverable source for {gk}")
+                    cand = pack_candidate_lookup.get((c["key"], gk)) or candidate_lookup.get(gk)
+                    validate_identity(rep, cand)
+                    if not current_url.startswith(ALLOWED_IMAGE_PREFIX):
+                        raise ImageUpdateError(f"unexpected image source for {gk}: {str(current_url)[:80]}")
+                    try:
+                        raw, ctype = fetch_bytes(current_url)
+                    except Exception as exc:
+                        raise ImageUpdateError(f"image recovery failed for {gk}: {exc}") from exc
+                    if not raw:
+                        raise ImageUpdateError(f"empty image for {gk}")
+                    tmp_dst = stage_tmp_path / f"{gk}.jpg"
+                    src_hash, _ = thumbnail_from_bytes(raw, tmp_dst)
+                    staged_new_files[f"{gk}.jpg"] = tmp_dst.read_bytes()
+                    staged_keys.add(gk)
+                    entry["source"] = {
+                        "source_url": current_url,
+                        "source_token_id": rep["token_id"],
+                        "source_set_id": int(rep["set_id"]),
+                        "source_slot_title": rep["name"],
+                    }
+                    entry["source_sha256"] = src_hash
+                    entry["cached_sha256_pending"] = True
+                    update_stats["recovered_missing_or_corrupt"] = update_stats.get("recovered_missing_or_corrupt", 0) + 1
     except Exception:
         obs.close()
         raise
