@@ -1,7 +1,7 @@
 {
  "schema_version": "1.0",
- "data_version": "v1.1.0-329ed01e90926752",
- "generated_at": "2026-12-16T05:49:20+00:00",
+ "data_version": "v1.1.0-9257b61bdfe46601",
+ "generated_at": "2026-12-17T12:18:55+00:00",
  "policy": "Real Fair graded-slab renders from the same slot/title/grade identity, plus four official public pack assets and one local generic Lucky icon. Hashes bind every browser asset to this state.",
  "images": [
   {
@@ -2858,6 +2858,29 @@
   },
   {
    "kind": "card_image",
+   "key": "gc_d9ed96081927d9c6",
+   "path": "assets/cards/gc_d9ed96081927d9c6.jpg",
+   "sha256": "36300bc8935bc17b1ee074477dea5b562088fd2ca38cd310590efd61ba2a971b",
+   "bytes": 16364,
+   "graded_card_key": "gc_d9ed96081927d9c6",
+   "pack_key": "bronze",
+   "identity_checks": {
+    "title_from_same_fair_slot": "CGC 8.5 NM/Mint+ 2025 Pokémon Japanese M2A-Mega Dream ex #210 N's Zekrom",
+    "card_name_en": "N's Zekrom",
+    "issuer": "CGC",
+    "grade": 8.5,
+    "grade_label": "NM/Mint+",
+    "year": 2025,
+    "language": "ja",
+    "series": "M2A-Mega Dream ex",
+    "card_number": "210",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6182726192/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
    "key": "gc_da9fb44224a52627",
    "path": "assets/cards/gc_da9fb44224a52627.jpg",
    "sha256": "baf83da4f62b64994e8a72a0134f62bced8971a04df84db89932aac1483d56ba",
@@ -3154,29 +3177,6 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA138892222/nft_image_silver.jpg"
-  },
-  {
-   "kind": "card_image",
-   "key": "gc_f2403e6ca5e338c6",
-   "path": "assets/cards/gc_f2403e6ca5e338c6.jpg",
-   "sha256": "bd33fd115fa9967f66ef1ebe421c59c23ae11581200604f47eeca107fb93e6b2",
-   "bytes": 16187,
-   "graded_card_key": "gc_f2403e6ca5e338c6",
-   "pack_key": "bronze",
-   "identity_checks": {
-    "title_from_same_fair_slot": "CGC 8 NM/Mint 2022 Pokémon Japanese S12A-VSTAR Universe #50 Mewtwo V",
-    "card_name_en": "Mewtwo V",
-    "issuer": "CGC",
-    "grade": 8.0,
-    "grade_label": "NM/Mint",
-    "year": 2022,
-    "language": "ja",
-    "series": "S12A-VSTAR Universe",
-    "card_number": "50",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6182726178/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",

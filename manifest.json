@@ -1,22 +1,22 @@
 {
  "schema_version": "1.0",
  "component": "core-five-packs-public-state",
- "generated_at": "2026-12-16T05:49:38+00:00",
- "data_version": "v1.1.0-329ed01e90926752",
+ "generated_at": "2026-12-17T12:19:09+00:00",
+ "data_version": "v1.1.0-9257b61bdfe46601",
  "dates": {
-  "chain_event_covered_through_block": 139627466,
-  "chain_event_covered_through_day": "2026-12-16",
-  "completed_sets_archived_at": "2026-12-16T05:22:24+00:00",
-  "completed_sets_archived_on": "2026-12-16",
-  "completed_sets_latest_draw_day": "2026-12-15",
-  "fair_snapshot_collected_on": "2026-12-16",
-  "official_config_observed_on": "2026-12-16",
-  "official_config_observed_at": "2026-12-16T05:44:48+00:00",
-  "aggregate_generated_at": "2026-12-16T05:49:20+00:00",
+  "chain_event_covered_through_block": 139871272,
+  "chain_event_covered_through_day": "2026-12-17",
+  "completed_sets_archived_at": "2026-12-17T12:14:03+00:00",
+  "completed_sets_archived_on": "2026-12-17",
+  "completed_sets_latest_draw_day": "2026-12-17",
+  "fair_snapshot_collected_on": "2026-12-17",
+  "official_config_observed_on": "2026-12-17",
+  "official_config_observed_at": "2026-12-17T12:14:08+00:00",
+  "aggregate_generated_at": "2026-12-17T12:18:55+00:00",
   "site_published_at": null,
   "site_published_at_note": "Set only when a site build/deployment record is published; candidate state does not claim publication.",
   "valuation_date": "unknown",
-  "data_observed_on": "2026-12-16"
+  "data_observed_on": "2026-12-17"
  },
  "publication_status": "candidate_not_deployed",
  "files": [
@@ -641,6 +641,11 @@
    "bytes": 16583
   },
   {
+   "path": "assets/cards/gc_d9ed96081927d9c6.jpg",
+   "sha256": "36300bc8935bc17b1ee074477dea5b562088fd2ca38cd310590efd61ba2a971b",
+   "bytes": 16364
+  },
+  {
    "path": "assets/cards/gc_da9fb44224a52627.jpg",
    "sha256": "baf83da4f62b64994e8a72a0134f62bced8971a04df84db89932aac1483d56ba",
    "bytes": 15566
@@ -706,11 +711,6 @@
    "bytes": 16639
   },
   {
-   "path": "assets/cards/gc_f2403e6ca5e338c6.jpg",
-   "sha256": "bd33fd115fa9967f66ef1ebe421c59c23ae11581200604f47eeca107fb93e6b2",
-   "bytes": 16187
-  },
-  {
    "path": "assets/cards/gc_fa7ba7c9abcbba44.jpg",
    "sha256": "6ed34685803e68c0ea5a99f11385914517bff7dc5074130439ca724c77cc44bc",
    "bytes": 17751
@@ -772,23 +772,23 @@
   },
   {
    "path": "core-global.json",
-   "sha256": "26e9acb1245d9be7a5c3e09744479221cbb23ce2feb336d1efb1fffbe086ae89",
-   "bytes": 12967
+   "sha256": "30fd35c0854742b86ac28bedab744c60e043715289f00089de0f1eb644ce68d7",
+   "bytes": 13134
   },
   {
    "path": "core-packs.json",
-   "sha256": "5da58616c6b60eef1d941658129667ec09403b3afe8ca9bb4880a213d366b770",
-   "bytes": 456989
+   "sha256": "6b4c11e9e3603eebd3893bce046cb0dea9df93957058733d4c240dadc7d491f3",
+   "bytes": 457013
   },
   {
    "path": "core-species.json",
-   "sha256": "6e2847001c66480d1ad5a1fdb6cd32462c6f6968d33e76daf9c80de554f807a3",
-   "bytes": 2440449
+   "sha256": "e36267c6c346d7ca4e2f1400385caf55aec8ec33424f4866c362b3b91e40dc5d",
+   "bytes": 2461551
   },
   {
    "path": "image-index.json",
-   "sha256": "80eaf0d1315c1e903f80894c037c705f356c181ebbe8704035a5440d552442e7",
-   "bytes": 124977
+   "sha256": "d4cf7fd8cf4040f6c43d979e5ddfa4c8731726fb7aa025257daef24b29165f3d",
+   "bytes": 124983
   }
  ],
  "resources": [
@@ -3646,6 +3646,29 @@
   },
   {
    "kind": "card_image",
+   "key": "gc_d9ed96081927d9c6",
+   "path": "assets/cards/gc_d9ed96081927d9c6.jpg",
+   "sha256": "36300bc8935bc17b1ee074477dea5b562088fd2ca38cd310590efd61ba2a971b",
+   "bytes": 16364,
+   "graded_card_key": "gc_d9ed96081927d9c6",
+   "pack_key": "bronze",
+   "identity_checks": {
+    "title_from_same_fair_slot": "CGC 8.5 NM/Mint+ 2025 Pokémon Japanese M2A-Mega Dream ex #210 N's Zekrom",
+    "card_name_en": "N's Zekrom",
+    "issuer": "CGC",
+    "grade": 8.5,
+    "grade_label": "NM/Mint+",
+    "year": 2025,
+    "language": "ja",
+    "series": "M2A-Mega Dream ex",
+    "card_number": "210",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6182726192/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
    "key": "gc_da9fb44224a52627",
    "path": "assets/cards/gc_da9fb44224a52627.jpg",
    "sha256": "baf83da4f62b64994e8a72a0134f62bced8971a04df84db89932aac1483d56ba",
@@ -3945,29 +3968,6 @@
   },
   {
    "kind": "card_image",
-   "key": "gc_f2403e6ca5e338c6",
-   "path": "assets/cards/gc_f2403e6ca5e338c6.jpg",
-   "sha256": "bd33fd115fa9967f66ef1ebe421c59c23ae11581200604f47eeca107fb93e6b2",
-   "bytes": 16187,
-   "graded_card_key": "gc_f2403e6ca5e338c6",
-   "pack_key": "bronze",
-   "identity_checks": {
-    "title_from_same_fair_slot": "CGC 8 NM/Mint 2022 Pokémon Japanese S12A-VSTAR Universe #50 Mewtwo V",
-    "card_name_en": "Mewtwo V",
-    "issuer": "CGC",
-    "grade": 8.0,
-    "grade_label": "NM/Mint",
-    "year": 2022,
-    "language": "ja",
-    "series": "S12A-VSTAR Universe",
-    "card_number": "50",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6182726178/nft_image_silver.jpg"
-  },
-  {
-   "kind": "card_image",
    "key": "gc_fa7ba7c9abcbba44",
    "path": "assets/cards/gc_fa7ba7c9abcbba44.jpg",
    "sha256": "6ed34685803e68c0ea5a99f11385914517bff7dc5074130439ca724c77cc44bc",
@@ -4175,7 +4175,7 @@
  ],
  "totals": {
   "files": 155,
-  "bytes": 6538391,
+  "bytes": 6559867,
   "card_images": 145,
   "pack_images": 5
  },
