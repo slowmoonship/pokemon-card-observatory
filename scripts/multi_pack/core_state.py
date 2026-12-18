@@ -144,6 +144,219 @@ def _is_number(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
+def _is_finite(value):
+    return _is_number(value) and value == value and value not in (float("inf"), float("-inf"))
+
+
+def _is_nonneg_int(value):
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+
+PNL_BUCKET_KEYS = (
+    "gt_1000", "pos_100_1000", "pos_0_100", "zero",
+    "neg_0_100", "neg_100_1000", "lt_neg_1000",
+)
+DRAW_TIER_MAIN_KEYS = ("1", "2_9", "10_99", "100_plus")
+DRAW_TIER_SUB_KEYS = ("1000_plus",)
+ETH_ADDR_ANY_RE = re.compile(r"(?<![0-9a-fA-F])0x[0-9a-fA-F]{40}(?![0-9a-fA-F])")
+
+
+def _scan_overview_no_address(value, path, problems):
+    if isinstance(value, dict):
+        for k, child in value.items():
+            if str(k).lower() in SENSITIVE_KEYS:
+                problems.append(f"sensitive key {path}.{k}")
+            _scan_overview_no_address(child, f"{path}.{k}", problems)
+    elif isinstance(value, list):
+        for i, child in enumerate(value):
+            _scan_overview_no_address(child, f"{path}[{i}]", problems)
+    elif isinstance(value, str):
+        if ETH_ADDR_ANY_RE.search(value):
+            problems.append(f"wallet address literal rejected at {path}")
+        if HEX64_RE.search(value):
+            problems.append(f"64-hex literal rejected at {path}")
+
+
+def validate_wallet_pnl_overview(overview, problems):
+    """Validate pure-aggregate core-global.json wallet_pnl_overview structure & conservation."""
+    if not isinstance(overview, dict):
+        problems.append("core-global.json missing wallet_pnl_overview object")
+        return
+    _scan_overview_no_address(overview, "core-global.json.wallet_pnl_overview", problems)
+    meth = overview.get("methodology")
+    if not isinstance(meth, dict) or not {"scope", "book_fair", "buyback_90pct", "disclaimer"}.issubset(meth):
+        problems.append("wallet_pnl_overview.methodology incomplete")
+    views = overview.get("views")
+    if not isinstance(views, dict) or set(views) != {"all", "binance"}:
+        problems.append("wallet_pnl_overview.views must define exactly all/binance")
+        return
+    for scope in ("all", "binance"):
+        v = views.get(scope)
+        p = f"wallet_pnl_overview.views.{scope}"
+        if not isinstance(v, dict):
+            problems.append(f"{p} is not an object")
+            continue
+        part = v.get("participation")
+        if not isinstance(part, dict):
+            problems.append(f"{p}.participation missing")
+            continue
+        int_fields = ("total_wallets", "archived_wallets", "unarchived_only_wallets",
+                      "events", "total_draws", "archived_draws")
+        for f in int_fields:
+            if not _is_nonneg_int(part.get(f)):
+                problems.append(f"{p}.participation.{f} invalid")
+        for f in ("total_event_spend_usd", "archived_spend_usd", "archived_fair_value_usd"):
+            val = part.get(f)
+            if not _is_finite(val) or val < 0:
+                problems.append(f"{p}.participation.{f} invalid")
+        cov = part.get("archive_coverage_ratio")
+        if not _is_finite(cov) or not (0.0 <= cov <= 1.0):
+            problems.append(f"{p}.participation.archive_coverage_ratio invalid")
+        if all(_is_nonneg_int(part.get(f)) for f in int_fields):
+            if part["archived_wallets"] + part["unarchived_only_wallets"] != part["total_wallets"]:
+                problems.append(f"{p}.participation wallet count conservation failed")
+            if part["archived_draws"] > part["total_draws"]:
+                problems.append(f"{p}.participation archived_draws exceeds total_draws")
+            if part["total_draws"] > 0 and _is_finite(cov):
+                if abs(cov - part["archived_draws"] / part["total_draws"]) > 1e-4:
+                    problems.append(f"{p}.participation archive_coverage_ratio mismatch")
+        arch_w = part.get("archived_wallets") if _is_nonneg_int(part.get("archived_wallets")) else None
+        arch_d = part.get("archived_draws") if _is_nonneg_int(part.get("archived_draws")) else None
+
+        pnl_blocks = {}
+        for mode, extra_fields in (
+            ("book_fair", ("median_draws", "mean_draws", "median_spend_usd", "mean_spend_usd")),
+            ("buyback_90pct", ()),
+        ):
+            blk = v.get(mode)
+            bp = f"{p}.{mode}"
+            if not isinstance(blk, dict):
+                problems.append(f"{bp} missing")
+                continue
+            pnl_blocks[mode] = blk
+            for f in ("win_wallets", "loss_wallets", "even_wallets"):
+                if not _is_nonneg_int(blk.get(f)):
+                    problems.append(f"{bp}.{f} invalid")
+            for f in ("win_rate", "loss_rate", "even_rate"):
+                val = blk.get(f)
+                if not _is_finite(val) or not (0.0 <= val <= 1.0):
+                    problems.append(f"{bp}.{f} invalid")
+            for f in ("total_profit_usd", "total_loss_usd"):
+                val = blk.get(f)
+                if not _is_finite(val) or val < 0:
+                    problems.append(f"{bp}.{f} invalid")
+            for f in ("net_pnl_usd", "median_pnl_usd", "mean_pnl_usd", *extra_fields):
+                if not _is_finite(blk.get(f)):
+                    problems.append(f"{bp}.{f} invalid")
+            if all(_is_nonneg_int(blk.get(f)) for f in ("win_wallets", "loss_wallets", "even_wallets")) and arch_w is not None:
+                if blk["win_wallets"] + blk["loss_wallets"] + blk["even_wallets"] != arch_w:
+                    problems.append(f"{bp} win+loss+even != archived_wallets")
+                if arch_w > 0 and all(_is_finite(blk.get(f)) for f in ("win_rate", "loss_rate", "even_rate")):
+                    if abs(blk["win_rate"] + blk["loss_rate"] + blk["even_rate"] - 1.0) > 1e-4:
+                        problems.append(f"{bp} rates do not sum to 1")
+            if all(_is_finite(blk.get(f)) for f in ("total_profit_usd", "total_loss_usd", "net_pnl_usd")):
+                if abs((blk["total_profit_usd"] - blk["total_loss_usd"]) - blk["net_pnl_usd"]) > 0.02:
+                    problems.append(f"{bp} total_profit - total_loss != net_pnl")
+
+        for bfield, mode in (("buckets_book_fair", "book_fair"), ("buckets_buyback_90pct", "buyback_90pct")):
+            buckets = v.get(bfield)
+            bp = f"{p}.{bfield}"
+            if not isinstance(buckets, list) or len(buckets) != 7:
+                problems.append(f"{bp} must have 7 buckets")
+                continue
+            keys = tuple(b.get("key") for b in buckets if isinstance(b, dict))
+            if keys != PNL_BUCKET_KEYS:
+                problems.append(f"{bp} keys mismatch: {keys}")
+                continue
+            b_sum = 0
+            s_sum = 0.0
+            by_key = {}
+            for b in buckets:
+                w = b.get("wallets")
+                sh = b.get("share")
+                if not _is_nonneg_int(w):
+                    problems.append(f"{bp}[{b.get('key')}].wallets invalid")
+                else:
+                    b_sum += w
+                    by_key[b["key"]] = w
+                if not _is_finite(sh) or not (0.0 <= sh <= 1.0):
+                    problems.append(f"{bp}[{b.get('key')}].share invalid")
+                else:
+                    s_sum += sh
+            if arch_w is not None and len(by_key) == 7:
+                if b_sum != arch_w:
+                    problems.append(f"{bp} sum != archived_wallets")
+                if arch_w > 0 and abs(s_sum - 1.0) > 1e-4:
+                    problems.append(f"{bp} shares do not sum to 1")
+                blk = pnl_blocks.get(mode) or {}
+                if _is_nonneg_int(blk.get("win_wallets")):
+                    if by_key["gt_1000"] + by_key["pos_100_1000"] + by_key["pos_0_100"] != blk["win_wallets"]:
+                        problems.append(f"{bp} positive buckets != win_wallets")
+                if _is_nonneg_int(blk.get("even_wallets")):
+                    if by_key["zero"] != blk["even_wallets"]:
+                        problems.append(f"{bp} zero bucket != even_wallets")
+                if _is_nonneg_int(blk.get("loss_wallets")):
+                    if by_key["neg_0_100"] + by_key["neg_100_1000"] + by_key["lt_neg_1000"] != blk["loss_wallets"]:
+                        problems.append(f"{bp} negative buckets != loss_wallets")
+
+        tiers = v.get("draw_tiers")
+        tp = f"{p}.draw_tiers"
+        if not isinstance(tiers, dict):
+            problems.append(f"{tp} missing")
+            continue
+        main_tiers = tiers.get("main")
+        sub_tiers = tiers.get("sub")
+        if not isinstance(main_tiers, list) or tuple(t.get("key") for t in main_tiers if isinstance(t, dict)) != DRAW_TIER_MAIN_KEYS:
+            problems.append(f"{tp}.main must have 4 tiers {DRAW_TIER_MAIN_KEYS}")
+        else:
+            mw = md = 0
+            for t in main_tiers:
+                for f in ("wallets", "draws"):
+                    if not _is_nonneg_int(t.get(f)):
+                        problems.append(f"{tp}.main[{t.get('key')}].{f} invalid")
+                for f in ("wallet_share", "draw_share", "spend_share"):
+                    val = t.get(f)
+                    if not _is_finite(val) or not (0.0 <= val <= 1.0):
+                        problems.append(f"{tp}.main[{t.get('key')}].{f} invalid")
+                if not _is_finite(t.get("spend_usd")) or t["spend_usd"] < 0:
+                    problems.append(f"{tp}.main[{t.get('key')}].spend_usd invalid")
+                if _is_nonneg_int(t.get("wallets")):
+                    mw += t["wallets"]
+                if _is_nonneg_int(t.get("draws")):
+                    md += t["draws"]
+                for m in ("book_fair", "buyback_90pct"):
+                    mb = t.get(m)
+                    if not isinstance(mb, dict) or not _is_nonneg_int(mb.get("win_wallets")) \
+                            or not _is_finite(mb.get("win_rate")) or not (0.0 <= mb["win_rate"] <= 1.0):
+                        problems.append(f"{tp}.main[{t.get('key')}].{m} invalid")
+                    elif _is_nonneg_int(t.get("wallets")) and mb["win_wallets"] > t["wallets"]:
+                        problems.append(f"{tp}.main[{t.get('key')}].{m}.win_wallets > wallets")
+                    if t.get("wallets", 0) > 0 and not _is_finite(mb.get("median_pnl_usd")):
+                        problems.append(f"{tp}.main[{t.get('key')}].{m}.median_pnl_usd invalid")
+            if arch_w is not None and mw != arch_w:
+                problems.append(f"{tp}.main wallets sum != archived_wallets")
+            if arch_d is not None and md != arch_d:
+                problems.append(f"{tp}.main draws sum != archived_draws")
+        if not isinstance(sub_tiers, list) or tuple(t.get("key") for t in sub_tiers if isinstance(t, dict)) != DRAW_TIER_SUB_KEYS:
+            problems.append(f"{tp}.sub must have {DRAW_TIER_SUB_KEYS}")
+        elif isinstance(main_tiers, list) and len(main_tiers) == 4:
+            parent = main_tiers[3]
+            sub = sub_tiers[0]
+            if not _is_nonneg_int(sub.get("wallets")) or not _is_nonneg_int(sub.get("draws")):
+                problems.append(f"{tp}.sub[1000_plus] counts invalid")
+            elif _is_nonneg_int(parent.get("wallets")) and sub["wallets"] > parent["wallets"]:
+                problems.append(f"{tp}.sub[1000_plus].wallets exceeds 100_plus")
+            elif _is_nonneg_int(parent.get("draws")) and sub["draws"] > parent["draws"]:
+                problems.append(f"{tp}.sub[1000_plus].draws exceeds 100_plus")
+            for m in ("book_fair", "buyback_90pct"):
+                mb = sub.get(m)
+                if not isinstance(mb, dict) or not _is_nonneg_int(mb.get("win_wallets")) \
+                        or not _is_finite(mb.get("win_rate")) or not (0.0 <= mb["win_rate"] <= 1.0):
+                    problems.append(f"{tp}.sub[1000_plus].{m} invalid")
+                if sub.get("wallets", 0) > 0 and not _is_finite(mb.get("median_pnl_usd")):
+                    problems.append(f"{tp}.sub[1000_plus].{m}.median_pnl_usd invalid")
+
+
 def validate_wallets_document(wallets, packs_doc=None, manifest=None):
     """Strict field-whitelist validator for core-wallets.json (no full wallet list)."""
     problems = []
@@ -406,11 +619,22 @@ def validate_document_set(documents, manifest=None, files=None, wallets=None):
         problems.append(f"bad pack order/keys: {pack_keys}")
     for p in packs.get("packs", []):
         key = p.get("key")
-        if key == "lucky":
-            if p.get("first_hour") is not None:
-                problems.append("Lucky must not expose a formal buyback model")
-        elif not isinstance(p.get("first_hour"), dict):
+        if not isinstance(p.get("first_hour"), dict):
             problems.append(f"missing first_hour model for {key}")
+        else:
+            fh = p["first_hour"]
+            if fh.get("data_status") != "modeled_retrospective_current_rule_not_actual_cash":
+                problems.append(f"unexpected first_hour data_status for {key}")
+            for num_k in ("break_even_probability", "loss_probability", "median_payout_usd", "mean_profit_usd", "median_profit_usd", "mean_return_pct"):
+                if not _is_finite(fh.get(num_k)):
+                    problems.append(f"non-finite first_hour.{num_k} for {key}")
+        for n in ("1", "10", "100"):
+            sc = (p.get("draw_scenarios") or {}).get(n) or {}
+            bb = sc.get("buyback") or {}
+            for w in ("first_hour", "hours_1_24", "hours_24_72"):
+                bw = bb.get(w) or {}
+                if bw.get("data_status") != "modeled_retrospective_current_rule_not_actual_cash":
+                    problems.append(f"missing modeled buyback {key} {n} {w}")
         if not isinstance(p.get("official_snapshot"), dict):
             problems.append(f"missing official snapshot for {key}")
         ranks = p.get("rankings") or {}
@@ -423,13 +647,11 @@ def validate_document_set(documents, manifest=None, files=None, wallets=None):
                 _validate_image_ref(card.get("image"), f"core-packs.packs[{key}].rankings.{group}.top10[{i}].image", problems)
         pack_img = (p.get("pack_image") or {}).get("asset")
         _validate_image_ref(pack_img, f"core-packs.packs[{key}].pack_image.asset", problems)
-        for field in ("first_hour",):
-            val = p.get(field)
-            if isinstance(val, dict) and val.get("mean_return_pct") is not None and not isinstance(val.get("mean_return_pct"), (int, float)):
-                problems.append(f"bad mean return for {key}")
     for row in packs.get("comparison", []):
         if "first_hour_rank" in row:
             problems.append("comparison must not expose ranking marker field")
+        if not row.get("in_buyback_ranking"):
+            problems.append(f"comparison pack excluded from buyback ranking: {row.get('key')}")
     if len(species.get("packs", [])) != 5 or not species.get("species"):
         problems.append("bad species projection")
     for row in species.get("species", []):
@@ -439,6 +661,7 @@ def validate_document_set(documents, manifest=None, files=None, wallets=None):
         problems.append("bad global projection")
     if sum(p.get("binance_draws", 0) for p in glob.get("packs", [])) != (glob.get("totals") or {}).get("binance_draws"):
         problems.append("global totals mismatch")
+    validate_wallet_pnl_overview(glob.get("wallet_pnl_overview"), problems)
     daily_rows = glob.get("daily") or []
     for i, row in enumerate(daily_rows):
         if not isinstance(row.get("incomplete"), bool) or not isinstance(row.get("complete"), bool) or row.get("incomplete") == row.get("complete"):

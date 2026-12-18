@@ -126,35 +126,29 @@ class CoreProductTest(unittest.TestCase):
             self.assertNotIn("/home/", item["cached_file"])
         self.assertIn("update_stats", self.manifest)
 
-    def test_first_hour_and_lucky_unknown_are_not_collapsed(self):
+    def test_first_hour_unified_across_all_five_core_packs(self):
         for key, pack in self.packs.items():
-            if key == "lucky":
-                self.assertIsNone(pack["first_hour"])
-                self.assertEqual(pack["reference_panel"]["status"], "verified_historical_pre_bonus_reference_value")
-                self.assertAlmostEqual(pack["reference_panel"]["break_even_probability"], self.be_by_key[key]["draw_scenarios"]["1"]["reference_value_break_even"]["break_even_probability"], places=6)
-                for n in ("1", "10", "100"):
-                    for window in ("first_hour", "hours_1_24", "hours_24_72"):
-                        self.assertEqual(pack["draw_scenarios"][n]["buyback"][window]["data_status"], "unknown")
-            else:
-                src = self.be_by_key[key]["draw_scenarios"]["1"]["buyback_scenarios"]["first_hour"]
-                fh = pack["first_hour"]
-                self.assertEqual(fh["data_status"], "modeled_retrospective_current_rule_not_actual_cash")
-                for field in ("break_even_probability", "loss_probability", "median_payout_usd", "mean_profit_usd", "median_profit_usd"):
-                    self.assertAlmostEqual(fh[field], src[field], places=4, msg=f"{key} {field}")
-                self.assertAlmostEqual(fh["break_even_probability"] + fh["loss_probability"], 1.0, places=5)
+            src = self.be_by_key[key]["draw_scenarios"]["1"]["buyback_scenarios"]["first_hour"]
+            fh = pack["first_hour"]
+            self.assertIsInstance(fh, dict, key)
+            self.assertEqual(fh["data_status"], "modeled_retrospective_current_rule_not_actual_cash", key)
+            self.assertEqual(pack["reference_panel"]["status"], "verified_historical_reference_value", key)
+            for field in ("break_even_probability", "loss_probability", "median_payout_usd", "mean_profit_usd", "median_profit_usd", "mean_return_pct"):
+                self.assertAlmostEqual(fh[field], src[field], places=4, msg=f"{key} {field}")
+            self.assertAlmostEqual(fh["break_even_probability"] + fh["loss_probability"], 1.0, places=5)
+            # No secondary bonus multiplier applied on top of Fair valueInUsd (especially for Lucky).
+            self.assertAlmostEqual(fh["mean_payout_usd"], pack["historical"]["mean_usd"] * 0.9, places=3, msg=key)
         rows = {r["key"]: r for r in self.product["comparison"]}
         for key, row in rows.items():
             self.assertNotIn("first_hour_rank", row)
-            if key == "lucky":
-                self.assertIsNone(row["first_hour_break_even_probability"])
-                self.assertIsNone(row["first_hour_mean_return_pct"])
-                self.assertFalse(row["in_buyback_ranking"])
-            else:
-                self.assertTrue(row["in_buyback_ranking"])
-                src_fh = self.be_by_key[key]["draw_scenarios"]["1"]["buyback_scenarios"]["first_hour"]
-                self.assertAlmostEqual(row["first_hour_mean_return_pct"], src_fh["mean_return_pct"], places=6)
-                self.assertIsNotNone(row["first_hour_mean_return_pct"])
-                self.assertAlmostEqual(row["first_hour_mean_profit_usd"], src_fh["mean_profit_usd"], places=4)
+            self.assertTrue(row["in_buyback_ranking"], key)
+            self.assertIsNone(row["buyback_unknown_reason"], key)
+            src_fh = self.be_by_key[key]["draw_scenarios"]["1"]["buyback_scenarios"]["first_hour"]
+            self.assertAlmostEqual(row["first_hour_mean_return_pct"], src_fh["mean_return_pct"], places=6)
+            self.assertIsNotNone(row["first_hour_mean_return_pct"])
+            self.assertAlmostEqual(row["first_hour_mean_profit_usd"], src_fh["mean_profit_usd"], places=4)
+            self.assertAlmostEqual(row["first_hour_break_even_probability"], src_fh["break_even_probability"], places=6)
+            self.assertAlmostEqual(row["first_hour_median_buyback_usd"], src_fh["median_payout_usd"], places=4)
             self.assertIsNotNone(row["median_reference_value_usd"])
             self.assertAlmostEqual(row["median_reference_value_usd"], next(p for p in self.cmp["core_packs"] if p["key"] == key)["historical_median_reference_value_usd"], places=2)
 
@@ -173,15 +167,12 @@ class CoreProductTest(unittest.TestCase):
                     self.assertTrue(sc["research_note"])
                 else:
                     self.assertFalse(sc["is_research_scenario"])
-                if key == "lucky":
-                    self.assertTrue(all(v["data_status"] == "unknown" for v in sc["buyback"].values()))
-                else:
-                    for window in ("first_hour", "hours_1_24", "hours_24_72"):
-                        b = sc["buyback"][window]
-                        expected = src["buyback_scenarios"][window]
-                        self.assertEqual(b["data_status"], "modeled_retrospective_current_rule_not_actual_cash")
-                        for field in ("break_even_probability", "mean_profit_usd", "median_profit_usd"):
-                            self.assertAlmostEqual(b[field], expected[field], places=4)
+                for window in ("first_hour", "hours_1_24", "hours_24_72"):
+                    b = sc["buyback"][window]
+                    expected = src["buyback_scenarios"][window]
+                    self.assertEqual(b["data_status"], "modeled_retrospective_current_rule_not_actual_cash", f"{key} {n} {window}")
+                    for field in ("break_even_probability", "mean_profit_usd", "median_profit_usd"):
+                        self.assertAlmostEqual(b[field], expected[field], places=4)
             s100 = pack["draw_scenarios"]["100"]["simulation"]
             src100 = self.be_by_key[key]["draw_scenarios"]["100"]["simulation"]
             self.assertEqual(s100["sets_total"], src100["sets_total"])
@@ -269,6 +260,21 @@ class CoreProductTest(unittest.TestCase):
             self.assertGreater(p["checkout_success_events"], 0)
             self.assertGreater(p["event_recorded_usdt"], 0)
             self.assertEqual(p["first_block"] <= p["last_block"], True)
+        # wallet_pnl_overview pure-aggregate validation
+        import core_state
+        ov_problems = []
+        core_state.validate_wallet_pnl_overview(self.glob.get("wallet_pnl_overview"), ov_problems)
+        self.assertEqual(ov_problems, [])
+        for scope in ("all", "binance"):
+            v = self.glob["wallet_pnl_overview"]["views"][scope]
+            part = v["participation"]
+            self.assertEqual(part["archived_wallets"] + part["unarchived_only_wallets"], part["total_wallets"])
+            for mode in ("book_fair", "buyback_90pct"):
+                blk = v[mode]
+                self.assertEqual(blk["win_wallets"] + blk["loss_wallets"] + blk["even_wallets"], part["archived_wallets"])
+                self.assertEqual(sum(b["wallets"] for b in v[f"buckets_{mode}"]), part["archived_wallets"])
+            self.assertEqual(sum(t["wallets"] for t in v["draw_tiers"]["main"]), part["archived_wallets"])
+            self.assertEqual(sum(t["draws"] for t in v["draw_tiers"]["main"]), part["archived_draws"])
 
     def test_prepare_copies_product_and_preserves_archive(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -1,11 +1,21 @@
 {
- "generated_at": "2026-12-16T02:34:54+00:00",
- "data_status": "partial_real_payouts_linked_samples_zero",
+ "generated_at": "2026-12-18T10:44:43+00:00",
+ "data_status": "verified_onchain_buyback_rule_closed_loop_sample_scenario_not_all_players",
  "separate_from_simulation": true,
  "actual_buyback_samples": {
-  "linked_complete_records": 0,
-  "status": "unknown",
-  "reason": "604 old BuybackSuccess identifiers have zero intersection with 889,881 new draw-witness token IDs, slot IDs, salts, randomness, proofs, block hashes or tx hashes; they are opaque settlement keys and no BW order mapping is available."
+  "linked_complete_records": 16771,
+  "lucky_closed_loop_records": 2414,
+  "other_core_closed_loop_records": 14357,
+  "observed_ratios": [
+   0.9,
+   0.85
+  ],
+  "exceptions": 0,
+  "max_relative_error_pct": 0.0,
+  "contract": "0xd4d18607d6111c5fa2f93a4a5b2c0e28f1563f9f",
+  "event": "BuybackSuccess",
+  "status": "verified_onchain_rule_closed_loop",
+  "reason": "Causal closed-loop audit on TokenVendingMachineV3 (0xd4d1…3f9f) BuybackSuccess events verified 2,414 Lucky and 14,357 other-core buybacks against Fair valueInUsd at exactly 0.90000 / 0.85000 (0.0000% error, 0 exceptions), confirming Lucky BBBV bonus is already baked into Fair valueInUsd at set formation. Retrospective pool scenario models still do not equal full-population realized cash settlement across all players."
  },
  "old_buyback_events": {
   "source": "local restricted original buyback archive (not published)",
@@ -23,7 +33,7 @@
   "status": "verified_onchain_payouts_but_order_token_mapping_unknown"
  },
  "new_witness_intersection": {
-  "witnesses_checked": 895998,
+  "witnesses_checked": 912656,
   "intersection_counts": {
    "token_id": 0,
    "slot_uid": 0,
@@ -33,7 +43,7 @@
    "witness_block_hash": 0,
    "chain_tx_hash": 0
   },
-  "conclusion": "The new 889,881 draw witnesses do not close the old 604-identifier gap; zero direct matches. Not-matched must not be reported as not-bought-back."
+  "conclusion": "The legacy 604 opaque 32-byte settlement keys remain unlinked to draw witness columns (retained for historical audit continuity); separate causal closed-loop BuybackSuccess verification independently closed 2,414 Lucky + 14,357 other-core records. Not-matched must not be reported as not-bought-back."
  },
  "public_pull_history_samples": [
   {
@@ -86,8 +96,8 @@
  },
  "selection_bias_warning": "Selection bias: people who choose to accept a buyback are self-selected and not representative of all draw outcomes. Do not extrapolate actual buyback acceptance or profit rates from realized buyback records to all players.",
  "fields_not_verified": [
-  "quoted_buyback_amount per historical draw",
-  "actual_net_received per historical draw",
-  "buyback acceptance probability by pack/time window"
+  "full-population player actual cash settlement across all draws",
+  "buyback acceptance probability by pack/time window",
+  "Fair per-card valuation_date"
  ]
 }

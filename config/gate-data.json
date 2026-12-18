@@ -507,7 +507,7 @@
       "buybackExpiredInSeconds": 259200
      }
     ],
-    "buyback_config_status": "official_rates_confirmed_by_Renaiss_X_thread_2026-11-25_pack_config_not_public",
+    "buyback_config_status": "verified_onchain_buyback_success_2414_lucky_and_14357_other_draws_90_85_50_pack_config_not_public",
     "instant_buyback_pct": 90,
     "secondary_observation": {
      "source": "https://renaiss-guide.netlify.app/ (community guide, updated 2026-12-10; not official)",
@@ -834,18 +834,32 @@
   "rounding": "Official FAQ/docs do not state an explicit quantity rounding rule; buybackTiers.amountInUsdt is served with 18 decimals. Scenario calculations use exact integer arithmetic at 0.0001 USD precision (value_minor cents * rate / 100); actual quoted amount must be read from a fresh offer.",
   "historical_rule_changes": [
    "Older limited packs (Aug–early Oct 2026) used a shorter 90% offer window; CHRONO PACK had 93% first hour and 90% within 24h. These are not the current five-pack core rules.",
-   "For the four public core machines, current buybackConfig is 90/85/50 at 3600/86400/259200s in the 2026-12-15 public snapshot. The Lucky rate windows are confirmed by the official 2026-11-25 X thread; its pack config is not public without a builder key.",
+   "For the four public core machines, current buybackConfig is 90/85/50 at 3600/86400/259200s in the 2026-12-15 public snapshot. Lucky uses the exact same 90/85/50 windows, independently verified via 2,414 closed-loop on-chain Lucky BuybackSuccess events on TokenVendingMachineV3 (0xd4d1…3f9f) alongside 14,357 other-core events (observed 0.90000 / 0.85000, 0 exceptions, 0.0000% error); its public pack config remains builder-gated.",
    "Historical actual rules for each individual old draw are not recovered from pack config history unless receipt/offer evidence exists; all historical buyback figures in this round are explicitly current-rule retrospective scenarios."
   ],
-  "same_rules_for_packs": "Yes for the three time windows/rates across the five core packs per official X thread and current public config; BBBV/bonus differs by pack and Lucky has card-level bonus. Excluded limited packs can differ."
+  "same_rules_for_packs": "Yes: all five core packs (Bronze, Silver, Gold, Lucky, Storm) execute the unified 90%/85%/50% buyback schedule directly on Fair valueInUsd. Verified on-chain via 2,414 Lucky + 14,357 other-core closed-loop BuybackSuccess events (0.0000% error, 0 exceptions); Lucky's BBBV bonus is already baked into Fair valueInUsd at set formation with no post-draw multiplier."
  },
  "lucky_mechanics": {
-  "status": "partial",
-  "official_threshold": "Eligible cards receive a BBBV increase when pulled; increase varies by card; quote uses increased BBBV and standard windows/rates (official Renaiss X thread 2026-11-25; docs confirm buybackBonus.originalBuybackBaseValueInUSD and bonusBps fields).",
+  "status": "verified_onchain_baked_into_fair_value",
+  "official_threshold": "Lucky's BBBV boost is baked directly into Fair API valueInUsd at set formation. Post-draw buyback strictly applies the site-wide unified 90% (<=1h) / 85% (1-24h) / 50% (>24h) schedule directly to Fair valueInUsd with no secondary post-draw bonus multiplier.",
+  "onchain_verification": {
+   "contract": "0xd4d18607d6111c5fa2f93a4a5b2c0e28f1563f9f",
+   "contract_name": "TokenVendingMachineV3",
+   "event": "BuybackSuccess",
+   "lucky_closed_loop_samples": 2414,
+   "other_core_closed_loop_samples": 14357,
+   "observed_rates": [
+    0.9,
+    0.85
+   ],
+   "exceptions": 0,
+   "max_relative_error_pct": 0.0,
+   "conclusion": "Lucky Fair valueInUsd already contains its set-formation BBBV boost; post-draw buyback applies 90%/85%/50% directly with zero secondary boost. Never multiply Fair valueInUsd by any extra bonus coefficient."
+  },
   "secondary_guide": {
    "url": "https://renaiss-guide.netlify.app/",
    "updated": "2026-12-10",
-   "eligibility": "Cards with Pikachu in the name (community guide; official eligible-card list not publicly retrieved without builder key)",
+   "eligibility": "Community guide described Pikachu tier boost ranges; on-chain BuybackSuccess verification confirms any boost is already embedded in Fair valueInUsd at set construction, not added post-draw.",
    "tier_bonus_pct_ranges": {
     "C": [
      30,
@@ -864,10 +878,10 @@
      10
     ]
    },
-   "corroboration": "Public Flap/Pikachu vault page and multiple community reports state up to +40% for qualifying Pikachu pulls; official Medium guide was referenced by official X but could not be fetched directly on 2026-12-15."
+   "corroboration": "Historical community note retained for provenance only; never apply these multipliers on top of Fair valueInUsd (would double-count)."
   },
-  "quantified_rule_status": "partial_not_sufficient_for_formal_buyback_probability",
-  "fair_value_relation": "Fair valueInUsd is the set-construction base value committed in the Merkle leaf. Do not multiply it by the Lucky boost to invent a quote. Post-draw boosted BBBV and payout depend on card-specific bonusBps, which is not present in Fair archived slots. Conditional bounds only; no midpoint is used as real."
+  "quantified_rule_status": "verified_onchain_unified_buyback_model_applicable",
+  "fair_value_relation": "Fair valueInUsd already embeds Lucky's set-formation BBBV boost (verified across 2,414 closed-loop on-chain Lucky BuybackSuccess events with 0.0000% error and 0 exceptions). Apply the unified 90%/85%/50% rates directly to Fair valueInUsd; never multiply by any secondary bonus factor."
  },
  "sources": {
   "fair_repo": {

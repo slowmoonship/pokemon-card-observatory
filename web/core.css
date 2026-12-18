@@ -184,6 +184,29 @@ code { padding: 1px 4px; border-radius: 4px; background: #f1f2e9; font-size: .75
 .species-card-row .right-value strong { display: block; font-size: .83rem; }
 .species-card-row .right-value small { display: block; color: var(--muted); font-size: .61rem; }
 
+/* Wallet P&L overview (Global page) */
+.pnl-overview-panel { margin-top: 14px; background: linear-gradient(170deg, #fffdf6 60%, #f1f6ec); border-color: #c8dabf; }
+.pnl-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pnl-basis-row { margin: 6px 0 4px; }
+.pnl-summary-grid { margin: 10px 0 8px; }
+.pnl-summary-grid dd { font-size: clamp(.98rem, 1.7vw, 1.28rem); }
+.pnl-summary-grid dd small { display: block; margin-top: 2px; color: var(--muted); font-size: .64rem; font-weight: 500; white-space: normal; line-height: 1.3; }
+.pnl-ratio-wrap { margin: 6px 0 12px; padding: 9px 11px; background: #fffdf6cc; border: 1px solid var(--line); border-radius: 11px; }
+.pnl-basis-compare { margin-top: 6px; }
+.pnl-detail-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.28fr); gap: 14px; align-items: start; margin: 10px 0 8px; }
+.pnl-subpanel { min-width: 0; padding: 11px 12px; background: #fffdf6; border: 1px solid var(--line); border-radius: 12px; }
+.pnl-subpanel h3 { font-size: .88rem; margin: 0 0 8px; }
+.pnl-subpanel h3 small { color: var(--muted); font-size: .72rem; font-weight: 500; }
+.pnl-bucket-list { margin: 6px 0 2px; }
+.pnl-bucket-list .track > span.pos-bar { background: #6f9a70; }
+.pnl-bucket-list .track > span.zero-bar { background: #a8b2a5; }
+.pnl-bucket-list .track > span.neg-bar { background: #c57a8a; }
+.pnl-tier-table th small, .pnl-tier-table td small { display: block; color: var(--muted); font-size: .62rem; font-weight: 500; }
+.pnl-tier-table th.col-focus, .pnl-tier-table td.col-focus { background: #f2f7ec; font-weight: 700; }
+.pnl-tier-table tr.tier-sub-row th { padding-left: 14px; color: var(--muted); font-weight: 700; }
+.pnl-tier-table tr.tier-sub-row td { background: #fafaf3; }
+.pnl-tier-table tr.tier-sub-row td.col-focus { background: #edf4e5; }
+
 /* Global page */
 .global-metrics { margin: 10px 0 6px; }
 .global-layout { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, .78fr); gap: 16px; margin-top: 14px; align-items: start; }
@@ -278,7 +301,7 @@ code { padding: 1px 4px; border-radius: 4px; background: #f1f2e9; font-size: .75
 @media (max-width: 1000px) {
   .hero-grid { grid-template-columns: 1fr; }
   .secondary-grid { grid-template-columns: 1fr; }
-  .pokemon-layout, .global-layout { grid-template-columns: 1fr; }
+  .pokemon-layout, .global-layout, .pnl-detail-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 850px) {
   .core .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px 10px; padding-block: 10px; }
@@ -384,7 +407,12 @@ code { padding: 1px 4px; border-radius: 4px; background: #f1f2e9; font-size: .75
   .pokemon-avatar { width: 34px; height: 34px; }
   .pokemon-avatar.large { width: 62px; height: 62px; }
   .species-card-row { grid-template-columns: 1.2rem minmax(0, 1fr) auto; gap: 5px; font-size: .74rem; }
-  .global-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .global-metrics, .pnl-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pnl-summary-grid dd { font-size: .88rem; }
+  .pnl-summary-grid dd small { font-size: .56rem; }
+  .pnl-subpanel { padding: 9px; }
+  .pnl-subpanel h3 { font-size: .8rem; }
+  .pnl-tier-table th.col-focus, .pnl-tier-table td.col-focus { padding-inline: 4px; }
   .wallet-controls { padding: 10px 11px; margin-bottom: 10px; }
   .wallet-toolbar { gap: 5px; }
   .wallet-lucky-toggle { width: 100%; justify-content: space-between; }

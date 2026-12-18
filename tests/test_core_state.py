@@ -146,13 +146,33 @@ class CoreStateTest(unittest.TestCase):
             mutated = copy.deepcopy(docs)
             mutated["core-global.json"]["leak"] = {key: "x"}
             self.assertTrue(core_state.validate_document_set(mutated), key)
+            # Negative privacy regression: injecting sensitive keys INSIDE wallet_pnl_overview must also be rejected!
+            mutated_ov = copy.deepcopy(docs)
+            mutated_ov["core-global.json"]["wallet_pnl_overview"]["views"]["all"]["participation"][key] = "x"
+            self.assertTrue(core_state.validate_document_set(mutated_ov), f"overview.{key}")
+        # Raw 42-char Ethereum address or 64-hex tx hash embedded in wallet_pnl_overview string must be rejected.
+        for field_val in ("0x" + "1" * 40, "0x" + "a" * 64):
+            mutated_lit = copy.deepcopy(docs)
+            mutated_lit["core-global.json"]["wallet_pnl_overview"]["methodology"]["scope"] += f" {field_val}"
+            self.assertTrue(core_state.validate_document_set(mutated_lit), field_val)
+        # Verify state_dir rejects wallet_pnl_overview privacy leaks and conservation violations.
         d = self.copy_state("legacy-address-leak")
         path = d / "core-global.json"
         doc = json.loads(path.read_text())
-        doc["leak"] = {"address": "0x" + "1" * 40}
+        doc["wallet_pnl_overview"]["views"]["all"]["address"] = "0x" + "1" * 40
         path.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
         with self.assertRaises(ValueError):
             core_state.verify_state_dir(d)
+        # Conservation violations in wallet_pnl_overview must fail validation.
+        for mutator, label in (
+            (lambda ov: ov["views"]["all"]["buyback_90pct"].__setitem__("win_wallets", ov["views"]["all"]["buyback_90pct"]["win_wallets"] + 1), "win+loss+even"),
+            (lambda ov: ov["views"]["all"]["buckets_buyback_90pct"][0].__setitem__("wallets", ov["views"]["all"]["buckets_buyback_90pct"][0]["wallets"] + 1), "bucket_sum"),
+            (lambda ov: ov["views"]["binance"]["draw_tiers"]["main"][0].__setitem__("wallets", ov["views"]["binance"]["draw_tiers"]["main"][0]["wallets"] + 1), "tier_sum"),
+            (lambda ov: ov["views"]["all"]["buyback_90pct"].__setitem__("median_pnl_usd", float("nan")), "nan"),
+        ):
+            mutated_c = copy.deepcopy(docs)
+            mutator(mutated_c["core-global.json"]["wallet_pnl_overview"])
+            self.assertTrue(core_state.validate_document_set(mutated_c), label)
 
     def test_wallets_whitelist_rejects_privacy_and_shape_violations(self):
         wallets = json.loads((self.state_dir / "core-wallets.json").read_text())

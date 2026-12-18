@@ -100,9 +100,14 @@ class GateDataArtifacts(unittest.TestCase):
         self.assertTrue(self.rules['timing']['window_uses_pack_config_at_draw_time'])
         self.assertIn('retrospective', self.rules['current_rule_scope'])
         self.assertTrue(self.rules['pack_applicability']['same_rules_for_five_core_packs'])
-        self.assertEqual(self.rules['lucky_special_mechanics']['status'], 'partial')
-        self.assertIn('partial', self.rules['lucky_special_mechanics']['quantified_rule_status'])
-        self.assertIn('formal_buyback_probability', self.rules['lucky_special_mechanics']['quantified_rule_status'])
+        lm = self.rules['lucky_special_mechanics']
+        self.assertEqual(lm['status'], 'verified_onchain_baked_into_fair_value')
+        self.assertEqual(lm['quantified_rule_status'], 'verified_onchain_unified_buyback_model_applicable')
+        ov = lm['onchain_verification']
+        self.assertEqual(ov['lucky_closed_loop_samples'], 2414)
+        self.assertEqual(ov['other_core_closed_loop_samples'], 14357)
+        self.assertEqual(ov['exceptions'], 0)
+        self.assertEqual(ov['observed_rates'], [0.9, 0.85])
 
     def test_valuation_field_relations_are_not_collapsed(self):
         defs = self.audit['field_definitions']
@@ -113,14 +118,21 @@ class GateDataArtifacts(unittest.TestCase):
         self.assertEqual(merkle['local_vs_api_match'], merkle['sets_total'])
         self.assertEqual(merkle['direct_onchain_match'], merkle['sets_total'])
         self.assertEqual(merkle['onchain_mismatch_or_unavailable'], 0)
+        onchain_bb = self.audit['evidence']['onchain_buyback_verification']
+        self.assertEqual(onchain_bb['lucky_closed_loop_samples'], 2414)
+        self.assertEqual(onchain_bb['other_core_closed_loop_samples'], 14357)
+        self.assertEqual(onchain_bb['exceptions'], 0)
+        self.assertEqual(onchain_bb['observed_ratios'], [0.9, 0.85])
         concl = {c['pack']: c for c in self.audit['pack_conclusions']}
         for name in ('Bronze', 'Silver', 'Gold', 'Storm'):
             self.assertEqual(concl[name]['base_buyback_value']['status'], 'verified_equal_for_set_time_bbbv')
             self.assertEqual(concl[name]['boosted_buyback_value']['status'], 'not_applicable')
+            self.assertEqual(concl[name]['quoted_buyback_amount']['status'], 'modeled')
             self.assertEqual(concl[name]['actual_net_received']['status'], 'unknown')
-        self.assertEqual(concl['Lucky']['base_buyback_value']['status'], 'verified_as_pre_bonus_base')
-        self.assertEqual(concl['Lucky']['boosted_buyback_value']['status'], 'unknown_per_card')
-        self.assertEqual(concl['Lucky']['quoted_buyback_amount']['status'], 'unknown_formal')
+        self.assertEqual(concl['Lucky']['base_buyback_value']['status'], 'verified_equal_for_set_time_bbbv')
+        self.assertEqual(concl['Lucky']['boosted_buyback_value']['status'], 'baked_into_fair_value_no_post_draw_multiplier')
+        self.assertEqual(concl['Lucky']['quoted_buyback_amount']['status'], 'modeled')
+        self.assertEqual(concl['Lucky']['actual_net_received']['status'], 'unknown')
         samples = {x['pack']: x for x in self.audit['evidence']['public_draw_history_samples']}
         baseline_exact = {'Bronze': 100, 'Silver': 100, 'Gold': 96, 'Storm': 99}
         for pack, minimum in baseline_exact.items():
@@ -132,10 +144,14 @@ class GateDataArtifacts(unittest.TestCase):
 
     # ---------- WP06 / WP10 ----------
     def test_real_buyback_gap_is_not_fabricated(self):
-        self.assertEqual(self.bev['data_status'], 'partial_real_payouts_linked_samples_zero')
+        self.assertEqual(self.bev['data_status'], 'verified_onchain_buyback_rule_closed_loop_sample_scenario_not_all_players')
         self.assertTrue(self.bev['separate_from_simulation'])
-        self.assertEqual(self.bev['actual_buyback_samples']['linked_complete_records'], 0)
-        self.assertEqual(self.bev['actual_buyback_samples']['status'], 'unknown')
+        samples = self.bev['actual_buyback_samples']
+        self.assertEqual(samples['linked_complete_records'], 16771)
+        self.assertEqual(samples['lucky_closed_loop_records'], 2414)
+        self.assertEqual(samples['other_core_closed_loop_records'], 14357)
+        self.assertEqual(samples['exceptions'], 0)
+        self.assertEqual(samples['status'], 'verified_onchain_rule_closed_loop')
         old = self.bev['old_buyback_events']
         self.assertEqual(old['buyback_success_txs'], 595)
         self.assertEqual(old['unique_identifiers'], 604)
@@ -184,15 +200,20 @@ class GateDataArtifacts(unittest.TestCase):
             for n, old_prob in zip(('1', '10', '100'), known_baseline[key]):
                 self.assertAlmostEqual(row['draw_scenarios'][n]['reference_value_break_even']['break_even_probability'], old_prob, places=5)
 
-    def test_buyback_scenarios_complete_and_lucky_not_formal(self):
+    def test_buyback_scenarios_unified_across_all_five_core_packs(self):
         rows = {p['key']: p for p in self.be['core_packs']}
-        required = {'mean_payout_usd', 'median_payout_usd', 'mean_recovery_ratio', 'median_recovery_ratio', 'break_even_probability', 'mean_profit_usd', 'median_profit_usd', 'average_loss_given_loss_usd', 'min_payout_usd', 'max_payout_usd', 'payout_distribution', 'profit_distribution'}
-        for key in ('bronze', 'silver', 'gold', 'storm'):
+        snap_by_key = {p['key']: p for p in self.snap['core_packs']}
+        required = {'mean_payout_usd', 'median_payout_usd', 'mean_recovery_ratio', 'median_recovery_ratio', 'break_even_probability', 'mean_profit_usd', 'median_profit_usd', 'average_loss_given_loss_usd', 'min_payout_usd', 'max_payout_usd', 'mean_return_pct', 'payout_distribution', 'profit_distribution'}
+        for key in ('bronze', 'silver', 'gold', 'lucky', 'storm'):
+            self.assertEqual(rows[key]['data_status'], 'modeled_retrospective_current_rule', key)
             for n in ('1', '10', '100'):
                 sc = rows[key]['draw_scenarios'][n]
-                for w in ('first_hour', 'hours_1_24', 'hours_24_72'):
+                self.assertEqual(sc['reference_value_break_even']['status'], 'verified_historical_reference_value', f'{key} {n}')
+                self.assertNotIn('conditional_sensitivity', sc)
+                for w, rate in (('first_hour', 90), ('hours_1_24', 85), ('hours_24_72', 50)):
                     b = sc['buyback_scenarios'][w]
-                    self.assertEqual(b['data_status'], 'modeled_retrospective_current_rule_not_actual_cash')
+                    self.assertEqual(b['data_status'], 'modeled_retrospective_current_rule_not_actual_cash', f'{key} {n} {w}')
+                    self.assertEqual(b['buyback_pct'], rate)
                     self.assertTrue(required.issubset(b), f'{key} {n} {w}')
                     self.assertGreaterEqual(b['break_even_probability'], 0.0)
                     self.assertLessEqual(b['break_even_probability'], 1.0)
@@ -213,20 +234,13 @@ class GateDataArtifacts(unittest.TestCase):
         self.assertGreater(rows['silver']['draw_scenarios']['100']['simulation']['sets_excluded'], 0)
         self.assertEqual(rows['gold']['draw_scenarios']['100']['simulation']['sets_excluded'], 0)
         self.assertEqual(rows['storm']['draw_scenarios']['100']['simulation']['sets_excluded'], 0)
-        # Lucky formal buyback unknown; conditional bounds only on single draw, not midpoint
-        lucky = rows['lucky']
-        self.assertEqual(lucky['data_status'], 'unknown_formal_buyback')
-        for n in ('1', '10', '100'):
-            for w in ('first_hour', 'hours_1_24', 'hours_24_72'):
-                self.assertEqual(lucky['draw_scenarios'][n]['buyback_scenarios'][w]['data_status'], 'unknown')
-        cond = lucky['draw_scenarios']['1']['conditional_sensitivity']
-        self.assertFalse(cond['included_in_primary_metrics'])
-        self.assertEqual(cond['status'], 'conditional_sensitivity_only_not_product_metric')
-        self.assertGreater(cond['eligible_slots'], 5600)
-        self.assertLessEqual(cond['no_bonus_baseline']['break_even_probability'], cond['lower_bound_if_eligible_at_tier_min_bonus']['break_even_probability'])
-        self.assertLessEqual(cond['lower_bound_if_eligible_at_tier_min_bonus']['break_even_probability'], cond['upper_bound_if_eligible_at_tier_max_bonus']['break_even_probability'])
-        self.assertNotIn('conditional_sensitivity', lucky['draw_scenarios']['10'])
-        self.assertNotIn('conditional_sensitivity', lucky['draw_scenarios']['100'])
+        # Lucky anti-double-counting check: 90%/85%/50% payouts apply directly to Fair valueInUsd.
+        lucky_hist = snap_by_key['lucky']['historical_fair_statistics']
+        for w, rate in (('first_hour', 90), ('hours_1_24', 85), ('hours_24_72', 50)):
+            b1 = rows['lucky']['draw_scenarios']['1']['buyback_scenarios'][w]
+            self.assertAlmostEqual(b1['mean_payout_usd'], lucky_hist['mean_usd'] * rate / 100.0, places=3)
+            self.assertAlmostEqual(b1['median_payout_usd'], lucky_hist['median_usd'] * rate / 100.0, places=3)
+            self.assertAlmostEqual(b1['mean_return_pct'], (b1['mean_payout_usd'] - 128.0) / 128.0 * 100.0, places=3)
 
     # ---------- WP08 / WP09 ----------
     def test_rankings_denominators_and_top_cards(self):
@@ -253,10 +267,7 @@ class GateDataArtifacts(unittest.TestCase):
                 self.assertTrue(x['names']['zh'] and x['names']['en'] and x['names']['original'])
                 self.assertEqual(x['verified_buyback_amount_usd'], None)
                 self.assertEqual(x['verified_buyback_status'], 'unknown_no_actual_quote_or_payout_linked')
-                if name == 'Lucky':
-                    self.assertIsNone(x['modeled_first_hour_90pct_buyback'])
-                else:
-                    self.assertEqual(x['modeled_first_hour_90pct_buyback']['status'], 'modeled_not_actual_quote')
+                self.assertEqual(x['modeled_first_hour_90pct_buyback']['status'], 'modeled_not_actual_quote')
             highs = [x['reference_value_median_usd'] for x in pk['high_value_top10']]
             lows = [x['reference_value_median_usd'] for x in pk['low_value_top10']]
             self.assertEqual(highs, sorted(highs, reverse=True))

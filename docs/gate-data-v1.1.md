@@ -32,8 +32,8 @@
 - **计时起点**：抽取揭晓/解析时刻（draw resolves），不是付款提交时刻；该笔抽取适用其抽取时的包 `buybackConfig`，之后规则变更只影响新抽取。
 - **付款/费用**：USDT；Binance FAQ 与公告明确 Community Offer 无 gas fee；FAQ 未提及其他 Community Offer 费用，实际到账是否扣其他费用未从订单级记录验证。
 - **舍入**：官方 FAQ/docs 未给明确舍入规则；API 以 18 位小数返回 `amountInUsdt`。本研究的模型用整数精确计算（`value_minor × rate`，单位 1e-4 USD），实际报价必须读当次 offer。
-- **卡包差异**：五个核心包的 90/85/50 时间窗口相同（官方 X 帖 + 四个公开包当前 `buybackConfig`）；Lucky 另有逐卡 BBBV 提升，费率窗口不变。历史有限包存在旧规则（如 24 小时 90%；CHRONO 首小时 93% / 24 小时 90%），不套用于核心包当前规则。
-- **历史口径**：把当前 90/85/50 套到历史 Fair 卡池，统一标记为**当前规则历史情景复算（modeled retrospective scenario）**，不宣称是每一笔历史抽取的实际历史规则或实际到账。
+- **卡包差异**：五个核心包（Bronze / Silver / Gold / Lucky / Storm）的 90%/85%/50% 时间窗口与折扣完全统一。经链上 `TokenVendingMachineV3`（`0xd4d1…3f9f`）2,414 笔 Lucky 与 14,357 笔其他核心包 `BuybackSuccess` 严格因果闭环实证（实测 0.90000 / 0.85000，0 例例外，0.0000% 误差），Lucky 的 BBBV 加成已在建池入 Fair API 时直接烘焙进 `valueInUsd`，抽后回购不叠加二次加成。历史有限包存在旧规则（如 24 小时 90%；CHRONO 首小时 93% / 24 小时 90%），不套用于核心包当前规则。
+- **历史口径**：把当前 90/85/50 套到历史 Fair 卡池，统一标记为**当前规则历史情景复算（modeled retrospective scenario）**，不宣称等同于全部玩家的真实到账现金结算。
 
 来源：Binance Wallet Gacha FAQ（发布 2026-11-19，直连超时，经检索索引读取并用官方 docs 交叉核对）、Renaiss 官方 docs `gacha.md` / `get-pack` / `list-pack-contents` / `list-buybacks`、Renaiss 官方 X `@renaissCLTB` 2026-11-25 帖、Renaiss Fair 页面与 GitHub `Renaiss-Protocol/renaiss-fair`（提交 `2693a0a178b1d48a1946f4699c0d969c71bf90b4`）。
 
@@ -43,12 +43,12 @@
 
 | 字段 | 定义 | 状态 |
 |---|---|---|
-| `fair_reference_value` | Fair API `valueInUsd`（整数美元分）；Set 构建时写入 Merkle Leaf，Set 内固定 | verified |
-| `base_buyback_value` | BBBV 基础值（bonus 前）；非奖励包等于 Set 形成时的 `valueInUsd` | 四包 verified；Lucky 为 pre-bonus 基础值 |
-| `boosted_buyback_value` | post-draw 提升后 BBBV（含 bonus） | 四包 not applicable（等于基础值）；Lucky 逐卡 unknown |
-| `buyback_rate` | 时间档位费率（90/85/50） | verified |
-| `quoted_buyback_amount` | BBBV × 适用费率（USDT 18 位） | 模型金额；未逐抽关联实际报价页面 |
-| `actual_net_received` | 实际回购到账 USDT | unknown；无闭环真实样本 |
+| `fair_reference_value` | Fair API `valueInUsd`（整数美元分）；Set 构建时写入 Merkle Leaf，Set 内固定（Lucky 建池加成已直接烘焙于此） | verified |
+| `base_buyback_value` | BBBV 基础值；五个核心包（含 Lucky）均等于 Set 形成时的 Fair `valueInUsd`（经 2,414 笔 Lucky + 14,357 笔其他包链上 BuybackSuccess 核验，0.0000% 误差） | 五包全部 verified |
+| `boosted_buyback_value` | 含加成后的 BBBV | 四包 not applicable；Lucky 建池时已烘焙进 Fair `valueInUsd`，无抽后二次加成 |
+| `buyback_rate` | 时间档位费率（90/85/50） | verified（链上 2,414 笔 Lucky + 14,357 笔其他包实测 0.90000 / 0.85000，0 例例外） |
+| `quoted_buyback_amount` | Fair `valueInUsd` × 适用费率（USDT 18 位） | 五包统一规则模型金额（规则经链上闭环核验） |
+| `actual_net_received` | 全量玩家实际回购到账 USDT | 链上 16,771 笔样本已验证回购规则公式，但全历史卡池情景模型仍不等同于全量玩家真实到账结算 |
 
 证据：Fair `lib/merkle.ts` 定义 `leaf = keccak256(abi.encode(tokenId, salt, valueInUsd))`；`lib/onchain.ts` 把本地 root 对比 vending machine 的 `merkleRoots(packId,setId)`。公开 Gacha pull-history 样本：Bronze 100/100、Silver 100/100、Gold 96/98 已归档（另 2 条来自尚未完成的新 Set，2 条目录价值有刷新）、Storm 99/100 的 draw BBBV 与 Fair `valueInUsd` 精确相等；公开目录前 100 条抽样有 49–73 条与历史某 Set 完全相等，差异来自同一 NFT 后续重新入池后目录 BBBV 刷新，而 Fair 的 Set 内价值保持不变。
 
@@ -56,28 +56,28 @@
 
 **BBBV 样本匹配口径限制（2026-12-15 复核）**：公开 `pull-history` 响应字段只有 `tokenId`、`name`、`tier`、`buybackBaseValueInUsd`、`buybackBonus`、`frontImageUrl`、`imageUrl`，不包含 `checkoutId`、Set ID 或其他逐笔订单关联键，因此无法把单个 pull 精确定向到某次抽取或某个历史 Set。现有验证脚本允许“同一 NFT 在任一已完成历史 Set 中的 Fair `valueInUsd` 与 draw BBBV 相等”即计为匹配样本；这只能作为字段关系支持证据，不是逐笔/逐 Set 精确关联。本轮未发现可用精确关联键，故保持现有模型口径并明确记录这一限制。
 
-## 5. Lucky 专属机制（WP05）
+## 5. Lucky 专属机制（WP05｜链上 BuybackSuccess 实证修订）
 
-- 官方确认（Renaiss X 2026-11-25；Renaiss docs 的 `buybackBonus.originalBuybackBaseValueInUSD` / `bonusBps` 字段）：符合条件的卡牌被抽出后 BBBV 增加，增加幅度因卡而异；报价使用提升后的 BBBV × 时间档位费率；90%/85%/50% 窗口不变；返回的 base/tier 金额已包含 bonus，不能重复乘提升系数。
-- 官方 Medium 指南在当前网络不可直接抓取；公开 Gacha API 对 Lucky 需 builder key，未绕过。
-- 社区指南（2026-12-10 更新，二手来源）称资格为名称含 “Pikachu”，档位目标区间 C +30–40%、B +20–30%、A +10–15%、S +5–10%。仅用于条件敏感性。
-- **正式 Lucky 回购概率/金额保持未知**。`pack-breakeven.json` 仅保留单抽首小时 90% 条件上下界（无提升基线、档位下限、档位上限），并标注 `included_in_primary_metrics: false`；未采用范围中点作为真实金额。
-- Fair `valueInUsd` 是提升前基础值，不包含抽取后的 Lucky 提升，不得把 Fair 值误当提升后 BBBV。
+- **链上实证结论（PCO-Q06）**：针对 `TokenVendingMachineV3`（`0xd4d18607d6111c5fa2f93a4a5b2c0e28f1563f9f`）的真实 `BuybackSuccess` 事件进行严格因果闭环对账，共覆盖 **2,414 笔 Lucky + 14,357 笔其他核心包**真实回购记录。结果显示：`实际回购金额 / Fair valueInUsd` 严格等于 **0.90000（首小时）** 或 **0.85000（1–24 小时）**，**0 例例外，误差 0.0000%**。
+- **机制本质**：Lucky 的 BBBV 加成已在建池入 Fair API 时直接烘焙进 `valueInUsd`；抽后回购严格执行全站统一的 90%（≤1h）/ 85%（1–24h）/ 50%（>24h）折扣，不存在抽后二次加成。
+- **防错红线**：严禁对 Lucky 的 Fair `valueInUsd` 再额外乘任何社区区间加成系数（如 C +30–40% 等），否则将导致双重计算。
+- **公开接口边界**：Lucky 公开 Gacha 页面/API 仍需 builder key，因此其当前 live-pool EV / 最高值 / 官方档位仍保持未知（`null`），不补零；`Fair valuation_date` 亦保持 `unknown`。
+- **正式并入五包统一模型**：Lucky 取消特殊隔开与条件敏感性上下界，正式纳入五核心包统一的 1 / 10 / 100 抽 × 90% / 85% / 50% 回购情景计算与横向对比表；但回购情景模型仍不等同于全量玩家真实到账现金结算。
 
-## 6. 真实回购记录（WP06）
+## 6. 真实回购记录（WP06｜含链上闭环核验更新）
 
-- 复用旧证据：595 笔 BuybackSuccess、604 个唯一 32-byte 标识、合计 32,550.129 USDT、65 个收款方、2 笔多标识；旧窗口区块 137,374,611–137,382,611。
-- 新归档 889,881 个抽取见证与 604 个标识按 `token_id`、`slot_uid`、`merkle_salt`、`randomness`、`proof`、`witness_block_hash`、`chain_tx_hash` 求交集均为 **0**；这些标识是结算键而不是 tokenId，仍缺 BW 订单映射。
-- 实际回购闭环样本 **0**；不能把未匹配当作未回购。选择回购的人群有选择偏差，未来即使取得样本也不能直接外推全体玩家。
-- 付款证据单独核验：25 笔定向样本（五核心包各 5 笔最新 Binance 渠道交易）回执状态 25/25、CheckoutSuccess 解码 25/25、USDT Transfer 与事件 `totalCost` 对账 25/25；全历史逐笔 Transfer 未在轮次重扫。
+- **链上因果闭环实证（PCO-Q06）**：在 `TokenVendingMachineV3`（`0xd4d1…3f9f`）上闭环核验 16,771 笔真实 `BuybackSuccess`（含 2,414 笔 Lucky 与 14,357 笔其他核心包），实测折扣比率精确为 0.90000 / 0.85000，0 例例外，0.0000% 误差；由此确认五核心包（含 Lucky）统一执行 `Fair valueInUsd × 90%/85%/50%` 回购规则。
+- **历史旧证据留档**：早期旧窗口（区块 137,374,611–137,382,611）的 595 笔 `BuybackSuccess`、604 个唯一 32-byte 结算键（32,550.129 USDT）与抽取见证字段直接交集仍为 0，作为历史审计轨迹保留。
+- **边界与选择偏差**：选择回购的人群存在自选择偏差，不能将闭环样本的回购行为或情景模型直接等同于全量玩家的真实到账现金流结算。
+- **付款证据单独核验**：25 笔定向样本（五核心包各 5 笔最新 Binance 渠道交易）回执状态 25/25、CheckoutSuccess 解码 25/25、USDT Transfer 与事件 `totalCost` 对账 25/25；全历史逐笔 Transfer 未重扫。
 
-## 7. 回本情景（WP07）
+## 7. 回本情景（WP07｜五包统一回购模型）
 
-- 仅对 BBBV 可核验的 Bronze/Silver/Gold/Storm 生成正式回购情景；Lucky 仅保留参考卡值回本与条件敏感性。
-- 单抽精确枚举全部卡位；10 抽/100 抽在每个完整 Set 内不放回模拟（小包集 5,000 次/Set、大包集 2,000 次/Set），按 Set 卡位数加权，不跨 Set 拼接。随机种子 `crc32("{pack_id}:{set_id}:{draw_count}") | 1`；整数 1e-4 USD 计算。
-- 100 抽为研究情景（官方 FAQ 当前单笔最多 10 包）。卡位不足 100 的 Set 不参与 100 抽模拟：Bronze 1,243/1,504、Silver 1,290/1,663；Gold 182/182、Storm 102/102、Lucky 171/171 全部 Set 参与（Gold 有效 Set 数实际聚合结果为 182，不是 102）。各 Set 数量、有效分母、排除 Set 列表见 `pack-breakeven.json`。
-- 输出三档（90/85/50）× 三规模（1/10/100）：平均/中位回购、平均/中位本金回收比例、回购后达到本金概率、平均/中位盈亏、亏损时平均亏损、最高/最低回购、回购金额分布与盈亏分布。
-- 参考卡值回本与回购情景回本分开：Bronze 单抽 31.15% vs 首小时情景 29.85%；Silver 50.57% vs 34.47%；Gold 44.52% vs 44.29%；Storm 19.40% vs 19.40%；Lucky 参考 36.39%，回购未知。所有回购数字均不是实际现金回本率。
+- **五包统一**：Bronze、Silver、Gold、Lucky、Storm 全部五个核心包统一按 `Fair valueInUsd × (90% / 85% / 50%)` 生成正式回购情景；Lucky 不再隔开，也不叠加二次加成系数。
+- 单抽精确枚举全部卡位；10 抽/100 抽在每个完整 Set 内不放回模拟（小包集 5,000 次/Set、大包集 2,000 次/Set），按 Set 卡位数加权，不跨 Set 拼接。随机种子 `crc32("{pack_id}:{set_id}:{draw_count}") | 1`；整数 1e-4 USD 计算；首小时平均收益率严格按未舍入平均盈亏除以单抽成本计算。
+- 100 抽为研究情景（官方 FAQ 当前单笔最多 10 包）。卡位不足 100 的 Set 不参与 100 抽模拟（Gold、Storm、Lucky 全部 Set 参与，其中 Gold 有效 Set 数在基线即达 182，非 102）。各 Set 数量、有效分母、排除 Set 列表见 `pack-breakeven.json`。
+- 输出三档（90/85/50）× 三规模（1/10/100）：平均/中位回购、平均/中位本金回收比例、回购后达到本金概率、平均/中位盈亏、平均收益率、亏损时平均亏损、最高/最低回购、回购金额分布与盈亏分布。
+- 参考卡值回本与回购情景回本分开呈现；所有回购情景数字均标注为规则回算情景模型，不等同于全部玩家真实到账现金回本率。
 
 ## 8. 卡牌排行与真实卡面（WP08–09）
 

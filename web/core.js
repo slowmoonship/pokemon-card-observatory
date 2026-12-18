@@ -127,29 +127,8 @@ function packSelector(packs, currentKey) {
 }
 
 function returnPanel(pack) {
-  const isLucky = pack.key === "lucky";
-  if (isLucky) {
-    const r = pack.reference_panel;
-    const win = r.break_even_probability;
-    const lose = 1 - win;
-    const h = r.historical;
-    const principal = Number.isFinite(r.principal_usd) ? r.principal_usd : pack.price_usdt;
-    const avgDiff = Number.isFinite(h.mean_usd) && Number.isFinite(principal) ? h.mean_usd - principal : null;
-    const medDiff = Number.isFinite(h.median_usd) && Number.isFinite(principal) ? h.median_usd - principal : null;
-    return `<article class="core-panel return-panel lucky-panel" id="return-panel">
-      <div class="panel-head"><div><p class="eyebrow">${tr("Lucky · 历史参考卡值口径", "Lucky · historical reference value basis")}</p><h2>${tr("抽卡能回本吗？", "Does one draw cover its price?")}</h2></div></div>
-      <div class="big-prob"><strong>${pct(win)}</strong><span>${tr("历史参考卡值达到本金的比例", "Historical reference value reaches the pack price")}</span></div>
-      ${ratioBar(win, lose, tr("达到本金", "At or above price"), tr("低于本金", "Below price"))}
-      <dl class="key-metrics">
-        <div><dt>${tr("历史参考卡值中位数", "Historical reference median")}</dt><dd>${usd(h.median_usd)}</dd></div>
-        <div><dt>${tr("平均参考差额", "Average ref. gap")}<span class="metric-note">${tr("抽前基础值 − 包价", "Pre-bonus ref. − price")}</span></dt><dd class="${avgDiff !== null && avgDiff < 0 ? "neg" : "pos"}">${signedUsd(avgDiff)}</dd></div>
-        <div><dt>${tr("中位参考差额", "Median ref. gap")}<span class="metric-note">${tr("抽前基础值 − 包价", "Pre-bonus ref. − price")}</span></dt><dd class="${medDiff !== null && medDiff < 0 ? "neg" : "pos"}">${signedUsd(medDiff)}</dd></div>
-      </dl>
-      <p class="fine">${tr("按已完成历史卡池的 Fair 参考卡值计算（抽中后额外提升前），不是实际回购。", "Calculated from Fair reference values in completed historical sets, before any post-draw boost; not an actual buyback.")}</p>
-      <p class="fine">${tr("Lucky 抽中后可能有额外价值提升，具体规则尚未核实；暂不展示回购金额和回购概率。", "Lucky cards may get an extra value boost after being drawn. The exact rule is not yet verified, so buyback amounts and probabilities are not shown.")}</p>
-    </article>`;
-  }
   const fh = pack.first_hour;
+  const isLucky = pack.key === "lucky";
   return `<article class="core-panel return-panel" id="return-panel">
     <div class="panel-head"><div><p class="eyebrow">${tr("首小时回购情景 · 全渠道历史卡池", "First-hour buyback scenario · full historical pool")}</p><h2>${tr("抽卡能回本吗？", "Does one draw cover its price?")}</h2></div></div>
     <div class="big-prob"><strong>${pct(fh.break_even_probability)}</strong><span>${tr("首小时回购回本概率", "First-hour buyback break-even probability")}</span></div>
@@ -159,7 +138,9 @@ function returnPanel(pack) {
       <div><dt>${tr("平均盈亏", "Average P&L")}</dt><dd class="${fh.mean_profit_usd < 0 ? "neg" : "pos"}">${signedUsd(fh.mean_profit_usd)}</dd></div>
       <div><dt>${tr("中位盈亏", "Median P&L")}</dt><dd class="${fh.median_profit_usd < 0 ? "neg" : "pos"}">${signedUsd(fh.median_profit_usd)}</dd></div>
     </dl>
-    <p class="fine">${tr("按完整历史卡池及当前回购规则计算，不代表实际到账。", "Calculated from the full historical pool under current buyback rules; not the amount you will actually receive.")}</p>
+    ${isLucky
+      ? `<p class="fine">${tr("Lucky 建池 Fair 参考值已含加成，经 2,414 笔链上真实回购核验严格执行 90%/85%/50% 折扣；模型情景不代表实际到账。", "Lucky's Fair reference value already includes its set-formation boost, verified across 2,414 on-chain buybacks at the standard 90%/85%/50% rates; modeled scenarios are not actual payouts.")}</p>`
+      : `<p class="fine">${tr("按完整历史卡池及当前回购规则计算，不代表实际到账。", "Calculated from the full historical pool under current buyback rules; not the amount you will actually receive.")}</p>`}
     <p class="fine">${tr("这是全渠道历史卡池模型，不是币安渠道独立模型。", "This is a full all-channel historical-pool model, not a Binance-channel-only model.")}</p>
   </article>`;
 }
@@ -188,7 +169,7 @@ function comparisonTable(data, currentKey) {
         <th scope="col">${tr("卡包", "Pack")}</th><th scope="col">${tr("单抽价格", "Price")}</th><th scope="col">${tr("历史参考卡值中位数", "Median reference value")}</th><th scope="col">${tr("首小时回购回本概率", "First-hour buyback break-even")}</th><th scope="col">${tr("首小时回购金额中位数", "First-hour median buyback")}</th><th scope="col">${tr("平均盈亏", "Average P&L")}</th><th scope="col">${tr("首小时平均收益率", "First-hour average return")}</th>
       </tr></thead><tbody>${rowsHtml}</tbody>
     </table></div>
-    <p class="fine">${tr("首小时平均收益率 = 平均盈亏 ÷ 单抽本金。历史参考卡值高于本金不代表实际盈利。回购数字是当前规则、全渠道历史卡池的首小时模型，不是实际到账；Lucky 尚无已核实回购模型，所以保留参考卡值比较，不展示回购概率和平均收益率。", "First-hour average return = average P&L ÷ one-draw cost. A reference value above the pack price does not mean real profit. Buyback figures are a first-hour current-rule model over the full historical pool, not actual payouts. Lucky has no verified buyback model yet, so its reference value stays in the comparison while buyback probability and average return are not shown.")}</p>
+    <p class="fine">${tr("首小时平均收益率 = 平均盈亏 ÷ 单抽本金（按未舍入均值计算）。历史参考卡值高于本金不代表实际盈利。五个核心卡包（含 Lucky，其建池 Fair 参考值已含加成并经 2,414 笔链上真实回购核验严格执行 90%/85%/50% 折扣）统一按当前规则与全渠道历史卡池测算，情景模型不代表全部玩家实际到账。", "First-hour average return = unrounded average P&L ÷ one-draw cost. A reference value above the pack price does not mean real profit. All five core packs (including Lucky, whose Fair reference value already embeds its set-formation boost and was verified across 2,414 on-chain buybacks at 90%/85%/50%) use the same first-hour current-rule model over the full historical pool; modeled scenarios are not actual payouts.")}</p>
   </section>`;
 }
 
@@ -199,27 +180,16 @@ function drawStudy(pack) {
   const scenario = pack.draw_scenarios[drawCount];
   const sim = scenario.simulation;
   const open = params.has("draws") || params.has("rule") || params.has("drawOpen");
-  const drawLinks = ["1", "10", "100"].map(n => `<a class="pill-button" href="${text(qs({ draws: n, rule: isLucky ? null : rule, drawOpen: "1" }))}#draw-study" ${n === drawCount ? 'aria-current="true"' : ""}>${n === "1" ? tr("单抽", "1 draw") : tr(`${n} 抽`, `${n} draws`)}</a>`).join("");
+  const drawLinks = ["1", "10", "100"].map(n => `<a class="pill-button" href="${text(qs({ draws: n, rule, drawOpen: "1" }))}#draw-study" ${n === drawCount ? 'aria-current="true"' : ""}>${n === "1" ? tr("单抽", "1 draw") : tr(`${n} 抽`, `${n} draws`)}</a>`).join("");
   const rules = [["first_hour", "首小时 90%", "First hour · 90%"], ["hours_1_24", "1–24 小时 85%", "1–24 hours · 85%"], ["hours_24_72", "24–72 小时 50%", "24–72 hours · 50%"]];
   const ruleLinks = rules.map(([id, zh, en]) => `<a class="pill-button" href="${text(qs({ draws: drawCount, rule: id, drawOpen: "1" }))}#draw-study" ${id === rule ? 'aria-current="true"' : ""}>${tr(zh, en)}</a>`).join("");
-  let metricsHtml = "";
-  if (isLucky) {
-    const r = scenario.reference_value;
-    metricsHtml = `<dl class="metric-grid compact">
-      <div><dt>${tr("总本金", "Total cost")}</dt><dd>${usd(scenario.principal_usd)}</dd></div>
-      <div><dt>${tr("参考卡值回本概率", "Reference-value break-even")}</dt><dd>${pct(r.break_even_probability)}</dd></div>
-      <div><dt>${tr("平均参考盈亏", "Average reference P&L")}</dt><dd class="${r.mean_profit_usd < 0 ? "neg" : "pos"}">${signedUsd(r.mean_profit_usd)}</dd></div>
-      <div><dt>${tr("中位参考盈亏", "Median reference P&L")}</dt><dd class="${r.median_profit_usd < 0 ? "neg" : "pos"}">${signedUsd(r.median_profit_usd)}</dd></div>
-    </dl>`;
-  } else {
-    const b = scenario.buyback[rule];
-    metricsHtml = `<dl class="metric-grid compact">
-      <div><dt>${tr("总本金", "Total cost")}</dt><dd>${usd(b.principal_usd)}</dd></div>
-      <div><dt>${tr("回本概率", "Break-even probability")}</dt><dd>${pct(b.break_even_probability)}</dd></div>
-      <div><dt>${tr("平均盈亏", "Average P&L")}</dt><dd class="${b.mean_profit_usd < 0 ? "neg" : "pos"}">${signedUsd(b.mean_profit_usd)}</dd></div>
-      <div><dt>${tr("中位盈亏", "Median P&L")}</dt><dd class="${b.median_profit_usd < 0 ? "neg" : "pos"}">${signedUsd(b.median_profit_usd)}</dd></div>
-    </dl>`;
-  }
+  const b = scenario.buyback[rule];
+  const metricsHtml = `<dl class="metric-grid compact">
+    <div><dt>${tr("总本金", "Total cost")}</dt><dd>${usd(b.principal_usd)}</dd></div>
+    <div><dt>${tr("回本概率", "Break-even probability")}</dt><dd>${pct(b.break_even_probability)}</dd></div>
+    <div><dt>${tr("平均盈亏", "Average P&L")}</dt><dd class="${b.mean_profit_usd < 0 ? "neg" : "pos"}">${signedUsd(b.mean_profit_usd)}</dd></div>
+    <div><dt>${tr("中位盈亏", "Median P&L")}</dt><dd class="${b.median_profit_usd < 0 ? "neg" : "pos"}">${signedUsd(b.median_profit_usd)}</dd></div>
+  </dl>`;
   let scopeLine;
   if (sim.method === "exact_enumeration") {
     scopeLine = tr(`参与模拟：全部 ${num(sim.sets_eligible)} 个已完成历史 Set，共 ${num(sim.eligible_set_slots)} 个历史卡位（逐个枚举，不放回）。`, `Simulation scope: all ${num(sim.sets_eligible)} completed historical sets, ${num(sim.eligible_set_slots)} historical slots (exact enumeration, without replacement).`);
@@ -231,11 +201,13 @@ function drawStudy(pack) {
     <summary><span>${tr("多抽分析", "Multiple-draw analysis")}</span><small>${tr("单抽 · 10 抽 · 100 抽研究情景", "1 draw · 10 draws · 100-draw research scenario")}</small></summary>
     <div class="fold-body">
       <div class="control-row"><span class="control-label">${tr("抽几抽？", "How many draws?")}</span><div class="pill-group">${drawLinks}</div></div>
-      ${isLucky ? "" : `<div class="control-row"><span class="control-label">${tr("回购时间档位", "Buyback window")}</span><div class="pill-group">${ruleLinks}</div></div>`}
+      <div class="control-row"><span class="control-label">${tr("回购时间档位", "Buyback window")}</span><div class="pill-group">${ruleLinks}</div></div>
       ${metricsHtml}
       <p class="scope-line">${scopeLine}</p>
       ${scenario.is_research_scenario ? `<p class="fine accent-note">${tr("100 抽是研究情景，不是币安一次下单支持的数量（官方 FAQ 当前单笔最多 10 包）。", "The 100-draw scenario is for research only, not a Binance single-order quantity (official FAQ currently allows at most 10 packs per purchase).")}</p>` : ""}
-      ${isLucky ? `<p class="fine">${tr("Lucky 仅展示具备数据支持的参考卡值模拟；正式回购模型仍未知。", "Only the data-supported reference-value simulation is shown for Lucky; its formal buyback model remains unknown.")}</p>` : `<p class="fine">${tr("回购情景按全渠道历史卡池与当前规则计算，不是实际到账，也不是币安渠道独立模型。", "Buyback scenarios use the full historical pool under current rules, not actual payouts and not a Binance-channel-only model.")}</p>`}
+      <p class="fine">${isLucky
+        ? tr("Lucky 建池 Fair 参考值已含加成，经 2,414 笔链上真实回购核验严格执行 90%/85%/50% 折扣；模型情景按全渠道历史卡池计算，不代表实际到账。", "Lucky's Fair reference value already embeds its set-formation boost and strictly executes the standard 90%/85%/50% rates (verified across 2,414 on-chain buybacks); modeled over the full historical pool, not actual payouts.")
+        : tr("回购情景按全渠道历史卡池与当前规则计算，不是实际到账，也不是币安渠道独立模型。", "Buyback scenarios use the full historical pool under current rules, not actual payouts and not a Binance-channel-only model.")}</p>
     </div>
   </details>`;
 }
@@ -312,9 +284,9 @@ function secondaryFolds(pack, data) {
     binance_scope: "The Binance-channel scope only counts matched Binance-channel slots in completed sets. The all-channel scope uses every completed-set slot of the shared machine. Each ranking is sorted and denominated separately.",
     buyback_model: "First-hour / 1–24h / 24–72h figures are current-rule retrospective scenarios over the full all-channel historical pool, not historical payouts and not a Binance-channel-only model.",
     reference_value: "Card reference values are Fair valueInUsd with valuation date unknown; they are kept separate from modeled buyback amounts.",
-    lucky: "Lucky's card-specific post-draw BBBV boost is not public, so formal Lucky buyback amounts and probabilities stay unknown. Only historical reference-value figures are shown.",
+    lucky: "Lucky's BBBV boost is already baked into Fair API valueInUsd at set formation. Verified across 2,414 Lucky and 14,357 other-core closed-loop on-chain BuybackSuccess events (0.90000 / 0.85000, 0 exceptions, 0.0000% error), post-draw buybacks apply the unified 90%/85%/50% schedule directly with no secondary boost. Lucky is included in the unified five-pack buyback scenario model.",
     bbbv_matching_limitation: "Public pull-history samples only expose tokenId, name, tier, BBBV and image URLs, without checkoutId or Set ID. A pull cannot be precisely linked to one draw or one historical set. The existing check keeps its documented model basis: a match is counted when the same NFT has the same Fair valueInUsd in any completed historical set. This is not an exact per-draw link; the limitation is recorded.",
-    actual_buyback: "No closed-loop per-draw actual buyback payout sample is linked. Modeled break-even probability is not an actual cash return rate.",
+    actual_buyback: "2,414 Lucky + 14,357 other-core on-chain BuybackSuccess closed-loop records verified the exact 90%/85% payout rule (0.0000% error), but retrospective pool scenario probabilities still do not equal actual cash settlement across all players.",
     official_snapshot: `Official snapshot fields (expectedValueInUsd metadata, activeSetExpectedValueInUsd, live-pool max BBBV, official tier odds) carry the observed date ${officialDate || "—"} (${officialAt || "—"}). Lucky's current EV, max value and odds are unknown and are not filled with zeros.`,
   };
   const methodologyRows = methods.map(([key, zhTitle, enTitle]) => {
@@ -394,7 +366,7 @@ function secondaryFolds(pack, data) {
       <dl class="method-list">${methodologyRows}</dl>
       <div class="method-row"><dt>${tr("回购规则", "Buyback rules")}</dt><dd>${text(tr("当前核心包公开规则：首小时 90%、1–24 小时 85%、24–72 小时 50%；72 小时后失效。窗口从抽中揭晓开始计算；应用当前规则到历史卡池是回算情景。", "Current public core-pack rules: first hour 90%, 1–24 hours 85%, 24–72 hours 50%; expires after 72 hours. The window starts when the draw resolves; applying current rules to historical pools is a retrospective scenario."))}</dd></div>
       <div class="method-row"><dt>${tr("卡面来源", "Card image provenance")}</dt><dd>${text(tr(`展示卡面为 Fair 同卡位真实评级卡渲染，不是替代宝可梦图或 AI 图。当前共 ${num(imageProv.unique_targets)} 张目标卡面：旧有 134 张中 ${num(imageProv.existing_catalogue_matched)} 张命中既有目录、${num(imageProv.existing_provisional)} 张为标题解析临时版别；币安渠道新增 ${num(imageProv.new_targets)} 张也沿用标题解析版别，本轮未宣称已独立确认全部官方目录版别。`, `Card faces are real Fair graded-slab renders from the same slot/identity, not substitute Pokémon art or AI images. There are ${num(imageProv.unique_targets)} target faces: of the original 134, ${num(imageProv.existing_catalogue_matched)} matched the existing catalogue and ${num(imageProv.existing_provisional)} are title-parsed provisional editions; the ${num(imageProv.new_targets)} added for Binance-channel rankings also remain title-parsed. We do not claim all official catalogue editions were independently confirmed in this round.`))}</dd></div>
-      <div class="method-row"><dt>${tr("数据边界", "Data boundaries")}</dt><dd>${text(tr("没有逐笔闭环的真实回购到账样本；历史参考卡值与回购模型金额分开显示；任意历史频率都不是当前剩余卡池实时概率。", "No closed-loop per-draw actual buyback payout sample is linked. Historical reference values and modeled buyback amounts are kept separate. No historical frequency is a live remaining-pool probability."))}</dd></div>
+      <div class="method-row"><dt>${tr("数据边界", "Data boundaries")}</dt><dd>${text(tr("链上闭环回购样本已核验五包统一 90%/85% 折扣规则，但回购情景模型仍不等同于全量玩家实际到账结算；历史参考卡值与回购模型金额分开显示；任意历史频率都不是当前剩余卡池实时概率。", "On-chain closed-loop buyback records verified the unified 90%/85% rule across all five core packs, but scenario models still do not equal actual cash settlement across all players. Historical reference values and modeled buyback amounts are kept separate. No historical frequency is a live remaining-pool probability."))}</dd></div>
       <div class="method-row"><dt>${tr("日期口径", "Date conventions")}</dt><dd>${text(tr(`链上事件覆盖至区块 ${num(dates.chain_event_covered_through_block)}（${dates.chain_event_covered_through_day || "—"}）；已完成 Set 归档时间 ${String(dates.completed_sets_archived_at || "—").replace("T", " ").slice(0, 19)}（最新抽取日 ${dates.completed_sets_latest_draw_day || "—"}）；Fair 快照采集日 ${dates.fair_snapshot_collected_on || "—"}；官方配置观测时间 ${officialDate}（${officialAt || "—"}）；聚合数据生成时间 ${String(dates.aggregate_generated_at || "—").replace("T", " ").slice(0, 19)}；网站发布时间仅在正式部署记录中写入；历史卡牌估值时间未知。`, `On-chain events covered through block ${num(dates.chain_event_covered_through_block)} (${dates.chain_event_covered_through_day || "—"}); completed sets archived at ${String(dates.completed_sets_archived_at || "—").replace("T", " ").slice(0, 19)} (latest draw day ${dates.completed_sets_latest_draw_day || "—"}); Fair snapshot collected ${dates.fair_snapshot_collected_on || "—"}; official config observed ${officialDate} (${officialAt || "—"}); aggregate generated ${String(dates.aggregate_generated_at || "—").replace("T", " ").slice(0, 19)}; site publication time is recorded only in a real deployment record; historical card valuation time is unknown.`))}</dd></div>
       <h3>${tr("来源", "Sources")}</h3>
       <ul class="source-list">${sourceRows}</ul>
@@ -411,7 +383,7 @@ function cardDialogContent(card, pack) {
     <div><b>${pct(card.binance_observed_share)}</b><small>${tr("币安历史抽取", "Binance historical")} · ${num(card.binance_observed_count)} / ${num(pack.rankings.denominators.binance_observed_slots)}</small></div>
     <div><b>${pct(card.historical_share)}</b><small>${tr("全部渠道历史卡池", "All-channel historical")} · ${num(card.historical_count)} / ${num(pack.rankings.denominators.historical_slots)}</small></div>
   </div>`;
-  const buyback = card.buyback_first_hour ? `<div class="dialog-line"><span>${tr("首小时 90% 模型回购", "First-hour 90% modeled buyback")}</span><strong>${usd(card.buyback_first_hour.median_usd)}</strong><small>${tr("按历史参考卡值中位数 × 90% 测算，不是实际报价。", "Reference median × 90% model, not an actual quote.")}</small></div>` : `<p class="fine">${tr("Lucky 抽中后可能有额外价值提升，具体规则尚未核实，暂不展示回购金额和回购概率。", "Lucky cards may get an extra value boost after being drawn. The exact rule is not verified, so buyback amounts and probabilities are not shown.")}</p>`;
+  const buyback = card.buyback_first_hour ? `<div class="dialog-line"><span>${tr("首小时 90% 模型回购", "First-hour 90% modeled buyback")}</span><strong>${usd(card.buyback_first_hour.median_usd)}</strong><small>${tr("按历史参考卡值中位数 × 90% 测算，不是实际报价。", "Reference median × 90% model, not an actual quote.")}</small></div>` : "";
   return `<div class="dialog-card">
     <button type="button" class="dialog-close" data-close-dialog aria-label="${tr("关闭", "Close")}">×</button>
     <div class="dialog-image"><img src="./${text(card.image)}" alt="${text(name)}" width="320" height="320"></div>
@@ -569,6 +541,135 @@ function renderPokemon(data) {
   });
 }
 
+function renderWalletPnlOverview(overview) {
+  if (!overview || !overview.views) return "";
+  const pnlScope = ["all", "binance"].includes(params.get("pnlScope")) ? params.get("pnlScope") : "all";
+  const pnlBasis = ["buyback_90pct", "book_fair"].includes(params.get("pnlBasis")) ? params.get("pnlBasis") : "buyback_90pct";
+  const viewData = overview.views[pnlScope] || overview.views.all;
+  if (!viewData) return "";
+  const part = viewData.participation;
+  const active = pnlBasis === "book_fair" ? viewData.book_fair : viewData.buyback_90pct;
+  const otherBasis = pnlBasis === "book_fair" ? "buyback_90pct" : "book_fair";
+  const other = otherBasis === "book_fair" ? viewData.book_fair : viewData.buyback_90pct;
+  const buckets = pnlBasis === "book_fair" ? viewData.buckets_book_fair : viewData.buckets_buyback_90pct;
+  const maxBucket = Math.max(1, ...buckets.map(b => b.wallets || 0));
+  const scopeHref = next => qs({ view: "global", lang, pnlScope: next, pnlBasis }) + "#wallet-pnl-overview";
+  const basisHref = next => qs({ view: "global", lang, pnlScope, pnlBasis: next }) + "#wallet-pnl-overview";
+  const scopeButtons = [
+    ["all", "全渠道", "All channels"],
+    ["binance", "Binance Wallet", "Binance Wallet"],
+  ].map(([id, zh, en]) => `<a class="pill-button" href="${text(scopeHref(id))}" ${pnlScope === id ? 'aria-current="true"' : ""}>${tr(zh, en)}</a>`).join("");
+  const basisButtons = [
+    ["buyback_90pct", "首小时 90% 回购情景", "First-hour 90% buyback"],
+    ["book_fair", "当期 Fair 账面参考值（不折价）", "Book Fair value (0% disc.)"],
+  ].map(([id, zh, en]) => `<a class="pill-button" href="${text(basisHref(id))}" ${pnlBasis === id ? 'aria-current="true"' : ""}>${tr(zh, en)}</a>`).join("");
+
+  const activeLabel = pnlBasis === "buyback_90pct"
+    ? tr("首小时 90% 回购情景", "First-hour 90% buyback scenario")
+    : tr("当期 Fair 账面参考值", "Draw-time Fair book value");
+  const otherLabel = otherBasis === "buyback_90pct"
+    ? tr("首小时 90% 回购情景", "First-hour 90% buyback")
+    : tr("当期 Fair 账面参考值", "Book Fair value");
+  const winLoseLabel = active.even_wallets > 0
+    ? tr(`盈利 ${num(active.win_wallets)} / 亏损 ${num(active.loss_wallets)} / 平 ${num(active.even_wallets)}`,
+      `${num(active.win_wallets)} win / ${num(active.loss_wallets)} loss / ${num(active.even_wallets)} even`)
+    : tr(`盈利 ${num(active.win_wallets)} / 亏损 ${num(active.loss_wallets)}`,
+      `${num(active.win_wallets)} win / ${num(active.loss_wallets)} loss`);
+  const bucketRows = buckets.map(b => {
+    const tone = b.key.startsWith("gt_") || b.key.startsWith("pos_") ? "pos-bar" : (b.key === "zero" ? "zero-bar" : "neg-bar");
+    return `<li>
+      <span class="dist-label">${text(b.label)}</span>
+      <span class="track" aria-hidden="true"><span class="${tone}" style="width:${((b.wallets || 0) / maxBucket * 100).toFixed(2)}%"></span></span>
+      <strong>${num(b.wallets)} · ${pct(b.share)}</strong>
+    </li>`;
+  }).join("");
+
+  const renderTierRow = (t, isSub = false) => `<tr class="${isSub ? "tier-sub-row" : ""}">
+    <th scope="row">${isSub ? "↳ " : ""}${text(lang === "en" ? t.label_en : t.label_zh)}</th>
+    <td class="nowrap">${num(t.wallets)} <small>${pct(t.wallet_share)}</small></td>
+    <td class="nowrap">${pct(t.draw_share)}</td>
+    <td class="nowrap ${pnlBasis === "buyback_90pct" ? "col-focus" : ""}">${pct(t.buyback_90pct.win_rate)} <small>${num(t.buyback_90pct.win_wallets)}</small></td>
+    <td class="nowrap ${pnlBasis === "buyback_90pct" ? "col-focus" : ""} ${t.buyback_90pct.median_pnl_usd < 0 ? "neg" : "pos"}">${signedUsd(t.buyback_90pct.median_pnl_usd)}</td>
+    <td class="nowrap ${pnlBasis === "book_fair" ? "col-focus" : ""}">${pct(t.book_fair.win_rate)} <small>${num(t.book_fair.win_wallets)}</small></td>
+    <td class="nowrap ${pnlBasis === "book_fair" ? "col-focus" : ""} ${t.book_fair.median_pnl_usd < 0 ? "neg" : "pos"}">${signedUsd(t.book_fair.median_pnl_usd)}</td>
+  </tr>`;
+  const tierRows = [
+    ...(viewData.draw_tiers.main || []).map(t => renderTierRow(t, false)),
+    ...(viewData.draw_tiers.sub || []).map(t => renderTierRow(t, true)),
+  ].join("");
+
+  return `<section class="panel pnl-overview-panel" id="wallet-pnl-overview">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">${tr("纯聚合统计 · 零钱包地址 · 五核心包已归档抽次", "Pure aggregate · Zero addresses · Archived five-pack draws")}</p>
+        <h2>${tr("钱包盈亏全景", "Wallet P&L Overview")}</h2>
+      </div>
+      <div class="pnl-controls">
+        <div class="scope-toggle" role="group" aria-label="${tr("钱包盈亏视角", "Wallet P&L scope")}">${scopeButtons}</div>
+      </div>
+    </div>
+    <div class="control-row pnl-basis-row">
+      <span class="control-label">${tr("统计口径", "Valuation basis")}</span>
+      <div class="pill-group" role="group" aria-label="${tr("盈亏口径切换", "P&L basis toggle")}">${basisButtons}</div>
+    </div>
+    <p class="scope-line">${tr(
+      `总参与钱包 ${num(part.total_wallets)} 个（已有归档 ${num(part.archived_wallets)} 个，仅未归档 ${num(part.unarchived_only_wallets)} 个）· 归档抽次 ${num(part.archived_draws)} / ${num(part.total_draws)}（覆盖率 ${pct(part.archive_coverage_ratio)}）· 归档投入 ${usd(part.archived_spend_usd)} · 当期 Fair 参考总值 ${usd(part.archived_fair_value_usd)}。`,
+      `${num(part.total_wallets)} participating wallets (${num(part.archived_wallets)} archived, ${num(part.unarchived_only_wallets)} unarchived only) · ${num(part.archived_draws)} / ${num(part.total_draws)} archived draws (${pct(part.archive_coverage_ratio)} coverage) · archived spend ${usd(part.archived_spend_usd)} · draw-time Fair total ${usd(part.archived_fair_value_usd)}.`
+    )}</p>
+    <dl class="metric-grid pnl-summary-grid">
+      <div>
+        <dt>${tr("已归档钱包 / 总参与", "Archived / total wallets")}</dt>
+        <dd>${num(part.archived_wallets)} <small>/ ${num(part.total_wallets)}</small></dd>
+      </div>
+      <div>
+        <dt>${tr("盈利钱包胜率", "Winning wallet rate")} · ${text(activeLabel)}</dt>
+        <dd class="${active.win_rate < 0.5 ? "neg" : "pos"}">${pct(active.win_rate)} <small>${winLoseLabel}</small></dd>
+      </div>
+      <div>
+        <dt>${tr("单钱包中位盈亏", "Median wallet P&L")}</dt>
+        <dd class="${active.median_pnl_usd < 0 ? "neg" : "pos"}">${signedUsd(active.median_pnl_usd)} <small>${tr("均值", "Mean")} ${signedUsd(active.mean_pnl_usd)}</small></dd>
+      </div>
+      <div>
+        <dt>${tr("全市场净盈亏", "Market net P&L")}</dt>
+        <dd class="${active.net_pnl_usd < 0 ? "neg" : "pos"}">${signedUsd(active.net_pnl_usd)} <small>${tr("盈", "Gain")} ${usd(active.total_profit_usd)} · ${tr("亏", "Loss")} ${usd(active.total_loss_usd)}</small></dd>
+      </div>
+    </dl>
+    <div class="pnl-ratio-wrap">
+      ${ratioBar(active.win_rate, 1 - active.win_rate, tr(`盈利钱包 (${num(active.win_wallets)})`, `Winning wallets (${num(active.win_wallets)})`), tr(`亏损/持平 (${num(active.loss_wallets + active.even_wallets)})`, `Losing/even (${num(active.loss_wallets + active.even_wallets)})`))}
+      <p class="pnl-basis-compare fine">${tr(
+        `口径对照：${otherLabel}下胜率 ${pct(other.win_rate)}（盈利 ${num(other.win_wallets)} 个）、单钱包中位盈亏 ${signedUsd(other.median_pnl_usd)}、全市场净盈亏 ${signedUsd(other.net_pnl_usd)}；单钱包中位抽数 ${num(viewData.book_fair.median_draws, 1)} 抽（均值 ${num(viewData.book_fair.mean_draws, 1)}），中位投入 ${usd(viewData.book_fair.median_spend_usd)}。`,
+        `Comparison (${otherLabel}): win rate ${pct(other.win_rate)} (${num(other.win_wallets)} winners), median P&L ${signedUsd(other.median_pnl_usd)}, net P&L ${signedUsd(other.net_pnl_usd)}; median ${num(viewData.book_fair.median_draws, 1)} draws (mean ${num(viewData.book_fair.mean_draws, 1)}), median spend ${usd(viewData.book_fair.median_spend_usd)}.`
+      )}</p>
+    </div>
+    <div class="pnl-detail-grid">
+      <div class="pnl-subpanel">
+        <h3>${tr("盈亏幅度分布（7 档）", "P&L magnitude distribution (7 buckets)")} · <small>${text(activeLabel)}</small></h3>
+        <ul class="dist-list pnl-bucket-list">${bucketRows}</ul>
+      </div>
+      <div class="pnl-subpanel">
+        <h3>${tr("按归档抽数分层胜率与中位盈亏", "Win rate & median P&L by archived draw tier")}</h3>
+        <div class="table-scroll" tabindex="0"><table class="evidence-table pnl-tier-table">
+          <thead><tr>
+            <th>${tr("抽数档位", "Draw tier")}</th>
+            <th>${tr("钱包数", "Wallets")}</th>
+            <th>${tr("抽数占比", "Draw share")}</th>
+            <th class="${pnlBasis === "buyback_90pct" ? "col-focus" : ""}">${tr("90% 回购胜率", "90% win rate")}</th>
+            <th class="${pnlBasis === "buyback_90pct" ? "col-focus" : ""}">${tr("90% 中位盈亏", "90% med. P&L")}</th>
+            <th class="${pnlBasis === "book_fair" ? "col-focus" : ""}">${tr("Fair 账面胜率", "Fair win rate")}</th>
+            <th class="${pnlBasis === "book_fair" ? "col-focus" : ""}">${tr("Fair 中位盈亏", "Fair med. P&L")}</th>
+          </tr></thead>
+          <tbody>${tierRows}</tbody>
+        </table></div>
+        <p class="fine">${tr("客观规律：按首小时 90% 即时回购模型，多抽钱包胜率明显低于单抽，且抽数越多、中位亏损越深。", "Empirical pattern: under the first-hour 90% buyback model, multi-draw wallets have much lower win rates than 1-draw wallets, and median losses deepen sharply with draw count.")}</p>
+      </div>
+    </div>
+    <p class="fine accent-note">${tr(
+      "口径说明：覆盖五个核心宝可梦卡包已归档抽次（纯汇总数字，不含任何单钱包地址）；90% 回购为经 2,414 笔 Lucky 与 14,357 笔其他包链上真实 BuybackSuccess 核验规则的情景模型，非全量链上实付现金流对账；支出金额取自 CheckoutSuccess 事件记录；Fair 参考卡值估值日期未知。",
+      "Basis note: covers archived draws across the five core Pokémon packs (pure aggregates, zero wallet addresses). The 90% buyback figure is a rule-verified scenario model (validated on-chain across 2,414 Lucky + 14,357 other core BuybackSuccess events), not a full-population cash-flow reconciliation. Spend comes from CheckoutSuccess event records; Fair valuation date is unknown."
+    )}</p>
+  </section>`;
+}
+
 function renderGlobal(data) {
   setupShell("global", { date: data.observed_on, dateLabel: tr("事件观测 ", "Events observed ") + data.observed_on });
   const packs = data.packs;
@@ -616,6 +717,7 @@ function renderGlobal(data) {
       <div><dt>${tr("覆盖核心卡包", "Core packs covered")}</dt><dd>${num(data.totals.packs)}</dd></div>
     </dl>
     <p class="fine accent-note">${tr("金额是 CheckoutSuccess 事件里记录的总价，未逐笔与 USDT Transfer 对账，不等同于已核验的实际付款到账。", "Amount is the total cost recorded in CheckoutSuccess events; it is not reconciled line-by-line against USDT Transfers and is not presented as verified actual payment receipt.")}</p>
+    ${renderWalletPnlOverview(data.wallet_pnl_overview)}
     <div class="global-layout">
       <section class="panel">
         <div class="section-head"><div><p class="eyebrow">${tr("币安渠道历史事件", "Binance-channel historical events")}</p><h2>${tr("五个卡包的抽取数量与金额", "Draws and amounts across five packs")}</h2></div></div>
@@ -681,7 +783,7 @@ function renderWallets(data) {
   const boardLinks = boardDefs.map(([id, zh, en]) =>
     `<a class="pill-button" href="${text(walletHref({ board: id }))}" ${board === id ? 'aria-current="true"' : ""}>${tr(zh, en)}</a>`).join("");
   const luckyToggle = isPnl ? `<div class="wallet-lucky-toggle"><span class="control-label">${tr("口径", "Basis")}</span><div class="scope-toggle" role="group" aria-label="${tr("Lucky 口径切换", "Lucky basis toggle")}">
-    <a class="pill-button" href="${text(walletHref({ lucky: "with_lucky" }))}" ${lucky === "with_lucky" ? 'aria-current="true"' : ""}>${tr("含 Lucky（抽前基础值）", "Include Lucky (pre-bonus)")}</a>
+    <a class="pill-button" href="${text(walletHref({ lucky: "with_lucky" }))}" ${lucky === "with_lucky" ? 'aria-current="true"' : ""}>${tr("含 Lucky（五包）", "All five packs (incl. Lucky)")}</a>
     <a class="pill-button" href="${text(walletHref({ lucky: "ex_lucky" }))}" ${lucky === "ex_lucky" ? 'aria-current="true"' : ""}>${tr("仅四包", "Four packs only")}</a>
   </div></div>` : "";
   const boardMeta = {
@@ -738,7 +840,7 @@ function renderWallets(data) {
       <div class="control-row"><span class="control-label">${tr("榜单", "Board")}</span><div class="pill-group" role="group" aria-label="${tr("钱包榜单", "Wallet boards")}">${boardLinks}</div></div>
       <p class="scope-line">${text(lang === "en" ? viewData.description.en : viewData.description.zh)}</p>
       <div class="wallet-disclaimer" role="note">
-        <p><strong>${tr("口径说明", "Scope notes")}</strong> · ${tr("账面参考盈亏 ≠ 真实回购/二级成交；抽卡盈亏按每次抽中当期卡位 Fair 参考值计，持卡估值按每张卡最近归档 Fair 参考值计（非实时市价）；Lucky 卡值按抽前基础值（pre-bonus）计；已排除官方库存与已确认托管合约、零地址与销毁地址。", "Paper P&L is not actual buyback or secondary-market proceeds; draw P&L uses draw-time slot Fair reference values while holding value uses each card's latest archived Fair reference value (not live market price); Lucky values are pre-bonus base values; official inventory/custody contracts, zero and burn addresses are excluded.")}</p>
+        <p><strong>${tr("口径说明", "Scope notes")}</strong> · ${tr("账面参考盈亏 ≠ 真实回购/二级成交；抽卡盈亏按每次抽中当期卡位 Fair 参考值计，持卡估值按每张卡最近归档 Fair 参考值计（非实时市价）；Lucky 的 Fair 参考值已含建池加成（经链上真实回购核验）；已排除官方库存与已确认托管合约、零地址与销毁地址。", "Paper P&L is not actual buyback or secondary-market proceeds; draw P&L uses draw-time slot Fair reference values while holding value uses each card's latest archived Fair reference value (not live market price); Lucky Fair reference values already include the set-formation boost (verified on-chain); official inventory/custody contracts, zero and burn addresses are excluded.")}</p>
         <p>${tr(`链上持仓快照区块 #${num(snap.block_number)} · 采集时间 ${captured.replace("T", " ").slice(0, 19)} UTC · 活跃非系统持有人 ${num(snap.active_non_system_holders)} · 活跃卡牌 ${num(snap.active_tokens)} / ${num(snap.total_core_tokens)}。`, `On-chain holdings snapshot block #${num(snap.block_number)} · captured ${captured.replace("T", " ").slice(0, 19)} UTC · ${num(snap.active_non_system_holders)} active non-system holders · ${num(snap.active_tokens)} / ${num(snap.total_core_tokens)} active cards.`)}</p>
       </div>
       <p class="scope-line"><strong>${text((lang === "en" ? VIEWS.wallets[1] : VIEWS.wallets[0]))}</strong> · ${text(boardMeta)}${isPnl && lucky === "ex_lucky" ? ` · ${tr("已剔除 Lucky", "Lucky excluded")}` : ""}</p>
@@ -747,7 +849,7 @@ function renderWallets(data) {
     <section class="panel wallet-method"><h2>${tr("方法口径", "Methodology")}</h2><dl class="method-list">
       <div class="method-row"><dt>${tr("持仓估值", "Holding value")}</dt><dd>${text(data.methodology.holding_value)}</dd></div>
       <div class="method-row"><dt>${tr("账面盈亏", "Paper P&L")}</dt><dd>${text(data.methodology.pnl)}</dd></div>
-      <div class="method-row"><dt>${tr("Lucky 基础值", "Lucky pre-bonus")}</dt><dd>${text(data.methodology.lucky_pre_bonus)}</dd></div>
+      <div class="method-row"><dt>${tr("Lucky 口径", "Lucky basis")}</dt><dd>${text(data.methodology.lucky_pre_bonus)}</dd></div>
       <div class="method-row"><dt>${tr("排除与合约标记", "Exclusions & contract flags")}</dt><dd>${text(data.methodology.exclusions)}</dd></div>
       <div class="method-row"><dt>${tr("免责声明", "Disclaimer")}</dt><dd>${text(data.methodology.disclaimer)}</dd></div>
     </dl></section>`;
