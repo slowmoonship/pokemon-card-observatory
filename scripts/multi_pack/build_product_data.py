@@ -1508,9 +1508,6 @@ def _pack_text(pack, zh):
 
 def _wallet_reasons(board, mode, rank, entry, pack_span, contract_note):
     """Deterministic bilingual template; no AI call."""
-    zh = entry["_zh"]
-    en = entry["_en"]
-    address = entry["short"]
     count = entry["holdings_count"]
     value = entry["holdings_value_usd"]
     draws = entry["draws"]
@@ -1521,7 +1518,8 @@ def _wallet_reasons(board, mode, rank, entry, pack_span, contract_note):
     lucky_draws = entry["lucky_draws"]
     top_card = entry["top_card"]
     main_pack = entry["main_pack"]
-    pack_share = _pct_text(main_pack.get("share") or 0)
+    main_share = float(main_pack.get("share") or 0.0)
+    pack_share = _pct_text(main_share)
     pack_count = main_pack.get("count") or 0
     pack_zh = main_pack.get("name_zh") or main_pack.get("name") or "未知卡包"
     pack_en = main_pack.get("name") or main_pack.get("key") or "Unknown pack"
@@ -1531,56 +1529,114 @@ def _wallet_reasons(board, mode, rank, entry, pack_span, contract_note):
     card_en = _card_label(top_card, False)
     card_value = top_card.get("value_usd") or 0.0
     top_share = (card_value / value) if value > 0 else 0.0
-    scope_zh = "全渠道" if entry["_scope"] == "all" else " Binance Wallet 视角"
+    avg_hold = (value / count) if count > 0 else 0.0
+    avg_spend = (spend / draws) if draws > 0 else 0.0
+    scope_zh = "全渠道" if entry["_scope"] == "all" else "Binance Wallet 视角"
     scope_en = "all-channel" if entry["_scope"] == "all" else "Binance Wallet"
-    contract_zh = "链上代码检测为合约/智能钱包，暂未剔除，待人工确认是否第三方托管。" if entry["is_contract"] else ""
-    contract_en = "On-chain bytecode marks this as a contract/smart wallet; retained pending manual review for third-party custody." if entry["is_contract"] else ""
+    contract_zh = "检测为链上智能钱包 / 合约地址。" if entry["is_contract"] else ""
+    contract_en = "Detected as an on-chain smart wallet / contract address." if entry["is_contract"] else ""
+    sw_zh = " · 智能钱包" if entry["is_contract"] else ""
+    sw_en = " · Smart Wallet" if entry["is_contract"] else ""
 
     if board == "holding_count":
-        tag_zh = f"链上持卡第 {rank} 名" + (" · 合约地址" if entry["is_contract"] else "")
-        tag_en = f"#{rank} by on-chain card count" + (" · contract address" if entry["is_contract"] else "")
+        if pack_span >= 4 and avg_hold >= 200:
+            tag_zh, tag_en = "全系高阶藏家 · 量价双优", "Full-set whale · Volume & value"
+        elif main_share >= 0.80:
+            tag_zh, tag_en = "单包收藏大户 · 专注持仓", "Single-pack specialist · Focused vault"
+        elif pack_span >= 4 and top_share < 0.15:
+            tag_zh, tag_en = "全系多包藏家 · 分散持仓", "Multi-pack collector · Broad vault"
+        elif top_share >= 0.30:
+            tag_zh, tag_en = "多卡收藏 · 头部单卡领衔", "Deep collection · Led by flagship card"
+        else:
+            tag_zh, tag_en = "多包活跃藏家 · 稳步囤卡", "Active collector · Multi-pack stash"
+        tag_zh += sw_zh
+        tag_en += sw_en
         lines_zh = [
-            f"当前链上持有 {count} 张核心包卡牌，最近归档 Fair 参考估值 {_usd_text(value)}（非实时市价）。",
-            f"代表卡为 {card_zh}，单卡参考估值 {_usd_text(card_value)}；主力卡包 {pack_zh} 占持仓 {pack_share}（{pack_count} 张）。",
+            f"当前链上持有 {count:,} 张核心包卡牌，最近归档 Fair 参考估值 {_usd_text(value)}（非实时市价）。",
+            f"代表卡为 {card_zh}，单卡参考估值 {_usd_text(card_value)}；主力卡包 {pack_zh} 占持仓 {pack_share}（{pack_count:,} 张）。",
             contract_zh if entry["is_contract"] else f"持仓覆盖 {pack_span} 个核心卡包，最高单卡占持仓参考估值 {_pct_text(top_share)}。",
         ]
         lines_en = [
-            f"Holds {count} core-pack cards on-chain with {_usd_text(value)} in latest-archived Fair reference value (not live market price).",
-            f"Top card: {card_en} at {_usd_text(card_value)}; main pack {pack_en} makes up {pack_share} of holdings ({pack_count} cards).",
+            f"Holds {count:,} core-pack cards on-chain with {_usd_text(value)} in latest-archived Fair reference value (not live market price).",
+            f"Top card: {card_en} at {_usd_text(card_value)}; main pack {pack_en} makes up {pack_share} of holdings ({pack_count:,} cards).",
             contract_en if entry["is_contract"] else f"Holdings span {pack_span} core packs; the top card is {_pct_text(top_share)} of holding reference value.",
         ]
     elif board == "holding_value":
-        tag_zh = f"链上持卡估值第 {rank} 名" + (" · 合约地址" if entry["is_contract"] else "")
-        tag_en = f"#{rank} by on-chain holding value" + (" · contract address" if entry["is_contract"] else "")
+        if count <= 10 and top_share >= 0.50:
+            tag_zh, tag_en = "精品浓缩持仓 · 单卡撑起半壁估值", "Concentrated vault · Flagship-driven value"
+        elif count <= 10 and avg_hold >= 500:
+            tag_zh, tag_en = "少而精藏家 · 高阶单卡组合", "Boutique collector · High-tier card mix"
+        elif count >= 50 and avg_hold >= 200:
+            tag_zh, tag_en = "重仓收藏巨鲸 · 量价兼备", "Heavyweight whale · Scale & high value"
+        elif count >= 50 and top_share < 0.15:
+            tag_zh, tag_en = "多卡规模藏家 · 积少成多", "High-volume vault · Value built by scale"
+        elif top_share >= 0.30:
+            tag_zh, tag_en = "中坚藏家 · 头部单卡领衔", "Core collector · Anchored by flagship hit"
+        else:
+            tag_zh, tag_en = "均衡高值藏家 · 多卡稳健配置", "Balanced high-value vault · Diversified"
+        tag_zh += sw_zh
+        tag_en += sw_en
         lines_zh = [
-            f"当前持有 {count} 张卡，最近归档 Fair 参考估值 {_usd_text(value)}，位居{scope_zh}第 {rank} 名（最近归档参考估值，非实时市价）。",
-            f"估值核心为代表卡 {card_zh}（{_usd_text(card_value)}，占持仓估值 {_pct_text(top_share)}）；主力卡包 {pack_zh} 占 {pack_share}（{pack_count} 张）。",
+            f"当前持有 {count:,} 张卡，最近归档 Fair 参考估值 {_usd_text(value)}，位居{scope_zh}第 {rank} 名（最近归档参考估值，非实时市价）。",
+            f"估值核心为代表卡 {card_zh}（{_usd_text(card_value)}，占持仓估值 {_pct_text(top_share)}）；主力卡包 {pack_zh} 占 {pack_share}（{pack_count:,} 张）。",
             contract_zh if entry["is_contract"] else f"共覆盖 {pack_span} 个核心卡包；持仓估值按每张卡最近一次归档卡位的 Fair value_minor 计算。",
         ]
         lines_en = [
-            f"Holds {count} cards worth {_usd_text(value)} at latest-archived Fair reference value, ranking #{rank} in the {scope_en} view (not live market price).",
-            f"Value is led by {card_en} ({_usd_text(card_value)}, {_pct_text(top_share)} of holding value); main pack {pack_en} accounts for {pack_share} ({pack_count} cards).",
+            f"Holds {count:,} cards worth {_usd_text(value)} at latest-archived Fair reference value, ranking #{rank} in the {scope_en} view (not live market price).",
+            f"Value is led by {card_en} ({_usd_text(card_value)}, {_pct_text(top_share)} of holding value); main pack {pack_en} accounts for {pack_share} ({pack_count:,} cards).",
             contract_en if entry["is_contract"] else f"Holdings span {pack_span} core packs; valuation uses each card's latest archived Fair value_minor.",
         ]
     else:
-        is_loss = profit < 0
-        tag_zh = f"抽卡账面参考亏损 {_usd_text(abs(profit))}" if is_loss else f"抽卡账面参考盈利 {_usd_text(profit)}"
-        tag_en = f"Paper draw loss {_usd_text(abs(profit))}" if is_loss else f"Paper draw gain {_usd_text(profit)}"
-        if mode == "with_lucky":
-            mode_zh = f"含 Lucky {lucky_draws} 抽，Lucky 卡值按抽前基础值计，不含抽后加成"
-            mode_en = f"includes {lucky_draws} Lucky draws valued at pre-bonus base value"
+        if board == "profit":
+            if profit > 0 and profit_ex <= 0:
+                tag_zh, tag_en = "单张神卡扭亏为盈", "Single grail hit turned profit"
+            elif profit <= 0:
+                tag_zh, tag_en = "高频抽卡 · 账面微幅回撤", "High-volume drawer · Slight paper drawdown"
+            elif draws >= 1000 and main_share >= 0.70:
+                tag_zh, tag_en = "重仓单包 · 多卡稳定领跑", "Single-pack powerhouse · Steady multi-hit lead"
+            elif draws >= 1000:
+                tag_zh, tag_en = "高频大户 · 跨包多卡稳定领跑", "High-volume whale · Broad multi-hit profit"
+            elif main_share >= 0.65:
+                tag_zh, tag_en = "重仓单包 · 高效命中领跑", "Single-pack focus · High-efficiency hits"
+            elif draws <= 100:
+                tag_zh, tag_en = "精简出击 · 高盈亏比黑马", "Selective drawer · High-efficiency breakout"
+            else:
+                tag_zh, tag_en = "多包均衡布局 · 多卡稳健盈利", "Multi-pack strategist · Steady paper gain"
         else:
-            mode_zh = "仅统计除 Lucky 外四包，已剔除 Lucky 抽次"
-            mode_en = "excludes Lucky; four packs only"
+            if profit >= 0:
+                tag_zh, tag_en = "小样本波动 · 账面保持正收益", "Small-sample variance · Still in paper profit"
+            elif main_pack.get("key") == "lucky" and main_share >= 0.50 and lucky_draws > 0:
+                tag_zh, tag_en = "重仓幸运包 · 抽前基础值承压", "Lucky-heavy drawer · Pre-bonus paper drawdown"
+            elif avg_spend >= 140 and draws >= 500:
+                tag_zh, tag_en = "高频连抽高价包 · 账面深度回撤", "High-volume premium drawer · Deep drawdown"
+            elif avg_spend >= 140 and main_share >= 0.80:
+                tag_zh, tag_en = "单包重仓高价包 · 阶段承压", "Single premium-pack grind · Paper drawdown"
+            elif avg_spend >= 140:
+                tag_zh, tag_en = "高价包连抽回撤 · 头部爆率偏低", "Premium-pack drawdown · Light top-end hits"
+            elif draws >= 300:
+                tag_zh, tag_en = "高频连抽回撤 · 累计账面承压", "High-frequency grind · Cumulative drawdown"
+            else:
+                tag_zh, tag_en = "多包连抽回撤 · 账面暂时承压", "Multi-pack drawdown · Under paper cost"
+        tag_zh += sw_zh
+        tag_en += sw_en
+        if mode == "ex_lucky":
+            mode_zh = "（仅统计除 Lucky 外四包）"
+            mode_en = " (four packs only, excluding Lucky)"
+        elif lucky_draws > 0:
+            mode_zh = f"（含 Lucky {lucky_draws:,} 抽，Lucky 卡值按抽前基础值计，不含抽后加成）"
+            mode_en = f" (includes {lucky_draws:,} Lucky draws valued at pre-bonus base value)"
+        else:
+            mode_zh = ""
+            mode_en = ""
         lines_zh = [
-            f"归档 {draws} 抽共投入 {_usd_text(spend)}，抽中卡按最近归档 Fair 参考值合计 {_usd_text(ref_value)}，账面参考盈亏 {_signed_usd_text(profit)}（{mode_zh}）。",
-            f"代表卡 {card_zh}（{top_pack_zh}）参考值 {_usd_text(card_value)}；剔除最高单卡后账面盈亏 {_signed_usd_text(profit_ex)}。",
-            f"主力卡包 {pack_zh} 占 {draws} 抽的 {pack_share}（{pack_count} 抽）；{contract_zh if entry['is_contract'] else '账面口径不等于真实回购或二级成交。'}",
+            f"归档 {draws:,} 抽共投入 {_usd_text(spend)}，当期卡位 Fair 参考值合计 {_usd_text(ref_value)}，账面参考盈亏 {_signed_usd_text(profit)}{mode_zh}。",
+            f"代表卡 {card_zh}（{top_pack_zh}）当期参考值 {_usd_text(card_value)}；剔除最高单卡后账面盈亏 {_signed_usd_text(profit_ex)}。",
+            f"主力卡包 {pack_zh} 占 {draws:,} 抽的 {pack_share}（{pack_count:,} 抽）；{contract_zh if entry['is_contract'] else '账面口径不等于真实回购或二级成交。'}",
         ]
         lines_en = [
-            f"{draws} archived draws cost {_usd_text(spend)}; drawn cards total {_usd_text(ref_value)} at latest-archived Fair reference value, for a paper P&L of {_signed_usd_text(profit)} ({mode_en}).",
-            f"Top card: {card_en} ({top_pack_en}) at {_usd_text(card_value)}; paper P&L excluding the single highest-value card is {_signed_usd_text(profit_ex)}.",
-            f"Main pack {pack_en} accounts for {pack_share} of draws ({pack_count} of {draws}); {contract_en if entry['is_contract'] else 'paper figures are not actual buyback or secondary-market proceeds.'}",
+            f"{draws:,} archived draws cost {_usd_text(spend)}; drawn cards total {_usd_text(ref_value)} at draw-time Fair reference value, for a paper P&L of {_signed_usd_text(profit)}{mode_en}.",
+            f"Top card: {card_en} ({top_pack_en}) at {_usd_text(card_value)} draw-time value; paper P&L excluding the single highest-value card is {_signed_usd_text(profit_ex)}.",
+            f"Main pack {pack_en} accounts for {pack_share} of draws ({pack_count:,} of {draws:,}); {contract_en if entry['is_contract'] else 'paper figures are not actual buyback or secondary-market proceeds.'}",
         ]
     require(len(lines_zh) in (2, 3) and len(lines_en) in (2, 3), "reason line count")
     return {"zh": {"tag": tag_zh, "lines": lines_zh}, "en": {"tag": tag_en, "lines": lines_en}}
@@ -1641,13 +1697,26 @@ def build_wallets(repo, evidence, cfg, dates, holdings_dir=None):
             }
         lookup = {}
         slot_rows = obs.execute(
-            f"SELECT pack_id, checkout_id, token_id FROM slots WHERE pack_id IN ({','.join('?' * len(pids))}) "
-            f"AND checkout_id IS NOT NULL",
+            f"""SELECT pack_id, checkout_id, token_id, value_minor,
+                       card_name, name, issuer, grade, grade_label
+                FROM slots
+                WHERE pack_id IN ({','.join('?' * len(pids))})
+                  AND checkout_id IS NOT NULL""",
             pids,
         )
         for r in slot_rows:
             key = f"{pack_index[str(r['pack_id']).lower()]}:{int(r['checkout_id'])}"
-            lookup.setdefault(key, str(r["token_id"]))
+            if key in lookup:
+                continue
+            grade = " ".join(
+                str(x) for x in [r["issuer"], clean_num(r["grade"]), r["grade_label"]] if x not in (None, "")
+            )
+            lookup[key] = {
+                "token_id": str(r["token_id"]),
+                "value_minor": int(r["value_minor"]) if r["value_minor"] is not None else 0,
+                "name": r["card_name"] or r["name"],
+                "grade": grade,
+            }
     finally:
         obs.close()
 
@@ -1657,14 +1726,14 @@ def build_wallets(repo, evidence, cfg, dates, holdings_dir=None):
         "order": pack_order[c["key"]],
     } for c in cfg["core_packs"]}
 
-    def card_record(token, fallback_pack_key=None, value_minor=None):
+    def card_record(token, fallback_pack_key=None, value_minor=None, name_override=None, grade_override=None):
         meta = token_meta.get(token) or {}
         pk = fallback_pack_key or meta.get("pack_key")
         p = pack_info.get(pk, {})
         vm = meta.get("value_minor") if value_minor is None else value_minor
         return {
-            "name": meta.get("name") or "Unknown",
-            "grade": meta.get("grade") or "",
+            "name": name_override or meta.get("name") or "Unknown",
+            "grade": grade_override if grade_override is not None else (meta.get("grade") or ""),
             "value_usd": round((vm or 0) / 100.0, 2),
             "pack_key": p.get("key") or pk,
             "pack_name": p.get("name") or "Unknown",
@@ -1709,12 +1778,12 @@ def build_wallets(repo, evidence, cfg, dates, holdings_dir=None):
         is_lucky = pack_key == "lucky"
         is_binance = str(r["channel"] or "").lower() == BINANCE_CHANNEL
         for raw_cid in ids:
-            token = lookup.get(f"{pidx}:{int(raw_cid)}")
-            if token is None:
+            slot = lookup.get(f"{pidx}:{int(raw_cid)}")
+            if slot is None:
                 continue  # unarchived / current active checkout: excluded from archived P&L basis
-            meta = token_meta.get(token) or {}
-            value_minor = int(meta.get("value_minor") or 0)
-            card = card_record(token, pack_key, value_minor)
+            token = slot["token_id"]
+            value_minor = slot["value_minor"]
+            card = card_record(token, pack_key, value_minor, name_override=slot["name"], grade_override=slot["grade"])
             targets = [draw_all[buyer]] + ([draw_binance[buyer]] if is_binance else [])
             for st in targets:
                 st["draws"] += 1
@@ -1906,10 +1975,10 @@ def build_wallets(repo, evidence, cfg, dates, holdings_dir=None):
     }
     methodology = {
         "holding_value": "持仓估值取每张卡最近一次归档卡位的 Fair value_minor（最近归档参考估值），不是实时市价。",
-        "pnl": "账面参考盈亏 = Fair 参考卡值 − 归档抽次对应支出；按事件级/单抽成本口径，未使用 checkout 展开表重复乘 count。",
+        "pnl": "账面参考盈亏 = 每次抽中当期卡位 Fair 参考卡值（slots.value_minor）合计 − 归档抽次对应支出；按事件级/单抽成本口径，不以同一卡牌后续重入池估值改写历史抽卡盈亏。",
         "lucky_pre_bonus": "Lucky 抽数单独字段化；Lucky 卡值按抽前基础值（pre-bonus）计，不含抽后加成。with_lucky 含 Lucky 抽次，ex_lucky 仅统计除 Lucky 外四包。",
         "guard": "抽卡赚钱榜与抽卡亏钱榜统一设 ≥5 抽护栏；按归档抽次计算。",
-        "exclusions": "已排除动态读取的官方库存托管合约、零地址与销毁地址，以及可配置 excluded_contracts.json；合约/智能钱包仅做标记，暂不剔除，留待人工审阅。",
+        "exclusions": "已排除动态读取的官方库存托管合约、零地址与销毁地址，以及 excluded_contracts.json 中的已确认托管合约；其余通过复核的智能钱包 / 合约地址会标注链上合约标识。",
         "with_lucky": "默认子模式：计入五个核心卡包（含 Lucky 抽前基础值）。",
         "ex_lucky": "仅四包：剔除 Lucky 抽次及对应支出/参考卡值。",
         "scope_all": "全渠道：抽卡统计覆盖五个核心包全部渠道事件；持仓榜为全部活跃非系统持有人。",

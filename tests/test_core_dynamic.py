@@ -609,12 +609,13 @@ class WalletAnalyticsBuildTest(unittest.TestCase):
             self.assertTrue(c_entry["is_contract"])
             self.assertEqual(c_entry["short"], "0x" + "c3" * 2 + "…" + "c3" * 2)
             self.assertEqual(c_entry["bscscan_url"], "https://bscscan.com/address/" + c_entry["address"])
-            # Profit/loss: event-level single-draw cost, >=5 guard, Lucky switch.
+            # Profit/loss: event-level single-draw cost, draw-time slots.value_minor (set 1 token 6 = $60, NOT set 2 $65),
+            # >=5 guard, Lucky switch.
             self.assertEqual([e["address"] for e in all_boards["profit"]["with_lucky"]],
                              ["0x" + x * 20 for x in ("d4", "b2", "17")])
             profit = all_boards["profit"]["with_lucky"][0]
             self.assertEqual((profit["draws"], profit["spend_usd"], profit["ref_value_usd"], profit["profit_usd"]),
-                             (6, 60.0, 215.0, 155.0))
+                             (6, 60.0, 210.0, 150.0))
             self.assertEqual(profit["profit_ex_top_card_usd"], 90.0)
             self.assertEqual([e["address"] for e in all_boards["profit"]["ex_lucky"]],
                              ["0x" + x * 20 for x in ("d4", "b2")])
@@ -632,7 +633,7 @@ class WalletAnalyticsBuildTest(unittest.TestCase):
             self.assertEqual((g["draws"], g["spend_usd"], g["ref_value_usd"], g["profit_usd"], g["lucky_draws"]),
                              (5, 500.0, 80.0, -420.0, 1))
             self.assertNotIn("0x" + "28" * 20, [e["address"] for e in all_boards["profit"]["with_lucky"]])
-            # Bilingual template reasons include concrete numbers/card/pack/Lucky hint.
+            # Bilingual template reasons include concrete numbers/card/pack/Lucky hint & neutral contract copy.
             for entry in [profit, g, c_entry]:
                 self.assertEqual(set(entry["reasons"]), {"zh", "en"})
                 for lang in ("zh", "en"):
@@ -642,8 +643,16 @@ class WalletAnalyticsBuildTest(unittest.TestCase):
                     self.assertTrue(all(line.strip() for line in block["lines"]))
             self.assertTrue(any("Lucky" in line and "pre-bonus" in line for line in g["reasons"]["en"]["lines"]))
             self.assertTrue(any("Lucky" in line and "抽前基础值" in line for line in g["reasons"]["zh"]["lines"]))
+            # When lucky_draws == 0, no redundant "Lucky 0" / "0 Lucky" hint appears.
+            self.assertFalse(any("Lucky 0" in line for line in profit["reasons"]["zh"]["lines"]))
+            self.assertFalse(any("0 Lucky" in line for line in profit["reasons"]["en"]["lines"]))
             self.assertTrue(any("$60.00" in line for line in profit["reasons"]["en"]["lines"]))
-            self.assertIn("合约/智能钱包", c_entry["reasons"]["zh"]["lines"][-1])
+            self.assertEqual("检测为链上智能钱包 / 合约地址。", c_entry["reasons"]["zh"]["lines"][-1])
+            self.assertEqual("Detected as an on-chain smart wallet / contract address.", c_entry["reasons"]["en"]["lines"][-1])
+            # Zero internal engineering/review phrases anywhere in wallets output.
+            dumped = json.dumps(wallets, ensure_ascii=False)
+            for forbidden in ("暂未剔除", "待人工", "留待人工审阅", "pending manual review"):
+                self.assertNotIn(forbidden, dumped)
             # Fail-closed: corrupt snapshot blocks build and leaves previous artifact untouched.
             artifact = repo / "web/core-wallets.json"
             artifact.write_text("previous-valid-artifact")
@@ -652,6 +661,113 @@ class WalletAnalyticsBuildTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 bpd.build_wallets(repo, evidence, cfg, dates, holdings)
             self.assertEqual(artifact.read_text(), "previous-valid-artifact")
+
+    def test_same_token_reentry_valuation_separation_and_thousands_formatting(self):
+        """When the same tokenId changes valuation across Sets:
+        - profit/loss uses each draw's own draw-time slots.value_minor
+        - holding_value uses the token's latest archived value_minor
+        - draw counts >= 1,000 format with thousands separators and omit Lucky 0 noise."""
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            repo = root / "repo"
+            evidence = root / "evidence"
+            (repo / "config").mkdir(parents=True)
+            (repo / "web").mkdir(parents=True)
+            (evidence / "db").mkdir(parents=True)
+            holdings = evidence / "wallet-holdings"
+            holdings.mkdir()
+            pids = ["0x" + f"{i:064x}" for i in range(1, 6)]
+            cfg = {"core_packs": [
+                {"key": key, "binance_name": en, "binance_name_zh": zh,
+                 "pack_id": pids[i], "price_usdt": 100.0}
+                for i, (key, en, zh) in enumerate(self.PACKS)
+            ]}
+            (repo / "config/gate-data.json").write_text(json.dumps(cfg, ensure_ascii=False))
+            obs = sqlite3.connect(evidence / "db/observatory.sqlite")
+            obs.execute("CREATE TABLE sets(pack_id TEXT,set_id INTEGER,collected_at TEXT,genesis_block INTEGER)")
+            obs.execute("""CREATE TABLE slots(pack_id TEXT,set_id INTEGER,slot_index INTEGER,token_id TEXT,
+                value_minor INTEGER,checkout_id INTEGER,card_name TEXT,name TEXT,issuer TEXT,grade REAL,
+                grade_label TEXT)""")
+            # Set 1 (earlier): token 777 valued at $100 (checkout_id=1001); token 888 at $10 (checkout_id=1002..2000)
+            obs.execute("INSERT INTO sets VALUES (?,?,?,?)", (pids[0], 1, "2026-12-10T00:00:00+00:00", 100))
+            obs.execute("INSERT INTO sets VALUES (?,?,?,?)", (pids[0], 2, "2026-12-17T00:00:00+00:00", 200))
+            obs.execute("INSERT INTO slots VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                        (pids[0], 1, 0, "777", 10000, 1001, "Charizard", "PSA 10 Charizard", "PSA", 10.0, "GEM MT"))
+            for cid in range(1002, 2001):
+                obs.execute("INSERT INTO slots VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                            (pids[0], 1, cid - 1001, "888", 1000, cid, "Pikachu", "PSA 10 Pikachu", "PSA", 10.0, "GEM MT"))
+            # Set 2 (later): SAME token 777 re-entered at $250 (checkout_id=3001) + filler draws
+            obs.execute("INSERT INTO slots VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                        (pids[0], 2, 0, "777", 25000, 3001, "Charizard", "PSA 10 Charizard", "PSA", 10.0, "GEM MT"))
+            for cid in range(3002, 3006):
+                obs.execute("INSERT INTO slots VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                            (pids[0], 2, cid - 3001, "889", 2000, cid, "Eevee", "PSA 10 Eevee", "PSA", 10.0, "GEM MT"))
+            obs.commit(); obs.close()
+
+            ch = sqlite3.connect(evidence / "db/checkout.sqlite")
+            ch.execute("CREATE TABLE checkout_raw(pack_id TEXT, channel TEXT, buyer TEXT, count INTEGER, cost_wei TEXT, ids_json TEXT)")
+            usdt = 10 ** 18
+            wallet_a = "0x" + "aa" * 20
+            wallet_b = "0x" + "bb" * 20
+            # Wallet A: 1,000 draws in Set 1 (checkout_id 1001..2000) costing $5 each ($5,000 total)
+            # Draw-time value = $100 + 999*$10 = $10,090 -> P&L = +$5,090 (NOT $10,240 from Set 2's $250!)
+            ch.execute("INSERT INTO checkout_raw VALUES (?,?,?,?,?,?)",
+                       (pids[0], bpd.BINANCE_CHANNEL, wallet_a, 1000, str(5000 * usdt), json.dumps(list(range(1001, 2001)))))
+            # Wallet B: 5 draws in Set 2 (checkout_id 3001..3005) costing $10 each ($50 total)
+            # Draw-time value = $250 + 4*$20 = $330 -> P&L = +$280
+            ch.execute("INSERT INTO checkout_raw VALUES (?,?,?,?,?,?)",
+                       (pids[0], bpd.BINANCE_CHANNEL, wallet_b, 5, str(50 * usdt), json.dumps([3001, 3002, 3003, 3004, 3005])))
+            ch.commit(); ch.close()
+
+            inv = "0x" + "99" * 20
+            # Wallet A holds token 777 -> holding_value MUST use Set 2's latest archived value ($250), not Set 1 ($100)!
+            owners = {"777": wallet_a, "888": inv, "889": wallet_b}
+            exclusions = wh.system_exclusions(inv, [])
+            stats, _ = wh.snapshot_stats({"owners": owners}, exclusions)
+            generated = "2026-12-18T02:00:00+00:00"
+            snapshot = {
+                "schema_version": "1.0", "mode": "full", "generated_at": generated,
+                "elapsed_seconds": 1.0, "requests": 1,
+                "block": {"number": 999, "hash": "0x" + "a" * 64},
+                "latest_inventory_contract": inv, "exclusions": exclusions,
+                "total_tokens": len(owners), "owners": owners, "contract_checks": {}, "stats": stats,
+            }
+            checkpoint = {
+                "schema_version": "1.0", "mode": "full", "block_number": 999,
+                "block_hash": "0x" + "a" * 64, "last_full_reconcile_at": generated,
+                "updated_at": generated, "latest_inventory_contract": inv, "contract_checks_count": 0,
+            }
+            wh.write_snapshot_atomic(holdings, snapshot, checkpoint)
+            dates = {
+                "chain_event_covered_through_block": 999,
+                "chain_event_covered_through_day": "2026-12-17",
+                "completed_sets_archived_at": "2026-12-17T00:00:00+00:00",
+                "official_config_observed_on": "2026-12-17",
+                "aggregate_generated_at": generated,
+                "valuation_date": "unknown",
+                "data_observed_on": "2026-12-17",
+            }
+            wallets = bpd.build_wallets(repo, evidence, cfg, dates, holdings)
+            boards = wallets["views"]["all"]["boards"]
+            # Holding value of Wallet A uses latest archived slot (Set 2 = $250.00).
+            hold_a = next(e for e in boards["holding_value"] if e["address"] == wallet_a)
+            self.assertEqual(hold_a["holdings_value_usd"], 250.0)
+            # Draw P&L of Wallet A uses Set 1 draw-time value ($100 + 999*$10 = $10,090; profit = +$5,090).
+            prof_a = next(e for e in boards["profit"]["with_lucky"] if e["address"] == wallet_a)
+            self.assertEqual(prof_a["draws"], 1000)
+            self.assertEqual(prof_a["ref_value_usd"], 10090.0)
+            self.assertEqual(prof_a["profit_usd"], 5090.0)
+            self.assertEqual(prof_a["top_card"]["value_usd"], 100.0)
+            # Draw P&L of Wallet B uses Set 2 draw-time value ($250 + 4*$20 = $330; profit = +$280).
+            prof_b = next(e for e in boards["profit"]["with_lucky"] if e["address"] == wallet_b)
+            self.assertEqual(prof_b["ref_value_usd"], 330.0)
+            self.assertEqual(prof_b["profit_usd"], 280.0)
+            self.assertEqual(prof_b["top_card"]["value_usd"], 250.0)
+            # Thousands separator formatting in bilingual copy & no "Lucky 0".
+            self.assertIn("1,000 抽", prof_a["reasons"]["zh"]["lines"][0])
+            self.assertIn("1,000 archived draws", prof_a["reasons"]["en"]["lines"][0])
+            self.assertNotIn("Lucky 0", prof_a["reasons"]["zh"]["lines"][0])
+            self.assertNotIn("0 Lucky", prof_a["reasons"]["en"]["lines"][0])
 
 
 class OfficialRuleGuardTest(unittest.TestCase):

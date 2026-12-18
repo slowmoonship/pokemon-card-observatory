@@ -692,15 +692,16 @@ function renderWallets(data) {
     const packName = lang === "en" ? entry.main_pack.name : (entry.main_pack.name_zh || entry.main_pack.name);
     const cardPack = lang === "en" ? entry.top_card.pack_name : (entry.top_card.pack_name_zh || entry.top_card.pack_name);
     const profitClass = entry.profit_usd < 0 ? "neg" : entry.profit_usd > 0 ? "pos" : "";
+    const luckyBadge = entry.lucky_draws > 0 ? ` <small>${tr("Lucky", "Lucky")} ${num(entry.lucky_draws)}</small>` : "";
     const primaryMetrics = board === "holding_count" || board === "holding_value" ? `
       <div><dt>${tr("当前持卡", "Cards held")}</dt><dd>${num(entry.holdings_count)}</dd></div>
       <div><dt>${tr("持仓参考估值", "Holding ref. value")}</dt><dd>${usd(entry.holdings_value_usd)}</dd></div>
       <div><dt>${tr("主力卡包", "Main pack")}</dt><dd>${text(packName)} <small>${pct(entry.main_pack.share, 1)}</small></dd></div>
-      <div><dt>${tr("归档抽数 · Lucky", "Archived draws · Lucky")}</dt><dd>${num(entry.draws)} <small>${tr("Lucky", "Lucky")} ${num(entry.lucky_draws)}</small></dd></div>` : `
+      <div><dt>${tr("归档抽数", "Archived draws")}</dt><dd>${num(entry.draws)}${luckyBadge}</dd></div>` : `
       <div><dt>${tr("账面参考盈亏", "Paper P&L")}</dt><dd class="${profitClass}">${signedUsd(entry.profit_usd)}</dd></div>
-      <div><dt>${tr("归档抽数", "Archived draws")}</dt><dd>${num(entry.draws)} <small>${tr("Lucky", "Lucky")} ${num(entry.lucky_draws)}</small></dd></div>
+      <div><dt>${tr("归档抽数", "Archived draws")}</dt><dd>${num(entry.draws)}${luckyBadge}</dd></div>
       <div><dt>${tr("投入", "Cost")}</dt><dd>${usd(entry.spend_usd)}</dd></div>
-      <div><dt>${tr("参考总卡值", "Ref. card value")}</dt><dd>${usd(entry.ref_value_usd)}</dd></div>`;
+      <div><dt>${tr("当期参考卡值", "Draw-time ref. value")}</dt><dd>${usd(entry.ref_value_usd)}</dd></div>`;
     const secondaryMetrics = board === "holding_count" || board === "holding_value" ? `
       <div><dt>${tr("投入", "Cost")}</dt><dd>${usd(entry.spend_usd)}</dd></div>
       <div><dt>${tr("抽卡参考卡值", "Draw ref. value")}</dt><dd>${usd(entry.ref_value_usd)}</dd></div>
@@ -715,7 +716,7 @@ function renderWallets(data) {
         <span class="wallet-rank">#${entry.rank}</span>
         <span class="wallet-address-wrap">
           <a class="wallet-address" href="${text(entry.bscscan_url)}" target="_blank" rel="noopener noreferrer">${text(entry.short)} ↗</a>
-          ${entry.is_contract ? `<span class="wallet-contract-tag">${tr("合约/智能钱包", "Contract / smart wallet")}</span>` : ""}
+          ${entry.is_contract ? `<span class="wallet-contract-tag">${tr("智能钱包", "Smart Wallet")}</span>` : ""}
         </span>
       </div>
       <p class="wallet-tag">${text(reason.tag)}</p>
@@ -734,7 +735,7 @@ function renderWallets(data) {
       <div class="control-row"><span class="control-label">${tr("榜单", "Board")}</span><div class="pill-group" role="group" aria-label="${tr("钱包榜单", "Wallet boards")}">${boardLinks}</div></div>
       <p class="scope-line">${text(lang === "en" ? viewData.description.en : viewData.description.zh)}</p>
       <div class="wallet-disclaimer" role="note">
-        <p><strong>${tr("口径说明", "Scope notes")}</strong> · ${tr("账面参考盈亏 ≠ 真实回购/二级成交；持卡估值 = 最近归档 Fair 参考值，非实时市价；Lucky 卡值按抽前基础值（pre-bonus）计；已排除官方库存托管合约、零地址与销毁地址。", "Paper P&L is not actual buyback or secondary-market proceeds; holding value uses latest archived Fair reference value, not live market price; Lucky values are pre-bonus base values; official inventory custody, zero and burn addresses are excluded.")}</p>
+        <p><strong>${tr("口径说明", "Scope notes")}</strong> · ${tr("账面参考盈亏 ≠ 真实回购/二级成交；抽卡盈亏按每次抽中当期卡位 Fair 参考值计，持卡估值按每张卡最近归档 Fair 参考值计（非实时市价）；Lucky 卡值按抽前基础值（pre-bonus）计；已排除官方库存与已确认托管合约、零地址与销毁地址。", "Paper P&L is not actual buyback or secondary-market proceeds; draw P&L uses draw-time slot Fair reference values while holding value uses each card's latest archived Fair reference value (not live market price); Lucky values are pre-bonus base values; official inventory/custody contracts, zero and burn addresses are excluded.")}</p>
         <p>${tr(`链上持仓快照区块 #${num(snap.block_number)} · 采集时间 ${captured.replace("T", " ").slice(0, 19)} UTC · 活跃非系统持有人 ${num(snap.active_non_system_holders)} · 活跃卡牌 ${num(snap.active_tokens)} / ${num(snap.total_core_tokens)}。`, `On-chain holdings snapshot block #${num(snap.block_number)} · captured ${captured.replace("T", " ").slice(0, 19)} UTC · ${num(snap.active_non_system_holders)} active non-system holders · ${num(snap.active_tokens)} / ${num(snap.total_core_tokens)} active cards.`)}</p>
       </div>
       <p class="scope-line"><strong>${text((lang === "en" ? VIEWS.wallets[1] : VIEWS.wallets[0]))}</strong> · ${text(boardMeta)}${isPnl && lucky === "ex_lucky" ? ` · ${tr("已剔除 Lucky", "Lucky excluded")}` : ""}</p>

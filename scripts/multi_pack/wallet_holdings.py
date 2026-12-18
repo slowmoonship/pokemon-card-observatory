@@ -330,8 +330,13 @@ def load_excluded_config(path):
     require(isinstance(raw, list), "excluded_contracts.json must contain a list")
     addresses = []
     for item in raw:
-        require(isinstance(item, str), "excluded contract entry must be an address")
-        addresses.append(normalize_address(item))
+        if isinstance(item, dict):
+            addr = item.get("address")
+            require(isinstance(addr, str), "excluded contract object entry must include address string")
+            addresses.append(normalize_address(addr))
+        else:
+            require(isinstance(item, str), "excluded contract entry must be an address")
+            addresses.append(normalize_address(item))
     return sorted(set(addresses))
 
 
@@ -825,7 +830,11 @@ def main():
     parser.add_argument("--metrics-out", type=Path, default=None)
     args = parser.parse_args()
     holdings_dir = args.holdings_dir.resolve()
-    excluded_path = args.excluded_contracts if args.excluded_contracts else holdings_dir / "excluded_contracts.json"
+    if args.excluded_contracts:
+        config_excluded = load_excluded_config(args.excluded_contracts)
+    else:
+        config_excluded = sorted(set(load_excluded_config(ROOT / "config/excluded_contracts.json"))
+                                 | set(load_excluded_config(holdings_dir / "excluded_contracts.json")))
     holdings_dir.mkdir(parents=True, exist_ok=True)
     lock_path = holdings_dir / ".wallet_holdings.lock"
     lock = open(lock_path, "a+")
@@ -836,7 +845,6 @@ def main():
         return 3
     try:
         token_ids = get_token_universe(args.observatory_db, args.config)
-        config_excluded = load_excluded_config(excluded_path)
         client = RpcClient(args.rpc_url, args.fallback_url)
         if args.mode == "full":
             summary = run_full(client, token_ids, args.observatory_db, args.checkout_db,

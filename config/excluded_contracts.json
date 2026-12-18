@@ -1,0 +1,22 @@
+{
+  "excluded_contracts": [
+    {
+      "address": "0x432eb193e6e6c19e1324466082698f77275e7ba4",
+      "note": "official secondary market / buyback custody ERC1967Proxy, 0 self-draws, 241 original buyers"
+    }
+  ],
+  "retained_verified_smart_wallets": [
+    {
+      "address": "0x0d02acb4904f8b9ddf87db892e848d9e09be0a10",
+      "note": "verified real player Safe v1.4.1 smart wallet"
+    },
+    {
+      "address": "0x4a4c673e79e49cde873248380da923be9c5f506b",
+      "note": "verified real player Safe v1.4.1 smart wallet"
+    },
+    {
+      "address": "0xc6fa9f00503d3eab1451663c327728775ad85bf1",
+      "note": "verified real player Safe v1.4.1 smart wallet"
+    }
+  ]
+}

@@ -275,6 +275,25 @@ class WalletHoldingsTest(unittest.TestCase):
             self.assertEqual(snap_path.read_bytes(), before_text)
             self.assertEqual(cp_path.read_bytes(), cp_before)
 
+    def test_load_excluded_config_supports_annotated_objects_and_repo_policy(self):
+        repo_excluded = wh.load_excluded_config(ROOT / "config/excluded_contracts.json")
+        self.assertIn("0x432eb193e6e6c19e1324466082698f77275e7ba4", repo_excluded)
+        for safe_wallet in (
+            "0x0d02acb4904f8b9ddf87db892e848d9e09be0a10",
+            "0x4a4c673e79e49cde873248380da923be9c5f506b",
+            "0xc6fa9f00503d3eab1451663c327728775ad85bf1",
+        ):
+            self.assertNotIn(safe_wallet, repo_excluded)
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "excluded_contracts.json"
+            p.write_text(json.dumps({
+                "excluded_contracts": [
+                    {"address": "0x" + "Ab" * 20, "note": "custody proxy"},
+                    "0x" + "5" * 40,
+                ]
+            }))
+            self.assertEqual(wh.load_excluded_config(p), sorted(["0x" + "ab" * 20, "0x" + "5" * 40]))
+
 
 class UpdateCoreWalletIntegrationTest(unittest.TestCase):
     def test_db_fingerprint_includes_holdings_and_promote_copies_core_wallets(self):
