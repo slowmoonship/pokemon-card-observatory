@@ -143,7 +143,7 @@ def execute(command, boot, now):
             changed = True
             name,data = projection()
             m,_ = verify(data)
-            save(snapshot=name,through=m['through'],version=m['version'],success=time.time())
+            save(snapshot=name,through=m['through'],version=m['version'],success=now)
             put(pending,dict(parent=s.get('remote'),files={k:v.decode() for k,v in data.items()}))
         if pending.exists():
             upload()
@@ -161,9 +161,9 @@ def execute(command, boot, now):
         permanent = isinstance(exc,ValueError) or 'checksum' in reason or 'budget' in reason
         wait = 3600 if 'HTTP' in reason else 600
         save(status='upload-failed' if pending.exists() else 'failed',reason=reason,
-             lastFailure=dict(at=time.time(),reason=reason),
+             lastFailure=dict(at=now,reason=reason),
              failedDay=str(datetime.fromisoformat(cutoff()).date()+timedelta(days=1))
-             if cutoff()<target else cutoff(),retry=max(time.time()+wait, float(cooldown.read_text()) if cooldown.exists() else 0),
+             if cutoff()<target else cutoff(),retry=max(now+wait, float(cooldown.read_text()) if cooldown.exists() else 0),
              attempts=3 if permanent else s['attempts'])
         print(s['status'],reason)
         return 1
