@@ -1937,10 +1937,13 @@ def build_wallets(repo, evidence, cfg, dates, holdings_dir=None):
             "profit": {},
             "loss": {},
         }
+        excluded_set = set(exclusions["all"])
         for board in ("profit", "loss"):
             for mode in ("with_lucky", "ex_lucky"):
                 eligible = []
                 for addr, st in draw_stats.items():
+                    if addr in excluded_set:
+                        continue
                     draws = st["draws_ex"] if mode == "ex_lucky" else st["draws"]
                     if draws < 5:
                         continue

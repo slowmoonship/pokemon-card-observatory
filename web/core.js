@@ -133,14 +133,17 @@ function returnPanel(pack) {
     const win = r.break_even_probability;
     const lose = 1 - win;
     const h = r.historical;
+    const principal = Number.isFinite(r.principal_usd) ? r.principal_usd : pack.price_usdt;
+    const avgDiff = Number.isFinite(h.mean_usd) && Number.isFinite(principal) ? h.mean_usd - principal : null;
+    const medDiff = Number.isFinite(h.median_usd) && Number.isFinite(principal) ? h.median_usd - principal : null;
     return `<article class="core-panel return-panel lucky-panel" id="return-panel">
       <div class="panel-head"><div><p class="eyebrow">${tr("Lucky · 历史参考卡值口径", "Lucky · historical reference value basis")}</p><h2>${tr("抽卡能回本吗？", "Does one draw cover its price?")}</h2></div></div>
       <div class="big-prob"><strong>${pct(win)}</strong><span>${tr("历史参考卡值达到本金的比例", "Historical reference value reaches the pack price")}</span></div>
       ${ratioBar(win, lose, tr("达到本金", "At or above price"), tr("低于本金", "Below price"))}
       <dl class="key-metrics">
         <div><dt>${tr("历史参考卡值中位数", "Historical reference median")}</dt><dd>${usd(h.median_usd)}</dd></div>
-        <div><dt>${tr("平均参考卡值", "Average reference value")}</dt><dd>${usd(h.mean_usd)}</dd></div>
-        <div><dt>${tr("最高参考卡值", "Highest reference value")}</dt><dd>${usd(h.max_usd)}</dd></div>
+        <div><dt>${tr("平均参考差额", "Average ref. gap")}<span class="metric-note">${tr("抽前基础值 − 包价", "Pre-bonus ref. − price")}</span></dt><dd class="${avgDiff !== null && avgDiff < 0 ? "neg" : "pos"}">${signedUsd(avgDiff)}</dd></div>
+        <div><dt>${tr("中位参考差额", "Median ref. gap")}<span class="metric-note">${tr("抽前基础值 − 包价", "Pre-bonus ref. − price")}</span></dt><dd class="${medDiff !== null && medDiff < 0 ? "neg" : "pos"}">${signedUsd(medDiff)}</dd></div>
       </dl>
       <p class="fine">${tr("按已完成历史卡池的 Fair 参考卡值计算（抽中后额外提升前），不是实际回购。", "Calculated from Fair reference values in completed historical sets, before any post-draw boost; not an actual buyback.")}</p>
       <p class="fine">${tr("Lucky 抽中后可能有额外价值提升，具体规则尚未核实；暂不展示回购金额和回购概率。", "Lucky cards may get an extra value boost after being drawn. The exact rule is not yet verified, so buyback amounts and probabilities are not shown.")}</p>

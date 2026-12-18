@@ -350,6 +350,71 @@ class UpdateCoreWalletIntegrationTest(unittest.TestCase):
             self.assertEqual((repo / "web/core-wallets.json").read_text(), '{"ok":true}')
             self.assertTrue((repo / "web/core-packs.json").is_file())
 
+    def test_update_core_runs_wallet_holdings_after_build_observatory(self):
+        src = (ROOT / "scripts/multi_pack/update_core.py").read_text()
+        idx_obs = src.index('step("build_observatory"')
+        idx_wh = src.index('step("wallet_holdings"')
+        idx_fp = src.index("= db_fingerprint(evidence,")
+        self.assertLess(idx_obs, idx_wh, "wallet_holdings must run after build_observatory")
+        self.assertLess(idx_wh, idx_fp, "wallet_holdings must run before db_fingerprint")
+
+    def test_pnl_board_contract_wallet_with_zero_holdings_is_checked_and_flagged(self):
+        import build_product_data as bpd
+        pnl_contract = "0x" + "5" * 40
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            repo = base / "repo"
+            evidence = base / "evidence"
+            (repo / "config").mkdir(parents=True)
+            (repo / "web").mkdir(parents=True)
+            (evidence / "db").mkdir(parents=True)
+            holdings = evidence / "wallet-holdings"
+            holdings.mkdir()
+            (repo / "config/gate-data.json").write_text(CFG_PATH.read_text())
+            obs_path = evidence / "db/observatory.sqlite"
+            ch_path = evidence / "db/checkout.sqlite"
+            obs = sqlite3.connect(obs_path)
+            obs.execute("CREATE TABLE sets(pack_id TEXT,set_id INTEGER,collected_at TEXT,genesis_block INTEGER)")
+            obs.execute("""CREATE TABLE slots(pack_id TEXT,set_id INTEGER,slot_index INTEGER,token_id TEXT,
+                value_minor INTEGER,checkout_id INTEGER,card_name TEXT,name TEXT,issuer TEXT,grade REAL,
+                grade_label TEXT,series_name TEXT,card_number TEXT)""")
+            obs.execute("INSERT INTO sets VALUES (?,?,?,?)", (PIDS[0], 1, "2026-12-18T00:00:00+00:00", 100))
+            for cid in range(1, 7):
+                obs.execute("INSERT INTO slots VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                            (PIDS[0], 1, cid - 1, str(cid), 5000, cid, f"Card {cid}",
+                             f"PSA 10 GEM MT Card {cid}", "PSA", 10.0, "GEM MT", "Series", f"#{cid}"))
+            obs.commit(); obs.close()
+            ch = sqlite3.connect(ch_path)
+            ch.execute("CREATE TABLE checkout_raw(pack_id TEXT, channel TEXT, buyer TEXT, count INTEGER, cost_wei TEXT, ids_json TEXT)")
+            # pnl_contract has 5 archived draws with big paper profit, and holds ZERO tokens on-chain.
+            ch.execute("INSERT INTO checkout_raw VALUES (?,?,?,?,?,?)",
+                       (PIDS[0], OTHER_CHANNEL, pnl_contract, 5, str(50 * 10 ** 18), json.dumps([1, 2, 3, 4, 5])))
+            ch.commit(); ch.close()
+            # All 6 tokens held by ACTIVE_HOLDER or INVENTORY; pnl_contract holds 0 tokens.
+            owners = {"1": INVENTORY, "2": INVENTORY, "3": INVENTORY, "4": INVENTORY, "5": INVENTORY, "6": ACTIVE_HOLDER}
+            client = FakeChain(owners=owners, codes={pnl_contract: "0x608060405273"})
+            wh.run_full(client, [str(i) for i in range(1, 7)], obs_path, ch_path, repo / "config/gate-data.json",
+                        holdings, [CONFIG_EXCLUDED])
+            snap, _, _ = wh.load_verified_snapshot(holdings)
+            self.assertIn(pnl_contract, snap["contract_checks"])
+            self.assertTrue(snap["contract_checks"][pnl_contract]["is_contract"])
+            self.assertEqual(snap["contract_checks"][pnl_contract]["code_size"], 6)
+            dates = {
+                "chain_event_covered_through_block": 100,
+                "chain_event_covered_through_day": "2026-12-18",
+                "completed_sets_archived_at": "2026-12-18T00:00:00+00:00",
+                "official_config_observed_on": "2026-12-18",
+                "aggregate_generated_at": "2026-12-18T01:00:00+00:00",
+                "valuation_date": "unknown",
+                "data_observed_on": "2026-12-18",
+            }
+            wallets = bpd.build_wallets(repo, evidence, CFG, dates, holdings)
+            top_profit = wallets["views"]["all"]["boards"]["profit"]["with_lucky"][0]
+            self.assertEqual(top_profit["address"], pnl_contract)
+            self.assertTrue(top_profit["is_contract"])
+            self.assertIn("智能钱包 / 合约地址", " ".join(top_profit["reasons"]["zh"]["lines"]))
+            self.assertIn("smart wallet / contract address", " ".join(top_profit["reasons"]["en"]["lines"]))
+
 
 if __name__ == "__main__":
     unittest.main()

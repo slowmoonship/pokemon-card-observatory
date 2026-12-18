@@ -25,8 +25,9 @@ import re
 import sqlite3
 import sys
 import time
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
+from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -459,20 +460,115 @@ def holder_stats(owners, exclusions):
     }
 
 
-def contract_checks_for_top_holders(client, block_hex, active_balances, token_meta, owners, exclusions, limit=30):
-    """Read-only eth_getCode for union of top holders by card count and reference value."""
+def pnl_board_candidates(observatory_db, checkout_db, config_path, exclusions, limit=20):
+    """Return deduplicated candidate addresses for all/binance profit & loss boards (with_lucky & ex_lucky)."""
+    packs = core_pack_config(config_path)
+    pids = [p["pack_id"] for p in packs]
+    pack_key_by_id = {p["pack_id"]: p["key"] for p in packs}
+    pack_index = {pid: i for i, pid in enumerate(pids)}
+    excluded = set((exclusions or {}).get("all") or [])
+
+    obs = sqlite3.connect(f"file:{observatory_db}?mode=ro", uri=True)
+    ch = sqlite3.connect(f"file:{checkout_db}?mode=ro", uri=True)
+    try:
+        slot_value = {}
+        for pid, cid, val_minor in obs.execute(
+            f"SELECT lower(pack_id), checkout_id, value_minor FROM slots "
+            f"WHERE lower(pack_id) IN ({','.join('?' * len(pids))}) AND checkout_id IS NOT NULL",
+            pids,
+        ):
+            key = f"{pack_index[pid]}:{int(cid)}"
+            if key not in slot_value:
+                slot_value[key] = int(val_minor) if val_minor is not None else 0
+
+        def new_st():
+            return {"draws": 0, "draws_ex": 0, "spend_wei": 0, "spend_ex_wei": 0, "ref_minor": 0, "ref_ex_minor": 0}
+
+        draw_all = defaultdict(new_st)
+        draw_bin = defaultdict(new_st)
+        for pid_raw, channel_raw, buyer_raw, count_raw, cost_raw, ids_raw in ch.execute(
+            f"SELECT lower(pack_id), lower(channel), lower(buyer), count, cost_wei, ids_json "
+            f"FROM checkout_raw WHERE lower(pack_id) IN ({','.join('?' * len(pids))})",
+            pids,
+        ):
+            if not buyer_raw or buyer_raw in excluded:
+                continue
+            count = int(count_raw or 0)
+            if count <= 0:
+                continue
+            cost_wei = int(cost_raw)
+            if cost_wei % count != 0:
+                continue
+            unit_wei = cost_wei // count
+            ids = json.loads(ids_raw)
+            if not isinstance(ids, list) or len(ids) != count:
+                continue
+            pidx = pack_index[pid_raw]
+            is_lucky = pack_key_by_id[pid_raw] == "lucky"
+            is_binance = channel_raw == BINANCE_CHANNEL
+            for raw_cid in ids:
+                vm = slot_value.get(f"{pidx}:{int(raw_cid)}")
+                if vm is None:
+                    continue
+                targets = (draw_all[buyer_raw], draw_bin[buyer_raw]) if is_binance else (draw_all[buyer_raw],)
+                for st in targets:
+                    st["draws"] += 1
+                    st["spend_wei"] += unit_wei
+                    st["ref_minor"] += vm
+                    if not is_lucky:
+                        st["draws_ex"] += 1
+                        st["spend_ex_wei"] += unit_wei
+                        st["ref_ex_minor"] += vm
+    finally:
+        obs.close()
+        ch.close()
+
+    candidates = set()
+    wei_scale = Decimal(10 ** 18)
+    cent_scale = Decimal(100)
+    for draw_stats in (draw_all, draw_bin):
+        for mode in ("with_lucky", "ex_lucky"):
+            rows = []
+            for addr, st in draw_stats.items():
+                draws = st["draws_ex"] if mode == "ex_lucky" else st["draws"]
+                if draws < 5:
+                    continue
+                ref_m = st["ref_ex_minor"] if mode == "ex_lucky" else st["ref_minor"]
+                sp_w = st["spend_ex_wei"] if mode == "ex_lucky" else st["spend_wei"]
+                profit = Decimal(ref_m) / cent_scale - Decimal(sp_w) / wei_scale
+                rows.append((profit, addr))
+            rows_profit = sorted(rows, key=lambda x: (-x[0], x[1]))[:limit]
+            rows_loss = sorted(rows, key=lambda x: (x[0], x[1]))[:limit]
+            for _, addr in rows_profit:
+                candidates.add(addr)
+            for _, addr in rows_loss:
+                candidates.add(addr)
+    return sorted(candidates)
+
+
+def contract_checks_for_top_holders(client, block_hex, active_balances, token_meta, owners, exclusions, limit=30,
+                                    buyers_set=None, extra_candidates=None):
+    """Read-only eth_getCode for union of all/binance top holders and public P&L board candidates."""
     zero_burn = set(exclusions["zero_burn_addresses"])
     inventory = exclusions["inventory_contract"]
     config_excluded = set(exclusions["config_excluded"])
+    all_excluded = set(exclusions.get("all") or []) | zero_burn | {inventory} | config_excluded
     values = {addr: 0 for addr in active_balances}
     for token, owner in owners.items():
-        if owner in values and owner not in zero_burn and owner != inventory and owner not in config_excluded:
+        if owner in values and owner not in all_excluded:
             meta = token_meta.get(token)
             if meta and meta.get("value_minor") is not None:
                 values[owner] += int(meta["value_minor"])
     by_count = sorted(active_balances, key=lambda a: (-active_balances[a], a))[:limit]
     by_value = sorted(active_balances, key=lambda a: (-values[a], -active_balances[a], a))[:limit]
-    candidates = sorted(set(by_count) | set(by_value))
+    candidate_set = set(by_count) | set(by_value)
+    if buyers_set:
+        bin_holders = [a for a in active_balances if a in buyers_set]
+        candidate_set |= set(sorted(bin_holders, key=lambda a: (-active_balances[a], a))[:limit])
+        candidate_set |= set(sorted(bin_holders, key=lambda a: (-values[a], -active_balances[a], a))[:limit])
+    if extra_candidates:
+        candidate_set |= {str(a).lower() for a in extra_candidates if a}
+    candidates = sorted(a for a in candidate_set if a not in all_excluded and is_address(a))
     checks = {}
     for address in candidates:
         code = client.call("eth_getCode", [address, block_hex])
@@ -630,9 +726,13 @@ def run_full(client, token_ids, observatory_db, checkout_db, config_path, holdin
     owners = query_owners(client, token_ids, block_hex)
     require(verify_block_hash(client, height, block_hash), "block hash changed during full snapshot (reorg)")
     stats, active_balances = snapshot_stats({"owners": owners}, exclusions)
-    checks = contract_checks_for_top_holders(client, block_hex, active_balances, token_meta, owners, exclusions)
     buyers_set, intersection_set = binance_buyer_sets(checkout_db, config_path, active_balances.keys())
     binance_buyers_n, binance_intersection_n = len(buyers_set), len(intersection_set)
+    pnl_candidates = pnl_board_candidates(observatory_db, checkout_db, config_path, exclusions)
+    checks = contract_checks_for_top_holders(
+        client, block_hex, active_balances, token_meta, owners, exclusions,
+        buyers_set=buyers_set, extra_candidates=pnl_candidates,
+    )
     generated_at = now_iso()
     snapshot = {
         "schema_version": SCHEMA_VERSION,
@@ -758,9 +858,13 @@ def run_incremental(client, token_ids, observatory_db, checkout_db, config_path,
         owners.update(refreshed)
     require(verify_block_hash(client, height, block_hash), "block hash changed during incremental snapshot (reorg)")
     stats, active_balances = snapshot_stats({"owners": owners}, exclusions)
-    checks = contract_checks_for_top_holders(client, block_hex, active_balances, token_meta, owners, exclusions)
     buyers_set, intersection_set = binance_buyer_sets(checkout_db, config_path, active_balances.keys())
     binance_buyers_n, binance_intersection_n = len(buyers_set), len(intersection_set)
+    pnl_candidates = pnl_board_candidates(observatory_db, checkout_db, config_path, exclusions)
+    checks = contract_checks_for_top_holders(
+        client, block_hex, active_balances, token_meta, owners, exclusions,
+        buyers_set=buyers_set, extra_candidates=pnl_candidates,
+    )
     generated_at = now_iso()
     snapshot = {
         "schema_version": SCHEMA_VERSION,

@@ -1,5 +1,6 @@
 """Dynamic data, formula, image-update and publication-safety tests."""
 import copy
+import datetime as dt
 import io
 import json
 import sqlite3
@@ -142,13 +143,87 @@ class DynamicArtifactTest(unittest.TestCase):
         self.assertEqual(dates["chain_event_covered_through_block"], self.glob["scope"]["log_scan_hi_block"])
         self.assertEqual(dates["completed_sets_latest_draw_day"], max(p["historical_fair_statistics"]["data_dates"]["pool_draw_last_day"] for p in self.snap["core_packs"]))
         self.assertEqual(dates["fair_snapshot_collected_on"], max(p["historical_fair_statistics"]["data_dates"]["fair_snapshot_collected_on"] for p in self.snap["core_packs"]))
+        self.assertEqual(dates["completed_sets_archived_on"], dates["completed_sets_archived_at"][:10])
+        self.assertEqual(
+            dates["data_observed_on"],
+            max(
+                dates["chain_event_covered_through_day"],
+                dates["completed_sets_latest_draw_day"],
+                dates["official_config_observed_on"],
+            ),
+        )
         self.assertEqual(dates["valuation_date"], "unknown")
         self.assertIsNone(dates["site_published_at"])
         self.assertTrue(dates["completed_sets_archived_at"])
-        # Distinct date fields exist and are not collapsed to one fixed placeholder.
+        # Key timestamps remain distinct even when all four calendar days legitimately converge on the same UTC date.
         self.assertNotEqual(dates["official_config_observed_at"], dates["aggregate_generated_at"])
-        date_only = {dates[k] for k in ("chain_event_covered_through_day", "completed_sets_latest_draw_day", "fair_snapshot_collected_on", "official_config_observed_on") if dates.get(k)}
-        self.assertGreaterEqual(len(date_only), 2)
+        self.assertNotEqual(dates["completed_sets_archived_at"], dates["aggregate_generated_at"])
+        agg_day = dt.datetime.fromisoformat(dates["aggregate_generated_at"]).astimezone(dt.timezone.utc).date()
+        today_utc = dt.datetime.now(dt.timezone.utc).date()
+        for key in (
+            "chain_event_covered_through_day",
+            "completed_sets_latest_draw_day",
+            "fair_snapshot_collected_on",
+            "official_config_observed_on",
+        ):
+            raw = dates.get(key)
+            self.assertIsInstance(raw, str, key)
+            self.assertRegex(raw, r"^\d{4}-\d{2}-\d{2}$", key)
+            parsed = dt.date.fromisoformat(raw)
+            self.assertLessEqual(parsed, agg_day, key)
+            self.assertLessEqual(parsed, today_utc, key)
+
+    def test_derive_dates_maps_distinct_sources_without_overwrite(self):
+        with tempfile.TemporaryDirectory() as td:
+            evidence = Path(td)
+            (evidence / "raw/chain").mkdir(parents=True)
+            (evidence / "raw/chain/rpc-state.json").write_text(json.dumps({"covered_to": 250}))
+            for name, ts in (("pack_a", "2026-12-14T11:22:33+00:00"), ("pack_b", "2026-12-13T05:00:00+00:00")):
+                d = evidence / "raw/fair/lists" / name
+                d.mkdir(parents=True)
+                (d / "meta.json").write_text(json.dumps({"fetched_at": ts}))
+            obs = sqlite3.connect(":memory:")
+            obs.execute("CREATE TABLE sets(collected_at TEXT, chain_last_day TEXT)")
+            obs.execute("INSERT INTO sets VALUES (?, ?)", ("2026-12-12T08:00:00+00:00", "2026-12-11"))
+            obs.execute("INSERT INTO sets VALUES (?, ?)", ("2026-12-13T09:30:00+00:00", "2026-12-12"))
+            ch = sqlite3.connect(":memory:")
+            ch.row_factory = sqlite3.Row
+            ch.execute("CREATE TABLE day_boundaries(day TEXT, first_block INTEGER)")
+            ch.executemany(
+                "INSERT INTO day_boundaries VALUES (?, ?)",
+                [("2026-12-15", 100), ("2026-12-16", 200), ("2026-12-17", 300)],
+            )
+            snapshots = {
+                "snapshot_date": "2026-12-17",
+                "snapshot_observed_at": "2026-12-17T04:05:06+00:00",
+            }
+            try:
+                derived = bpd.derive_dates(evidence, obs, ch, snapshots)
+            finally:
+                obs.close()
+                ch.close()
+            self.assertEqual(derived["chain_event_covered_through_block"], 250)
+            self.assertEqual(derived["chain_event_covered_through_day"], "2026-12-16")
+            self.assertEqual(derived["completed_sets_latest_draw_day"], "2026-12-12")
+            self.assertEqual(derived["completed_sets_archived_at"], "2026-12-13T09:30:00+00:00")
+            self.assertEqual(derived["completed_sets_archived_on"], "2026-12-13")
+            self.assertEqual(derived["fair_snapshot_collected_on"], "2026-12-14")
+            self.assertEqual(derived["official_config_observed_on"], "2026-12-17")
+            self.assertEqual(derived["official_config_observed_at"], "2026-12-17T04:05:06+00:00")
+            self.assertEqual(derived["data_observed_on"], "2026-12-17")
+            self.assertEqual(derived["valuation_date"], "unknown")
+            self.assertIsNone(derived["site_published_at"])
+            self.assertEqual(
+                len({
+                    derived["chain_event_covered_through_day"],
+                    derived["completed_sets_latest_draw_day"],
+                    derived["fair_snapshot_collected_on"],
+                    derived["official_config_observed_on"],
+                }),
+                4,
+            )
+            self.assertNotEqual(derived["official_config_observed_at"], derived["aggregate_generated_at"])
+            self.assertNotEqual(derived["completed_sets_archived_at"], derived["aggregate_generated_at"])
 
     def test_daily_trend_marks_ongoing_utc_day_as_incomplete(self):
         days = self.glob["daily"]
@@ -187,6 +262,29 @@ class DynamicArtifactTest(unittest.TestCase):
         frontend = (ROOT / "web/core.js").read_text()
         self.assertNotIn("first_hour_rank", frontend)
         self.assertNotIn("rank-badge", frontend)
+
+    def test_lucky_plan_a_reference_gap_and_buyback_redline(self):
+        lucky = next(p for p in self.product["packs"] if p["key"] == "lucky")
+        self.assertIsNone(lucky["first_hour"])
+        r = lucky["reference_panel"]
+        self.assertEqual(r["principal_usd"], 128.0)
+        h = r["historical"]
+        avg_diff = round(h["mean_usd"] - r["principal_usd"], 2)
+        med_diff = round(h["median_usd"] - r["principal_usd"], 2)
+        self.assertIsInstance(avg_diff, float)
+        self.assertIsInstance(med_diff, float)
+        self.assertLess(med_diff, 0)
+        frontend = (ROOT / "web/core.js").read_text()
+        for token in (
+            "平均参考差额",
+            "中位参考差额",
+            "抽前基础值 − 包价",
+            "Average ref. gap",
+            "Median ref. gap",
+            "Pre-bonus ref. − price",
+        ):
+            self.assertIn(token, frontend)
+        self.assertNotIn("回购盈亏", frontend)
 
 
 class ImageUpdateSafetyTest(unittest.TestCase):

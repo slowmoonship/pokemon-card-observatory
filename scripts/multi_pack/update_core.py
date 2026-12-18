@@ -285,28 +285,6 @@ def main():
         if r["rc"] != 0:
             return fail("day_boundaries", r["error"] or f"exit {r['rc']}", 1, "boundary_failure")
 
-        holdings_dir = Path(args.holdings_dir).resolve() if args.holdings_dir else evidence / "wallet-holdings"
-        if args.skip_wallet_holdings:
-            report["steps"].append({"name": "wallet_holdings", "rc": 0, "elapsed_seconds": 0,
-                                    "skipped": True, "reason": "existing_snapshot_reused"})
-        else:
-            wallet_cmd = [sys.executable, "-B", str(SCRIPTS / "wallet_holdings.py"), "--mode", "incremental",
-                          "--holdings-dir", str(holdings_dir),
-                          "--observatory-db", str(evidence / "db/observatory.sqlite"),
-                          "--checkout-db", str(evidence / "db/checkout.sqlite"),
-                          "--config", str(stage_repo / "config/gate-data.json"),
-                          "--metrics-out", str(run_dir / "wallet-holdings-metrics.json")]
-            if args.rpc_url:
-                wallet_cmd += ["--rpc-url", args.rpc_url]
-            if args.rpc_fallback_url:
-                wallet_cmd += ["--fallback-url", args.rpc_fallback_url]
-            r = step("wallet_holdings", wallet_cmd, 600)
-            if r["rc"] != 0:
-                # Fail-closed: a corrupt/failed holdings snapshot blocks the update
-                # and leaves the previous valid public state untouched.
-                log_tail = (run_dir / "wallet_holdings.log").read_text(errors="replace")[-1200:]
-                return fail("wallet_holdings", f"wallet holdings update failed: {log_tail}", 1, "wallet_holdings_failure")
-
         if not args.skip_official_refresh:
             official_cmd = [sys.executable, "-B", str(SCRIPTS / "refresh_official.py"), "--root", str(evidence),
                             "--repo", str(stage_repo), "--metrics-out", str(run_dir / "official-metrics.json")]
@@ -330,6 +308,29 @@ def main():
                                           "--metrics-out", str(run_dir / "onchain-roots-metrics.json")], 600)
         if r["rc"] != 0:
             return fail("verify_onchain_roots", r["error"] or f"exit {r['rc']}", 1, "merkle_root_failure")
+
+        # Run wallet_holdings AFTER build_observatory so the tokenId universe includes every newly archived set.
+        holdings_dir = Path(args.holdings_dir).resolve() if args.holdings_dir else evidence / "wallet-holdings"
+        if args.skip_wallet_holdings:
+            report["steps"].append({"name": "wallet_holdings", "rc": 0, "elapsed_seconds": 0,
+                                    "skipped": True, "reason": "existing_snapshot_reused"})
+        else:
+            wallet_cmd = [sys.executable, "-B", str(SCRIPTS / "wallet_holdings.py"), "--mode", "incremental",
+                          "--holdings-dir", str(holdings_dir),
+                          "--observatory-db", str(evidence / "db/observatory.sqlite"),
+                          "--checkout-db", str(evidence / "db/checkout.sqlite"),
+                          "--config", str(stage_repo / "config/gate-data.json"),
+                          "--metrics-out", str(run_dir / "wallet-holdings-metrics.json")]
+            if args.rpc_url:
+                wallet_cmd += ["--rpc-url", args.rpc_url]
+            if args.rpc_fallback_url:
+                wallet_cmd += ["--fallback-url", args.rpc_fallback_url]
+            r = step("wallet_holdings", wallet_cmd, 600)
+            if r["rc"] != 0:
+                # Fail-closed: a corrupt/failed holdings snapshot blocks the update
+                # and leaves the previous valid public state untouched.
+                log_tail = (run_dir / "wallet_holdings.log").read_text(errors="replace")[-1200:]
+                return fail("wallet_holdings", f"wallet holdings update failed: {log_tail}", 1, "wallet_holdings_failure")
 
         fingerprint, fingerprint_payload = db_fingerprint(evidence, stage_repo / "config/gate-data.json", holdings_dir)
         report["data_fingerprint"] = fingerprint
