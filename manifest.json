@@ -1,22 +1,22 @@
 {
  "schema_version": "1.0",
  "component": "core-five-packs-public-state",
- "generated_at": "2026-12-17T12:19:09+00:00",
- "data_version": "v1.1.0-9257b61bdfe46601",
+ "generated_at": "2026-12-18T01:05:56+00:00",
+ "data_version": "v1.1.0-811735bbae5fe34c",
  "dates": {
-  "chain_event_covered_through_block": 139871272,
-  "chain_event_covered_through_day": "2026-12-17",
-  "completed_sets_archived_at": "2026-12-17T12:14:03+00:00",
-  "completed_sets_archived_on": "2026-12-17",
+  "chain_event_covered_through_block": 139973396,
+  "chain_event_covered_through_day": "2026-12-18",
+  "completed_sets_archived_at": "2026-12-18T01:00:15+00:00",
+  "completed_sets_archived_on": "2026-12-18",
   "completed_sets_latest_draw_day": "2026-12-17",
-  "fair_snapshot_collected_on": "2026-12-17",
-  "official_config_observed_on": "2026-12-17",
-  "official_config_observed_at": "2026-12-17T12:14:08+00:00",
-  "aggregate_generated_at": "2026-12-17T12:18:55+00:00",
+  "fair_snapshot_collected_on": "2026-12-18",
+  "official_config_observed_on": "2026-12-18",
+  "official_config_observed_at": "2026-12-18T01:00:32+00:00",
+  "aggregate_generated_at": "2026-12-18T01:05:46+00:00",
   "site_published_at": null,
   "site_published_at_note": "Set only when a site build/deployment record is published; candidate state does not claim publication.",
   "valuation_date": "unknown",
-  "data_observed_on": "2026-12-17"
+  "data_observed_on": "2026-12-18"
  },
  "publication_status": "candidate_not_deployed",
  "files": [
@@ -772,22 +772,22 @@
   },
   {
    "path": "core-global.json",
-   "sha256": "30fd35c0854742b86ac28bedab744c60e043715289f00089de0f1eb644ce68d7",
-   "bytes": 13134
+   "sha256": "4a211405575a0e57fbfbe1ce04c4bd18527ade137d4435976a588e32081fadbd",
+   "bytes": 13290
   },
   {
    "path": "core-packs.json",
-   "sha256": "6b4c11e9e3603eebd3893bce046cb0dea9df93957058733d4c240dadc7d491f3",
-   "bytes": 457013
+   "sha256": "0d88aab1ad88c87fec47a85a4c3d40dfaaeb532b7f1fcb1ecf7d8b4eb3ebbf39",
+   "bytes": 456990
   },
   {
    "path": "core-species.json",
-   "sha256": "e36267c6c346d7ca4e2f1400385caf55aec8ec33424f4866c362b3b91e40dc5d",
-   "bytes": 2461551
+   "sha256": "80ce166fe53e4c8c05c59b726a220b45e495b2529d145c6249c39bc8044ad4c2",
+   "bytes": 2464662
   },
   {
    "path": "image-index.json",
-   "sha256": "d4cf7fd8cf4040f6c43d979e5ddfa4c8731726fb7aa025257daef24b29165f3d",
+   "sha256": "319be55fbea13297cac11577774477256cf31497d788cec89aa12f2e461d403f",
    "bytes": 124983
   }
  ],
@@ -4175,7 +4175,7 @@
  ],
  "totals": {
   "files": 155,
-  "bytes": 6559867,
+  "bytes": 6563111,
   "card_images": 145,
   "pack_images": 5
  },

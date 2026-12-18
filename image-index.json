@@ -1,7 +1,7 @@
 {
  "schema_version": "1.0",
- "data_version": "v1.1.0-9257b61bdfe46601",
- "generated_at": "2026-12-17T12:18:55+00:00",
+ "data_version": "v1.1.0-811735bbae5fe34c",
+ "generated_at": "2026-12-18T01:05:46+00:00",
  "policy": "Real Fair graded-slab renders from the same slot/title/grade identity, plus four official public pack assets and one local generic Lucky icon. Hashes bind every browser asset to this state.",
  "images": [
   {
