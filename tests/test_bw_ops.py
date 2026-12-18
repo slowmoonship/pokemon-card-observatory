@@ -70,12 +70,37 @@ class Ops(unittest.TestCase):
 
     def test_failure_limits(self):
         for reason,n in [('HTTP 529',3),('HTTP 429',3),('offline',3),('request budget exhausted',1)]:
+            self.state.unlink(missing_ok=True)
             ops.worker.reset_mock()
             ops.worker.side_effect=RuntimeError(reason)
             for i in range(5):
                 ops.execute('check',reason,self.now+86400*(i+1))
             self.assertEqual(ops.worker.call_count,n)
         ops.push.assert_not_called()
+
+    def test_retry_cooldown_uses_injected_now(self):
+        # Verify retry cooldown & failure timestamps use injected `now` rather than real wall clock,
+        # across both historical (2020) and far-future (2035) simulated timestamps.
+        for label, simulated_now, reason, expected_wait in [
+            ('past-http', 1577836800, 'HTTP 529', 3600),     # 2020-01-01 UTC
+            ('future-http', 2051222400, 'HTTP 429', 3600),   # 2035-01-01 UTC
+            ('past-other', 1577836800, 'offline', 600),      # 2020-01-01 UTC
+            ('future-other', 2051222400, 'offline', 600),    # 2035-01-01 UTC
+        ]:
+            self.state.unlink(missing_ok=True)
+            ops.worker.reset_mock()
+            ops.worker.side_effect = RuntimeError(reason)
+            self.checkpoint('2019-12-30' if 'past' in label else '2034-12-30')
+            self.assertEqual(ops.execute('check', label, simulated_now), 1)
+            st = read(self.state)
+            self.assertEqual(st['retry'], simulated_now + expected_wait)
+            self.assertEqual(st['lastFailure']['at'], simulated_now)
+            # Before cooldown expires -> skipped
+            self.assertEqual(ops.execute('check', label, simulated_now + expected_wait - 1), 20)
+            self.assertEqual(ops.worker.call_count, 1)
+            # At/after cooldown expiry -> retried
+            self.assertEqual(ops.execute('check', label, simulated_now + expected_wait), 1)
+            self.assertEqual(ops.worker.call_count, 2)
 
     def test_retry_after_survives_reboot(self):
         (self.root/'daily/retry-until').write_text(str(self.now+60))
