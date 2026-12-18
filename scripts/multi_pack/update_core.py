@@ -69,9 +69,22 @@ def run_command(name, argv, run_dir, timeout, env=None):
     return {"name": name, "argv": [str(x) for x in argv], "rc": rc, "elapsed_seconds": round(time.time() - started, 3),
             "error": error, "log": str(log_path)}
 
-def db_fingerprint(evidence, config_path):
+def db_fingerprint(evidence, config_path, holdings_dir=None):
     obs = sqlite3.connect(f"file:{evidence / 'db/observatory.sqlite'}?mode=ro", uri=True)
     ch = sqlite3.connect(f"file:{evidence / 'db/checkout.sqlite'}?mode=ro", uri=True)
+    holdings_dir = Path(holdings_dir) if holdings_dir else Path(evidence) / "wallet-holdings"
+    checkpoint_path = holdings_dir / "checkpoint.json"
+    if checkpoint_path.exists():
+        cp = load(checkpoint_path)
+        wallets_state = {
+            "block_number": cp.get("block_number"),
+            "block_hash": cp.get("block_hash"),
+            "snapshot_sha256": cp.get("snapshot_sha256"),
+            "last_full_reconcile_at": cp.get("last_full_reconcile_at"),
+        }
+    else:
+        wallets_state = {"block_number": None, "block_hash": None,
+                         "snapshot_sha256": None, "last_full_reconcile_at": None}
     try:
         sets_n, slots_n = obs.execute("SELECT count(*), (SELECT count(*) FROM slots) FROM sets").fetchone()
         slot_sum = obs.execute("SELECT coalesce(sum(value_minor),0) FROM slots").fetchone()[0]
@@ -105,6 +118,7 @@ def db_fingerprint(evidence, config_path):
             "day_boundaries": days_n, "max_day_boundary": max_day,
             "onchain_roots_sets": roots.get("sets_total"), "onchain_roots_match": roots.get("onchain_root_match"),
             "official_snapshot_values": snapshot_values,
+            "wallet_holdings": wallets_state,
         }
         digest = hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
         return digest, payload
@@ -128,7 +142,8 @@ def promote_stage(repo, stage):
         tmp = dst.with_name(dst.name + ".partial")
         shutil.copyfile(src, tmp)
         tmp.replace(dst)
-    for rel in ("config/gate-data.json", "web/core-packs.json", "web/core-species.json", "web/core-global.json"):
+    for rel in ("config/gate-data.json", "web/core-packs.json", "web/core-species.json",
+                "web/core-global.json", "web/core-wallets.json"):
         atomic_copy(stage / rel, repo / rel)
     for src in sorted((stage / "reports/multi-pack").iterdir()):
         if src.is_file():
@@ -153,6 +168,8 @@ def main():
     ap.add_argument("--rpc-fallback-url", default="")
     ap.add_argument("--rpc-hi", type=int, default=0)
     ap.add_argument("--run-dir", default="")
+    ap.add_argument("--holdings-dir", default="", help="isolated wallet holdings evidence directory (default: <evidence>/wallet-holdings)")
+    ap.add_argument("--skip-wallet-holdings", action="store_true", help="use existing snapshot without refreshing (isolated drills only)")
     ap.add_argument("--skip-official-refresh", action="store_true", help="use existing official snapshot config (offline replay/drill)")
     ap.add_argument("--skip-fair-refresh", action="store_true", help="use existing Fair archives without network refresh (offline replay/drill)")
     ap.add_argument("--fair-request-budget", type=int, default=200)
@@ -268,6 +285,28 @@ def main():
         if r["rc"] != 0:
             return fail("day_boundaries", r["error"] or f"exit {r['rc']}", 1, "boundary_failure")
 
+        holdings_dir = Path(args.holdings_dir).resolve() if args.holdings_dir else evidence / "wallet-holdings"
+        if args.skip_wallet_holdings:
+            report["steps"].append({"name": "wallet_holdings", "rc": 0, "elapsed_seconds": 0,
+                                    "skipped": True, "reason": "existing_snapshot_reused"})
+        else:
+            wallet_cmd = [sys.executable, "-B", str(SCRIPTS / "wallet_holdings.py"), "--mode", "incremental",
+                          "--holdings-dir", str(holdings_dir),
+                          "--observatory-db", str(evidence / "db/observatory.sqlite"),
+                          "--checkout-db", str(evidence / "db/checkout.sqlite"),
+                          "--config", str(stage_repo / "config/gate-data.json"),
+                          "--metrics-out", str(run_dir / "wallet-holdings-metrics.json")]
+            if args.rpc_url:
+                wallet_cmd += ["--rpc-url", args.rpc_url]
+            if args.rpc_fallback_url:
+                wallet_cmd += ["--fallback-url", args.rpc_fallback_url]
+            r = step("wallet_holdings", wallet_cmd, 600)
+            if r["rc"] != 0:
+                # Fail-closed: a corrupt/failed holdings snapshot blocks the update
+                # and leaves the previous valid public state untouched.
+                log_tail = (run_dir / "wallet_holdings.log").read_text(errors="replace")[-1200:]
+                return fail("wallet_holdings", f"wallet holdings update failed: {log_tail}", 1, "wallet_holdings_failure")
+
         if not args.skip_official_refresh:
             official_cmd = [sys.executable, "-B", str(SCRIPTS / "refresh_official.py"), "--root", str(evidence),
                             "--repo", str(stage_repo), "--metrics-out", str(run_dir / "official-metrics.json")]
@@ -292,7 +331,7 @@ def main():
         if r["rc"] != 0:
             return fail("verify_onchain_roots", r["error"] or f"exit {r['rc']}", 1, "merkle_root_failure")
 
-        fingerprint, fingerprint_payload = db_fingerprint(evidence, stage_repo / "config/gate-data.json")
+        fingerprint, fingerprint_payload = db_fingerprint(evidence, stage_repo / "config/gate-data.json", holdings_dir)
         report["data_fingerprint"] = fingerprint
         report["fingerprint_inputs"] = fingerprint_payload
         last_path = release / "last-update.json"
@@ -357,7 +396,8 @@ def main():
             return fail("gate_data", r["error"] or f"exit {r['rc']}", 1, "gate_data_failure")
 
         r = step("build_product_data", [sys.executable, "-B", str(SCRIPTS / "build_product_data.py"),
-                                        "--evidence-root", str(evidence), "--repo-root", str(stage_repo)], 900)
+                                        "--evidence-root", str(evidence), "--repo-root", str(stage_repo),
+                                        "--holdings-dir", str(holdings_dir)], 900)
         if r["rc"] != 0:
             log_tail = (run_dir / "build_product_data.log").read_text(errors="replace")[-1200:]
             return fail("build_product_data", f"exit {r['rc']}: {log_tail}", 4, "image_or_product_build_failure")
@@ -396,7 +436,7 @@ def main():
         report["image_update_stats"] = load(stage_repo / "reports/multi-pack/product-card-images.json").get("update_stats")
         # Aggregate step metrics for the run report.
         step_metrics = {}
-        for name in ("fair-metrics.json", "chain-metrics.json", "day-boundaries-metrics.json", "official-metrics.json",
+        for name in ("fair-metrics.json", "chain-metrics.json", "day-boundaries-metrics.json", "wallet-holdings-metrics.json", "official-metrics.json",
                      "observatory-metrics.json", "onchain-roots-metrics.json", "core-state-build.json", "state-publish.json"):
             p = run_dir / name
             if p.exists():

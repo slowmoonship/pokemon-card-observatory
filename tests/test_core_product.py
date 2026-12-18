@@ -274,7 +274,7 @@ class CoreProductTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             site = Path(directory)
             prepare(ROOT / "config/seed.json", site)
-            for name in ("core.js", "core.css", "core-packs.json", "core-species.json", "core-global.json"):
+            for name in ("core.js", "core.css", "core-packs.json", "core-species.json", "core-global.json", "core-wallets.json"):
                 self.assertTrue((site / name).is_file(), name)
             self.assertTrue((site / "archive.html").is_file())
             self.assertTrue((site / "app.js").is_file())
@@ -283,9 +283,18 @@ class CoreProductTest(unittest.TestCase):
             html = (site / "index.html").read_text()
             self.assertIn("./core.js", html)
             self.assertNotIn("binance.js", html)
-            for path in [site / "index.html", site / "core.js", site / "core.css", site / "core-packs.json", site / "core-species.json", site / "core-global.json"]:
+            for path in [site / "index.html", site / "core.js", site / "core.css", site / "core-packs.json", site / "core-species.json", site / "core-global.json", site / "core-wallets.json"]:
                 self.assertNotIn("/home/", path.read_text())
+            wallets = load(site / "core-wallets.json")
             packs = load(site / "core-packs.json")
+            import core_state
+            self.assertEqual(core_state.validate_wallets_document(wallets, packs), [])
+            self.assertEqual(wallets["data_version"], packs["data_version"])
+            self.assertEqual(wallets["dates"], packs["dates"])
+            self.assertIn("钱包分析", (site / "index.html").read_text())
+            html = (site / "core.js").read_text()
+            self.assertIn("core-wallets.json", html)
+            self.assertIn("renderWallets", html)
             self.assertEqual(len(packs["packs"]), 5)
             for pack in packs["packs"]:
                 self.assertTrue((site / pack["pack_image"]["asset"]).is_file())

@@ -19,9 +19,9 @@ SPECIES_ART = (
 PUBLIC_FILES = (
     "index.html", "archive.html", "binance.css", "binance.js", "history.mjs", "binance-statistics.json", "methodology.html", "styles.css", "app.js", "social.js", "datasets.js",
     "species.js", "illustrations.js", "cohort.js", "collection.js", "collection-catalogue.json",
-    "core.css", "core.js", "core-packs.json", "core-species.json", "core-global.json",
+    "core.css", "core.js", "core-packs.json", "core-species.json", "core-global.json", "core-wallets.json",
 )
-CORE_DATA_FILES = ("core-packs.json", "core-species.json", "core-global.json")
+CORE_DATA_FILES = ("core-packs.json", "core-species.json", "core-global.json", "core-wallets.json")
 ART = (
     "assets/research-pond.webp",
     "assets/study-room.webp", "assets/collection-room.webp", "assets/archive-room.webp",
@@ -173,6 +173,12 @@ def validate_core_product(destination):
         raise ValueError("bad global projection")
     if sum(p["binance_draws"] for p in glob["packs"]) != glob["totals"]["binance_draws"]:
         raise ValueError("global totals mismatch")
+    wallets = json.loads((destination / "core-wallets.json").read_text())
+    wallet_problems = core_state.validate_wallets_document(wallets, packs)
+    if wallet_problems:
+        raise ValueError("invalid core-wallets.json: " + "; ".join(wallet_problems[:10]))
+    if wallets.get("dates") != packs.get("dates") or wallets.get("data_version") != packs.get("data_version"):
+        raise ValueError("core-wallets version/date mismatch")
     for rel in ("core.js", "core.css", "index.html"):
         if "/home/alex" in (destination / rel).read_text():
             raise ValueError(f"local absolute path in {rel}")

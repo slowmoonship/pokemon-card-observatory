@@ -1,5 +1,5 @@
 const params = new URLSearchParams(location.search);
-const VIEWS = { pack: ["卡包统计", "Pack Stats"], pokemon: ["宝可梦统计", "Pokémon Stats"], global: ["全局统计", "Global Stats"] };
+const VIEWS = { pack: ["卡包统计", "Pack Stats"], pokemon: ["宝可梦统计", "Pokémon Stats"], global: ["全局统计", "Global Stats"], wallets: ["钱包分析", "Wallet Analytics"] };
 const requested = params.get("view");
 const view = Object.hasOwn(VIEWS, requested) ? requested : "pack";
 const lang = params.get("lang") === "en" ? "en" : "zh";
@@ -650,12 +650,113 @@ function renderGlobal(data) {
     </section>`;
 }
 
+function renderWallets(data) {
+  const scope = ["all", "binance"].includes(params.get("scope")) ? params.get("scope") : "all";
+  const board = ["holding_count", "holding_value", "profit", "loss"].includes(params.get("board")) ? params.get("board") : "holding_count";
+  const isPnl = board === "profit" || board === "loss";
+  const lucky = ["with_lucky", "ex_lucky"].includes(params.get("lucky")) ? params.get("lucky") : "with_lucky";
+  const viewData = data.views[scope];
+  const boards = viewData.boards;
+  const rows = isPnl ? (boards[board][lucky] || []) : (boards[board] || []);
+  const snap = data.snapshot;
+  const captured = String(snap.captured_at || "");
+  const snapshotDate = captured.slice(0, 10);
+  setupShell("wallets", {
+    date: snapshotDate,
+    dateLabel: tr(`链上快照 #${num(snap.block_number)} · ${captured.replace("T", " ").slice(0, 16)} UTC`,
+      `Snapshot #${num(snap.block_number)} · ${captured.replace("T", " ").slice(0, 16)} UTC`),
+  });
+  const walletHref = extra => qs({ view: "wallets", scope, board, lucky: isPnl ? lucky : null, ...extra });
+  const scopeLinks = [["all", "全渠道", "All channels"], ["binance", "Binance Wallet", "Binance Wallet"]].map(([id, zh, en]) =>
+    `<a class="pill-button" href="${text(walletHref({ scope: id }))}" ${scope === id ? 'aria-current="true"' : ""}>${tr(zh, en)}</a>`).join("");
+  const boardDefs = [
+    ["holding_count", "当前持卡数量", "Current cards"],
+    ["holding_value", "当前持卡估值", "Holding value"],
+    ["profit", "抽卡赚钱榜", "Draw profit"],
+    ["loss", "抽卡亏钱榜（大冤种榜）", "Draw loss"],
+  ];
+  const boardLinks = boardDefs.map(([id, zh, en]) =>
+    `<a class="pill-button" href="${text(walletHref({ board: id }))}" ${board === id ? 'aria-current="true"' : ""}>${tr(zh, en)}</a>`).join("");
+  const luckyToggle = isPnl ? `<div class="wallet-lucky-toggle"><span class="control-label">${tr("口径", "Basis")}</span><div class="scope-toggle" role="group" aria-label="${tr("Lucky 口径切换", "Lucky basis toggle")}">
+    <a class="pill-button" href="${text(walletHref({ lucky: "with_lucky" }))}" ${lucky === "with_lucky" ? 'aria-current="true"' : ""}>${tr("含 Lucky（抽前基础值）", "Include Lucky (pre-bonus)")}</a>
+    <a class="pill-button" href="${text(walletHref({ lucky: "ex_lucky" }))}" ${lucky === "ex_lucky" ? 'aria-current="true"' : ""}>${tr("仅四包", "Four packs only")}</a>
+  </div></div>` : "";
+  const boardMeta = {
+    holding_count: tr("链上当前持卡数量 Top 10（已排除库存/零/销毁地址）", "Top 10 current on-chain card counts (inventory/zero/burn excluded)"),
+    holding_value: tr("链上当前持卡参考估值 Top 10（最近归档 Fair 参考值，非实时市价）", "Top 10 current holding reference value (latest archived Fair value, not live price)"),
+    profit: tr("抽卡赚钱榜 Top 10 · 账面参考盈亏降序 · ≥5 抽护栏", "Top 10 draw profit · paper P&L descending · ≥5-draw guard"),
+    loss: tr("抽卡亏钱榜 / 大冤种榜 Top 10 · 账面参考盈亏升序（最亏第 1）· ≥5 抽护栏", "Top 10 draw loss · paper P&L ascending (biggest loss #1) · ≥5-draw guard"),
+  }[board];
+  const cards = rows.map(entry => {
+    const reason = entry.reasons[lang] || entry.reasons.zh;
+    const packName = lang === "en" ? entry.main_pack.name : (entry.main_pack.name_zh || entry.main_pack.name);
+    const cardPack = lang === "en" ? entry.top_card.pack_name : (entry.top_card.pack_name_zh || entry.top_card.pack_name);
+    const profitClass = entry.profit_usd < 0 ? "neg" : entry.profit_usd > 0 ? "pos" : "";
+    const primaryMetrics = board === "holding_count" || board === "holding_value" ? `
+      <div><dt>${tr("当前持卡", "Cards held")}</dt><dd>${num(entry.holdings_count)}</dd></div>
+      <div><dt>${tr("持仓参考估值", "Holding ref. value")}</dt><dd>${usd(entry.holdings_value_usd)}</dd></div>
+      <div><dt>${tr("主力卡包", "Main pack")}</dt><dd>${text(packName)} <small>${pct(entry.main_pack.share, 1)}</small></dd></div>
+      <div><dt>${tr("归档抽数 · Lucky", "Archived draws · Lucky")}</dt><dd>${num(entry.draws)} <small>${tr("Lucky", "Lucky")} ${num(entry.lucky_draws)}</small></dd></div>` : `
+      <div><dt>${tr("账面参考盈亏", "Paper P&L")}</dt><dd class="${profitClass}">${signedUsd(entry.profit_usd)}</dd></div>
+      <div><dt>${tr("归档抽数", "Archived draws")}</dt><dd>${num(entry.draws)} <small>${tr("Lucky", "Lucky")} ${num(entry.lucky_draws)}</small></dd></div>
+      <div><dt>${tr("投入", "Cost")}</dt><dd>${usd(entry.spend_usd)}</dd></div>
+      <div><dt>${tr("参考总卡值", "Ref. card value")}</dt><dd>${usd(entry.ref_value_usd)}</dd></div>`;
+    const secondaryMetrics = board === "holding_count" || board === "holding_value" ? `
+      <div><dt>${tr("投入", "Cost")}</dt><dd>${usd(entry.spend_usd)}</dd></div>
+      <div><dt>${tr("抽卡参考卡值", "Draw ref. value")}</dt><dd>${usd(entry.ref_value_usd)}</dd></div>
+      <div><dt>${tr("账面参考盈亏", "Paper P&L")}</dt><dd class="${profitClass}">${signedUsd(entry.profit_usd)}</dd></div>
+      <div><dt>${tr("剔除最高单卡后", "Ex-top-card P&L")}</dt><dd class="${entry.profit_ex_top_card_usd < 0 ? "neg" : entry.profit_ex_top_card_usd > 0 ? "pos" : ""}">${signedUsd(entry.profit_ex_top_card_usd)}</dd></div>` : `
+      <div><dt>${tr("剔除最高单卡后盈亏", "P&L ex-top-card")}</dt><dd class="${entry.profit_ex_top_card_usd < 0 ? "neg" : entry.profit_ex_top_card_usd > 0 ? "pos" : ""}">${signedUsd(entry.profit_ex_top_card_usd)}</dd></div>
+      <div><dt>${tr("当前持卡 · 参考估值", "Cards held · ref. value")}</dt><dd>${num(entry.holdings_count)} <small>${usd(entry.holdings_value_usd)}</small></dd></div>
+      <div><dt>${tr("主力卡包", "Main pack")}</dt><dd>${text(packName)} <small>${pct(entry.main_pack.share, 1)}</small></dd></div>
+      <div><dt>${tr("代表卡", "Top card")}</dt><dd class="wallet-topcard-value">${usd(entry.top_card.value_usd)}</dd></div>`;
+    return `<li class="wallet-card">
+      <div class="wallet-card-head">
+        <span class="wallet-rank">#${entry.rank}</span>
+        <span class="wallet-address-wrap">
+          <a class="wallet-address" href="${text(entry.bscscan_url)}" target="_blank" rel="noopener noreferrer">${text(entry.short)} ↗</a>
+          ${entry.is_contract ? `<span class="wallet-contract-tag">${tr("合约/智能钱包", "Contract / smart wallet")}</span>` : ""}
+        </span>
+      </div>
+      <p class="wallet-tag">${text(reason.tag)}</p>
+      <dl class="wallet-metrics">${primaryMetrics}</dl>
+      <dl class="wallet-metrics secondary">${secondaryMetrics}</dl>
+      <ul class="wallet-reasons">${reason.lines.map(line => `<li>${text(line)}</li>`).join("")}</ul>
+      <p class="wallet-topcard"><span>${tr("代表卡", "Top card")}</span> <strong>${text(entry.top_card.name)}</strong> · ${text(entry.top_card.grade)} · ${text(cardPack)} · <b>${usd(entry.top_card.value_usd)}</b></p>
+    </li>`;
+  }).join("");
+  document.querySelector("#main").innerHTML = `<div class="page-heading"><div><h1>${tr("钱包分析", "Wallet Analytics")}</h1><p class="scope">${tr("双视角四榜单 · 仅展示每榜 Top 10 公开聚合，不输出全量钱包地址。", "Dual-scope, four boards · public Top 10 per board only, never a full wallet list.")}</p></div></div>
+    <section class="panel wallet-controls">
+      <div class="wallet-toolbar">
+        <div class="control-row"><span class="control-label">${tr("视角", "Scope")}</span><div class="scope-toggle" role="group" aria-label="${tr("钱包视角", "Wallet scope")}">${scopeLinks}</div></div>
+        ${luckyToggle}
+      </div>
+      <div class="control-row"><span class="control-label">${tr("榜单", "Board")}</span><div class="pill-group" role="group" aria-label="${tr("钱包榜单", "Wallet boards")}">${boardLinks}</div></div>
+      <p class="scope-line">${text(lang === "en" ? viewData.description.en : viewData.description.zh)}</p>
+      <div class="wallet-disclaimer" role="note">
+        <p><strong>${tr("口径说明", "Scope notes")}</strong> · ${tr("账面参考盈亏 ≠ 真实回购/二级成交；持卡估值 = 最近归档 Fair 参考值，非实时市价；Lucky 卡值按抽前基础值（pre-bonus）计；已排除官方库存托管合约、零地址与销毁地址。", "Paper P&L is not actual buyback or secondary-market proceeds; holding value uses latest archived Fair reference value, not live market price; Lucky values are pre-bonus base values; official inventory custody, zero and burn addresses are excluded.")}</p>
+        <p>${tr(`链上持仓快照区块 #${num(snap.block_number)} · 采集时间 ${captured.replace("T", " ").slice(0, 19)} UTC · 活跃非系统持有人 ${num(snap.active_non_system_holders)} · 活跃卡牌 ${num(snap.active_tokens)} / ${num(snap.total_core_tokens)}。`, `On-chain holdings snapshot block #${num(snap.block_number)} · captured ${captured.replace("T", " ").slice(0, 19)} UTC · ${num(snap.active_non_system_holders)} active non-system holders · ${num(snap.active_tokens)} / ${num(snap.total_core_tokens)} active cards.`)}</p>
+      </div>
+      <p class="scope-line"><strong>${text((lang === "en" ? VIEWS.wallets[1] : VIEWS.wallets[0]))}</strong> · ${text(boardMeta)}${isPnl && lucky === "ex_lucky" ? ` · ${tr("已剔除 Lucky", "Lucky excluded")}` : ""}</p>
+    </section>
+    ${rows.length ? `<ol class="wallet-grid">${cards}</ol>` : `<p class="panel fine">${tr("当前榜单暂无满足条件的钱包。", "No wallets currently meet this board's criteria.")}</p>`}
+    <section class="panel wallet-method"><h2>${tr("方法口径", "Methodology")}</h2><dl class="method-list">
+      <div class="method-row"><dt>${tr("持仓估值", "Holding value")}</dt><dd>${text(data.methodology.holding_value)}</dd></div>
+      <div class="method-row"><dt>${tr("账面盈亏", "Paper P&L")}</dt><dd>${text(data.methodology.pnl)}</dd></div>
+      <div class="method-row"><dt>${tr("Lucky 基础值", "Lucky pre-bonus")}</dt><dd>${text(data.methodology.lucky_pre_bonus)}</dd></div>
+      <div class="method-row"><dt>${tr("排除与合约标记", "Exclusions & contract flags")}</dt><dd>${text(data.methodology.exclusions)}</dd></div>
+      <div class="method-row"><dt>${tr("免责声明", "Disclaimer")}</dt><dd>${text(data.methodology.disclaimer)}</dd></div>
+    </dl></section>`;
+}
+
 async function boot() {
   try {
     if (view === "pack") {
       renderPack(await getJSON("./core-packs.json"));
     } else if (view === "pokemon") {
       renderPokemon(await getJSON("./core-species.json"));
+    } else if (view === "wallets") {
+      renderWallets(await getJSON("./core-wallets.json"));
     } else {
       renderGlobal(await getJSON("./core-global.json"));
     }
