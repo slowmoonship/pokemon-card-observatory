@@ -1,18 +1,18 @@
 {
  "schema_version": "1.0",
  "component": "core-five-packs-public-state",
- "generated_at": "2026-12-18T01:05:56+00:00",
- "data_version": "v1.1.0-811735bbae5fe34c",
+ "generated_at": "2026-12-18T07:12:24+00:00",
+ "data_version": "v1.1.0-1d7c56adf8e16b05",
  "dates": {
-  "chain_event_covered_through_block": 139973396,
+  "chain_event_covered_through_block": 140022262,
   "chain_event_covered_through_day": "2026-12-18",
-  "completed_sets_archived_at": "2026-12-18T01:00:15+00:00",
+  "completed_sets_archived_at": "2026-12-18T07:06:52+00:00",
   "completed_sets_archived_on": "2026-12-18",
-  "completed_sets_latest_draw_day": "2026-12-17",
+  "completed_sets_latest_draw_day": "2026-12-18",
   "fair_snapshot_collected_on": "2026-12-18",
   "official_config_observed_on": "2026-12-18",
-  "official_config_observed_at": "2026-12-18T01:00:32+00:00",
-  "aggregate_generated_at": "2026-12-18T01:05:46+00:00",
+  "official_config_observed_at": "2026-12-18T07:07:11+00:00",
+  "aggregate_generated_at": "2026-12-18T07:11:58+00:00",
   "site_published_at": null,
   "site_published_at_note": "Set only when a site build/deployment record is published; candidate state does not claim publication.",
   "valuation_date": "unknown",
@@ -772,23 +772,28 @@
   },
   {
    "path": "core-global.json",
-   "sha256": "4a211405575a0e57fbfbe1ce04c4bd18527ade137d4435976a588e32081fadbd",
-   "bytes": 13290
+   "sha256": "5881c7ca381c29f9fe2fbdebcefd4a176c907a7bc6a84b2c5e7ca4f68ff4339b",
+   "bytes": 13297
   },
   {
    "path": "core-packs.json",
-   "sha256": "0d88aab1ad88c87fec47a85a4c3d40dfaaeb532b7f1fcb1ecf7d8b4eb3ebbf39",
-   "bytes": 456990
+   "sha256": "419801cf0132696c65373be1ff13d00a896961b2177bc53505ce5fba38797f04",
+   "bytes": 457080
   },
   {
    "path": "core-species.json",
-   "sha256": "80ce166fe53e4c8c05c59b726a220b45e495b2529d145c6249c39bc8044ad4c2",
-   "bytes": 2464662
+   "sha256": "0019196f67317df56ca83f424d3511cf935343882d9fc182a99bd357623856a5",
+   "bytes": 2470900
+  },
+  {
+   "path": "core-wallets.json",
+   "sha256": "fb53debac2e81e18a6c3907a1f707f7c40c25e9a8042d41cd557e7468ef7c5b1",
+   "bytes": 190248
   },
   {
    "path": "image-index.json",
-   "sha256": "319be55fbea13297cac11577774477256cf31497d788cec89aa12f2e461d403f",
-   "bytes": 124983
+   "sha256": "bb721ae9694001214298058cfd8b0aa15b9eac4bee51ae94f735d0a5f5d93e5f",
+   "bytes": 124982
   }
  ],
  "resources": [
@@ -2593,7 +2598,7 @@
    "sha256": "956ba40d36f90b48b962428db91eb355208792cbd3a77829cc73f66ca62b5517",
    "bytes": 17250,
    "graded_card_key": "gc_979f1156ed04f498",
-   "pack_key": "lucky",
+   "pack_key": "gold",
    "identity_checks": {
     "title_from_same_fair_slot": "PSA 10 Gem Mint 2022 Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards #1 Pikachu",
     "card_name_en": "Pikachu",
@@ -4174,13 +4179,13 @@
   }
  ],
  "totals": {
-  "files": 155,
-  "bytes": 6563111,
+  "files": 156,
+  "bytes": 6759693,
   "card_images": 145,
   "pack_images": 5
  },
  "public_field_validation": {
   "performed": true,
-  "policy": "private keys, wallet/payment details, credentials, local absolute paths and unexpected caches are rejected before commit"
+  "policy": "core-packs/core-species/core-global and manifest reject sensitive wallet/payment keys (address/holder/owner/recipient/short/bscscan_url/buyer/tx_hash etc.), private keys, credentials, local absolute paths and unexpected caches; core-wallets.json uses a separate strict field whitelist limited to dual-scope x four-board top-10 entries (<=12 lists, <=120 entries), fixed lowercase address/short/bscscan-address links, no full wallet lists, no transaction hashes or 64-hex values, no current inventory/zero/burn addresses, and version/data_version/dates/hash consistency"
  }
 }
