@@ -16,13 +16,49 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CORE_FILES = ("core-packs.json", "core-species.json", "core-global.json")
-ALLOWED_TOP = set(CORE_FILES) | {"manifest.json", "image-index.json"}
+WALLETS_FILE = "core-wallets.json"
+ALLOWED_TOP = set(CORE_FILES) | {WALLETS_FILE, "manifest.json", "image-index.json"}
 ASSET_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp", ".avif", ".svg"}
 SENSITIVE_KEYS = {
     "buyer", "buyer_address", "tx_from", "tx_hash", "wallet", "wallet_address",
     "raw_logs", "receipts", "private_key", "rpc_key", "rpc_endpoints", "api_key",
     "secret", "authorization", "cookie", "password", "token_secret",
+    "address", "holder", "holders", "owner", "owners", "recipient", "recipients",
+    "short", "bscscan_url",
 }
+WALLETS_SENSITIVE_KEYS = (SENSITIVE_KEYS - {"address", "short", "bscscan_url"}) | {
+    "wallets", "all_wallets", "txhash", "transaction_hash", "tx", "transactions",
+    "receipt", "logs", "raw", "raw_log", "seed", "mnemonic",
+}
+ZERO_ADDRESS = "0x" + "0" * 40
+BURN_ADDRESSES = {
+    ZERO_ADDRESS,
+    "0x000000000000000000000000000000000000dead",
+    "0xdead000000000000000042069420694206942069",
+}
+HEX64_RE = re.compile(r"(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])")
+ADDRESS_RE = re.compile(r"^0x[0-9a-f]{40}$")
+CORE_PACK_KEYS = ("bronze", "silver", "gold", "lucky", "storm")
+WALLETS_TOP_KEYS = {"version", "data_version", "generated_at", "dates", "snapshot", "methodology", "views"}
+WALLETS_SNAPSHOT_KEYS = {
+    "block_number", "captured_at", "mode", "last_full_reconcile_at", "inventory_contract",
+    "total_core_tokens", "active_tokens", "active_non_system_holders",
+    "inventory_share_excluded", "zero_burn_share_excluded",
+}
+WALLETS_METHODOLOGY_KEYS = {
+    "holding_value", "pnl", "lucky_pre_bonus", "guard", "exclusions", "with_lucky",
+    "ex_lucky", "scope_all", "scope_binance", "valuation_date", "disclaimer",
+}
+WALLETS_ENTRY_KEYS = {
+    "rank", "address", "short", "bscscan_url", "is_contract", "holdings_count",
+    "holdings_value_usd", "draws", "spend_usd", "ref_value_usd", "profit_usd",
+    "profit_ex_top_card_usd", "lucky_draws", "main_pack", "top_card", "reasons",
+}
+WALLETS_MAIN_PACK_KEYS = {"key", "name", "name_zh", "share", "count"}
+WALLETS_TOP_CARD_KEYS = {"name", "grade", "value_usd", "pack_key", "pack_name", "pack_name_zh"}
+BOARD_LIST_COUNT = 12
+MAX_ENTRIES_PER_BOARD = 10
+MAX_TOTAL_ENTRIES = 120
 FORBIDDEN_VALUE_PATTERNS = [
     (re.compile(r"/home/"), "ubuntu/home absolute path"),
     (re.compile(r"/Users/"), "local absolute path"),
@@ -81,18 +117,273 @@ def _validate_public_value(value, path="$"):
                 break
     return problems
 
+
+def _validate_wallet_value(value, path, problems):
+    """Recursive privacy scan for core-wallets.json (tx hashes, sensitive keys, full arrays)."""
+    if isinstance(value, dict):
+        for key, child in value.items():
+            low = str(key).lower()
+            if low in WALLETS_SENSITIVE_KEYS:
+                problems.append(f"sensitive key {path}.{key}")
+            if low in {"wallets", "all_wallets", "holders"} and isinstance(child, list):
+                problems.append(f"full wallet array key {path}.{key}")
+            _validate_wallet_value(child, f"{path}.{key}", problems)
+    elif isinstance(value, list):
+        for i, child in enumerate(value):
+            _validate_wallet_value(child, f"{path}[{i}]", problems)
+    elif isinstance(value, str):
+        for pattern, label in FORBIDDEN_VALUE_PATTERNS:
+            if pattern.search(value):
+                problems.append(f"forbidden {label} at {path}")
+                break
+        if HEX64_RE.search(value):
+            problems.append(f"64-hex value rejected at {path}")
+
+
+def _is_number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def validate_wallets_document(wallets, packs_doc=None, manifest=None):
+    """Strict field-whitelist validator for core-wallets.json (no full wallet list)."""
+    problems = []
+    if not isinstance(wallets, dict):
+        return ["core-wallets.json is not an object"]
+    if set(wallets) != WALLETS_TOP_KEYS:
+        problems.append(f"unexpected wallets top-level keys: {sorted(set(wallets) ^ WALLETS_TOP_KEYS)}")
+    _validate_wallet_value(wallets, "core-wallets.json", problems)
+    if wallets.get("version") != "1.1.0-product-core":
+        problems.append("core-wallets.json unexpected schema version")
+    if not isinstance(wallets.get("data_version"), str) or not wallets.get("data_version"):
+        problems.append("core-wallets.json missing data_version")
+    dates = wallets.get("dates")
+    if not isinstance(dates, dict):
+        problems.append("core-wallets.json dates is not an object")
+        dates = {}
+    required_dates = ("chain_event_covered_through_block", "chain_event_covered_through_day",
+                      "completed_sets_archived_at", "official_config_observed_on",
+                      "aggregate_generated_at", "valuation_date")
+    for key in required_dates:
+        if key not in dates:
+            problems.append(f"core-wallets.json dates missing {key}")
+    if dates.get("valuation_date") != "unknown":
+        problems.append("core-wallets.json valuation_date must remain unknown")
+    if packs_doc is not None:
+        if wallets.get("version") != packs_doc.get("version"):
+            problems.append("core-wallets.json version mismatch with core-packs.json")
+        if wallets.get("data_version") != packs_doc.get("data_version"):
+            problems.append("core-wallets.json data_version mismatch with core-packs.json")
+        if dates != packs_doc.get("dates"):
+            problems.append("core-wallets.json dates mismatch with core-packs.json")
+    if wallets.get("generated_at") != dates.get("aggregate_generated_at"):
+        problems.append("core-wallets.json generated_at mismatch with aggregate_generated_at")
+    if manifest is not None:
+        if manifest.get("data_version") != wallets.get("data_version"):
+            problems.append("manifest/core-wallets.json data_version mismatch")
+        if manifest.get("dates") != dates:
+            problems.append("manifest/core-wallets.json dates mismatch")
+
+    snapshot = wallets.get("snapshot")
+    if not isinstance(snapshot, dict):
+        problems.append("core-wallets.json snapshot is not an object")
+        snapshot = {}
+    elif set(snapshot) != WALLETS_SNAPSHOT_KEYS:
+        problems.append(f"unexpected wallets snapshot keys: {sorted(set(snapshot) ^ WALLETS_SNAPSHOT_KEYS)}")
+    inventory_contract = snapshot.get("inventory_contract")
+    if not isinstance(inventory_contract, str) or not ADDRESS_RE.fullmatch(inventory_contract) \
+            or inventory_contract == ZERO_ADDRESS:
+        problems.append("core-wallets.json snapshot inventory_contract invalid")
+    block_number = snapshot.get("block_number")
+    if not isinstance(block_number, int) or isinstance(block_number, bool) or block_number < 0:
+        problems.append("core-wallets.json snapshot block_number invalid")
+    for key in ("captured_at", "last_full_reconcile_at"):
+        value = snapshot.get(key)
+        if not isinstance(value, str) or not value:
+            problems.append(f"core-wallets.json snapshot.{key} missing")
+        else:
+            try:
+                datetime.fromisoformat(value.replace("Z", "+00:00"))
+            except Exception:
+                problems.append(f"core-wallets.json snapshot.{key} not ISO timestamp")
+    if snapshot.get("mode") not in {"full", "incremental"}:
+        problems.append("core-wallets.json snapshot.mode invalid")
+    for key in ("total_core_tokens", "active_tokens", "active_non_system_holders"):
+        value = snapshot.get(key)
+        if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+            problems.append(f"core-wallets.json snapshot.{key} invalid")
+    if isinstance(snapshot.get("active_tokens"), int) and isinstance(snapshot.get("total_core_tokens"), int):
+        if snapshot["active_tokens"] > snapshot["total_core_tokens"]:
+            problems.append("core-wallets.json snapshot active_tokens exceeds total")
+    for key in ("inventory_share_excluded", "zero_burn_share_excluded"):
+        value = snapshot.get(key)
+        if not _is_number(value) or not (0 <= value <= 1):
+            problems.append(f"core-wallets.json snapshot.{key} invalid")
+
+    methodology = wallets.get("methodology")
+    if not isinstance(methodology, dict):
+        problems.append("core-wallets.json methodology is not an object")
+    else:
+        if set(methodology) != WALLETS_METHODOLOGY_KEYS:
+            problems.append(f"unexpected wallets methodology keys: {sorted(set(methodology) ^ WALLETS_METHODOLOGY_KEYS)}")
+        for key, value in methodology.items():
+            if not isinstance(value, str) or not value.strip():
+                problems.append(f"core-wallets.json methodology.{key} invalid")
+
+    views = wallets.get("views")
+    if not isinstance(views, dict) or set(views) != {"all", "binance"}:
+        problems.append("core-wallets.json must define exactly all/binance views")
+        views = views if isinstance(views, dict) else {}
+    list_count = 0
+    total_entries = 0
+
+    def validate_entry(entry, path, expected_rank, seen_addresses):
+        nonlocal total_entries
+        if not isinstance(entry, dict):
+            problems.append(f"wallet entry not object at {path}")
+            return
+        if set(entry) != WALLETS_ENTRY_KEYS:
+            problems.append(f"unexpected wallet entry keys at {path}: {sorted(set(entry) ^ WALLETS_ENTRY_KEYS)}")
+        address = entry.get("address")
+        if not isinstance(address, str) or not ADDRESS_RE.fullmatch(address):
+            problems.append(f"invalid lowercase 42-char address at {path}")
+            address = None
+        else:
+            if address in BURN_ADDRESSES:
+                problems.append(f"zero/burn address forbidden at {path}")
+            if address == inventory_contract:
+                problems.append(f"current inventory contract forbidden at {path}")
+            if address in seen_addresses:
+                problems.append(f"duplicate wallet address in board at {path}")
+            seen_addresses.add(address)
+            expected_short = address[:6] + "…" + address[-4:]
+            if entry.get("short") != expected_short:
+                problems.append(f"short must derive from address at {path}")
+            expected_url = f"https://bscscan.com/address/{address}"
+            url = entry.get("bscscan_url")
+            if url != expected_url:
+                problems.append(f"bscscan_url mismatch at {path}")
+            if isinstance(url, str) and ("/tx/" in url or "?" in url or "#" in url):
+                problems.append(f"bscscan_url must be address-only at {path}")
+        rank = entry.get("rank")
+        if not isinstance(rank, int) or isinstance(rank, bool) or rank != expected_rank or not (1 <= rank <= MAX_ENTRIES_PER_BOARD):
+            problems.append(f"bad rank at {path}")
+        if not isinstance(entry.get("is_contract"), bool):
+            problems.append(f"is_contract must be boolean at {path}")
+        for key in ("holdings_count", "draws", "lucky_draws"):
+            value = entry.get(key)
+            if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+                problems.append(f"{key} must be non-negative int at {path}")
+        if isinstance(entry.get("lucky_draws"), int) and isinstance(entry.get("draws"), int):
+            if entry["lucky_draws"] > entry["draws"]:
+                problems.append(f"lucky_draws exceeds draws at {path}")
+        for key in ("holdings_value_usd", "spend_usd", "ref_value_usd", "profit_usd", "profit_ex_top_card_usd"):
+            value = entry.get(key)
+            if not _is_number(value) or value != value or value in (float("inf"), float("-inf")):
+                problems.append(f"{key} must be finite number at {path}")
+        main_pack = entry.get("main_pack")
+        if not isinstance(main_pack, dict) or set(main_pack) != WALLETS_MAIN_PACK_KEYS:
+            problems.append(f"main_pack keys invalid at {path}")
+        else:
+            if main_pack.get("key") not in CORE_PACK_KEYS:
+                problems.append(f"main_pack.key invalid at {path}")
+            for key in ("name", "name_zh"):
+                if not isinstance(main_pack.get(key), str) or not main_pack[key].strip():
+                    problems.append(f"main_pack.{key} invalid at {path}")
+            if not _is_number(main_pack.get("share")) or not (0 <= main_pack["share"] <= 1):
+                problems.append(f"main_pack.share invalid at {path}")
+            if not isinstance(main_pack.get("count"), int) or isinstance(main_pack.get("count"), bool) or main_pack["count"] < 0:
+                problems.append(f"main_pack.count invalid at {path}")
+        top_card = entry.get("top_card")
+        if not isinstance(top_card, dict) or set(top_card) != WALLETS_TOP_CARD_KEYS:
+            problems.append(f"top_card keys invalid at {path}")
+        else:
+            if not isinstance(top_card.get("name"), str) or not top_card["name"].strip():
+                problems.append(f"top_card.name invalid at {path}")
+            if not isinstance(top_card.get("grade"), str):
+                problems.append(f"top_card.grade invalid at {path}")
+            if not _is_number(top_card.get("value_usd")) or top_card["value_usd"] < 0:
+                problems.append(f"top_card.value_usd invalid at {path}")
+            if top_card.get("pack_key") not in CORE_PACK_KEYS:
+                problems.append(f"top_card.pack_key invalid at {path}")
+            for key in ("pack_name", "pack_name_zh"):
+                if not isinstance(top_card.get(key), str) or not top_card[key].strip():
+                    problems.append(f"top_card.{key} invalid at {path}")
+        reasons = entry.get("reasons")
+        if not isinstance(reasons, dict) or set(reasons) != {"zh", "en"}:
+            problems.append(f"reasons must contain zh/en at {path}")
+        else:
+            for lang, block in reasons.items():
+                if not isinstance(block, dict) or set(block) != {"tag", "lines"}:
+                    problems.append(f"reasons.{lang} keys invalid at {path}")
+                    continue
+                if not isinstance(block.get("tag"), str) or not block["tag"].strip():
+                    problems.append(f"reasons.{lang}.tag invalid at {path}")
+                lines = block.get("lines")
+                if not isinstance(lines, list) or not (2 <= len(lines) <= 3) or not all(isinstance(x, str) and x.strip() for x in lines):
+                    problems.append(f"reasons.{lang}.lines must have 2-3 non-empty strings at {path}")
+        total_entries += 1
+
+    for scope, view in views.items():
+        if not isinstance(view, dict) or set(view) != {"label", "description", "boards"}:
+            problems.append(f"view {scope} keys invalid")
+            continue
+        label = view.get("label")
+        if not isinstance(label, dict) or set(label) != {"zh", "en"} or not all(isinstance(label.get(k), str) and label[k].strip() for k in ("zh", "en")):
+            problems.append(f"view {scope} label invalid")
+        description = view.get("description")
+        if not isinstance(description, dict) or set(description) != {"zh", "en"} or not all(isinstance(description.get(k), str) and description[k].strip() for k in ("zh", "en")):
+            problems.append(f"view {scope} description invalid")
+        boards = view.get("boards")
+        if not isinstance(boards, dict) or set(boards) != {"holding_count", "holding_value", "profit", "loss"}:
+            problems.append(f"view {scope} boards keys invalid")
+            continue
+        for board in ("holding_count", "holding_value"):
+            rows = boards.get(board)
+            if not isinstance(rows, list):
+                problems.append(f"view {scope}.{board} must be a list")
+                continue
+            list_count += 1
+            if len(rows) > MAX_ENTRIES_PER_BOARD:
+                problems.append(f"view {scope}.{board} exceeds {MAX_ENTRIES_PER_BOARD} entries")
+            seen = set()
+            for i, row in enumerate(rows):
+                validate_entry(row, f"views.{scope}.boards.{board}[{i}]", i + 1, seen)
+        for board in ("profit", "loss"):
+            modes = boards.get(board)
+            if not isinstance(modes, dict) or set(modes) != {"with_lucky", "ex_lucky"}:
+                problems.append(f"view {scope}.{board} must define with_lucky/ex_lucky")
+                continue
+            for mode in ("with_lucky", "ex_lucky"):
+                rows = modes.get(mode)
+                if not isinstance(rows, list):
+                    problems.append(f"view {scope}.{board}.{mode} must be a list")
+                    continue
+                list_count += 1
+                if len(rows) > MAX_ENTRIES_PER_BOARD:
+                    problems.append(f"view {scope}.{board}.{mode} exceeds {MAX_ENTRIES_PER_BOARD} entries")
+                seen = set()
+                for i, row in enumerate(rows):
+                    validate_entry(row, f"views.{scope}.boards.{board}.{mode}[{i}]", i + 1, seen)
+    if list_count != BOARD_LIST_COUNT:
+        problems.append(f"expected {BOARD_LIST_COUNT} board lists, got {list_count}")
+    if total_entries > MAX_TOTAL_ENTRIES:
+        problems.append(f"total wallet entries exceed {MAX_TOTAL_ENTRIES}: {total_entries}")
+    return problems
+
 def _validate_image_ref(ref, path, problems):
     if not isinstance(ref, str) or not ref.startswith("assets/"):
         problems.append(f"invalid asset path at {path}: {ref!r}")
     elif "/home/" in ref or ".." in ref.split("/"):
         problems.append(f"unsafe asset path at {path}: {ref}")
 
-def validate_document_set(documents, manifest=None, files=None):
+def validate_document_set(documents, manifest=None, files=None, wallets=None):
     """Validate core JSON documents and optional manifest/file map."""
     problems = []
     if set(documents) != set(CORE_FILES):
         problems.append(f"unexpected core documents: {sorted(documents)}")
         return problems
+    if wallets is not None:
+        problems.extend(validate_wallets_document(wallets, documents.get("core-packs.json"), manifest))
     for name, doc in documents.items():
         if not isinstance(doc, dict):
             problems.append(f"{name} is not an object")
@@ -254,13 +545,19 @@ def verify_state_dir(directory, expected_sha=None):
     docs = {name: json.loads(files[name].decode()) for name in CORE_FILES if name in files}
     if set(docs) != set(CORE_FILES):
         raise ValueError("missing one or more core JSON files")
+    if WALLETS_FILE not in files:
+        raise ValueError("missing core-wallets.json")
     if "image-index.json" not in files:
         raise ValueError("missing image-index.json")
+    try:
+        wallets_doc = json.loads(files[WALLETS_FILE].decode())
+    except Exception as exc:
+        raise ValueError(f"invalid core-wallets.json: {exc}")
     try:
         image_index = json.loads(files["image-index.json"].decode())
     except Exception as exc:
         raise ValueError(f"invalid image-index.json: {exc}")
-    problems = validate_document_set(docs, manifest, files)
+    problems = validate_document_set(docs, manifest, files, wallets=wallets_doc)
     if problems:
         raise ValueError("; ".join(problems[:30]))
     # image-index must agree with manifest resource hashes and files
@@ -279,6 +576,7 @@ def verify_state_dir(directory, expected_sha=None):
         "files": len(manifest.get("files", [])) + 1,
         "resources": len(manifest.get("resources", [])),
         "core_packs": len(docs["core-packs.json"].get("packs", [])),
+        "wallets_snapshot_block": wallets_doc.get("snapshot", {}).get("block_number"),
         "expected_sha": expected_sha,
     }
     return summary
@@ -295,16 +593,21 @@ def build_state_tree(repo, out_dir):
         if not src.exists():
             raise ValueError(f"missing {src}")
         docs[name] = load(src)
-    problems = validate_document_set(docs)
+    wallets_src = repo / "web" / WALLETS_FILE
+    if not wallets_src.exists():
+        raise ValueError(f"missing {wallets_src}")
+    wallets_doc = load(wallets_src)
+    problems = validate_document_set(docs, wallets=wallets_doc)
     if problems:
         raise ValueError("; ".join(problems[:30]))
     product_manifest = {}
     pm_path = repo / "reports/multi-pack/product-card-images.json"
     if pm_path.exists():
         product_manifest = {x["graded_card_key"]: x for x in load(pm_path).get("items", [])}
-    # Copy the three core JSONs.
+    # Copy the three core JSONs and the whitelisted wallets projection.
     for name in CORE_FILES:
         write_atomic(out_dir / name, docs[name], compact=True)
+    write_atomic(out_dir / WALLETS_FILE, wallets_doc, compact=True)
     resources = []
     copied = {}
     resource_seen = set()
@@ -382,7 +685,7 @@ def build_state_tree(repo, out_dir):
                    "pack_images": sum(1 for r in resources if r["kind"] == "pack_image")},
         "public_field_validation": {
             "performed": True,
-            "policy": "private keys, wallet/payment details, credentials, local absolute paths and unexpected caches are rejected before commit",
+            "policy": "core-packs/core-species/core-global and manifest reject sensitive wallet/payment keys (address/holder/owner/recipient/short/bscscan_url/buyer/tx_hash etc.), private keys, credentials, local absolute paths and unexpected caches; core-wallets.json uses a separate strict field whitelist limited to dual-scope x four-board top-10 entries (<=12 lists, <=120 entries), fixed lowercase address/short/bscscan-address links, no full wallet lists, no transaction hashes or 64-hex values, no current inventory/zero/burn addresses, and version/data_version/dates/hash consistency",
         },
     }
     write_atomic(out_dir / "manifest.json", manifest)
@@ -500,7 +803,7 @@ def publish_state(repo, branch, remote, message=None, out_dir=None, allow_produc
                             "remote_state_verified": True}
                 # The three core JSON files and all image assets must be byte-identical for the
                 # same data_version. Only derived manifest/image-index metadata may be refreshed.
-                core_same = all(old_listed.get(name) == new_listed.get(name) for name in CORE_FILES)
+                core_same = all(old_listed.get(name) == new_listed.get(name) for name in (*CORE_FILES, WALLETS_FILE))
                 old_assets = {k: v for k, v in old_listed.items() if k.startswith("assets/")}
                 new_assets = {k: v for k, v in new_listed.items() if k.startswith("assets/")}
                 if not (core_same and old_assets == new_assets):

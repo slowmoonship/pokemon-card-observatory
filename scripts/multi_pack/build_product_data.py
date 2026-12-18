@@ -23,6 +23,7 @@ import urllib.request
 import zlib
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
+from decimal import Decimal
 from pathlib import Path
 
 
@@ -32,6 +33,11 @@ BINANCE_CHANNEL = "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a
 
 def load(path):
     return json.loads(Path(path).read_text())
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
 
 
 def write(path, obj, compact=True):
@@ -1464,10 +1470,548 @@ def build_global(repo, evidence, cfg, dates):
     return result
 
 
+def _usd_text(value):
+    return f"${value:,.2f}"
+
+
+def _signed_usd_text(value):
+    if value > 0:
+        return f"+${value:,.2f}"
+    if value < 0:
+        return f"-${abs(value):,.2f}"
+    return "$0.00"
+
+
+def _pct_text(value):
+    return f"{value * 100:.1f}%"
+
+
+def _short_address(address):
+    return address[:6] + "…" + address[-4:]
+
+
+def _card_label(card, zh):
+    if not card or not card.get("name"):
+        return "未知卡牌" if zh else "Unidentified card"
+    grade = (card.get("grade") or "").strip()
+    name = card.get("name")
+    return f"{name}（{grade}）" if zh and grade else (f"{name} ({grade})" if grade else name)
+
+
+def _pack_text(pack, zh):
+    if not pack:
+        return "未知卡包" if zh else "Unknown pack"
+    if zh:
+        return pack.get("name_zh") or pack.get("name") or "未知卡包"
+    return pack.get("name") or pack.get("key") or "Unknown pack"
+
+
+def _wallet_reasons(board, mode, rank, entry, pack_span, contract_note):
+    """Deterministic bilingual template; no AI call."""
+    count = entry["holdings_count"]
+    value = entry["holdings_value_usd"]
+    draws = entry["draws"]
+    spend = entry["spend_usd"]
+    ref_value = entry["ref_value_usd"]
+    profit = entry["profit_usd"]
+    profit_ex = entry["profit_ex_top_card_usd"]
+    lucky_draws = entry["lucky_draws"]
+    top_card = entry["top_card"]
+    main_pack = entry["main_pack"]
+    main_share = float(main_pack.get("share") or 0.0)
+    pack_share = _pct_text(main_share)
+    pack_count = main_pack.get("count") or 0
+    pack_zh = main_pack.get("name_zh") or main_pack.get("name") or "未知卡包"
+    pack_en = main_pack.get("name") or main_pack.get("key") or "Unknown pack"
+    top_pack_zh = top_card.get("pack_name_zh") or top_card.get("pack_name") or pack_zh
+    top_pack_en = top_card.get("pack_name") or pack_en
+    card_zh = _card_label(top_card, True)
+    card_en = _card_label(top_card, False)
+    card_value = top_card.get("value_usd") or 0.0
+    top_share = (card_value / value) if value > 0 else 0.0
+    avg_hold = (value / count) if count > 0 else 0.0
+    avg_spend = (spend / draws) if draws > 0 else 0.0
+    scope_zh = "全渠道" if entry["_scope"] == "all" else "Binance Wallet 视角"
+    scope_en = "all-channel" if entry["_scope"] == "all" else "Binance Wallet"
+    contract_zh = "检测为链上智能钱包 / 合约地址。" if entry["is_contract"] else ""
+    contract_en = "Detected as an on-chain smart wallet / contract address." if entry["is_contract"] else ""
+    sw_zh = " · 智能钱包" if entry["is_contract"] else ""
+    sw_en = " · Smart Wallet" if entry["is_contract"] else ""
+
+    if board == "holding_count":
+        if pack_span >= 4 and avg_hold >= 200:
+            tag_zh, tag_en = "全系高阶藏家 · 量价双优", "Full-set whale · Volume & value"
+        elif main_share >= 0.80:
+            tag_zh, tag_en = "单包收藏大户 · 专注持仓", "Single-pack specialist · Focused vault"
+        elif pack_span >= 4 and top_share < 0.15:
+            tag_zh, tag_en = "全系多包藏家 · 分散持仓", "Multi-pack collector · Broad vault"
+        elif top_share >= 0.30:
+            tag_zh, tag_en = "多卡收藏 · 头部单卡领衔", "Deep collection · Led by flagship card"
+        else:
+            tag_zh, tag_en = "多包活跃藏家 · 稳步囤卡", "Active collector · Multi-pack stash"
+        tag_zh += sw_zh
+        tag_en += sw_en
+        lines_zh = [
+            f"当前链上持有 {count:,} 张核心包卡牌，最近归档 Fair 参考估值 {_usd_text(value)}（非实时市价）。",
+            f"代表卡为 {card_zh}，单卡参考估值 {_usd_text(card_value)}；主力卡包 {pack_zh} 占持仓 {pack_share}（{pack_count:,} 张）。",
+            contract_zh if entry["is_contract"] else f"持仓覆盖 {pack_span} 个核心卡包，最高单卡占持仓参考估值 {_pct_text(top_share)}。",
+        ]
+        lines_en = [
+            f"Holds {count:,} core-pack cards on-chain with {_usd_text(value)} in latest-archived Fair reference value (not live market price).",
+            f"Top card: {card_en} at {_usd_text(card_value)}; main pack {pack_en} makes up {pack_share} of holdings ({pack_count:,} cards).",
+            contract_en if entry["is_contract"] else f"Holdings span {pack_span} core packs; the top card is {_pct_text(top_share)} of holding reference value.",
+        ]
+    elif board == "holding_value":
+        if count <= 10 and top_share >= 0.50:
+            tag_zh, tag_en = "精品浓缩持仓 · 单卡撑起半壁估值", "Concentrated vault · Flagship-driven value"
+        elif count <= 10 and avg_hold >= 500:
+            tag_zh, tag_en = "少而精藏家 · 高阶单卡组合", "Boutique collector · High-tier card mix"
+        elif count >= 50 and avg_hold >= 200:
+            tag_zh, tag_en = "重仓收藏巨鲸 · 量价兼备", "Heavyweight whale · Scale & high value"
+        elif count >= 50 and top_share < 0.15:
+            tag_zh, tag_en = "多卡规模藏家 · 积少成多", "High-volume vault · Value built by scale"
+        elif top_share >= 0.30:
+            tag_zh, tag_en = "中坚藏家 · 头部单卡领衔", "Core collector · Anchored by flagship hit"
+        else:
+            tag_zh, tag_en = "均衡高值藏家 · 多卡稳健配置", "Balanced high-value vault · Diversified"
+        tag_zh += sw_zh
+        tag_en += sw_en
+        lines_zh = [
+            f"当前持有 {count:,} 张卡，最近归档 Fair 参考估值 {_usd_text(value)}，位居{scope_zh}第 {rank} 名（最近归档参考估值，非实时市价）。",
+            f"估值核心为代表卡 {card_zh}（{_usd_text(card_value)}，占持仓估值 {_pct_text(top_share)}）；主力卡包 {pack_zh} 占 {pack_share}（{pack_count:,} 张）。",
+            contract_zh if entry["is_contract"] else f"共覆盖 {pack_span} 个核心卡包；持仓估值按每张卡最近一次归档卡位的 Fair value_minor 计算。",
+        ]
+        lines_en = [
+            f"Holds {count:,} cards worth {_usd_text(value)} at latest-archived Fair reference value, ranking #{rank} in the {scope_en} view (not live market price).",
+            f"Value is led by {card_en} ({_usd_text(card_value)}, {_pct_text(top_share)} of holding value); main pack {pack_en} accounts for {pack_share} ({pack_count:,} cards).",
+            contract_en if entry["is_contract"] else f"Holdings span {pack_span} core packs; valuation uses each card's latest archived Fair value_minor.",
+        ]
+    else:
+        if board == "profit":
+            if profit > 0 and profit_ex <= 0:
+                tag_zh, tag_en = "单张神卡扭亏为盈", "Single grail hit turned profit"
+            elif profit <= 0:
+                tag_zh, tag_en = "高频抽卡 · 账面微幅回撤", "High-volume drawer · Slight paper drawdown"
+            elif draws >= 1000 and main_share >= 0.70:
+                tag_zh, tag_en = "重仓单包 · 多卡稳定领跑", "Single-pack powerhouse · Steady multi-hit lead"
+            elif draws >= 1000:
+                tag_zh, tag_en = "高频大户 · 跨包多卡稳定领跑", "High-volume whale · Broad multi-hit profit"
+            elif main_share >= 0.65:
+                tag_zh, tag_en = "重仓单包 · 高效命中领跑", "Single-pack focus · High-efficiency hits"
+            elif draws <= 100:
+                tag_zh, tag_en = "精简出击 · 高盈亏比黑马", "Selective drawer · High-efficiency breakout"
+            else:
+                tag_zh, tag_en = "多包均衡布局 · 多卡稳健盈利", "Multi-pack strategist · Steady paper gain"
+        else:
+            if profit >= 0:
+                tag_zh, tag_en = "小样本波动 · 账面保持正收益", "Small-sample variance · Still in paper profit"
+            elif main_pack.get("key") == "lucky" and main_share >= 0.50 and lucky_draws > 0:
+                tag_zh, tag_en = "重仓幸运包 · 抽前基础值承压", "Lucky-heavy drawer · Pre-bonus paper drawdown"
+            elif avg_spend >= 140 and draws >= 500:
+                tag_zh, tag_en = "高频连抽高价包 · 账面深度回撤", "High-volume premium drawer · Deep drawdown"
+            elif avg_spend >= 140 and main_share >= 0.80:
+                tag_zh, tag_en = "单包重仓高价包 · 阶段承压", "Single premium-pack grind · Paper drawdown"
+            elif avg_spend >= 140:
+                tag_zh, tag_en = "高价包连抽回撤 · 头部爆率偏低", "Premium-pack drawdown · Light top-end hits"
+            elif draws >= 300:
+                tag_zh, tag_en = "高频连抽回撤 · 累计账面承压", "High-frequency grind · Cumulative drawdown"
+            else:
+                tag_zh, tag_en = "多包连抽回撤 · 账面暂时承压", "Multi-pack drawdown · Under paper cost"
+        tag_zh += sw_zh
+        tag_en += sw_en
+        if mode == "ex_lucky":
+            mode_zh = "（仅统计除 Lucky 外四包）"
+            mode_en = " (four packs only, excluding Lucky)"
+        elif lucky_draws > 0:
+            mode_zh = f"（含 Lucky {lucky_draws:,} 抽，Lucky 卡值按抽前基础值计，不含抽后加成）"
+            mode_en = f" (includes {lucky_draws:,} Lucky draws valued at pre-bonus base value)"
+        else:
+            mode_zh = ""
+            mode_en = ""
+        lines_zh = [
+            f"归档 {draws:,} 抽共投入 {_usd_text(spend)}，当期卡位 Fair 参考值合计 {_usd_text(ref_value)}，账面参考盈亏 {_signed_usd_text(profit)}{mode_zh}。",
+            f"代表卡 {card_zh}（{top_pack_zh}）当期参考值 {_usd_text(card_value)}；剔除最高单卡后账面盈亏 {_signed_usd_text(profit_ex)}。",
+            f"主力卡包 {pack_zh} 占 {draws:,} 抽的 {pack_share}（{pack_count:,} 抽）；{contract_zh if entry['is_contract'] else '账面口径不等于真实回购或二级成交。'}",
+        ]
+        lines_en = [
+            f"{draws:,} archived draws cost {_usd_text(spend)}; drawn cards total {_usd_text(ref_value)} at draw-time Fair reference value, for a paper P&L of {_signed_usd_text(profit)}{mode_en}.",
+            f"Top card: {card_en} ({top_pack_en}) at {_usd_text(card_value)} draw-time value; paper P&L excluding the single highest-value card is {_signed_usd_text(profit_ex)}.",
+            f"Main pack {pack_en} accounts for {pack_share} of draws ({pack_count:,} of {draws:,}); {contract_en if entry['is_contract'] else 'paper figures are not actual buyback or secondary-market proceeds.'}",
+        ]
+    require(len(lines_zh) in (2, 3) and len(lines_en) in (2, 3), "reason line count")
+    return {"zh": {"tag": tag_zh, "lines": lines_zh}, "en": {"tag": tag_en, "lines": lines_en}}
+
+
+def build_wallets(repo, evidence, cfg, dates, holdings_dir=None):
+    """Build compact public wallet analytics payload from private snapshot + read-only DBs."""
+    import wallet_holdings as wh
+    repo = Path(repo)
+    evidence = Path(evidence)
+    holdings_dir = Path(holdings_dir) if holdings_dir else evidence / "wallet-holdings"
+    snapshot, checkpoint, _snapshot_bytes = wh.load_verified_snapshot(holdings_dir)
+    inventory = snapshot["latest_inventory_contract"]
+    config_excluded = (snapshot.get("exclusions") or {}).get("config_excluded") or []
+    exclusions = wh.system_exclusions(inventory, config_excluded)
+    stats, active_balances = wh.snapshot_stats(snapshot, exclusions)
+    require(stats["total_tokens"] == len(snapshot["owners"]) == snapshot.get("total_tokens"),
+            "holdings snapshot total token count mismatch")
+    stored_stats = snapshot.get("stats") or {}
+    for key in ("inventory_tokens", "zero_burn_tokens", "active_tokens", "active_non_system_holders"):
+        if key in stored_stats:
+            require(stored_stats[key] == stats[key], f"holdings snapshot stats mismatch: {key}")
+
+    pids = [str(c["pack_id"]).lower() for c in cfg["core_packs"]]
+    pack_by_id = {str(c["pack_id"]).lower(): c for c in cfg["core_packs"]}
+    pack_index = {pid: i for i, pid in enumerate(pids)}
+    pack_order = {c["key"]: i for i, c in enumerate(cfg["core_packs"])}
+
+    obs = sqlite3.connect(f"file:{evidence / 'db/observatory.sqlite'}?mode=ro", uri=True)
+    obs.row_factory = sqlite3.Row
+    ch = sqlite3.connect(f"file:{evidence / 'db/checkout.sqlite'}?mode=ro", uri=True)
+    ch.row_factory = sqlite3.Row
+    try:
+        # Latest archived slot per core tokenId (archive time, genesis block, set, slot).
+        rows = obs.execute(
+            f"""SELECT sl.token_id, sl.value_minor, st.collected_at, st.genesis_block,
+                       sl.set_id, sl.slot_index, sl.pack_id, sl.card_name, sl.name,
+                       sl.issuer, sl.grade, sl.grade_label
+                FROM slots sl JOIN sets st ON st.pack_id=sl.pack_id AND st.set_id=sl.set_id
+                WHERE sl.pack_id IN ({','.join('?' * len(pids))})
+                ORDER BY sl.token_id, st.collected_at DESC, st.genesis_block DESC, sl.set_id DESC, sl.slot_index DESC""",
+            pids,
+        ).fetchall()
+        token_meta = {}
+        for r in rows:
+            tok = str(r["token_id"])
+            if tok in token_meta:
+                continue
+            grade = " ".join(str(x) for x in [r["issuer"], clean_num(r["grade"]), r["grade_label"]] if x not in (None, ""))
+            pid = str(r["pack_id"]).lower()
+            token_meta[tok] = {
+                "value_minor": int(r["value_minor"]) if r["value_minor"] is not None else 0,
+                "pack_key": pack_by_id[pid]["key"],
+                "pack_name": pack_by_id[pid]["binance_name"],
+                "pack_name_zh": pack_by_id[pid].get("binance_name_zh") or pack_by_id[pid]["binance_name"],
+                "name": r["card_name"] or r["name"],
+                "grade": grade,
+            }
+        lookup = {}
+        slot_rows = obs.execute(
+            f"""SELECT pack_id, checkout_id, token_id, value_minor,
+                       card_name, name, issuer, grade, grade_label
+                FROM slots
+                WHERE pack_id IN ({','.join('?' * len(pids))})
+                  AND checkout_id IS NOT NULL""",
+            pids,
+        )
+        for r in slot_rows:
+            key = f"{pack_index[str(r['pack_id']).lower()]}:{int(r['checkout_id'])}"
+            if key in lookup:
+                continue
+            grade = " ".join(
+                str(x) for x in [r["issuer"], clean_num(r["grade"]), r["grade_label"]] if x not in (None, "")
+            )
+            lookup[key] = {
+                "token_id": str(r["token_id"]),
+                "value_minor": int(r["value_minor"]) if r["value_minor"] is not None else 0,
+                "name": r["card_name"] or r["name"],
+                "grade": grade,
+            }
+    finally:
+        obs.close()
+
+    pack_info = {c["key"]: {
+        "key": c["key"], "name": c["binance_name"],
+        "name_zh": c.get("binance_name_zh") or c["binance_name"],
+        "order": pack_order[c["key"]],
+    } for c in cfg["core_packs"]}
+
+    def card_record(token, fallback_pack_key=None, value_minor=None, name_override=None, grade_override=None):
+        meta = token_meta.get(token) or {}
+        pk = fallback_pack_key or meta.get("pack_key")
+        p = pack_info.get(pk, {})
+        vm = meta.get("value_minor") if value_minor is None else value_minor
+        return {
+            "name": name_override or meta.get("name") or "Unknown",
+            "grade": grade_override if grade_override is not None else (meta.get("grade") or ""),
+            "value_usd": round((vm or 0) / 100.0, 2),
+            "pack_key": p.get("key") or pk,
+            "pack_name": p.get("name") or "Unknown",
+            "_value_minor": int(vm or 0),
+            "_pack_name_zh": p.get("name_zh") or p.get("name") or "未知卡包",
+        }
+
+    # Draw stats per wallet/scope using event-level checkout_raw rows. Each event
+    # carries count/cost_wei/unit_wei and checkout ids; checkout expanded rows are never summed.
+    def new_draw_stats():
+        return {
+            "draws": 0, "draws_ex": 0, "lucky_draws": 0,
+            "spend_wei": 0, "spend_ex_wei": 0,
+            "ref_minor": 0, "ref_ex_minor": 0,
+            "max_minor": None, "max_ex_minor": None,
+            "top_card": None, "top_card_ex": None,
+            "packs": Counter(), "packs_ex": Counter(),
+        }
+
+    draw_all = defaultdict(new_draw_stats)
+    draw_binance = defaultdict(new_draw_stats)
+    cur = ch.execute(
+        f"SELECT pack_id, channel, lower(buyer) AS buyer, count, cost_wei, ids_json "
+        f"FROM checkout_raw WHERE pack_id IN ({','.join('?' * len(pids))})",
+        pids,
+    )
+    for r in cur:
+        pid = str(r["pack_id"]).lower()
+        pidx = pack_index[pid]
+        buyer = str(r["buyer"] or "").lower()
+        require(bool(re.fullmatch(r"0x[0-9a-f]{40}", buyer)), "invalid checkout buyer address")
+        count = int(r["count"] or 0)
+        if count <= 0:
+            continue
+        cost_wei = int(r["cost_wei"])
+        require(cost_wei % count == 0, "checkout_raw cost not divisible by count")
+        unit_wei = cost_wei // count
+        ids = json.loads(r["ids_json"])
+        require(isinstance(ids, list) and len(ids) == count, "checkout_raw ids/count mismatch")
+        pack = pack_by_id[pid]
+        pack_key = pack["key"]
+        is_lucky = pack_key == "lucky"
+        is_binance = str(r["channel"] or "").lower() == BINANCE_CHANNEL
+        for raw_cid in ids:
+            slot = lookup.get(f"{pidx}:{int(raw_cid)}")
+            if slot is None:
+                continue  # unarchived / current active checkout: excluded from archived P&L basis
+            token = slot["token_id"]
+            value_minor = slot["value_minor"]
+            card = card_record(token, pack_key, value_minor, name_override=slot["name"], grade_override=slot["grade"])
+            targets = [draw_all[buyer]] + ([draw_binance[buyer]] if is_binance else [])
+            for st in targets:
+                st["draws"] += 1
+                st["spend_wei"] += unit_wei
+                st["ref_minor"] += value_minor
+                st["packs"][pack_key] += 1
+                if st["max_minor"] is None or value_minor > st["max_minor"]:
+                    st["max_minor"] = value_minor
+                    st["top_card"] = card
+                if is_lucky:
+                    st["lucky_draws"] += 1
+                else:
+                    st["draws_ex"] += 1
+                    st["spend_ex_wei"] += unit_wei
+                    st["ref_ex_minor"] += value_minor
+                    st["packs_ex"][pack_key] += 1
+                    if st["max_ex_minor"] is None or value_minor > st["max_ex_minor"]:
+                        st["max_ex_minor"] = value_minor
+                        st["top_card_ex"] = card
+
+    # Current holdings per active non-system holder.
+    holdings = {}
+    for token, owner in snapshot["owners"].items():
+        if owner is None or owner not in active_balances:
+            continue
+        meta = token_meta.get(token) or {}
+        h = holdings.setdefault(owner, {
+            "count": 0, "value_minor": 0, "packs": Counter(),
+            "top_card": None, "max_minor": None,
+        })
+        vm = int(meta.get("value_minor") or 0)
+        pk = meta.get("pack_key")
+        card = card_record(token, pk, vm)
+        h["count"] += 1
+        h["value_minor"] += vm
+        if pk:
+            h["packs"][pk] += 1
+        if h["max_minor"] is None or vm > h["max_minor"]:
+            h["max_minor"] = vm
+            h["top_card"] = card
+    require(sum(h["count"] for h in holdings.values()) == stats["active_tokens"], "holding accounting mismatch")
+
+    # Binance historical buyers (any Binance-channel core-pack draw, archived or not).
+    ch_buyers = {
+        str(r[0]).lower() for r in ch.execute(
+            f"SELECT DISTINCT lower(buyer) FROM checkout_raw WHERE channel=? AND pack_id IN ({','.join('?' * len(pids))})",
+            (BINANCE_CHANNEL, *pids),
+        ) if r[0]
+    }
+    ch.close()
+
+    checks = snapshot.get("contract_checks") or {}
+
+    def main_pack_from_counts(counts, total):
+        if not counts or total <= 0:
+            return {"key": None, "name": "—", "name_zh": "—", "share": 0.0, "count": 0}
+        pk, n = sorted(counts.items(), key=lambda kv: (-kv[1], pack_info[kv[0]]["order"]))[0]
+        p = pack_info[pk]
+        return {"key": pk, "name": p["name"], "name_zh": p["name_zh"], "share": round(n / total, 4), "count": int(n)}
+
+    def make_entry(scope, board, mode, rank, address, h, st):
+        if mode == "ex_lucky":
+            draws = st["draws_ex"]; spend_wei = st["spend_ex_wei"]; ref_minor = st["ref_ex_minor"]
+            max_minor = st["max_ex_minor"] or 0; top_draw = st["top_card_ex"]; pack_counts = st["packs_ex"]
+            lucky_draws = 0
+        else:
+            draws = st["draws"]; spend_wei = st["spend_wei"]; ref_minor = st["ref_minor"]
+            max_minor = st["max_minor"] or 0; top_draw = st["top_card"]; pack_counts = st["packs"]
+            lucky_draws = st["lucky_draws"]
+        spend = float(Decimal(spend_wei) / Decimal(10 ** 18))
+        ref_value = ref_minor / 100.0
+        profit = float(Decimal(ref_minor) / Decimal(100) - Decimal(spend_wei) / Decimal(10 ** 18))
+        profit_ex = float(Decimal(ref_minor - max_minor) / Decimal(100) - Decimal(spend_wei) / Decimal(10 ** 18))
+        h_count = h["count"] if h else 0
+        h_value = round((h["value_minor"] if h else 0) / 100.0, 2)
+        if board in ("holding_count", "holding_value"):
+            main_pack = main_pack_from_counts(h["packs"] if h else {}, h_count)
+            top_card = (h or {}).get("top_card")
+        else:
+            main_pack = main_pack_from_counts(pack_counts, draws)
+            top_card = top_draw
+        top_card_public = {
+            "name": (top_card or {}).get("name") or "Unknown",
+            "grade": (top_card or {}).get("grade") or "",
+            "value_usd": round(((top_card or {}).get("_value_minor") or 0) / 100.0, 2),
+            "pack_key": (top_card or {}).get("pack_key") or main_pack.get("key"),
+            "pack_name": (top_card or {}).get("pack_name") or main_pack.get("name") or "Unknown",
+            "pack_name_zh": (top_card or {}).get("_pack_name_zh") or main_pack.get("name_zh") or "未知卡包",
+        }
+        check = checks.get(address) or {}
+        entry = {
+            "rank": rank,
+            "address": address,
+            "short": _short_address(address),
+            "bscscan_url": f"https://bscscan.com/address/{address}",
+            "is_contract": bool(check.get("is_contract", False)),
+            "holdings_count": int(h_count),
+            "holdings_value_usd": h_value,
+            "draws": int(draws),
+            "spend_usd": round(spend, 2),
+            "ref_value_usd": round(ref_value, 2),
+            "profit_usd": round(profit, 2),
+            "profit_ex_top_card_usd": round(profit_ex, 2),
+            "lucky_draws": int(lucky_draws),
+            "main_pack": main_pack,
+            "top_card": top_card_public,
+            "_scope": scope,
+            "_zh": {},
+            "_en": {},
+            "_exact_profit": profit,
+            "_pack_span": len(pack_counts) if board in ("profit", "loss") else len((h or {}).get("packs") or {}),
+        }
+        entry["reasons"] = _wallet_reasons(board, mode, rank, entry, entry["_pack_span"], None)
+        return entry
+
+    def clean_entry(entry):
+        return {k: v for k, v in entry.items() if not k.startswith("_")}
+
+    def build_scope(scope):
+        if scope == "all":
+            scope_holders = sorted(active_balances)
+            draw_stats = draw_all
+            label = {"zh": "全渠道", "en": "All channels"}
+            description = {
+                "zh": "全渠道：抽卡统计覆盖五个核心卡包的所有渠道事件；持仓榜为全部活跃非系统持有人当前持有。",
+                "en": "All channels: draw stats cover every channel event across the five core packs; holding boards cover all active non-system holders.",
+            }
+        else:
+            scope_holders = sorted(a for a in active_balances if a in ch_buyers)
+            draw_stats = draw_binance
+            label = {"zh": "Binance Wallet 视图", "en": "Binance Wallet"}
+            description = {
+                "zh": "Binance Wallet：抽卡统计只计 Binance Wallet 渠道标签事件；持仓两榜定义为“有 Binance 抽卡历史的地址当前持有”（持仓本身仍为当前全部链上核心包卡牌）。",
+                "en": "Binance Wallet: draw stats use Binance Wallet channel-tag events only; both holding boards mean 'currently held by addresses with Binance Wallet draw history' (holdings themselves are all current on-chain core-pack cards).",
+            }
+        holder_set = set(scope_holders)
+        holding_count_sorted = sorted(holder_set, key=lambda a: (-active_balances[a], a))[:10]
+        holding_value_sorted = sorted(
+            holder_set, key=lambda a: (-holdings.get(a, {}).get("value_minor", 0), -active_balances[a], a))[:10]
+        holding_count_board = [
+            clean_entry(make_entry(scope, "holding_count", "with_lucky", i + 1, a, holdings.get(a), new_draw_stats()))
+            for i, a in enumerate(holding_count_sorted)
+        ]
+        holding_value_board = [
+            clean_entry(make_entry(scope, "holding_value", "with_lucky", i + 1, a, holdings.get(a), new_draw_stats()))
+            for i, a in enumerate(holding_value_sorted)
+        ]
+        boards = {
+            "holding_count": holding_count_board,
+            "holding_value": holding_value_board,
+            "profit": {},
+            "loss": {},
+        }
+        for board in ("profit", "loss"):
+            for mode in ("with_lucky", "ex_lucky"):
+                eligible = []
+                for addr, st in draw_stats.items():
+                    draws = st["draws_ex"] if mode == "ex_lucky" else st["draws"]
+                    if draws < 5:
+                        continue
+                    if board == "profit":
+                        profit = Decimal(st["ref_ex_minor"] if mode == "ex_lucky" else st["ref_minor"]) / Decimal(100) \
+                            - Decimal(st["spend_ex_wei"] if mode == "ex_lucky" else st["spend_wei"]) / Decimal(10 ** 18)
+                        eligible.append((-profit, addr))
+                    else:
+                        profit = Decimal(st["ref_ex_minor"] if mode == "ex_lucky" else st["ref_minor"]) / Decimal(100) \
+                            - Decimal(st["spend_ex_wei"] if mode == "ex_lucky" else st["spend_wei"]) / Decimal(10 ** 18)
+                        eligible.append((profit, addr))
+                eligible.sort(key=lambda x: (x[0], x[1]))
+                top = [addr for _, addr in eligible[:10]]
+                boards[board][mode] = [
+                    clean_entry(make_entry(scope, board, mode, i + 1, a, holdings.get(a), draw_stats[a]))
+                    for i, a in enumerate(top)
+                ]
+        return {"label": label, "description": description, "boards": boards}
+
+    views = {"all": build_scope("all"), "binance": build_scope("binance")}
+    snapshot_public = {
+        "block_number": snapshot["block"]["number"],
+        "captured_at": snapshot["generated_at"],
+        "mode": snapshot["mode"],
+        "last_full_reconcile_at": checkpoint["last_full_reconcile_at"] if checkpoint else snapshot["generated_at"],
+        "inventory_contract": inventory,
+        "total_core_tokens": stats["total_tokens"],
+        "active_tokens": stats["active_tokens"],
+        "active_non_system_holders": stats["active_non_system_holders"],
+        "inventory_share_excluded": stats["inventory_share"],
+        "zero_burn_share_excluded": stats["zero_burn_share"],
+    }
+    methodology = {
+        "holding_value": "持仓估值取每张卡最近一次归档卡位的 Fair value_minor（最近归档参考估值），不是实时市价。",
+        "pnl": "账面参考盈亏 = 每次抽中当期卡位 Fair 参考卡值（slots.value_minor）合计 − 归档抽次对应支出；按事件级/单抽成本口径，不以同一卡牌后续重入池估值改写历史抽卡盈亏。",
+        "lucky_pre_bonus": "Lucky 抽数单独字段化；Lucky 卡值按抽前基础值（pre-bonus）计，不含抽后加成。with_lucky 含 Lucky 抽次，ex_lucky 仅统计除 Lucky 外四包。",
+        "guard": "抽卡赚钱榜与抽卡亏钱榜统一设 ≥5 抽护栏；按归档抽次计算。",
+        "exclusions": "已排除动态读取的官方库存托管合约、零地址与销毁地址，以及 excluded_contracts.json 中的已确认托管合约；其余通过复核的智能钱包 / 合约地址会标注链上合约标识。",
+        "with_lucky": "默认子模式：计入五个核心卡包（含 Lucky 抽前基础值）。",
+        "ex_lucky": "仅四包：剔除 Lucky 抽次及对应支出/参考卡值。",
+        "scope_all": "全渠道：抽卡统计覆盖五个核心包全部渠道事件；持仓榜为全部活跃非系统持有人。",
+        "scope_binance": "Binance Wallet 视角：抽卡统计只计 Binance Wallet 渠道标签事件；持仓两榜定义为有 Binance 抽卡历史的地址当前持有。",
+        "valuation_date": "unknown（最近归档参考估值，非实时市价）",
+        "disclaimer": "账面参考盈亏不等同真实回购或二级市场成交；链上持仓为单区块快照。",
+    }
+    return {
+        "version": "1.1.0-product-core",
+        "data_version": None,
+        "generated_at": dates.get("aggregate_generated_at"),
+        "dates": dates,
+        "snapshot": snapshot_public,
+        "methodology": methodology,
+        "views": views,
+    }
+
+
+def clean_num(value):
+    if value is None:
+        return ""
+    try:
+        f = float(value)
+        return str(int(f)) if f.is_integer() else (f"{f:g}")
+    except Exception:
+        return str(value)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--evidence-root", type=Path, default=Path("/home/alex/slowmoonship/TCGCard/multi-pack-evidence"))
     parser.add_argument("--repo-root", type=Path, default=None)
+    parser.add_argument("--holdings-dir", type=Path, default=None)
     args = parser.parse_args()
     evidence = args.evidence_root
     repo = args.repo_root if args.repo_root else ROOT
@@ -1490,13 +2034,18 @@ def main():
     species = build_species(repo, evidence, cfg, rankings, dates)
     print("Building global...", flush=True)
     glob = build_global(repo, evidence, cfg, dates)
-    data_version = content_data_version(product, species, glob)
-    for payload in (product, species, glob):
+    print("Building wallets...", flush=True)
+    wallets = build_wallets(repo, evidence, cfg, dates, args.holdings_dir or (evidence / "wallet-holdings"))
+    data_version = content_data_version(product, species, glob, wallets)
+    for payload in (product, species, glob, wallets):
         payload["data_version"] = data_version
-    # Write the three core JSON files as one validated set after all builds succeed.
+    # Write all four core JSON files as one validated set after all builds succeed.
+    # A corrupt/missing holdings snapshot raises before this point, preserving the
+    # previous valid public artifacts (fail-closed).
     write_atomic(repo / "web/core-packs.json", product, compact=True)
     write_atomic(repo / "web/core-species.json", species, compact=True)
     write_atomic(repo / "web/core-global.json", glob, compact=True)
+    write_atomic(repo / "web/core-wallets.json", wallets, compact=True)
     print(json.dumps({
         "packs": len(product["packs"]),
         "cards": len(manifest),
@@ -1504,6 +2053,8 @@ def main():
         "global_packs": len(glob["packs"]),
         "global_draws": glob["totals"]["binance_draws"],
         "daily_days": len(glob["daily"]),
+        "wallet_snapshot_block": wallets["snapshot"]["block_number"],
+        "wallet_holders": wallets["snapshot"]["active_non_system_holders"],
         "data_version": data_version,
         "dates": dates,
         "image_update_stats": load(repo / "reports/multi-pack/product-card-images.json").get("update_stats"),

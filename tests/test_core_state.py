@@ -1,4 +1,5 @@
 """Tests for the five-pack public state validator, publisher and offline build."""
+import copy
 import json
 import shutil
 import subprocess
@@ -40,6 +41,13 @@ class CoreStateTest(unittest.TestCase):
         self.assertEqual(len({d["data_version"] for d in docs.values()}), 1)
         self.assertEqual(docs["core-packs.json"]["data_version"], manifest["data_version"])
         self.assertEqual(docs["core-packs.json"]["dates"], manifest["dates"])
+        self.assertIn("core-wallets.json", {f["path"] for f in manifest["files"]})
+        self.assertIn("core-wallets.json", manifest["public_field_validation"]["policy"])
+        self.assertIn("whitelist", manifest["public_field_validation"]["policy"])
+        wallets = json.loads((self.state_dir / "core-wallets.json").read_text())
+        self.assertEqual(core_state.validate_wallets_document(wallets, docs["core-packs.json"], manifest), [])
+        self.assertEqual(wallets["data_version"], manifest["data_version"])
+        self.assertNotIn("block_hash", wallets["snapshot"])
         self.assertTrue(manifest["dates"]["official_config_observed_on"])
         self.assertEqual(manifest["dates"]["valuation_date"], "unknown")
         self.assertIsNone(manifest["dates"]["site_published_at"])
@@ -112,19 +120,138 @@ class CoreStateTest(unittest.TestCase):
             site = Path(td) / "site"
             sha = "0123456789abcdef0123456789abcdef01234567"
             prepare(ROOT / "config/seed.json", site, core_state_dir=self.state_dir, core_state_sha=sha)
-            for name in ("core-packs.json", "core-species.json", "core-global.json", "core-state-build.json", "archive.html", "index.html"):
+            for name in ("core-packs.json", "core-species.json", "core-global.json", "core-wallets.json",
+                         "core-state-build.json", "archive.html", "index.html"):
                 self.assertTrue((site / name).is_file(), name)
             for name in core_state.CORE_FILES:
                 self.assertEqual((site / name).read_bytes(), (self.state_dir / name).read_bytes())
+            self.assertEqual((site / "core-wallets.json").read_bytes(),
+                             (self.state_dir / "core-wallets.json").read_bytes())
             build = json.loads((site / "core-state-build.json").read_text())
             manifest = json.loads((self.state_dir / "manifest.json").read_text())
             self.assertEqual(build["state_sha"], sha)
             self.assertEqual(build["data_version"], manifest["data_version"])
             self.assertEqual(build["dates"], manifest["dates"])
+            self.assertIn("core-wallets.json", build["core_files_sha256"])
+            self.assertEqual(build["core_files_sha256"]["core-wallets.json"],
+                             core_state.sha256_file(self.state_dir / "core-wallets.json"))
             self.assertIsNone(build["site_published_at"])
             packs = json.loads((site / "core-packs.json").read_text())
             self.assertEqual(packs["data_version"], manifest["data_version"])
             self.assertEqual(packs["dates"]["data_observed_on"], manifest["dates"]["data_observed_on"])
+
+    def test_legacy_core_files_reject_wallet_fields(self):
+        docs = {name: json.loads((self.state_dir / name).read_text()) for name in core_state.CORE_FILES}
+        for key in ("address", "holder", "owner", "wallet", "buyer", "tx_hash", "recipient", "short", "bscscan_url"):
+            mutated = copy.deepcopy(docs)
+            mutated["core-global.json"]["leak"] = {key: "x"}
+            self.assertTrue(core_state.validate_document_set(mutated), key)
+        d = self.copy_state("legacy-address-leak")
+        path = d / "core-global.json"
+        doc = json.loads(path.read_text())
+        doc["leak"] = {"address": "0x" + "1" * 40}
+        path.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
+        with self.assertRaises(ValueError):
+            core_state.verify_state_dir(d)
+
+    def test_wallets_whitelist_rejects_privacy_and_shape_violations(self):
+        wallets = json.loads((self.state_dir / "core-wallets.json").read_text())
+        packs = json.loads((self.state_dir / "core-packs.json").read_text())
+        entry = wallets["views"]["all"]["boards"]["holding_count"][0]
+
+        def bad(doc, needle=None):
+            problems = core_state.validate_wallets_document(doc, packs)
+            self.assertTrue(problems)
+            if needle:
+                self.assertTrue(any(needle in p for p in problems), problems[:5])
+
+        def with_identity(item, address, rank):
+            item["address"] = address
+            item["short"] = address[:6] + "…" + address[-4:]
+            item["bscscan_url"] = f"https://bscscan.com/address/{address}"
+            item["rank"] = rank
+            return item
+
+        # single board > 10 entries
+        doc = copy.deepcopy(wallets)
+        rows = doc["views"]["all"]["boards"]["holding_count"]
+        for i in range(10, 11):
+            clone = copy.deepcopy(entry)
+            rows.append(with_identity(clone, "0x" + f"{5000 + i:040x}", i + 1))
+        bad(doc, "exceeds 10")
+
+        # total entries > 120 (12 lists x 11 valid-looking entries = 132)
+        doc = copy.deepcopy(wallets)
+        for scope in ("all", "binance"):
+            boards = doc["views"][scope]["boards"]
+            lists = [boards["holding_count"], boards["holding_value"],
+                     boards["profit"]["with_lucky"], boards["profit"]["ex_lucky"],
+                     boards["loss"]["with_lucky"], boards["loss"]["ex_lucky"]]
+            for li, rows in enumerate(lists):
+                rows[:] = []
+                for i in range(11):
+                    clone = copy.deepcopy(entry)
+                    addr = "0x" + f"{10000 + li * 100 + i:040x}"
+                    rows.append(with_identity(clone, addr, i + 1))
+        bad(doc, "total wallet entries exceed 120")
+
+        # full wallet arrays / sensitive keys / tx hash / 64-hex
+        doc = copy.deepcopy(wallets)
+        doc["views"]["all"]["boards"]["holding_count"][0]["wallets"] = [{"address": "x"}]
+        bad(doc, "sensitive key")
+        doc = copy.deepcopy(wallets)
+        doc["all_wallets"] = []
+        bad(doc)
+        doc = copy.deepcopy(wallets)
+        doc["views"]["all"]["boards"]["holding_count"][0]["tx_hash"] = "0x" + "1" * 64
+        bad(doc, "sensitive key")
+        doc = copy.deepcopy(wallets)
+        doc["methodology"]["pnl"] = "0x" + "a" * 64
+        bad(doc, "64-hex")
+
+        # bscscan link violations
+        for url in (
+            f"https://bscscan.com/tx/{entry['address']}",
+            f"https://example.com/address/{entry['address']}",
+            f"https://bscscan.com/address/{entry['address']}?a=1",
+            f"https://bscscan.com/address/{entry['address']}#frag",
+        ):
+            doc = copy.deepcopy(wallets)
+            doc["views"]["all"]["boards"]["holding_count"][0]["bscscan_url"] = url
+            bad(doc, "bscscan_url")
+        doc = copy.deepcopy(wallets)
+        doc["views"]["all"]["boards"]["holding_count"][0]["short"] = "0x1234…abcd"
+        bad(doc, "short")
+
+        # zero/burn and current inventory contract addresses
+        inv = wallets["snapshot"]["inventory_contract"]
+        doc = copy.deepcopy(wallets)
+        with_identity(doc["views"]["all"]["boards"]["holding_count"][0], inv, 1)
+        bad(doc, "inventory contract")
+        doc = copy.deepcopy(wallets)
+        with_identity(doc["views"]["all"]["boards"]["holding_count"][0],
+                      "0x" + "0" * 40, 1)
+        bad(doc, "zero/burn")
+
+        # version/data_version/dates consistency
+        doc = copy.deepcopy(wallets)
+        doc["data_version"] = "v1.1.0-inconsistent"
+        bad(doc, "data_version")
+        doc = copy.deepcopy(wallets)
+        doc["version"] = "9.9.9"
+        bad(doc, "version")
+        doc = copy.deepcopy(wallets)
+        doc["dates"]["official_config_observed_on"] = "1999-01-01"
+        bad(doc, "dates")
+
+        # state tree tamper of core-wallets.json must fail verification (hash/binding)
+        d = self.copy_state("wallets-tamper")
+        path = d / "core-wallets.json"
+        doc = json.loads(path.read_text())
+        doc["methodology"]["guard"] += " tampered"
+        path.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
+        with self.assertRaises(ValueError):
+            core_state.verify_state_dir(d)
 
     def test_remote_resolution_from_staging_dir_without_git(self):
         # Production updates publish from a stage copy that has no .git directory.
