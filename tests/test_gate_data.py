@@ -276,13 +276,21 @@ class GateDataArtifacts(unittest.TestCase):
             self.assertLessEqual(sum(s['historical_share'] for s in pk['most_common_pokemon_top10']), 1.0001)
 
     def test_image_manifest_has_deduped_real_targets(self):
+        expected_keys = {
+            x['graded_card_key']
+            for pk in self.rk['packs']
+            for lk in ('common_top10', 'high_value_top10', 'low_value_top10')
+            for x in pk[lk]
+        }
+        keys = [x['graded_card_key'] for x in self.man['items']]
+        self.assertGreater(len(keys), 0)
+        self.assertEqual(len(keys), len(expected_keys))
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertEqual(set(keys), expected_keys)
         self.assertEqual(self.man['unique_target_identities'], len(self.man['items']))
         self.assertEqual(self.man['downloaded_ok'], len(self.man['items']))
         self.assertEqual(self.man['download_failed'], 0)
-        self.assertGreaterEqual(len(self.man['items']), 134)
         self.assertEqual(self.man['catalogue_matched_targets'] + self.man['unmatched_catalogue_provisional_targets'], len(self.man['items']))
-        keys = [x['graded_card_key'] for x in self.man['items']]
-        self.assertEqual(len(keys), len(set(keys)))
         for x in self.man['items']:
             self.assertTrue(x['source']['source_url'].startswith('https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/'))
             self.assertEqual(x['source_type'], 'fair_api_graded_slab_render_same_slot_identity')
