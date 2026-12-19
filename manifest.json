@@ -1,18 +1,18 @@
 {
  "schema_version": "1.0",
  "component": "core-five-packs-public-state",
- "generated_at": "2026-12-19T06:37:39+00:00",
- "data_version": "v1.1.0-4a9644ba96985600",
+ "generated_at": "2026-12-19T12:47:52+00:00",
+ "data_version": "v1.1.0-9fd02671fe595fbb",
  "dates": {
-  "chain_event_covered_through_block": 140209318,
+  "chain_event_covered_through_block": 140258764,
   "chain_event_covered_through_day": "2026-12-19",
-  "completed_sets_archived_at": "2026-12-19T06:30:32+00:00",
+  "completed_sets_archived_at": "2026-12-19T12:41:37+00:00",
   "completed_sets_archived_on": "2026-12-19",
   "completed_sets_latest_draw_day": "2026-12-19",
   "fair_snapshot_collected_on": "2026-12-19",
   "official_config_observed_on": "2026-12-19",
-  "official_config_observed_at": "2026-12-19T06:31:03+00:00",
-  "aggregate_generated_at": "2026-12-19T06:37:06+00:00",
+  "official_config_observed_at": "2026-12-19T12:41:40+00:00",
+  "aggregate_generated_at": "2026-12-19T12:47:15+00:00",
   "site_published_at": null,
   "site_published_at_note": "Set only when a site build/deployment record is published; candidate state does not claim publication.",
   "valuation_date": "unknown",
@@ -772,27 +772,27 @@
   },
   {
    "path": "core-global.json",
-   "sha256": "5750a74065a645c9729e44f4613c4b012f238a17ca51580aacd7578f3b5eff91",
-   "bytes": 13459
+   "sha256": "c9c5c802992d7bf89e7cb9fac621011e74bf2f1ebc6ecce4814944b6f22711ba",
+   "bytes": 22015
   },
   {
    "path": "core-packs.json",
-   "sha256": "a9c68941ea8b8b3b95da4a853da6bdb21abce8e501e9f4884e5fb38548706649",
-   "bytes": 456929
+   "sha256": "1ad116692ccbec03d747cc513cce0539973d0d04321f1647e3e136d1d485c42b",
+   "bytes": 470571
   },
   {
    "path": "core-species.json",
-   "sha256": "0fdde0e5364c5cdd7fa639c39c6927dcebbed48f509b6d182c6786a60e0c5626",
-   "bytes": 2486819
+   "sha256": "99d46ed750c8d8cdd67c42f5823e6d12e5c8b421abe63c15816acf99024e42d7",
+   "bytes": 2489861
   },
   {
    "path": "core-wallets.json",
-   "sha256": "8d74284bf7a05bc8786abc028ad967b9e9759e2f541cd993a84b06ee65b53183",
-   "bytes": 190586
+   "sha256": "88f5e5b5f3ba349cdd79479d8f6f67e5d5a6adf168e42bbd69f4488739062ed6",
+   "bytes": 190882
   },
   {
    "path": "image-index.json",
-   "sha256": "92c2650129e1568f431f06904c90c2e4ac8afbf89bb6e8839b8c4e527b3d1b91",
+   "sha256": "4f90bca3e5f23e27b922574492c0a82bfb95062e601fa21ff547dff5c72576ad",
    "bytes": 124978
   }
  ],
@@ -4180,7 +4180,7 @@
  ],
  "totals": {
   "files": 156,
-  "bytes": 6775082,
+  "bytes": 6800618,
   "card_images": 145,
   "pack_images": 5
  },
