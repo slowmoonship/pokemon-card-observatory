@@ -1,7 +1,7 @@
 {
  "schema_version": "1.0",
- "data_version": "v1.1.0-846180f67b4b38f3",
- "generated_at": "2026-12-18T07:53:52+00:00",
+ "data_version": "v1.1.0-4a9644ba96985600",
+ "generated_at": "2026-12-19T06:37:06+00:00",
  "policy": "Real Fair graded-slab renders from the same slot/title/grade identity, plus four official public pack assets and one local generic Lucky icon. Hashes bind every browser asset to this state.",
  "images": [
   {
@@ -1731,6 +1731,29 @@
   },
   {
    "kind": "card_image",
+   "key": "gc_8e430d5e819c85a7",
+   "path": "assets/cards/gc_8e430d5e819c85a7.jpg",
+   "sha256": "b118bb085a6a5955069fd7b6ba94cdb1c358b99f7fc26ddd903c6b8c9d9f6ed7",
+   "bytes": 16525,
+   "graded_card_key": "gc_8e430d5e819c85a7",
+   "pack_key": "lucky",
+   "identity_checks": {
+    "title_from_same_fair_slot": "PSA 10 Gem Mint 2016 Pokémon Japanese XY-P-XY Promotional Cards #227 Smeargle",
+    "card_name_en": "Smeargle",
+    "issuer": "PSA",
+    "grade": 10.0,
+    "grade_label": "Gem Mint",
+    "year": 2016,
+    "language": "ja",
+    "series": "XY-P-XY Promotional Cards",
+    "card_number": "227",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA144008173/nft_image_golden.jpg"
+  },
+  {
+   "kind": "card_image",
    "key": "gc_91e856e7d0f58930",
    "path": "assets/cards/gc_91e856e7d0f58930.jpg",
    "sha256": "81c563878a33e9585b0d173438b187d057bd58b98e087e4aa9576330d2d77161",
@@ -1981,29 +2004,6 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA151630351/nft_image_golden.jpg"
-  },
-  {
-   "kind": "card_image",
-   "key": "gc_a01e6d4cbca7e82e",
-   "path": "assets/cards/gc_a01e6d4cbca7e82e.jpg",
-   "sha256": "17cdd7e173dda4599fe55817b3eb6c671641441f6261608f76b88be94546d3fa",
-   "bytes": 16899,
-   "graded_card_key": "gc_a01e6d4cbca7e82e",
-   "pack_key": "silver",
-   "identity_checks": {
-    "title_from_same_fair_slot": "PSA 10 Gem Mint 2023 Pokémon Japanese SV2P-Snow Hazard #82 Rookidee",
-    "card_name_en": "Rookidee",
-    "issuer": "PSA",
-    "grade": 10.0,
-    "grade_label": "Gem Mint",
-    "year": 2023,
-    "language": "ja",
-    "series": "SV2P-Snow Hazard",
-    "card_number": "82",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA142099277/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
@@ -2605,29 +2605,6 @@
   },
   {
    "kind": "card_image",
-   "key": "gc_c1eed39d820de3b6",
-   "path": "assets/cards/gc_c1eed39d820de3b6.jpg",
-   "sha256": "c433c83ca60a38b94391078a8f8ad161af4a5535f9a5f8012ff87f4486d4b89b",
-   "bytes": 16980,
-   "graded_card_key": "gc_c1eed39d820de3b6",
-   "pack_key": "lucky",
-   "identity_checks": {
-    "title_from_same_fair_slot": "PSA 10 Gem Mint 2015 Pokémon Japanese XY9-Rage of the Broken Heaven #88 Ho-Oh-EX",
-    "card_name_en": "Ho-Oh-EX",
-    "issuer": "PSA",
-    "grade": 10.0,
-    "grade_label": "Gem Mint",
-    "year": 2015,
-    "language": "ja",
-    "series": "XY9-Rage of the Broken Heaven",
-    "card_number": "88",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA159723796/nft_image_golden.jpg"
-  },
-  {
-   "kind": "card_image",
    "key": "gc_c1f895c6e3f4abc7",
    "path": "assets/cards/gc_c1f895c6e3f4abc7.jpg",
    "sha256": "cf75b9fb8342852ad2b4918c16a6c5f0d8578dcd238ff92bbaaa432d49a77f87",
@@ -3085,6 +3062,29 @@
     "catalogue_edition_confirmed": true
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA145451342/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
+   "key": "gc_eee1dea2f1639b0a",
+   "path": "assets/cards/gc_eee1dea2f1639b0a.jpg",
+   "sha256": "438da1849391458b89b891eda7f4e323704bb23543d1b2fcd6d57b3630acb15a",
+   "bytes": 16479,
+   "graded_card_key": "gc_eee1dea2f1639b0a",
+   "pack_key": "silver",
+   "identity_checks": {
+    "title_from_same_fair_slot": "PSA 10 Gem Mint 2025 Pokémon Japanese M1S-Mega Symphonia #65 Ninjask",
+    "card_name_en": "Ninjask",
+    "issuer": "PSA",
+    "grade": 10.0,
+    "grade_label": "Gem Mint",
+    "year": 2025,
+    "language": "ja",
+    "series": "M1S-Mega Symphonia",
+    "card_number": "65",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA141864630/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
