@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-16T03:53:41+00:00",
+ "generated_at": "2026-12-18T10:45:41+00:00",
  "version": "v1.1.0-product-core",
  "data_status": "verified_real_source_images_cached_in_repo_web_assets",
  "source_manifest": "existing_product_manifest",
  "policy": "Real Fair API graded-slab renders from the same slot title/grade identity as the ranked card. Existing images with matching cached hashes are reused without re-download; only missing, invalid or genuinely changed/new targets are fetched and identity-checked. On any fetch/identity failure the build aborts without replacing the previous complete release. Browser paths are relative assets/cards/*.jpg.",
  "existing_reused_count": 134,
- "new_target_count": 11,
- "unique_target_identities": 145,
+ "new_target_count": 12,
+ "unique_target_identities": 146,
  "current_ranking_target_identities": 145,
- "downloaded_ok": 145,
+ "downloaded_ok": 146,
  "download_failed": 0,
  "update_stats": {
-  "reused_valid_cached": 145,
-  "downloaded_new": 0,
+  "reused_valid_cached": 144,
+  "downloaded_new": 1,
   "redownloaded_source_changed": 0,
   "recovered_from_gate_cache": 0
  },
@@ -2075,7 +2075,7 @@
      "pack_key": "bronze",
      "pack_name": "Bronze",
      "ranking": "binance_common_top10",
-     "rank": 9
+     "rank": 8
     },
     {
      "pack_key": "silver",
@@ -4049,7 +4049,7 @@
      "pack_key": "bronze",
      "pack_name": "Bronze",
      "ranking": "binance_common_top10",
-     "rank": 3
+     "rank": 4
     },
     {
      "pack_key": "bronze",
@@ -4393,7 +4393,7 @@
      "pack_key": "bronze",
      "pack_name": "Bronze",
      "ranking": "binance_common_top10",
-     "rank": 8
+     "rank": 9
     }
    ],
    "names": {
@@ -5159,6 +5159,12 @@
    "image_id": "gc_979f1156ed04f498",
    "graded_card_key": "gc_979f1156ed04f498",
    "appearances": [
+    {
+     "pack_key": "gold",
+     "pack_name": "Gold",
+     "ranking": "historical_common_top10",
+     "rank": 10
+    },
     {
      "pack_key": "lucky",
      "pack_name": "Lucky",
@@ -7652,12 +7658,6 @@
      "pack_name": "Gold",
      "ranking": "binance_common_top10",
      "rank": 10
-    },
-    {
-     "pack_key": "gold",
-     "pack_name": "Gold",
-     "ranking": "historical_common_top10",
-     "rank": 10
     }
    ],
    "names": {
@@ -7849,7 +7849,7 @@
      "pack_key": "bronze",
      "pack_name": "Bronze",
      "ranking": "binance_common_top10",
-     "rank": 4
+     "rank": 3
     }
    ],
    "names": {
@@ -8237,6 +8237,72 @@
     "catalogue_edition_confirmed": false
    },
    "web_asset": "assets/cards/gc_d9cf9ea599455623.jpg",
+   "cache_hash_valid": true
+  },
+  {
+   "image_id": "gc_d9ed96081927d9c6",
+   "graded_card_key": "gc_d9ed96081927d9c6",
+   "appearances": [
+    {
+     "pack_key": "bronze",
+     "pack_name": "Bronze",
+     "ranking": "low_value_top10",
+     "rank": 10
+    }
+   ],
+   "names": {
+    "zh": null,
+    "en": "N's Zekrom",
+    "original": null,
+    "zh_source": null,
+    "original_source": null,
+    "name_status": null
+   },
+   "identity": {
+    "printing_key": "ja:m2a:210",
+    "issuer": "CGC",
+    "grade": 8.5,
+    "grade_label": "NM/Mint+",
+    "year": 2025,
+    "language": "ja",
+    "series_name": "M2A-Mega Dream ex",
+    "series_key": "m2a",
+    "card_number": "210",
+    "card_name": "N's Zekrom",
+    "full_title": "CGC 8.5 NM/Mint+ 2025 Pokémon Japanese M2A-Mega Dream ex #210 N's Zekrom",
+    "set_title": "CGC 8.5 NM/Mint+ 2025 Pokémon Japanese M2A-Mega Dream ex",
+    "display_name": "#210 N's Zekrom",
+    "most_common_tier": "0"
+   },
+   "matched_catalogue": false,
+   "source": {
+    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6182726192/nft_image_silver.jpg",
+    "source_token_id": "44005054982980285345400778371731419235233876892030698459492002750058678332639",
+    "source_set_id": 1528,
+    "source_slot_title": "CGC 8.5 NM/Mint+ 2025 Pokémon Japanese M2A-Mega Dream ex #210 N's Zekrom"
+   },
+   "source_type": "fair_api_graded_slab_render_same_slot_identity",
+   "cached_file": "assets/cards/gc_d9ed96081927d9c6.jpg",
+   "web_asset": "assets/cards/gc_d9ed96081927d9c6.jpg",
+   "cached_sha256": "36300bc8935bc17b1ee074477dea5b562088fd2ca38cd310590efd61ba2a971b",
+   "source_sha256": "28734750c54f50853fccdc09eeb198a59cdbc3382dfc9652e6f5e30d87b554a7",
+   "download_status": "downloaded_real_source_thumbnail",
+   "download_error": null,
+   "reused_previous_cache_or_222_faces": false,
+   "identity_checks": {
+    "title_from_same_fair_slot": "CGC 8.5 NM/Mint+ 2025 Pokémon Japanese M2A-Mega Dream ex #210 N's Zekrom",
+    "card_name_en": "N's Zekrom",
+    "issuer": "CGC",
+    "grade": 8.5,
+    "grade_label": "NM/Mint+",
+    "year": 2025,
+    "language": "ja",
+    "series": "M2A-Mega Dream ex",
+    "card_number": "210",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "new_in_product_core_binance_rankings": true,
    "cache_hash_valid": true
   },
   {
@@ -9090,14 +9156,7 @@
   {
    "image_id": "gc_f2403e6ca5e338c6",
    "graded_card_key": "gc_f2403e6ca5e338c6",
-   "appearances": [
-    {
-     "pack_key": "bronze",
-     "pack_name": "Bronze",
-     "ranking": "low_value_top10",
-     "rank": 10
-    }
-   ],
+   "appearances": [],
    "names": {
     "zh": "超梦V",
     "en": "Mewtwo V",

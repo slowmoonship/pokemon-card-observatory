@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T02:34:54+00:00",
+ "generated_at": "2026-12-18T10:44:43+00:00",
  "chain_id": 56,
  "contract": "0xd4d18607d6111c5fa2f93a4a5b2c0e28f1563f9f",
  "binance_channel_tag": "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501",
@@ -75,32 +75,32 @@
    "test": false,
    "is_pokemon_pack": true,
    "notes": null,
-   "fair_sets": 104,
+   "fair_sets": 106,
    "active_sets": 1,
-   "chain_draws": 41413,
-   "binance_draws": 32582,
+   "chain_draws": 42029,
+   "binance_draws": 32914,
    "channels": {
     "0x0000000000000000000000000000000000000000000000000000000000000001": {
      "label": "Unattributed tag 0x00…01",
-     "draws": 6949,
-     "payments": 2121,
-     "usdt": 1278616.0,
-     "buyers": 95,
+     "draws": 7233,
+     "payments": 2208,
+     "usdt": 1330872.0,
+     "buyers": 106,
      "first_block": 135866490,
-     "last_block": 139597585,
+     "last_block": 139960461,
      "first_day": "2026-11-26",
-     "last_day": "2026-12-16"
+     "last_day": "2026-12-17"
     },
     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
      "label": "Binance Wallet",
-     "draws": 32582,
-     "payments": 20139,
-     "usdt": 5995088.0,
-     "buyers": 3255,
+     "draws": 32914,
+     "payments": 20356,
+     "usdt": 6056176.0,
+     "buyers": 3308,
      "first_block": 136025041,
-     "last_block": 139601511,
+     "last_block": 140018809,
      "first_day": "2026-11-27",
-     "last_day": "2026-12-16"
+     "last_day": "2026-12-18"
     },
     "0x0000000000000000000000000000000000000000000000000000000000000000": {
      "label": "Unattributed tag 0x00…00",
@@ -200,19 +200,19 @@
    "notes": null,
    "fair_sets": 14,
    "active_sets": 1,
-   "chain_draws": 3484,
+   "chain_draws": 3487,
    "binance_draws": 0,
    "channels": {
     "0x0000000000000000000000000000000000000000000000000000000000000001": {
      "label": "Unattributed tag 0x00…01",
-     "draws": 3484,
-     "payments": 2316,
-     "usdt": 864032.0,
-     "buyers": 256,
+     "draws": 3487,
+     "payments": 2319,
+     "usdt": 864776.0,
+     "buyers": 257,
      "first_block": 115684396,
-     "last_block": 139489673,
+     "last_block": 139835057,
      "first_day": "2026-08-13",
-     "last_day": "2026-12-15"
+     "last_day": "2026-12-17"
     }
    },
    "core_product": false,
@@ -283,10 +283,10 @@
    "test": false,
    "is_pokemon_pack": true,
    "notes": "Existing Lucky 128 machine; all historical sets 1-171 served by Fair; Binance Wallet channel tag 0x2e62... verified in on-chain logs; non-BW channel tag 0x39d376... also observed.",
-   "fair_sets": 173,
+   "fair_sets": 174,
    "active_sets": 1,
-   "chain_draws": 56455,
-   "binance_draws": 55497,
+   "chain_draws": 56957,
+   "binance_draws": 55989,
    "channels": {
     "0x0000000000000000000000000000000000000000000000000000000000000001": {
      "label": "Unattributed tag 0x00…01",
@@ -301,25 +301,25 @@
     },
     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
      "label": "Binance Wallet",
-     "draws": 55497,
-     "payments": 39387,
-     "usdt": 7103616.0,
-     "buyers": 6784,
+     "draws": 55989,
+     "payments": 39797,
+     "usdt": 7166592.0,
+     "buyers": 6875,
      "first_block": 135582463,
-     "last_block": 139601674,
+     "last_block": 140025043,
      "first_day": "2026-11-25",
-     "last_day": "2026-12-16"
+     "last_day": "2026-12-18"
     },
     "0x39d376db07a68fbc2ebdd7001dd76c0c6c88b0a0f086f19308c293bb0e38e496": {
      "label": "Non-BW tag 0x39d3…e496",
-     "draws": 953,
-     "payments": 953,
-     "usdt": 121984.0,
+     "draws": 963,
+     "payments": 963,
+     "usdt": 123264.0,
      "buyers": 121,
      "first_block": 136203033,
-     "last_block": 139500327,
+     "last_block": 139881312,
      "first_day": "2026-11-28",
-     "last_day": "2026-12-15"
+     "last_day": "2026-12-17"
     }
    },
    "binance_display_name": "Lucky",
@@ -365,43 +365,43 @@
    "test": false,
    "is_pokemon_pack": true,
    "notes": "Candidate Bronze/Silver/Gold tier mapping in Dune query 9190382 uses unit price; exact channel tags checked independently from on-chain CheckoutSuccess logs.",
-   "fair_sets": 1664,
+   "fair_sets": 1673,
    "active_sets": 1,
-   "chain_draws": 343668,
-   "binance_draws": 54056,
+   "chain_draws": 347132,
+   "binance_draws": 55410,
    "channels": {
     "0x0000000000000000000000000000000000000000000000000000000000000001": {
      "label": "Unattributed tag 0x00…01",
-     "draws": 187113,
-     "payments": 25225,
-     "usdt": 8981424.0,
-     "buyers": 899,
+     "draws": 187214,
+     "payments": 25247,
+     "usdt": 8986272.0,
+     "buyers": 903,
      "first_block": 117012499,
-     "last_block": 139526541,
+     "last_block": 139913420,
      "first_day": "2026-08-20",
-     "last_day": "2026-12-15"
+     "last_day": "2026-12-17"
     },
     "0x0000000000000000000000000000000000000000000000000000000000000000": {
      "label": "Unattributed tag 0x00…00",
-     "draws": 100298,
-     "payments": 45189,
-     "usdt": 4814304.0,
+     "draws": 102307,
+     "payments": 45931,
+     "usdt": 4910736.0,
      "buyers": 1033,
      "first_block": 120462207,
-     "last_block": 139601038,
+     "last_block": 140027467,
      "first_day": "2026-09-07",
-     "last_day": "2026-12-16"
+     "last_day": "2026-12-18"
     },
     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
      "label": "Binance Wallet",
-     "draws": 54056,
-     "payments": 45984,
-     "usdt": 2594688.0,
-     "buyers": 9391,
+     "draws": 55410,
+     "payments": 47117,
+     "usdt": 2659680.0,
+     "buyers": 9616,
      "first_block": 129855437,
-     "last_block": 139600276,
+     "last_block": 140026538,
      "first_day": "2026-10-26",
-     "last_day": "2026-12-16"
+     "last_day": "2026-12-18"
     },
     "0x7d0d97319436672f9bf460abaf1e5479a8d67102e32c148e26c3cc66fff46c3d": {
      "label": "Other tag 0x7d0d9731…6c3d",
@@ -582,43 +582,43 @@
    "test": false,
    "is_pokemon_pack": true,
    "notes": "Candidate Bronze/Silver/Gold tier mapping in Dune query 9190382 uses unit price; exact channel tags checked independently from on-chain CheckoutSuccess logs.",
-   "fair_sets": 184,
+   "fair_sets": 191,
    "active_sets": 1,
-   "chain_draws": 38917,
-   "binance_draws": 29920,
+   "chain_draws": 40362,
+   "binance_draws": 30494,
    "channels": {
     "0x0000000000000000000000000000000000000000000000000000000000000001": {
      "label": "Unattributed tag 0x00…01",
-     "draws": 4622,
-     "payments": 1133,
-     "usdt": 406736.0,
-     "buyers": 143,
+     "draws": 4672,
+     "payments": 1149,
+     "usdt": 411136.0,
+     "buyers": 149,
      "first_block": 130724291,
-     "last_block": 139575772,
+     "last_block": 139902796,
      "first_day": "2026-10-30",
-     "last_day": "2026-12-15"
+     "last_day": "2026-12-17"
     },
     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
      "label": "Binance Wallet",
-     "draws": 29920,
-     "payments": 23575,
-     "usdt": 2632960.0,
-     "buyers": 6302,
+     "draws": 30494,
+     "payments": 24046,
+     "usdt": 2683472.0,
+     "buyers": 6430,
      "first_block": 132027032,
-     "last_block": 139601379,
+     "last_block": 140026392,
      "first_day": "2026-11-06",
-     "last_day": "2026-12-16"
+     "last_day": "2026-12-18"
     },
     "0x0000000000000000000000000000000000000000000000000000000000000000": {
      "label": "Unattributed tag 0x00…00",
-     "draws": 4375,
-     "payments": 1929,
-     "usdt": 385000.0,
-     "buyers": 174,
+     "draws": 5196,
+     "payments": 2355,
+     "usdt": 457248.0,
+     "buyers": 176,
      "first_block": 134854409,
-     "last_block": 139510326,
+     "last_block": 140025767,
      "first_day": "2026-11-21",
-     "last_day": "2026-12-15"
+     "last_day": "2026-12-18"
     }
    },
    "binance_display_name": "Gold",
@@ -663,43 +663,43 @@
    "test": false,
    "is_pokemon_pack": false,
    "notes": "非宝可梦 IP：Fair 卡池全部为 One Piece Card Game 卡牌；链上 CheckoutSuccess 100% 为 Binance Wallet 渠道 (0x2e62…)，确认此前 68 USDT 未识别档位为 ODYSSEY 68。",
-   "fair_sets": 32,
+   "fair_sets": 38,
    "active_sets": 1,
-   "chain_draws": 8695,
-   "binance_draws": 8424,
+   "chain_draws": 10169,
+   "binance_draws": 9587,
    "channels": {
     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
      "label": "Binance Wallet",
-     "draws": 8424,
-     "payments": 6138,
-     "usdt": 572832.0,
-     "buyers": 1536,
+     "draws": 9587,
+     "payments": 6893,
+     "usdt": 651916.0,
+     "buyers": 1732,
      "first_block": 137916196,
-     "last_block": 139598573,
+     "last_block": 140025438,
      "first_day": "2026-12-07",
-     "last_day": "2026-12-16"
+     "last_day": "2026-12-18"
     },
     "0x85ea33223eb80be6ebe324bae9fc8358116b0399ce96b434ad3ae952d807ad66": {
      "label": "Other tag 0x85ea3322…ad66",
-     "draws": 2,
-     "payments": 1,
-     "usdt": 136.0,
+     "draws": 3,
+     "payments": 2,
+     "usdt": 204.0,
      "buyers": 1,
      "first_block": 139295526,
-     "last_block": 139295526,
+     "last_block": 139987388,
      "first_day": "2026-12-14",
-     "last_day": "2026-12-14"
+     "last_day": "2026-12-18"
     },
     "0x0000000000000000000000000000000000000000000000000000000000000001": {
      "label": "Unattributed tag 0x00…01",
-     "draws": 269,
-     "payments": 98,
-     "usdt": 18292.0,
-     "buyers": 43,
+     "draws": 579,
+     "payments": 177,
+     "usdt": 39372.0,
+     "buyers": 81,
      "first_block": 139465620,
-     "last_block": 139583932,
+     "last_block": 140021560,
      "first_day": "2026-12-15",
-     "last_day": "2026-12-16"
+     "last_day": "2026-12-18"
     }
    },
    "core_product": false
@@ -1246,32 +1246,32 @@
    "test": false,
    "is_pokemon_pack": true,
    "notes": "Candidate Bronze/Silver/Gold tier mapping in Dune query 9190382 uses unit price; exact channel tags checked independently from on-chain CheckoutSuccess logs.",
-   "fair_sets": 1509,
+   "fair_sets": 1528,
    "active_sets": 1,
-   "chain_draws": 386297,
-   "binance_draws": 134615,
+   "chain_draws": 392893,
+   "binance_draws": 138507,
    "channels": {
     "0x0000000000000000000000000000000000000000000000000000000000000001": {
      "label": "Unattributed tag 0x00…01",
-     "draws": 36566,
-     "payments": 11495,
-     "usdt": 1023848.0,
-     "buyers": 1216,
+     "draws": 36663,
+     "payments": 11548,
+     "usdt": 1026564.0,
+     "buyers": 1222,
      "first_block": 118547917,
-     "last_block": 139541012,
+     "last_block": 140024085,
      "first_day": "2026-08-28",
-     "last_day": "2026-12-15"
+     "last_day": "2026-12-18"
     },
     "0x0000000000000000000000000000000000000000000000000000000000000000": {
      "label": "Unattributed tag 0x00…00",
-     "draws": 206664,
-     "payments": 86492,
-     "usdt": 5786592.0,
-     "buyers": 1157,
+     "draws": 209261,
+     "payments": 87332,
+     "usdt": 5859308.0,
+     "buyers": 1158,
      "first_block": 119709056,
-     "last_block": 139600336,
+     "last_block": 140027013,
      "first_day": "2026-09-03",
-     "last_day": "2026-12-16"
+     "last_day": "2026-12-18"
     },
     "0x8b83f4f4919cba08504d52927525abdb98b5e5c71d53186f9674c74cec4677fc": {
      "label": "Other tag 0x8b83f4f4…77fc",
@@ -1297,14 +1297,14 @@
     },
     "0x85ea33223eb80be6ebe324bae9fc8358116b0399ce96b434ad3ae952d807ad66": {
      "label": "Other tag 0x85ea3322…ad66",
-     "draws": 83,
-     "payments": 74,
-     "usdt": 2324.0,
-     "buyers": 5,
+     "draws": 90,
+     "payments": 81,
+     "usdt": 2520.0,
+     "buyers": 9,
      "first_block": 127755767,
-     "last_block": 138460178,
+     "last_block": 139866280,
      "first_day": "2026-10-15",
-     "last_day": "2026-12-10"
+     "last_day": "2026-12-17"
     },
     "0x7d0d97319436672f9bf460abaf1e5479a8d67102e32c148e26c3cc66fff46c3d": {
      "label": "Other tag 0x7d0d9731…6c3d",
@@ -1319,25 +1319,25 @@
     },
     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
      "label": "Binance Wallet",
-     "draws": 134615,
-     "payments": 112215,
-     "usdt": 3769220.0,
-     "buyers": 20982,
+     "draws": 138507,
+     "payments": 115533,
+     "usdt": 3878196.0,
+     "buyers": 21432,
      "first_block": 129151467,
-     "last_block": 139601665,
+     "last_block": 140027324,
      "first_day": "2026-10-22",
-     "last_day": "2026-12-16"
+     "last_day": "2026-12-18"
     },
     "0x39d376db07a68fbc2ebdd7001dd76c0c6c88b0a0f086f19308c293bb0e38e496": {
      "label": "Non-BW tag 0x39d3…e496",
-     "draws": 323,
-     "payments": 323,
-     "usdt": 9044.0,
+     "draws": 326,
+     "payments": 326,
+     "usdt": 9128.0,
      "buyers": 30,
      "first_block": 136202488,
-     "last_block": 138783966,
+     "last_block": 139852483,
      "first_day": "2026-11-28",
-     "last_day": "2026-12-11"
+     "last_day": "2026-12-17"
     }
    },
    "binance_display_name": "Bronze",
@@ -1686,21 +1686,21 @@
    "test": false,
    "is_pokemon_pack": false,
    "notes": "非宝可梦 IP：Fair 卡池全部为 One Piece Card Game 卡牌；链上 CheckoutSuccess 100% 为 Binance Wallet 渠道 (0x2e62…)。",
-   "fair_sets": 29,
+   "fair_sets": 35,
    "active_sets": 1,
-   "chain_draws": 11428,
-   "binance_draws": 11428,
+   "chain_draws": 13924,
+   "binance_draws": 13924,
    "channels": {
     "0x2e622bb0dfd32f36aefb84dc4eb14ced42afa80a84f3a4cb31b21488f2a61501": {
      "label": "Binance Wallet",
-     "draws": 11428,
-     "payments": 5871,
-     "usdt": 2788432.0,
-     "buyers": 704,
+     "draws": 13924,
+     "payments": 7002,
+     "usdt": 3397456.0,
+     "buyers": 844,
      "first_block": 138500084,
-     "last_block": 139601198,
+     "last_block": 140017309,
      "first_day": "2026-12-10",
-     "last_day": "2026-12-16"
+     "last_day": "2026-12-18"
     }
    },
    "core_product": false
@@ -1841,11 +1841,11 @@
   "contract": "0xd4d18607d6111c5fa2f93a4a5b2c0e28f1563f9f"
  },
  "verification_summary": {
-  "merkle_local_vs_api_match": 3734,
-  "merkle_onchain_direct_match": 3734,
-  "merkle_sets_total": 3734,
-  "onchain_pinned_block": 139601764,
-  "onchain_block_hash": "0x3933dc857e6fd41b90bad713b94d105d873021d0d3045f1463a44b0db94f53df"
+  "merkle_local_vs_api_match": 3784,
+  "merkle_onchain_direct_match": 3784,
+  "merkle_sets_total": 3784,
+  "onchain_pinned_block": 140027888,
+  "onchain_block_hash": "0xda0ec83702983149327ce9699a54f15c3401a542c82f4842b9dbe564e65c385f"
  },
  "public_privacy_note": "No wallet addresses, buyer addresses, raw receipts or restricted raw dumps are included in this public aggregate. Aggregate buyer counts (counts only) are retained where already public."
 }

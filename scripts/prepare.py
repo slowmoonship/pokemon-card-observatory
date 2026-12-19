@@ -156,10 +156,7 @@ def validate_core_product(destination):
                 img = card.get("image")
                 if not img or not img.startswith("assets/") or not (destination / img).is_file():
                     raise ValueError(f"missing card image {img}")
-        if pack["key"] == "lucky":
-            if pack["first_hour"] is not None:
-                raise ValueError("Lucky must not expose formal buyback model")
-        elif pack["first_hour"] is None:
+        if not isinstance(pack.get("first_hour"), dict):
             raise ValueError("missing buyback model for " + pack["key"])
     species = json.loads((destination / "core-species.json").read_text())
     if len(species.get("packs", [])) != 5 or not species.get("species"):
@@ -173,6 +170,14 @@ def validate_core_product(destination):
         raise ValueError("bad global projection")
     if sum(p["binance_draws"] for p in glob["packs"]) != glob["totals"]["binance_draws"]:
         raise ValueError("global totals mismatch")
+    overview_problems = []
+    core_state.validate_wallet_pnl_overview(glob.get("wallet_pnl_overview"), overview_problems)
+    if overview_problems:
+        raise ValueError("invalid wallet_pnl_overview: " + "; ".join(overview_problems[:10]))
+    for fname, doc in (("core-packs.json", packs), ("core-species.json", species), ("core-global.json", glob)):
+        pub_problems = core_state._validate_public_value(doc, fname)
+        if pub_problems:
+            raise ValueError(f"sensitive field in {fname}: " + "; ".join(pub_problems[:10]))
     wallets = json.loads((destination / "core-wallets.json").read_text())
     wallet_problems = core_state.validate_wallets_document(wallets, packs)
     if wallet_problems:

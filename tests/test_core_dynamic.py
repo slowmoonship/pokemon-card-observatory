@@ -112,26 +112,31 @@ class DynamicArtifactTest(unittest.TestCase):
         self.assertTrue(self.product["data_version"].startswith("v1.1.0-"))
 
     def test_unknown_metrics_are_not_filled_with_zero(self):
+        # Lucky live official snapshot fields remain builder-gated (None, never filled with 0),
+        # while Lucky buyback scenarios are now modeled uniformly with the other four core packs.
         lucky = next(p for p in self.product["packs"] if p["key"] == "lucky")
-        self.assertIsNone(lucky["first_hour"])
         self.assertIsNone(lucky["official_snapshot"]["expected_value_metadata_usd"])
         self.assertIsNone(lucky["official_snapshot"]["active_set_expected_value_usd"])
         self.assertIsNone(lucky["official_snapshot"]["current_live_pool_max_bbbv_usd"])
+        self.assertIsInstance(lucky["first_hour"], dict)
+        self.assertEqual(lucky["first_hour"]["data_status"], "modeled_retrospective_current_rule_not_actual_cash")
         row = next(r for r in self.product["comparison"] if r["key"] == "lucky")
-        self.assertIsNone(row["first_hour_break_even_probability"])
-        self.assertIsNone(row["first_hour_median_buyback_usd"])
-        self.assertIsNone(row["first_hour_mean_profit_usd"])
-        self.assertIsNone(row["first_hour_mean_return_pct"])
+        self.assertTrue(row["in_buyback_ranking"])
+        self.assertIsNone(row["buyback_unknown_reason"])
+        self.assertIsNotNone(row["first_hour_break_even_probability"])
+        self.assertIsNotNone(row["first_hour_median_buyback_usd"])
+        self.assertIsNotNone(row["first_hour_mean_profit_usd"])
+        self.assertIsNotNone(row["first_hour_mean_return_pct"])
         for n in ("1", "10", "100"):
             for window in ("first_hour", "hours_1_24", "hours_24_72"):
                 b = lucky["draw_scenarios"][n]["buyback"][window]
-                self.assertEqual(b["data_status"], "unknown")
-                self.assertNotIn("break_even_probability", b)
-                self.assertNotIn("mean_profit_usd", b)
+                self.assertEqual(b["data_status"], "modeled_retrospective_current_rule_not_actual_cash")
+                self.assertIn("break_even_probability", b)
+                self.assertIn("mean_profit_usd", b)
         src_lucky = next(p for p in self.be["core_packs"] if p["key"] == "lucky")
         for n in ("1", "10", "100"):
             for window in ("first_hour", "hours_1_24", "hours_24_72"):
-                self.assertEqual(src_lucky["draw_scenarios"][n]["buyback_scenarios"][window]["data_status"], "unknown")
+                self.assertEqual(src_lucky["draw_scenarios"][n]["buyback_scenarios"][window]["data_status"], "modeled_retrospective_current_rule_not_actual_cash")
 
     def test_dates_are_derived_and_distinct(self):
         dates = self.product["dates"]
@@ -251,8 +256,6 @@ class DynamicArtifactTest(unittest.TestCase):
 
     def test_mean_return_uses_raw_precision_not_rounded_display_amounts(self):
         for row in self.product["comparison"]:
-            if row["key"] == "lucky":
-                continue
             src = next(p for p in self.be["core_packs"] if p["key"] == row["key"])["draw_scenarios"]["1"]["buyback_scenarios"]["first_hour"]
             self.assertEqual(row["first_hour_mean_return_pct"], src["mean_return_pct"])
             # Exact raw ratio from the integer-derived summary, not reconstructed from rounded USD display.
@@ -263,28 +266,124 @@ class DynamicArtifactTest(unittest.TestCase):
         self.assertNotIn("first_hour_rank", frontend)
         self.assertNotIn("rank-badge", frontend)
 
-    def test_lucky_plan_a_reference_gap_and_buyback_redline(self):
+    def test_lucky_unified_buyback_and_no_double_count_redline(self):
+        import gate_data as gd
+        # 1. Exact formula & unrounded mean_return_pct check on synthetic Lucky slots (cost=128 USDT)
+        # Choose values where rounded mean_profit/128 differs from exact unrounded mean_profit/128.
+        # 3 slots: 10000 ($100), 15000 ($150), 18500 ($185) -> mean = 14500 cents ($145.00)
+        # 90% payouts (1e-4 USD): 900000, 1350000, 1665000 -> mean_u = 1305000 ($130.50), principal = 1280000
+        # Use 3 slots: 10001, 14000, 15000 -> mean_cents = 13000.333333...
+        # 90%: mean_u = 1170030.0, profit = -109970 -> mean_return_pct = -109970 / 1280000 * 100 = -8.59140625 -> -8.591406
+        hist_90 = {10001 * 90: 1, 14000 * 90: 1, 15000 * 90: 1}
+        s90 = gd.weighted_summary(hist_90, 128 * 10000, 10000.0)
+        exact_ret_90 = round((s90["_mean_u"] - 128 * 10000) / (128 * 10000) * 100, 6)
+        self.assertEqual(exact_ret_90, round((1170030.0 - 1280000) / 1280000 * 100, 6))
+        self.assertEqual(s90["break_even_probability"], round(1 / 3, 6))
+        # Verify 85% and 50% exact integer math on the same Lucky slots (no secondary bonus!)
+        for rate, exp_wins in ((85, 0), (50, 0)):
+            h_r = {10001 * rate: 1, 14000 * rate: 1, 15000 * rate: 1}
+            sr = gd.weighted_summary(h_r, 128 * 10000, 10000.0)
+            self.assertEqual(sr["break_even_probability"], round(exp_wins / 3, 6))
+            self.assertAlmostEqual(sr["mean_payout_usd"], (10001 + 14000 + 15000) / 3 / 100.0 * rate / 100.0, places=4)
+        # 2. Live Lucky artifact check: unified first_hour, 85%, 50%, no double-counted bonus
         lucky = next(p for p in self.product["packs"] if p["key"] == "lucky")
-        self.assertIsNone(lucky["first_hour"])
-        r = lucky["reference_panel"]
-        self.assertEqual(r["principal_usd"], 128.0)
-        h = r["historical"]
-        avg_diff = round(h["mean_usd"] - r["principal_usd"], 2)
-        med_diff = round(h["median_usd"] - r["principal_usd"], 2)
-        self.assertIsInstance(avg_diff, float)
-        self.assertIsInstance(med_diff, float)
-        self.assertLess(med_diff, 0)
+        fh = lucky["first_hour"]
+        self.assertIsInstance(fh, dict)
+        self.assertEqual(fh["principal_usd"], 128.0)
+        self.assertAlmostEqual(fh["mean_payout_usd"], lucky["historical"]["mean_usd"] * 0.9, places=3)
+        self.assertAlmostEqual(fh["median_payout_usd"], lucky["historical"]["median_usd"] * 0.9, places=3)
+        # Unrounded mean_return_pct check: exact ratio matches pack-breakeven and is within 1e-3 of display mean_profit/128
+        src_lucky_fh = next(p for p in self.be["core_packs"] if p["key"] == "lucky")["draw_scenarios"]["1"]["buyback_scenarios"]["first_hour"]
+        self.assertEqual(fh["mean_return_pct"], src_lucky_fh["mean_return_pct"])
+        self.assertAlmostEqual(fh["mean_return_pct"], fh["mean_profit_usd"] / 128.0 * 100.0, places=2)
+        # 3. Frontend copy check: unified Lucky buyback note & no stale pre-bonus strings
         frontend = (ROOT / "web/core.js").read_text()
-        for token in (
-            "平均参考差额",
-            "中位参考差额",
-            "抽前基础值 − 包价",
-            "Average ref. gap",
-            "Median ref. gap",
-            "Pre-bonus ref. − price",
-        ):
-            self.assertIn(token, frontend)
-        self.assertNotIn("回购盈亏", frontend)
+        self.assertIn("2,414", frontend)
+        self.assertIn("renderWalletPnlOverview", frontend)
+        for stale in ("抽前基础值 − 包价", "Pre-bonus ref. − price", "暂不展示回购金额和回购概率", "含 Lucky（抽前基础值）"):
+            self.assertNotIn(stale, frontend)
+
+    def test_wallet_pnl_overview_conservation_boundaries_and_data_version(self):
+        # Synthetic SQLite fixture exercising exact $0, sub-cent buyback +$0.004, exact -$100,
+        # >$1000, <-$1000, unarchived-only wallet, dual scopes (all/binance), and all 4+1 draw tiers.
+        pids = ["0x" + f"{i:064x}" for i in range(1, 6)]
+        cfg = {"core_packs": [
+            {"key": k, "binance_name": k.title(), "binance_name_zh": k, "pack_id": pids[i], "price_usdt": 100.0}
+            for i, k in enumerate(("bronze", "silver", "gold", "lucky", "storm"))
+        ]}
+        obs = sqlite3.connect(":memory:")
+        obs.row_factory = sqlite3.Row
+        obs.execute("CREATE TABLE slots(pack_id TEXT, checkout_id INTEGER, value_minor INTEGER)")
+        # cid 1: $100.00 -> book=$0, bb90=-$10
+        # cid 2: $111.12 -> book=+$11.12, bb90=+$0.008 (sub-cent positive!)
+        # cid 3: $2500.00 -> book=+$2400, bb90=+$2150 (>$1000)
+        # cid 4: $0.00 -> book=-$100, bb90=-$100 (exact -$100 boundary!)
+        # cid 5: $10.00 -> per-draw loss -$90 (book) / -$91 (bb90)
+        obs.executemany("INSERT INTO slots VALUES (?,?,?)", [
+            (pids[0], 1, 10000),
+            (pids[0], 2, 11112),
+            (pids[3], 3, 250000),
+            (pids[0], 4, 0),
+            (pids[0], 5, 1000),
+        ])
+        ch = sqlite3.connect(":memory:")
+        ch.row_factory = sqlite3.Row
+        ch.execute("CREATE TABLE checkout_raw(pack_id TEXT, channel TEXT, buyer TEXT, count INTEGER, cost_wei TEXT, ids_json TEXT)")
+        bw = bpd.BINANCE_CHANNEL
+        other = "0x" + "8" * 64
+        u = 10 ** 18
+        # W1 (binance, 1 draw, exact $0 book / -$10 bb90)
+        # W2 (binance, 1 draw, +$11.12 book / +$0.008 bb90 sub-cent win!)
+        # W3 (binance, 2 draws, Lucky cid3 + cid4 -> spend $200, fair $2500 -> +$2300 book, +$2050 bb90)
+        # W4 (binance, 1 draw, exact -$100 book & -$100 bb90)
+        # W5 (binance, 10 draws of cid5 -> spend $1000, fair $100 -> -$900 book, -$910 bb90)
+        # W6 (other channel only, 1000 draws of cid5 -> spend $100,000, fair $10,000 -> <-$1000, 100+ & 1000+ tier)
+        # W7 (binance, 1 unarchived draw cid=999 -> unarchived_only_wallets=1)
+        rows = [
+            (pids[0], bw, "0x" + "1" * 40, 1, str(100 * u), json.dumps([1])),
+            (pids[0], bw, "0x" + "2" * 40, 1, str(100 * u), json.dumps([2])),
+            (pids[3], bw, "0x" + "3" * 40, 1, str(100 * u), json.dumps([3])),
+            (pids[0], bw, "0x" + "3" * 40, 1, str(100 * u), json.dumps([4])),
+            (pids[0], bw, "0x" + "4" * 40, 1, str(100 * u), json.dumps([4])),
+            (pids[0], bw, "0x" + "5" * 40, 10, str(1000 * u), json.dumps([5] * 10)),
+            (pids[0], other, "0x" + "6" * 40, 1000, str(100000 * u), json.dumps([5] * 1000)),
+            (pids[0], bw, "0x" + "7" * 40, 1, str(100 * u), json.dumps([999])),
+        ]
+        ch.executemany("INSERT INTO checkout_raw VALUES (?,?,?,?,?,?)", rows)
+        try:
+            ov = bpd.build_wallet_pnl_overview(obs, ch, cfg)
+        finally:
+            obs.close()
+            ch.close()
+        problems = []
+        core_state.validate_wallet_pnl_overview(ov, problems)
+        self.assertEqual(problems, [])
+        all_v = ov["views"]["all"]
+        bw_v = ov["views"]["binance"]
+        self.assertEqual((all_v["participation"]["total_wallets"], all_v["participation"]["archived_wallets"], all_v["participation"]["unarchived_only_wallets"]), (7, 6, 1))
+        self.assertEqual((bw_v["participation"]["total_wallets"], bw_v["participation"]["archived_wallets"], bw_v["participation"]["unarchived_only_wallets"]), (6, 5, 1))
+        # Exact $0 wallet counted in book_fair.even_wallets; sub-cent +$0.008 counted in buyback_90pct.win_wallets!
+        self.assertEqual((bw_v["book_fair"]["win_wallets"], bw_v["book_fair"]["loss_wallets"], bw_v["book_fair"]["even_wallets"]), (2, 2, 1))
+        self.assertEqual((bw_v["buyback_90pct"]["win_wallets"], bw_v["buyback_90pct"]["loss_wallets"], bw_v["buyback_90pct"]["even_wallets"]), (2, 3, 0))
+        # Exact -$100 wallet placed in neg_0_100 ([-100, 0)), keeping bucket sum == archived_wallets.
+        bw_bf_buckets = {b["key"]: b["wallets"] for b in bw_v["buckets_book_fair"]}
+        self.assertEqual(bw_bf_buckets["zero"], 1)
+        self.assertEqual(bw_bf_buckets["neg_0_100"], 1)
+        self.assertEqual(bw_bf_buckets["neg_100_1000"], 1)
+        self.assertEqual(bw_bf_buckets["gt_1000"], 1)
+        self.assertEqual(bw_bf_buckets["pos_0_100"], 1)
+        # 1000+ sub-tier populated in all_v, zero in bw_v.
+        self.assertEqual(all_v["draw_tiers"]["sub"][0]["wallets"], 1)
+        self.assertEqual(all_v["draw_tiers"]["sub"][0]["draws"], 1000)
+        self.assertEqual(bw_v["draw_tiers"]["sub"][0]["wallets"], 0)
+        self.assertIsNone(bw_v["draw_tiers"]["sub"][0]["buyback_90pct"]["median_pnl_usd"])
+        # content_data_version() must change when wallet_pnl_overview changes.
+        wallets = load(WEB / "core-wallets.json")
+        v1 = bpd.content_data_version(self.product, self.species, self.glob, wallets)
+        mod_glob = copy.deepcopy(self.glob)
+        mod_glob["wallet_pnl_overview"]["views"]["all"]["participation"]["total_wallets"] += 1
+        v2 = bpd.content_data_version(self.product, self.species, mod_glob, wallets)
+        self.assertNotEqual(v1, v2)
 
 
 class ImageUpdateSafetyTest(unittest.TestCase):
@@ -739,8 +838,12 @@ class WalletAnalyticsBuildTest(unittest.TestCase):
                     self.assertTrue(block["tag"].strip())
                     self.assertTrue(2 <= len(block["lines"]) <= 3)
                     self.assertTrue(all(line.strip() for line in block["lines"]))
-            self.assertTrue(any("Lucky" in line and "pre-bonus" in line for line in g["reasons"]["en"]["lines"]))
-            self.assertTrue(any("Lucky" in line and "抽前基础值" in line for line in g["reasons"]["zh"]["lines"]))
+            self.assertTrue(any("Lucky" in line and "set-formation bonus" in line for line in g["reasons"]["en"]["lines"]))
+            self.assertTrue(any("Lucky" in line and "已含建池加成" in line for line in g["reasons"]["zh"]["lines"]))
+            # Zero stale pre-bonus wording in core-wallets output.
+            dumped_check = json.dumps(wallets, ensure_ascii=False)
+            for stale in ("抽前基础值", "不含抽后加成", "valued at pre-bonus base value"):
+                self.assertNotIn(stale, dumped_check)
             # When lucky_draws == 0, no redundant "Lucky 0" / "0 Lucky" hint appears.
             self.assertFalse(any("Lucky 0" in line for line in profit["reasons"]["zh"]["lines"]))
             self.assertFalse(any("0 Lucky" in line for line in profit["reasons"]["en"]["lines"]))

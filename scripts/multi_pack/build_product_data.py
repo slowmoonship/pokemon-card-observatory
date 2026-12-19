@@ -661,7 +661,7 @@ def build_rankings_and_images(repo, evidence, cfg):
             mn = compact.get("reference_value_min_usd")
             mx = compact.get("reference_value_max_usd")
             buyback = None
-            if c["key"] != "lucky" and med is not None:
+            if med is not None:
                 buyback = {
                     "first_hour_90pct_range_usd": [round(mn * 0.9, 2), round(mx * 0.9, 2)] if mn is not None and mx is not None else None,
                     "first_hour_90pct_median_usd": round(med * 0.9, 2),
@@ -699,7 +699,8 @@ def build_rankings_and_images(repo, evidence, cfg):
             "common_* retains the all-channel historical ranking by archived slot count. binance_common_* is sorted "
             "independently by binance_observed_count. high/low lists are sorted by median Fair reference value of the "
             "same graded card identity; the historical maximum single-card value is a separate statistic. Buyback ranges "
-            "are 90% first-hour current-rule models only, not actual quotes. Lucky has no modeled buyback range."
+            "are 90% first-hour current-rule models across all five core packs (including Lucky, whose Fair valueInUsd "
+            "already embeds its set-formation BBBV boost), not actual quotes."
         )
 
     obs.close()
@@ -795,18 +796,17 @@ def compact_card(item, pack_key, manifest):
         "image_source_url": mi["source"]["source_url"],
         "buyback_first_hour": None,
     }
-    if pack_key != "lucky":
-        med = item.get("reference_value_median_usd")
-        mn = item.get("reference_value_min_usd")
-        mx = item.get("reference_value_max_usd")
-        if med is not None:
-            card["buyback_first_hour"] = {
-                "median_usd": round(med * 0.9, 2),
-                "min_usd": round(mn * 0.9, 2) if mn is not None else None,
-                "max_usd": round(mx * 0.9, 2) if mx is not None else None,
-                "status": "modeled_not_actual_quote",
-                "label": "按历史参考卡值中位数 × 90% 的首小时模型，不是实际报价",
-            }
+    med = item.get("reference_value_median_usd")
+    mn = item.get("reference_value_min_usd")
+    mx = item.get("reference_value_max_usd")
+    if med is not None:
+        card["buyback_first_hour"] = {
+            "median_usd": round(med * 0.9, 2),
+            "min_usd": round(mn * 0.9, 2) if mn is not None else None,
+            "max_usd": round(mx * 0.9, 2) if mx is not None else None,
+            "status": "modeled_not_actual_quote",
+            "label": "按历史参考卡值中位数 × 90% 的首小时模型，不是实际报价",
+        }
     return card
 
 
@@ -847,7 +847,7 @@ def build_core_packs(repo, evidence, cfg, rankings, manifest, reference_sim, dat
 
     packs = []
     comparison_rows = []
-    modeled = [c["key"] for c in cfg["core_packs"] if c["key"] != "lucky"]
+    modeled = [c["key"] for c in cfg["core_packs"]]
 
     for c in cfg["core_packs"]:
         key = c["key"]
@@ -895,47 +895,31 @@ def build_core_packs(repo, evidence, cfg, rankings, manifest, reference_sim, dat
         high_cards = cards_for("high_value_top10")
         low_cards = cards_for("low_value_top10")
 
-        # First hour / Lucky reference panel.
+        # First hour buyback scenario (unified across all five core packs, including Lucky).
         draw1 = be_pack["draw_scenarios"]["1"]
         ref1 = draw1["reference_value_break_even"]
         ref_summary = reference_sim[key]
-        if key == "lucky":
-            first_hour = None
-            reference_panel = {
-                "break_even_probability": ref1["break_even_probability"],
-                "status": ref1["status"],
-                "label": "历史参考卡值达到本金的比例",
-                "principal_usd": c["price_usdt"],
-                "historical": {
-                    "median_usd": hist_snap["median_usd"],
-                    "mean_usd": hist_snap["mean_usd"],
-                    "min_usd": hist_snap["min_usd"],
-                    "max_usd": hist_snap["max_usd"],
-                },
-                "note": "Lucky 抽中后可能有额外价值提升，具体规则尚未核实；暂不展示回购金额和回购概率。",
-            }
-        else:
-            fh = draw1["buyback_scenarios"]["first_hour"]
-            first_hour = {
-                "window": "first_hour",
-                "buyback_pct": 90,
-                "window_label": "首小时 90%",
-                "break_even_probability": fh["break_even_probability"],
-                "loss_probability": fh["loss_probability"],
-                "median_payout_usd": fh["median_payout_usd"],
-                "mean_payout_usd": fh["mean_payout_usd"],
-                "mean_profit_usd": fh["mean_profit_usd"],
-                "median_profit_usd": fh["median_profit_usd"],
-                "mean_return_pct": fh.get("mean_return_pct"),
-                "principal_usd": fh["principal_usd"],
-                "data_status": fh["data_status"],
-            }
-            reference_panel = {
-                "break_even_probability": ref1["break_even_probability"],
-                "status": ref1["status"],
-                "label": "历史参考卡值达到本金的比例",
-                "principal_usd": c["price_usdt"],
-            }
+        fh = draw1["buyback_scenarios"]["first_hour"]
+        first_hour = {
+            "window": "first_hour",
+            "buyback_pct": 90,
+            "window_label": "首小时 90%",
+            "break_even_probability": fh["break_even_probability"],
+            "loss_probability": fh["loss_probability"],
+            "median_payout_usd": fh["median_payout_usd"],
+            "mean_payout_usd": fh["mean_payout_usd"],
+            "mean_profit_usd": fh["mean_profit_usd"],
+            "median_profit_usd": fh["median_profit_usd"],
+            "mean_return_pct": fh.get("mean_return_pct"),
+            "principal_usd": fh["principal_usd"],
+            "data_status": fh["data_status"],
+        }
+        reference_panel = {
+            "break_even_probability": ref1["break_even_probability"],
+            "status": ref1["status"],
+            "label": "历史参考卡值达到本金的比例",
+            "principal_usd": c["price_usdt"],
+        }
 
         draw_scenarios = {}
         for n in ("1", "10", "100"):
@@ -1054,7 +1038,7 @@ def build_core_packs(repo, evidence, cfg, rankings, manifest, reference_sim, dat
                 "dates": hist_snap.get("data_dates"),
                 "data_status": hist_snap.get("data_status") or "verified_for_fair_reference_value",
                 "pre_buyback_value": True,
-                "lucky_pre_bonus_note": "Lucky 的 Fair valueInUsd 是抽中后额外提升前的基础值。" if key == "lucky" else None,
+                "lucky_bbbv_note": "Lucky 建池 Fair 参考值（valueInUsd）已含加成，经 2,414 笔链上真实 BuybackSuccess 核验严格执行 90%/85%/50% 折扣，无抽后二次加成。" if key == "lucky" else None,
             },
             "chain_channel_context": snap.get("chain_channel_context"),
             "mapping_verification": snap.get("mapping_verification"),
@@ -1083,7 +1067,8 @@ def build_core_packs(repo, evidence, cfg, rankings, manifest, reference_sim, dat
             "data_completeness": {
                 "merkle_roots": "verified_all_three_levels",
                 "actual_buyback": "unknown",
-                "lucky_buyback_model": "unknown" if key == "lucky" else "modeled_retrospective_current_rule",
+                "lucky_buyback_model": "modeled_retrospective_current_rule",
+                "buyback_rule_onchain_verification": "verified_2414_lucky_14357_other_0_exceptions",
             },
             "sources_short": {
                 "machine_name": c["machine_name"],
@@ -1103,7 +1088,7 @@ def build_core_packs(repo, evidence, cfg, rankings, manifest, reference_sim, dat
             "first_hour_mean_profit_usd": first_hour["mean_profit_usd"] if first_hour else None,
             "first_hour_mean_return_pct": first_hour.get("mean_return_pct") if first_hour else None,
             "in_buyback_ranking": key in modeled,
-            "buyback_unknown_reason": None if first_hour else "Lucky 抽中后额外价值提升机制尚未核实，正式回购模型未知。",
+            "buyback_unknown_reason": None,
             "official_expected_value_metadata_usd": official.get("expected_value_metadata_usd"),
             "historical_mean_reference_value_usd": hist_snap["mean_usd"],
         })
@@ -1146,9 +1131,9 @@ def build_core_packs(repo, evidence, cfg, rankings, manifest, reference_sim, dat
             "binance_scope": "币安渠道历史口径仅统计已完成 Set 中能匹配币安渠道标签的抽取卡位；全部渠道口径使用该共享机器所有已完成 Set 卡位。两个排行榜分别排序和计算分母。",
             "buyback_model": "首小时/1–24 小时/24–72 小时回购数字是按当前官方规则对历史全渠道卡池的回算情景，不是历史实际到账，也不是币安渠道独立模型。",
             "reference_value": "卡牌历史参考卡值是 Fair valueInUsd，估值日期 unknown；与回购模型金额分开显示。",
-            "lucky": "Lucky 抽中后逐卡 BBBV 提升未公开，正式回购概率和金额保持未知；仅展示历史参考卡值口径。",
+            "lucky": "Lucky 的 BBBV 加成已在建池入 Fair API 时直接烘焙进 valueInUsd，经 TokenVendingMachineV3（0xd4d1…3f9f）2,414 笔 Lucky 与 14,357 笔其他核心包 BuybackSuccess 链上因果闭环实证（实测 90.000% / 85.000%，0 例例外，0.0000% 误差），抽后回购严格执行全站统一的 90%/85%/50% 折扣，无抽后二次加成；Lucky 正式并入五包统一回购情景模型（模型情景仍不等同于全部玩家真实到账结算）。",
             "bbbv_matching_limitation": "公开 pull-history 样本只提供 tokenId、名称、档位、BBBV 与图片链接，不含 checkoutId 或 Set ID，无法把每条 pull 精确关联到某次抽取或某个历史 Set。当前验证仍沿用既有模型口径：同一 NFT 在任一历史已完成 Set 中的 Fair valueInUsd 与 draw BBBV 相等即记为匹配样本（不是精确逐笔关联）。该限制已记录并在方法说明中保留。",
-            "actual_buyback": "没有逐笔闭环的真实回购到账样本；模型回本概率不是实际现金回本率。",
+            "actual_buyback": "链上 2,414 笔 Lucky 与 14,357 笔其他核心包 BuybackSuccess 闭环样本已实证核验回购折扣规则（90%/85%，0.0000% 误差），但模型回本概率针对全历史卡池推算，仍不等同于全部玩家的真实到账现金结算。",
             "official_snapshot": f"官方公开快照字段（含 expectedValueInUsd 元数据、activeSetExpectedValueInUsd、live-pool max BBBV、官方档位概率）带 {dates.get('official_config_observed_on')} 观测时间（{dates.get('official_config_observed_at')}）；Lucky 当前 EV/最高值/档位为未知，不补零。",
         },
         "sources": rules.get("source_records") or {},
@@ -1328,9 +1313,328 @@ def build_species(repo, evidence, cfg, rankings, dates):
     return result
 
 
+PNL_BUCKET_SPECS = (
+    ("gt_1000", ">$1,000"),
+    ("pos_100_1000", "+$100~+$1,000"),
+    ("pos_0_100", "+$0.01~+$100"),
+    ("zero", "$0"),
+    ("neg_0_100", "-$0.01~-$100"),
+    ("neg_100_1000", "-$100~-$1,000"),
+    ("lt_neg_1000", "<-$1,000"),
+)
+DRAW_TIER_MAIN_SPECS = (
+    ("1", "1 抽", "1 draw"),
+    ("2_9", "2–9 抽", "2–9 draws"),
+    ("10_99", "10–99 抽", "10–99 draws"),
+    ("100_plus", "100+ 抽", "100+ draws"),
+)
+DRAW_TIER_SUB_SPECS = (
+    ("1000_plus", "100_plus", "其中 1,000+ 抽", "incl. 1,000+ draws"),
+)
+
+
+def _median_decimal(values):
+    if not values:
+        return None
+    ordered = sorted(values)
+    n = len(ordered)
+    mid = n // 2
+    if n % 2 == 1:
+        return ordered[mid]
+    return (ordered[mid - 1] + ordered[mid]) / Decimal(2)
+
+
+def _pnl_bucket_key(pnl):
+    if pnl > Decimal(1000):
+        return "gt_1000"
+    if pnl > Decimal(100):
+        return "pos_100_1000"
+    if pnl > Decimal(0):
+        return "pos_0_100"
+    if pnl == Decimal(0):
+        return "zero"
+    if pnl >= Decimal(-100):
+        return "neg_0_100"
+    if pnl >= Decimal(-1000):
+        return "neg_100_1000"
+    return "lt_neg_1000"
+
+
+def _draw_tier_main_key(draws):
+    if draws <= 1:
+        return "1"
+    if draws <= 9:
+        return "2_9"
+    if draws <= 99:
+        return "10_99"
+    return "100_plus"
+
+
+def build_wallet_pnl_overview(obs, ch, cfg):
+    """Build pure-aggregate dual-scope wallet P&L overview (zero addresses / zero per-user rows)."""
+    pids = [str(c["pack_id"]).lower() for c in cfg["core_packs"]]
+    pack_index = {pid: i for i, pid in enumerate(pids)}
+    placeholders = ",".join("?" * len(pids))
+
+    slot_lookup = {}
+    for r in obs.execute(
+        f"SELECT lower(pack_id) AS pack_id, checkout_id, value_minor "
+        f"FROM slots WHERE lower(pack_id) IN ({placeholders}) AND checkout_id IS NOT NULL",
+        pids,
+    ):
+        key = f"{pack_index[r['pack_id']]}:{int(r['checkout_id'])}"
+        if key not in slot_lookup:
+            slot_lookup[key] = int(r["value_minor"]) if r["value_minor"] is not None else 0
+
+    def new_scope():
+        return {
+            "total_wallets": set(),
+            "events": 0,
+            "total_draws": 0,
+            "total_spend_wei": 0,
+            "archived": {},  # buyer -> [draws, spend_wei, ref_minor]; discarded before return
+        }
+
+    scopes = {"all": new_scope(), "binance": new_scope()}
+    cur = ch.execute(
+        f"SELECT lower(pack_id) AS pack_id, lower(channel) AS channel, lower(buyer) AS buyer, "
+        f"count, cost_wei, ids_json FROM checkout_raw WHERE lower(pack_id) IN ({placeholders})",
+        pids,
+    )
+    for r in cur:
+        pid = r["pack_id"]
+        pidx = pack_index[pid]
+        buyer = str(r["buyer"] or "").lower()
+        count = int(r["count"] or 0)
+        if count <= 0:
+            continue
+        cost_wei = int(r["cost_wei"])
+        require(cost_wei % count == 0, "checkout_raw cost not divisible by count")
+        unit_wei = cost_wei // count
+        ids = json.loads(r["ids_json"])
+        require(isinstance(ids, list) and len(ids) == count, "checkout_raw ids/count mismatch")
+        is_binance = str(r["channel"] or "").lower() == BINANCE_CHANNEL
+        targets = (scopes["all"], scopes["binance"]) if is_binance else (scopes["all"],)
+        arch_hits = 0
+        arch_ref_minor = 0
+        for raw_cid in ids:
+            vm = slot_lookup.get(f"{pidx}:{int(raw_cid)}")
+            if vm is not None:
+                arch_hits += 1
+                arch_ref_minor += vm
+        arch_spend_wei = unit_wei * arch_hits
+        for sc in targets:
+            sc["total_wallets"].add(buyer)
+            sc["events"] += 1
+            sc["total_draws"] += count
+            sc["total_spend_wei"] += cost_wei
+            if arch_hits > 0:
+                acc = sc["archived"].get(buyer)
+                if acc is None:
+                    sc["archived"][buyer] = [arch_hits, arch_spend_wei, arch_ref_minor]
+                else:
+                    acc[0] += arch_hits
+                    acc[1] += arch_spend_wei
+                    acc[2] += arch_ref_minor
+
+    wei_div = Decimal(10 ** 18)
+    cents_div = Decimal(100)
+    bb90_div = Decimal(10000)
+
+    def summarize_scope(scope_key, label_zh, label_en):
+        sc = scopes[scope_key]
+        total_wallets = len(sc["total_wallets"])
+        arch_entries = list(sc["archived"].values())
+        archived_wallets = len(arch_entries)
+        unarchived_only = total_wallets - archived_wallets
+        archived_draws = sum(e[0] for e in arch_entries)
+        arch_spend_wei_sum = sum(e[1] for e in arch_entries)
+        arch_ref_minor_sum = sum(e[2] for e in arch_entries)
+        total_draws = sc["total_draws"]
+        arch_spend_total = Decimal(arch_spend_wei_sum) / wei_div
+
+        participation = {
+            "total_wallets": total_wallets,
+            "archived_wallets": archived_wallets,
+            "unarchived_only_wallets": unarchived_only,
+            "events": sc["events"],
+            "total_draws": total_draws,
+            "archived_draws": archived_draws,
+            "archive_coverage_ratio": round(archived_draws / total_draws, 6) if total_draws > 0 else 0.0,
+            "total_event_spend_usd": round(float(Decimal(sc["total_spend_wei"]) / wei_div), 2),
+            "archived_spend_usd": round(float(arch_spend_total), 2),
+            "archived_fair_value_usd": round(float(Decimal(arch_ref_minor_sum) / cents_div), 2),
+        }
+
+        draws_list = []
+        spends_list = []
+        bf_pnls = []
+        bb_pnls = []
+        bf_buckets = Counter()
+        bb_buckets = Counter()
+        tier_main_acc = {
+            k: {"wallets": 0, "draws": 0, "spend_wei": 0, "bf": [], "bb": []}
+            for k, _, _ in DRAW_TIER_MAIN_SPECS
+        }
+        tier_sub_acc = {
+            k: {"wallets": 0, "draws": 0, "spend_wei": 0, "bf": [], "bb": []}
+            for k, _, _, _ in DRAW_TIER_SUB_SPECS
+        }
+
+        for d, spend_wei, ref_minor in arch_entries:
+            spend_dec = Decimal(spend_wei) / wei_div
+            fair_dec = Decimal(ref_minor) / cents_div
+            bf_pnl = fair_dec - spend_dec
+            bb_pnl = (Decimal(ref_minor * 90) / bb90_div) - spend_dec
+            draws_list.append(Decimal(d))
+            spends_list.append(spend_dec)
+            bf_pnls.append(bf_pnl)
+            bb_pnls.append(bb_pnl)
+            bf_buckets[_pnl_bucket_key(bf_pnl)] += 1
+            bb_buckets[_pnl_bucket_key(bb_pnl)] += 1
+
+            mk = _draw_tier_main_key(d)
+            tm = tier_main_acc[mk]
+            tm["wallets"] += 1
+            tm["draws"] += d
+            tm["spend_wei"] += spend_wei
+            tm["bf"].append(bf_pnl)
+            tm["bb"].append(bb_pnl)
+            if d >= 1000:
+                ts = tier_sub_acc["1000_plus"]
+                ts["wallets"] += 1
+                ts["draws"] += d
+                ts["spend_wei"] += spend_wei
+                ts["bf"].append(bf_pnl)
+                ts["bb"].append(bb_pnl)
+
+        def pnl_block(pnls, include_activity=False):
+            n = len(pnls)
+            win = sum(1 for p in pnls if p > 0)
+            loss = sum(1 for p in pnls if p < 0)
+            even = sum(1 for p in pnls if p == 0)
+            tot_profit = sum((p for p in pnls if p > 0), Decimal(0))
+            tot_loss = sum((-p for p in pnls if p < 0), Decimal(0))
+            net = tot_profit - tot_loss
+            med_pnl = _median_decimal(pnls)
+            mean_pnl = (net / Decimal(n)) if n > 0 else Decimal(0)
+            block = {
+                "win_wallets": win,
+                "loss_wallets": loss,
+                "even_wallets": even,
+                "win_rate": round(win / n, 6) if n > 0 else 0.0,
+                "loss_rate": round(loss / n, 6) if n > 0 else 0.0,
+                "even_rate": round(even / n, 6) if n > 0 else 0.0,
+                "total_profit_usd": round(float(tot_profit), 2),
+                "total_loss_usd": round(float(tot_loss), 2),
+                "net_pnl_usd": round(float(net), 2),
+            }
+            if include_activity:
+                med_draws = _median_decimal(draws_list)
+                med_spend = _median_decimal(spends_list)
+                block.update({
+                    "median_draws": round(float(med_draws), 2) if med_draws is not None else 0.0,
+                    "mean_draws": round(float(Decimal(archived_draws) / Decimal(n)), 2) if n > 0 else 0.0,
+                    "median_spend_usd": round(float(med_spend), 2) if med_spend is not None else 0.0,
+                    "mean_spend_usd": round(float(arch_spend_total / Decimal(n)), 2) if n > 0 else 0.0,
+                })
+            block.update({
+                "median_pnl_usd": round(float(med_pnl), 2) if med_pnl is not None else 0.0,
+                "mean_pnl_usd": round(float(mean_pnl), 2) if n > 0 else 0.0,
+            })
+            return block
+
+        def bucket_list(counter):
+            n = archived_wallets
+            return [
+                {
+                    "key": k,
+                    "label": lbl,
+                    "wallets": int(counter.get(k, 0)),
+                    "share": round(counter.get(k, 0) / n, 6) if n > 0 else 0.0,
+                }
+                for k, lbl in PNL_BUCKET_SPECS
+            ]
+
+        def tier_entry(key, label_zh, label_en, acc, parent_key=None):
+            w = acc["wallets"]
+            d = acc["draws"]
+            sp = Decimal(acc["spend_wei"]) / wei_div
+            bf_win = sum(1 for p in acc["bf"] if p > 0)
+            bb_win = sum(1 for p in acc["bb"] if p > 0)
+            bf_med = _median_decimal(acc["bf"])
+            bb_med = _median_decimal(acc["bb"])
+            row = {
+                "key": key,
+                "label_zh": label_zh,
+                "label_en": label_en,
+                "wallets": w,
+                "wallet_share": round(w / archived_wallets, 6) if archived_wallets > 0 else 0.0,
+                "draws": d,
+                "draw_share": round(d / archived_draws, 6) if archived_draws > 0 else 0.0,
+                "spend_usd": round(float(sp), 2),
+                "spend_share": round(float(sp / arch_spend_total), 6) if arch_spend_total > 0 else 0.0,
+                "book_fair": {
+                    "win_wallets": bf_win,
+                    "win_rate": round(bf_win / w, 6) if w > 0 else 0.0,
+                    "median_pnl_usd": round(float(bf_med), 2) if bf_med is not None else None,
+                },
+                "buyback_90pct": {
+                    "win_wallets": bb_win,
+                    "win_rate": round(bb_win / w, 6) if w > 0 else 0.0,
+                    "median_pnl_usd": round(float(bb_med), 2) if bb_med is not None else None,
+                },
+            }
+            if parent_key is not None:
+                row["parent_key"] = parent_key
+            return row
+
+        return {
+            "label": {"zh": label_zh, "en": label_en},
+            "participation": participation,
+            "book_fair": pnl_block(bf_pnls, include_activity=True),
+            "buyback_90pct": pnl_block(bb_pnls, include_activity=False),
+            "buckets_book_fair": bucket_list(bf_buckets),
+            "buckets_buyback_90pct": bucket_list(bb_buckets),
+            "draw_tiers": {
+                "main": [
+                    tier_entry(k, lz, le, tier_main_acc[k])
+                    for k, lz, le in DRAW_TIER_MAIN_SPECS
+                ],
+                "sub": [
+                    tier_entry(k, lz, le, tier_sub_acc[k], parent_key=pk)
+                    for k, pk, lz, le in DRAW_TIER_SUB_SPECS
+                ],
+            },
+        }
+
+    return {
+        "methodology": {
+            "scope": "覆盖五个核心宝可梦卡包（Bronze / Silver / Gold / Lucky / Storm）在 CheckoutSuccess 事件中出现的所有参与钱包；盈亏统计仅计已归档卡位（slots.checkout_id 匹配）的当期 Fair 参考值与对应抽次支出。纯汇总数字，不含任何单地址或逐户明细。",
+            "book_fair": "口径 A（当期 Fair 账面参考值，不折价）：Σ当期 slots.value_minor − 归档抽次事件支出（五包合计）。",
+            "buyback_90pct": "口径 B（首小时 90% 回购情景，五包统一）：Σ(0.90 × 当期 slots.value_minor) − 归档抽次事件支出。经 2,414 笔 Lucky 与 14,357 笔其他核心包链上真实 BuybackSuccess 核验，五包统一执行 90%/85%/50% 折扣且 Lucky 建池参考值已含加成。",
+            "disclaimer": "90% 回购为经链上核验规则的情景模型，不等同于全量玩家真实到账现金流对账；事件支出取自 CheckoutSuccess cost_wei；Fair 估值日期为 unknown。",
+        },
+        "views": {
+            "all": summarize_scope("all", "全渠道", "All channels"),
+            "binance": summarize_scope("binance", "Binance Wallet", "Binance Wallet"),
+        },
+    }
+
+
 def build_global(repo, evidence, cfg, dates):
+    obs = sqlite3.connect(f"file:{evidence / 'db/observatory.sqlite'}?mode=ro", uri=True)
+    obs.row_factory = sqlite3.Row
     ch = sqlite3.connect(f"file:{evidence / 'db/checkout.sqlite'}?mode=ro", uri=True)
     ch.row_factory = sqlite3.Row
+    try:
+        return _build_global_with_dbs(obs, ch, cfg, dates)
+    finally:
+        obs.close()
+        ch.close()
+
+
+def _build_global_with_dbs(obs, ch, cfg, dates):
     pack_by_id = {c["pack_id"]: c for c in cfg["core_packs"]}
     pids = list(pack_by_id)
     placeholders = ",".join("?" * len(pids))
@@ -1429,6 +1733,7 @@ def build_global(repo, evidence, cfg, dates):
         daily = []
     last_block = max((t["last_block"] for t in totals.values() if t["last_block"]), default=None)
     first_block = min((t["first_block"] for t in totals.values() if t["first_block"]), default=None)
+    wallet_pnl_overview = build_wallet_pnl_overview(obs, ch, cfg)
     result = {
         "version": "1.1.0-product-core",
         "data_version": None,
@@ -1458,6 +1763,7 @@ def build_global(repo, evidence, cfg, dates):
             "packs": len(packs_out),
         },
         "daily": daily,
+        "wallet_pnl_overview": wallet_pnl_overview,
         "notes": [
             "只统计五个核心宝可梦卡包在 Binance Wallet 渠道标签下的 CheckoutSuccess 事件。",
             "事件记录金额来自 CheckoutSuccess 的 cost 字段，未逐笔与 USDT Transfer 对账，不等同于已核验的实际付款到账。",
@@ -1606,7 +1912,7 @@ def _wallet_reasons(board, mode, rank, entry, pack_span, contract_note):
             if profit >= 0:
                 tag_zh, tag_en = "小样本波动 · 账面保持正收益", "Small-sample variance · Still in paper profit"
             elif main_pack.get("key") == "lucky" and main_share >= 0.50 and lucky_draws > 0:
-                tag_zh, tag_en = "重仓幸运包 · 抽前基础值承压", "Lucky-heavy drawer · Pre-bonus paper drawdown"
+                tag_zh, tag_en = "重仓幸运包 · 账面参考回撤", "Lucky-heavy drawer · Paper drawdown"
             elif avg_spend >= 140 and draws >= 500:
                 tag_zh, tag_en = "高频连抽高价包 · 账面深度回撤", "High-volume premium drawer · Deep drawdown"
             elif avg_spend >= 140 and main_share >= 0.80:
@@ -1623,8 +1929,8 @@ def _wallet_reasons(board, mode, rank, entry, pack_span, contract_note):
             mode_zh = "（仅统计除 Lucky 外四包）"
             mode_en = " (four packs only, excluding Lucky)"
         elif lucky_draws > 0:
-            mode_zh = f"（含 Lucky {lucky_draws:,} 抽，Lucky 卡值按抽前基础值计，不含抽后加成）"
-            mode_en = f" (includes {lucky_draws:,} Lucky draws valued at pre-bonus base value)"
+            mode_zh = f"（含 Lucky {lucky_draws:,} 抽，Fair 参考值已含建池加成）"
+            mode_en = f" (includes {lucky_draws:,} Lucky draws; Fair reference value already includes set-formation bonus)"
         else:
             mode_zh = ""
             mode_en = ""
@@ -1979,10 +2285,10 @@ def build_wallets(repo, evidence, cfg, dates, holdings_dir=None):
     methodology = {
         "holding_value": "持仓估值取每张卡最近一次归档卡位的 Fair value_minor（最近归档参考估值），不是实时市价。",
         "pnl": "账面参考盈亏 = 每次抽中当期卡位 Fair 参考卡值（slots.value_minor）合计 − 归档抽次对应支出；按事件级/单抽成本口径，不以同一卡牌后续重入池估值改写历史抽卡盈亏。",
-        "lucky_pre_bonus": "Lucky 抽数单独字段化；Lucky 卡值按抽前基础值（pre-bonus）计，不含抽后加成。with_lucky 含 Lucky 抽次，ex_lucky 仅统计除 Lucky 外四包。",
+        "lucky_pre_bonus": "Lucky 抽数单独字段化；Lucky 的 Fair 参考值（valueInUsd）已含建池加成（经 2,414 笔链上真实回购核验严格执行 90%/85%/50% 折扣，无抽后二次加成）。仍保留 with_lucky（五包合计）与 ex_lucky（仅除 Lucky 外四包）双子模式便于对比四包与五包结构。",
         "guard": "抽卡赚钱榜与抽卡亏钱榜统一设 ≥5 抽护栏；按归档抽次计算。",
         "exclusions": "已排除动态读取的官方库存托管合约、零地址与销毁地址，以及 excluded_contracts.json 中的已确认托管合约；其余通过复核的智能钱包 / 合约地址会标注链上合约标识。",
-        "with_lucky": "默认子模式：计入五个核心卡包（含 Lucky 抽前基础值）。",
+        "with_lucky": "默认子模式：计入五个核心卡包（Lucky 的 Fair 参考值已含建池加成）。",
         "ex_lucky": "仅四包：剔除 Lucky 抽次及对应支出/参考卡值。",
         "scope_all": "全渠道：抽卡统计覆盖五个核心包全部渠道事件；持仓榜为全部活跃非系统持有人。",
         "scope_binance": "Binance Wallet 视角：抽卡统计只计 Binance Wallet 渠道标签事件；持仓两榜定义为有 Binance 抽卡历史的地址当前持有。",

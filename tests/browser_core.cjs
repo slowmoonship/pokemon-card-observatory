@@ -95,7 +95,7 @@ async function main() {
           await page.goto(`${base}/?view=pack&lang=${lang}&pack=${key}`);
           await page.waitForSelector("h1");
           assert.equal(await page.locator("h1").innerText(), lang === "zh" ? "卡包统计" : "Pack Stats", tag);
-          assert.equal(await page.locator("#core-nav a").count(), 3, tag);
+          assert.equal(await page.locator("#core-nav a").count(), 4, tag);
           assert.equal(await page.locator("#core-nav a[aria-current=page]").count(), 1, tag);
           assert.deepEqual(await page.locator(".pack-chip .pack-name").allTextContents(), PACKS.map(p => p[1]), tag);
           assert.deepEqual(await page.locator(".pack-chip .pack-price").allTextContents(), PACKS.map(p => p[2]), tag);
@@ -114,16 +114,14 @@ async function main() {
           const keyMetrics = await page.locator("#return-panel .key-metrics dd").allTextContents();
           assert.equal(keyMetrics.length, 3, tag);
           assert(keyMetrics.every(v => v.trim() && !/^—$/.test(v.trim())), `${tag} blank metric ${keyMetrics}`);
+          const fh = await page.locator("#return-panel").innerText();
+          assert.match(fh, lang === "zh" ? /首小时回购回本概率/ : /First-hour buyback break-even probability/, tag);
+          assert.match(fh, lang === "zh" ? /不代表实际到账/ : /not (the amount you will actually receive|actual payouts)/, tag);
+          assert.match(fh, lang === "zh" ? /全渠道历史卡池模型/ : /all-channel historical-pool model/, tag);
           if (key === "lucky") {
-            assert.match(await page.locator("#return-panel").innerText(), lang === "zh" ? /尚未核实/ : /not yet verified/i);
-            assert.equal(await page.locator("#return-panel").innerText().then(t => /首小时回购回本概率|First-hour buyback break-even probability/.test(t)), false);
-          } else {
-            const fh = await page.locator("#return-panel").innerText();
-            assert.match(fh, lang === "zh" ? /首小时回购回本概率/ : /First-hour buyback break-even probability/, tag);
-            assert.match(fh, lang === "zh" ? /不代表实际到账/ : /not the amount you will actually receive/, tag);
-            assert.match(fh, lang === "zh" ? /全渠道历史卡池模型/ : /all-channel historical-pool model/, tag);
+            assert.match(fh, /2,414/, tag);
           }
-          // Comparison table has all five packs; Lucky has no buyback ranking.
+          // Comparison table has all five packs, all included in buyback comparison.
           const compare = await page.locator("#compare").innerText();
           assert.match(compare, /Lucky/);
           assert.equal(await page.locator("#compare tbody tr").count(), 5, tag);
@@ -131,8 +129,7 @@ async function main() {
           assert.match(compare, lang === "zh" ? /首小时平均收益率/ : /First-hour average return/, tag);
           assert.equal(await page.locator("#compare .rank-badge").count(), 0, tag);
           assert.equal(/#[1-4]\b/.test(await page.locator("#compare tbody").innerText()), false, `${tag} rank marker still present`);
-          assert.match(compare, lang === "zh" ? /首小时平均收益率 = 平均盈亏/ : /First-hour average return = average P&L/, tag);
-          if (key === "lucky") assert.match(compare, lang === "zh" ? /不展示回购概率|未核实/ : /not shown|unverified/i, tag);
+          assert.match(compare, lang === "zh" ? /首小时平均收益率 = 平均盈亏/ : /First-hour average return = (unrounded )?average P&L/, tag);
           // Complementary ratio labels must always add up to 100.00%, never 100.01%.
           const ratioPairs = await page.locator(".ratio-labels").evaluateAll(els => els.map(el => [...el.querySelectorAll("b")].map(b => parseFloat(b.innerText.replace(/[^0-9.]/g, "")))));
           for (const pair of ratioPairs) {
@@ -228,11 +225,11 @@ async function main() {
           assert.ok(drawText.includes(goldSetLabel), `${lang} gold 100-draw scope ${goldSetLabel} missing`);
           assert.match(drawText, lang === "zh" ? /研究情景/ : /research only/);
           assert.equal(await page.locator("#draw-study .metric-grid dd").count(), 4);
-          // Lucky multi-draw offers reference-value simulation only.
+          // Lucky multi-draw now offers unified draw-count and buyback-window controls.
           await page.goto(`${base}/?view=pack&lang=${lang}&pack=lucky&draws=10`);
           await page.waitForSelector("#draw-study");
-          assert.equal(await page.locator("#draw-study .pill-group").count(), 1);
-          assert.equal(await page.locator("#draw-study .pill-group a").count(), 3);
+          assert.equal(await page.locator("#draw-study .pill-group").count(), 2);
+          assert.equal(await page.locator("#draw-study .pill-group a").count(), 6);
           // Secondary high/low starts with TOP 5 and expands to TOP 10.
           await page.goto(`${base}/?view=pack&lang=${lang}&pack=bronze`);
           await page.waitForSelector("h1");
