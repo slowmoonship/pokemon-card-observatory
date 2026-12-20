@@ -1,7 +1,7 @@
 {
  "schema_version": "1.0",
- "data_version": "v1.1.0-9fd02671fe595fbb",
- "generated_at": "2026-12-19T12:47:15+00:00",
+ "data_version": "v1.1.0-4b5ca758ad92e1a8",
+ "generated_at": "2026-12-20T03:59:50+00:00",
  "policy": "Real Fair graded-slab renders from the same slot/title/grade identity, plus four official public pack assets and one local generic Lucky icon. Hashes bind every browser asset to this state.",
  "images": [
   {
@@ -2809,6 +2809,29 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6190745071/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
+   "key": "gc_d8615d356a3b4d06",
+   "path": "assets/cards/gc_d8615d356a3b4d06.jpg",
+   "sha256": "97f948692756ecc4951736e24c84c7a3aa9f3491714033c1c91b0d0083a964be",
+   "bytes": 15378,
+   "graded_card_key": "gc_d8615d356a3b4d06",
+   "pack_key": "storm",
+   "identity_checks": {
+    "title_from_same_fair_slot": "PSA 10 Gem Mint 2025 Pokémon PFL-Phantasmal Flames #102 Paldean Wooper",
+    "card_name_en": "Paldean Wooper",
+    "issuer": "PSA",
+    "grade": 10.0,
+    "grade_label": "Gem Mint",
+    "year": 2025,
+    "language": "en",
+    "series": "PFL-Phantasmal Flames",
+    "card_number": "102",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": true
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA141492154/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",

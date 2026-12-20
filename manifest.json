@@ -1,22 +1,22 @@
 {
  "schema_version": "1.0",
  "component": "core-five-packs-public-state",
- "generated_at": "2026-12-19T12:47:52+00:00",
- "data_version": "v1.1.0-9fd02671fe595fbb",
+ "generated_at": "2026-12-20T04:00:22+00:00",
+ "data_version": "v1.1.0-4b5ca758ad92e1a8",
  "dates": {
-  "chain_event_covered_through_block": 140258764,
-  "chain_event_covered_through_day": "2026-12-19",
-  "completed_sets_archived_at": "2026-12-19T12:41:37+00:00",
-  "completed_sets_archived_on": "2026-12-19",
+  "chain_event_covered_through_block": 140380318,
+  "chain_event_covered_through_day": "2026-12-20",
+  "completed_sets_archived_at": "2026-12-20T03:53:29+00:00",
+  "completed_sets_archived_on": "2026-12-20",
   "completed_sets_latest_draw_day": "2026-12-19",
-  "fair_snapshot_collected_on": "2026-12-19",
-  "official_config_observed_on": "2026-12-19",
-  "official_config_observed_at": "2026-12-19T12:41:40+00:00",
-  "aggregate_generated_at": "2026-12-19T12:47:15+00:00",
+  "fair_snapshot_collected_on": "2026-12-20",
+  "official_config_observed_on": "2026-12-20",
+  "official_config_observed_at": "2026-12-20T03:53:47+00:00",
+  "aggregate_generated_at": "2026-12-20T03:59:50+00:00",
   "site_published_at": null,
   "site_published_at_note": "Set only when a site build/deployment record is published; candidate state does not claim publication.",
   "valuation_date": "unknown",
-  "data_observed_on": "2026-12-19"
+  "data_observed_on": "2026-12-20"
  },
  "publication_status": "candidate_not_deployed",
  "files": [
@@ -631,6 +631,11 @@
    "bytes": 15295
   },
   {
+   "path": "assets/cards/gc_d8615d356a3b4d06.jpg",
+   "sha256": "97f948692756ecc4951736e24c84c7a3aa9f3491714033c1c91b0d0083a964be",
+   "bytes": 15378
+  },
+  {
    "path": "assets/cards/gc_d9cf9ea599455623.jpg",
    "sha256": "779b975d536e9a8eeda9f4807ccd991c3e8c7338094c2ef2e0913eb8b3d50694",
    "bytes": 16583
@@ -772,28 +777,28 @@
   },
   {
    "path": "core-global.json",
-   "sha256": "c9c5c802992d7bf89e7cb9fac621011e74bf2f1ebc6ecce4814944b6f22711ba",
-   "bytes": 22015
+   "sha256": "984dc75f5ef3934c09e62f1ba09d27241b8fb060dc2a8f17c0f627579a5889f0",
+   "bytes": 22182
   },
   {
    "path": "core-packs.json",
-   "sha256": "1ad116692ccbec03d747cc513cce0539973d0d04321f1647e3e136d1d485c42b",
-   "bytes": 470571
+   "sha256": "6e443cdff42d32184106c9f2d0ee5d717e5a10e0001da1fec5af37020e9e0764",
+   "bytes": 470423
   },
   {
    "path": "core-species.json",
-   "sha256": "99d46ed750c8d8cdd67c42f5823e6d12e5c8b421abe63c15816acf99024e42d7",
-   "bytes": 2489861
+   "sha256": "a303649f3afbe1d69ad6233cdf797818ce3aa1b162f3433125354ec9b43579ff",
+   "bytes": 2497643
   },
   {
    "path": "core-wallets.json",
-   "sha256": "88f5e5b5f3ba349cdd79479d8f6f67e5d5a6adf168e42bbd69f4488739062ed6",
-   "bytes": 190882
+   "sha256": "5eb81231182de99edb4cb1849489315c382344d36c02fae333a73a0492af21fe",
+   "bytes": 190873
   },
   {
    "path": "image-index.json",
-   "sha256": "4f90bca3e5f23e27b922574492c0a82bfb95062e601fa21ff547dff5c72576ad",
-   "bytes": 124978
+   "sha256": "449f57b08e8b515141c15185d7ad7f63319b2abe3bb6fe8ac07caa1499cdd61a",
+   "bytes": 125831
   }
  ],
  "resources": [
@@ -3605,6 +3610,29 @@
   },
   {
    "kind": "card_image",
+   "key": "gc_d8615d356a3b4d06",
+   "path": "assets/cards/gc_d8615d356a3b4d06.jpg",
+   "sha256": "97f948692756ecc4951736e24c84c7a3aa9f3491714033c1c91b0d0083a964be",
+   "bytes": 15378,
+   "graded_card_key": "gc_d8615d356a3b4d06",
+   "pack_key": "storm",
+   "identity_checks": {
+    "title_from_same_fair_slot": "PSA 10 Gem Mint 2025 Pokémon PFL-Phantasmal Flames #102 Paldean Wooper",
+    "card_name_en": "Paldean Wooper",
+    "issuer": "PSA",
+    "grade": 10.0,
+    "grade_label": "Gem Mint",
+    "year": 2025,
+    "language": "en",
+    "series": "PFL-Phantasmal Flames",
+    "card_number": "102",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": true
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA141492154/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
    "key": "gc_d9cf9ea599455623",
    "path": "assets/cards/gc_d9cf9ea599455623.jpg",
    "sha256": "779b975d536e9a8eeda9f4807ccd991c3e8c7338094c2ef2e0913eb8b3d50694",
@@ -4179,9 +4207,9 @@
   }
  ],
  "totals": {
-  "files": 156,
-  "bytes": 6800618,
-  "card_images": 145,
+  "files": 157,
+  "bytes": 6824641,
+  "card_images": 146,
   "pack_images": 5
  },
  "public_field_validation": {
