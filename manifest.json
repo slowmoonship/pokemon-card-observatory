@@ -1,22 +1,22 @@
 {
  "schema_version": "1.0",
  "component": "core-five-packs-public-state",
- "generated_at": "2026-12-20T04:00:22+00:00",
- "data_version": "v1.1.0-4b5ca758ad92e1a8",
+ "generated_at": "2026-12-21T01:07:17+00:00",
+ "data_version": "v1.1.0-e09cb0bcb79309f0",
  "dates": {
-  "chain_event_covered_through_block": 140380318,
-  "chain_event_covered_through_day": "2026-12-20",
-  "completed_sets_archived_at": "2026-12-20T03:53:29+00:00",
-  "completed_sets_archived_on": "2026-12-20",
-  "completed_sets_latest_draw_day": "2026-12-19",
-  "fair_snapshot_collected_on": "2026-12-20",
-  "official_config_observed_on": "2026-12-20",
-  "official_config_observed_at": "2026-12-20T03:53:47+00:00",
-  "aggregate_generated_at": "2026-12-20T03:59:50+00:00",
+  "chain_event_covered_through_block": 140549138,
+  "chain_event_covered_through_day": "2026-12-21",
+  "completed_sets_archived_at": "2026-12-21T01:00:13+00:00",
+  "completed_sets_archived_on": "2026-12-21",
+  "completed_sets_latest_draw_day": "2026-12-20",
+  "fair_snapshot_collected_on": "2026-12-21",
+  "official_config_observed_on": "2026-12-21",
+  "official_config_observed_at": "2026-12-21T01:00:33+00:00",
+  "aggregate_generated_at": "2026-12-21T01:06:45+00:00",
   "site_published_at": null,
   "site_published_at_note": "Set only when a site build/deployment record is published; candidate state does not claim publication.",
   "valuation_date": "unknown",
-  "data_observed_on": "2026-12-20"
+  "data_observed_on": "2026-12-21"
  },
  "publication_status": "candidate_not_deployed",
  "files": [
@@ -777,27 +777,27 @@
   },
   {
    "path": "core-global.json",
-   "sha256": "984dc75f5ef3934c09e62f1ba09d27241b8fb060dc2a8f17c0f627579a5889f0",
-   "bytes": 22182
+   "sha256": "494f9fc1bbe21df082eb81f7dbdf8d6db5df89b95ca6cc577b2a7affd9ac0271",
+   "bytes": 22342
   },
   {
    "path": "core-packs.json",
-   "sha256": "6e443cdff42d32184106c9f2d0ee5d717e5a10e0001da1fec5af37020e9e0764",
-   "bytes": 470423
+   "sha256": "9c69b6f3af802f1b5fffcc8c7c2e94b73f0c588f60f08d5ea89576d8ec898c84",
+   "bytes": 470396
   },
   {
    "path": "core-species.json",
-   "sha256": "a303649f3afbe1d69ad6233cdf797818ce3aa1b162f3433125354ec9b43579ff",
-   "bytes": 2497643
+   "sha256": "d3bf5878669f1451cd83bb5feb74e00e48265cb36d49b21804afe2eae77d127c",
+   "bytes": 2514335
   },
   {
    "path": "core-wallets.json",
-   "sha256": "5eb81231182de99edb4cb1849489315c382344d36c02fae333a73a0492af21fe",
-   "bytes": 190873
+   "sha256": "4abe0e4cbc8d237f693dc800cbe04a9c3f45ee775edaa975e6c50252ead0f2b8",
+   "bytes": 190903
   },
   {
    "path": "image-index.json",
-   "sha256": "449f57b08e8b515141c15185d7ad7f63319b2abe3bb6fe8ac07caa1499cdd61a",
+   "sha256": "cf53072bebc480fef1c7b53d21215ecdb14d1e2953438e34a72fc34659476c5d",
    "bytes": 125831
   }
  ],
@@ -4208,7 +4208,7 @@
  ],
  "totals": {
   "files": 157,
-  "bytes": 6824641,
+  "bytes": 6841496,
   "card_images": 146,
   "pack_images": 5
  },
