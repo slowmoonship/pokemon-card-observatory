@@ -847,7 +847,7 @@
   "pending": [],
   "poll_started": 1796115042,
   "last_success": "2026-12-20T15:38:16Z",
-  "last_attempt": "2026-12-20T15:38:16Z",
-  "status": "checked",
-  "requests": 1
+  "last_attempt": "2026-12-21T08:11:52Z",
+  "status": "retained",
+  "requests": 2
 }
