@@ -1,22 +1,22 @@
 {
  "schema_version": "1.0",
  "component": "core-five-packs-public-state",
- "generated_at": "2026-12-21T01:07:17+00:00",
- "data_version": "v1.1.0-e09cb0bcb79309f0",
+ "generated_at": "2026-12-22T01:09:35+00:00",
+ "data_version": "v1.1.0-63e1e33bb8264af1",
  "dates": {
-  "chain_event_covered_through_block": 140549138,
-  "chain_event_covered_through_day": "2026-12-21",
-  "completed_sets_archived_at": "2026-12-21T01:00:13+00:00",
-  "completed_sets_archived_on": "2026-12-21",
-  "completed_sets_latest_draw_day": "2026-12-20",
-  "fair_snapshot_collected_on": "2026-12-21",
-  "official_config_observed_on": "2026-12-21",
-  "official_config_observed_at": "2026-12-21T01:00:33+00:00",
-  "aggregate_generated_at": "2026-12-21T01:06:45+00:00",
+  "chain_event_covered_through_block": 140741121,
+  "chain_event_covered_through_day": "2026-12-22",
+  "completed_sets_archived_at": "2026-12-22T01:00:48+00:00",
+  "completed_sets_archived_on": "2026-12-22",
+  "completed_sets_latest_draw_day": "2026-12-21",
+  "fair_snapshot_collected_on": "2026-12-22",
+  "official_config_observed_on": "2026-12-22",
+  "official_config_observed_at": "2026-12-22T01:01:42+00:00",
+  "aggregate_generated_at": "2026-12-22T01:08:58+00:00",
   "site_published_at": null,
   "site_published_at_note": "Set only when a site build/deployment record is published; candidate state does not claim publication.",
   "valuation_date": "unknown",
-  "data_observed_on": "2026-12-21"
+  "data_observed_on": "2026-12-22"
  },
  "publication_status": "candidate_not_deployed",
  "files": [
@@ -34,6 +34,11 @@
    "path": "assets/cards/gc_03538892e939698d.jpg",
    "sha256": "cf35430e4febe8994fc11866e9ec668df8501e4937a3464bf4441de09c7c35cd",
    "bytes": 16355
+  },
+  {
+   "path": "assets/cards/gc_05dff552de8d62d2.jpg",
+   "sha256": "edbc1a51202ab7daa2026b40e17f04ebeea2f385d913506130d54f02cfcc3ff0",
+   "bytes": 14786
   },
   {
    "path": "assets/cards/gc_05f94ea16e554731.jpg",
@@ -551,11 +556,6 @@
    "bytes": 15735
   },
   {
-   "path": "assets/cards/gc_b909019b70e227dd.jpg",
-   "sha256": "570b85b96e9b3bebf35611bc112d99265b1375bf8c6decfb7700181441fa19ee",
-   "bytes": 15332
-  },
-  {
    "path": "assets/cards/gc_bbdbe552ef741921.jpg",
    "sha256": "0fda3d5a1e997ce509daf5cf5ed0860fb75f39bfd0f3673d2461d377c6092171",
    "bytes": 15894
@@ -641,9 +641,9 @@
    "bytes": 16583
   },
   {
-   "path": "assets/cards/gc_d9ed96081927d9c6.jpg",
-   "sha256": "36300bc8935bc17b1ee074477dea5b562088fd2ca38cd310590efd61ba2a971b",
-   "bytes": 16364
+   "path": "assets/cards/gc_da8b79432bb9919d.jpg",
+   "sha256": "da9433fe0031c20fc42e928921e371ab6fd06a69770c0e34ea64df08f430ab28",
+   "bytes": 17166
   },
   {
    "path": "assets/cards/gc_da9fb44224a52627.jpg",
@@ -777,28 +777,28 @@
   },
   {
    "path": "core-global.json",
-   "sha256": "494f9fc1bbe21df082eb81f7dbdf8d6db5df89b95ca6cc577b2a7affd9ac0271",
-   "bytes": 22342
+   "sha256": "25d9eff95c1bf50e759acf3000c421637905f49116c55508c3f0dcd3d181a006",
+   "bytes": 22495
   },
   {
    "path": "core-packs.json",
-   "sha256": "9c69b6f3af802f1b5fffcc8c7c2e94b73f0c588f60f08d5ea89576d8ec898c84",
-   "bytes": 470396
+   "sha256": "c804dc36c407e99fec775879f7fa2d057a7fdf81586f4ec5e61e62e9912c149c",
+   "bytes": 470208
   },
   {
    "path": "core-species.json",
-   "sha256": "d3bf5878669f1451cd83bb5feb74e00e48265cb36d49b21804afe2eae77d127c",
-   "bytes": 2514335
+   "sha256": "ca886b07b7ca7708a996d20e13f5c36568e6035969083611faa22327aa991a54",
+   "bytes": 2525203
   },
   {
    "path": "core-wallets.json",
-   "sha256": "4abe0e4cbc8d237f693dc800cbe04a9c3f45ee775edaa975e6c50252ead0f2b8",
-   "bytes": 190903
+   "sha256": "4966e8419fe010426e73cd1818d46cf805dd358f96608dcc9f5acdba7ec71c22",
+   "bytes": 190905
   },
   {
    "path": "image-index.json",
-   "sha256": "cf53072bebc480fef1c7b53d21215ecdb14d1e2953438e34a72fc34659476c5d",
-   "bytes": 125831
+   "sha256": "6ed8e81f6614ef7e663353ded0423e417f9b3392def187b27fd9bd47bb7ad714",
+   "bytes": 125800
   }
  ],
  "resources": [
@@ -870,6 +870,29 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA140512001/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
+   "key": "gc_05dff552de8d62d2",
+   "path": "assets/cards/gc_05dff552de8d62d2.jpg",
+   "sha256": "edbc1a51202ab7daa2026b40e17f04ebeea2f385d913506130d54f02cfcc3ff0",
+   "bytes": 14786,
+   "graded_card_key": "gc_05dff552de8d62d2",
+   "pack_key": "bronze",
+   "identity_checks": {
+    "title_from_same_fair_slot": "PSA 8 NM-MT 2026 Pokémon TEF-Temporal Forces #051 Pikachu",
+    "card_name_en": "Pikachu",
+    "issuer": "PSA",
+    "grade": 8.0,
+    "grade_label": "NM-MT",
+    "year": 2026,
+    "language": "en",
+    "series": "TEF-Temporal Forces",
+    "card_number": "051",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA167425135/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
@@ -3242,29 +3265,6 @@
   },
   {
    "kind": "card_image",
-   "key": "gc_b909019b70e227dd",
-   "path": "assets/cards/gc_b909019b70e227dd.jpg",
-   "sha256": "570b85b96e9b3bebf35611bc112d99265b1375bf8c6decfb7700181441fa19ee",
-   "bytes": 15332,
-   "graded_card_key": "gc_b909019b70e227dd",
-   "pack_key": "bronze",
-   "identity_checks": {
-    "title_from_same_fair_slot": "PSA 10 Gem Mint 2023 Pokémon Japanese SV1S-Scarlet ex #49 Great Tusk ex",
-    "card_name_en": "Great Tusk ex",
-    "issuer": "PSA",
-    "grade": 10.0,
-    "grade_label": "Gem Mint",
-    "year": 2023,
-    "language": "ja",
-    "series": "SV1S-Scarlet ex",
-    "card_number": "49",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA84259998/nft_image_silver.jpg"
-  },
-  {
-   "kind": "card_image",
    "key": "gc_bbdbe552ef741921",
    "path": "assets/cards/gc_bbdbe552ef741921.jpg",
    "sha256": "0fda3d5a1e997ce509daf5cf5ed0860fb75f39bfd0f3673d2461d377c6092171",
@@ -3656,26 +3656,26 @@
   },
   {
    "kind": "card_image",
-   "key": "gc_d9ed96081927d9c6",
-   "path": "assets/cards/gc_d9ed96081927d9c6.jpg",
-   "sha256": "36300bc8935bc17b1ee074477dea5b562088fd2ca38cd310590efd61ba2a971b",
-   "bytes": 16364,
-   "graded_card_key": "gc_d9ed96081927d9c6",
+   "key": "gc_da8b79432bb9919d",
+   "path": "assets/cards/gc_da8b79432bb9919d.jpg",
+   "sha256": "da9433fe0031c20fc42e928921e371ab6fd06a69770c0e34ea64df08f430ab28",
+   "bytes": 17166,
+   "graded_card_key": "gc_da8b79432bb9919d",
    "pack_key": "bronze",
    "identity_checks": {
-    "title_from_same_fair_slot": "CGC 8.5 NM/Mint+ 2025 Pokémon Japanese M2A-Mega Dream ex #210 N's Zekrom",
-    "card_name_en": "N's Zekrom",
-    "issuer": "CGC",
-    "grade": 8.5,
-    "grade_label": "NM/Mint+",
+    "title_from_same_fair_slot": "PSA 9 Mint 2025 Pokémon Japanese M2A-Mega Dream ex #44 Pikachu ex",
+    "card_name_en": "Pikachu ex",
+    "issuer": "PSA",
+    "grade": 9.0,
+    "grade_label": "Mint",
     "year": 2025,
     "language": "ja",
     "series": "M2A-Mega Dream ex",
-    "card_number": "210",
+    "card_number": "44",
     "grade_identity_matches_ranking": true,
     "catalogue_edition_confirmed": false
    },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6182726192/nft_image_silver.jpg"
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA165331787/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
@@ -4208,7 +4208,7 @@
  ],
  "totals": {
   "files": 157,
-  "bytes": 6841496,
+  "bytes": 6852556,
   "card_images": 146,
   "pack_images": 5
  },
