@@ -849,7 +849,7 @@
   ],
   "poll_started": 1796115042,
   "last_success": "2026-12-27T08:49:08Z",
-  "last_attempt": "2026-12-27T08:49:08Z",
-  "status": "checked",
-  "requests": 3
+  "last_attempt": "2026-12-27T15:02:15Z",
+  "status": "retained",
+  "requests": 2
 }
