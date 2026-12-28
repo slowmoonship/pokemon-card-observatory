@@ -1,22 +1,22 @@
 {
  "schema_version": "1.0",
  "component": "core-five-packs-public-state",
- "generated_at": "2026-12-22T01:09:35+00:00",
- "data_version": "v1.1.0-63e1e33bb8264af1",
+ "generated_at": "2026-12-28T07:55:14+00:00",
+ "data_version": "v1.1.0-c8f535ebebab3132",
  "dates": {
-  "chain_event_covered_through_block": 140741121,
-  "chain_event_covered_through_day": "2026-12-22",
-  "completed_sets_archived_at": "2026-12-22T01:00:48+00:00",
-  "completed_sets_archived_on": "2026-12-22",
-  "completed_sets_latest_draw_day": "2026-12-21",
-  "fair_snapshot_collected_on": "2026-12-22",
-  "official_config_observed_on": "2026-12-22",
-  "official_config_observed_at": "2026-12-22T01:01:42+00:00",
-  "aggregate_generated_at": "2026-12-22T01:08:58+00:00",
+  "chain_event_covered_through_block": 141946750,
+  "chain_event_covered_through_day": "2026-12-28",
+  "completed_sets_archived_at": "2026-12-28T07:40:02+00:00",
+  "completed_sets_archived_on": "2026-12-28",
+  "completed_sets_latest_draw_day": "2026-12-28",
+  "fair_snapshot_collected_on": "2026-12-28",
+  "official_config_observed_on": "2026-12-28",
+  "official_config_observed_at": "2026-12-28T07:47:18+00:00",
+  "aggregate_generated_at": "2026-12-28T07:54:29+00:00",
   "site_published_at": null,
   "site_published_at_note": "Set only when a site build/deployment record is published; candidate state does not claim publication.",
   "valuation_date": "unknown",
-  "data_observed_on": "2026-12-22"
+  "data_observed_on": "2026-12-28"
  },
  "publication_status": "candidate_not_deployed",
  "files": [
@@ -24,6 +24,11 @@
    "path": "assets/cards/gc_00f64af5406ded19.jpg",
    "sha256": "f27f6e6598b67b493db035678e1b9b47a6b1401780cf85716b668ce54898f5a3",
    "bytes": 15519
+  },
+  {
+   "path": "assets/cards/gc_01fd5d004dc161e0.jpg",
+   "sha256": "61d3bc66b723bc1a8c8cda68f0fd5c1c0f4495411e2d0c503497487230ce4c4e",
+   "bytes": 19456
   },
   {
    "path": "assets/cards/gc_034688170fcf6737.jpg",
@@ -34,11 +39,6 @@
    "path": "assets/cards/gc_03538892e939698d.jpg",
    "sha256": "cf35430e4febe8994fc11866e9ec668df8501e4937a3464bf4441de09c7c35cd",
    "bytes": 16355
-  },
-  {
-   "path": "assets/cards/gc_05dff552de8d62d2.jpg",
-   "sha256": "edbc1a51202ab7daa2026b40e17f04ebeea2f385d913506130d54f02cfcc3ff0",
-   "bytes": 14786
   },
   {
    "path": "assets/cards/gc_05f94ea16e554731.jpg",
@@ -59,6 +59,11 @@
    "path": "assets/cards/gc_0a24116337c8b7da.jpg",
    "sha256": "b2c66e44ad149465ba600bff79064b960e1fa8f01d28679ec0e626794d65ed32",
    "bytes": 17732
+  },
+  {
+   "path": "assets/cards/gc_0a843cc399f20db3.jpg",
+   "sha256": "264c94d214dde2ce8a025602de3c0d91dda79330248ed7b92af4ba11e8c75eda",
+   "bytes": 15066
   },
   {
    "path": "assets/cards/gc_0fd5d2a429aee7aa.jpg",
@@ -89,6 +94,11 @@
    "path": "assets/cards/gc_19922563eb9d5a07.jpg",
    "sha256": "7c55c174c18b84a2797fdd7b0b860609035a6f5af7dc461367c810c95a06941d",
    "bytes": 16568
+  },
+  {
+   "path": "assets/cards/gc_1c057b96af89182a.jpg",
+   "sha256": "06734b5d4cbbd07ce293b0ecfb31b8b9b38e09624fb27178c286c26934638808",
+   "bytes": 17929
   },
   {
    "path": "assets/cards/gc_1e624320b3aa9b41.jpg",
@@ -136,6 +146,11 @@
    "bytes": 16881
   },
   {
+   "path": "assets/cards/gc_2ff2df47c864ea53.jpg",
+   "sha256": "81ffb7a7e99dc4e0a0ff2748a8d38e6f51abe749a5d2998948ff40b00e151740",
+   "bytes": 18951
+  },
+  {
    "path": "assets/cards/gc_3083b00d3bf1ff5c.jpg",
    "sha256": "8403ef80cdfa79c3be39a8dca7a6acb528f7d0ba916ed964ff7721a778c0b83a",
    "bytes": 16591
@@ -154,11 +169,6 @@
    "path": "assets/cards/gc_3406a21c2d8295f0.jpg",
    "sha256": "0a4150d71598f17efc468c0fa2610e854a629a1065a344c4c3968f5f3cb999a5",
    "bytes": 15836
-  },
-  {
-   "path": "assets/cards/gc_3437c4edcd23147b.jpg",
-   "sha256": "59a905b497ac9418c037e538df02b0fc62cabdc347266af41727fefbad758220",
-   "bytes": 18406
   },
   {
    "path": "assets/cards/gc_35b5ad8a5cad02e4.jpg",
@@ -209,6 +219,11 @@
    "path": "assets/cards/gc_420876510e434b78.jpg",
    "sha256": "04defca1d9598887cf1a53a1d2dfc2c60fd87279e5b7fdd9c1d1c3c91a6a6f9f",
    "bytes": 19422
+  },
+  {
+   "path": "assets/cards/gc_42278cb269133042.jpg",
+   "sha256": "fc13c88bf85d9d825ea029c848b3b68dfc9ad4e46b9c554b9b220115de6513ce",
+   "bytes": 16506
   },
   {
    "path": "assets/cards/gc_44dd25475590c597.jpg",
@@ -271,11 +286,6 @@
    "bytes": 16977
   },
   {
-   "path": "assets/cards/gc_5f0a277edab51ca4.jpg",
-   "sha256": "3115ad33b362cb194ec7d2c8aa87f357c7355625e2ffe9297f31a42b5b576f05",
-   "bytes": 16357
-  },
-  {
    "path": "assets/cards/gc_6035dd40aff22660.jpg",
    "sha256": "0cf03d353cdf3af1d62d74608d03ffa58fc5f47262ab5692016bd55675cd8a2a",
    "bytes": 15391
@@ -336,6 +346,16 @@
    "bytes": 17618
   },
   {
+   "path": "assets/cards/gc_778a940537144db6.jpg",
+   "sha256": "31d7ffaf8053f9f6456aa3791e5a6e706b805003bb27f1031ebe14199e612051",
+   "bytes": 16232
+  },
+  {
+   "path": "assets/cards/gc_77a62390c810bae0.jpg",
+   "sha256": "a338f952e2ed92120ba26c4d0c7bd889b0a929d4de955f68e112be2c924de81a",
+   "bytes": 16557
+  },
+  {
    "path": "assets/cards/gc_7901875501284c93.jpg",
    "sha256": "6bd84b9f7907e6f51f1c7e86f7fbea278781bdf37b838e2f32e0d81b3b47abbe",
    "bytes": 16442
@@ -351,14 +371,14 @@
    "bytes": 15080
   },
   {
-   "path": "assets/cards/gc_7cfc19486f8aa8c2.jpg",
-   "sha256": "949f6a4fe7462e90f029435b335ff7f1bfb344fbb2c0f81a1916c6536700b8ee",
-   "bytes": 17830
-  },
-  {
    "path": "assets/cards/gc_7e8906a6ae560078.jpg",
    "sha256": "77b66af6b4ac9ac741968a5f62dfe22a2962d4b5cf87626fd584c0ff19eb9b1f",
    "bytes": 15751
+  },
+  {
+   "path": "assets/cards/gc_7ee75471aefdadf3.jpg",
+   "sha256": "937a426b2b68e0620f8cbbfe10cdae972d21ce004874317f2ed0a19fb9d48de1",
+   "bytes": 17575
   },
   {
    "path": "assets/cards/gc_81b04ca15d23fd54.jpg",
@@ -371,24 +391,9 @@
    "bytes": 15447
   },
   {
-   "path": "assets/cards/gc_851aeb9fe16171b4.jpg",
-   "sha256": "422bdaf728ad4470e6780030d04f23c4c3d564afba9f147e5ab3d8e1de14da5c",
-   "bytes": 15280
-  },
-  {
-   "path": "assets/cards/gc_85b66e187dce7007.jpg",
-   "sha256": "33a958e6a8fdf1e69371edbaff1cd811a77016e92aaafd2672bc48191b05052a",
-   "bytes": 18083
-  },
-  {
    "path": "assets/cards/gc_86fd7c52384c0157.jpg",
    "sha256": "b28472b718cfac847b70101c498a92c08b742ce995dc6f575f340f704d9d8ac8",
    "bytes": 18942
-  },
-  {
-   "path": "assets/cards/gc_89bfea3db14767f6.jpg",
-   "sha256": "fcabcaca953974733c9e28c16a802937debef07ad72a02f01b6066b312411a00",
-   "bytes": 14087
   },
   {
    "path": "assets/cards/gc_89ca3247458ffa3e.jpg",
@@ -471,6 +476,11 @@
    "bytes": 15885
   },
   {
+   "path": "assets/cards/gc_a1629b94d4ecc5a3.jpg",
+   "sha256": "201bec133e5c066c363d6fdb0d35590e7d262d0ee1b2ae8feb3bdc2d5b7a7e14",
+   "bytes": 16378
+  },
+  {
    "path": "assets/cards/gc_a3e4aa5babf41eb5.jpg",
    "sha256": "6b935a4294b9a70f0dc85175989c96c8a71feaff0ac14b70264df3e100c72ab7",
    "bytes": 17252
@@ -484,11 +494,6 @@
    "path": "assets/cards/gc_a4ff1650d6f8fab2.jpg",
    "sha256": "894077a2ce5eba7999720813613cb1202a6122120688b0d54c97c886a3bec01b",
    "bytes": 17448
-  },
-  {
-   "path": "assets/cards/gc_a5092f4978944f62.jpg",
-   "sha256": "d5d46c86e611518dc1e3b8d758cd72373afa2ecaa1e23e03d35431bf16fc3281",
-   "bytes": 14516
   },
   {
    "path": "assets/cards/gc_a6d0248659089687.jpg",
@@ -514,11 +519,6 @@
    "path": "assets/cards/gc_aa49ec76111464b6.jpg",
    "sha256": "1a146b5395fb52698484e26bacd492c1f02795dc65600b360940084edd24c2f8",
    "bytes": 16273
-  },
-  {
-   "path": "assets/cards/gc_abd4e47ebee43cfd.jpg",
-   "sha256": "6cdf410c3bf951b3e5cbc6ef638fc757b6bbf6a923614ca12ac12ec155cccfe2",
-   "bytes": 16619
   },
   {
    "path": "assets/cards/gc_aea7d5c7431ad880.jpg",
@@ -556,6 +556,11 @@
    "bytes": 15735
   },
   {
+   "path": "assets/cards/gc_ba092af5e4a3d3a4.jpg",
+   "sha256": "10d93f5cade74ef47d49d6590c54b2daf6104b94f488a917f19cbabd8f19da89",
+   "bytes": 15266
+  },
+  {
    "path": "assets/cards/gc_bbdbe552ef741921.jpg",
    "sha256": "0fda3d5a1e997ce509daf5cf5ed0860fb75f39bfd0f3673d2461d377c6092171",
    "bytes": 15894
@@ -591,19 +596,24 @@
    "bytes": 17336
   },
   {
+   "path": "assets/cards/gc_c5c55a6fdd516424.jpg",
+   "sha256": "6a928009dcb5da1b82e8a0a4c9d72db09b25fc2434919ae1ec0e6782c50d5d7e",
+   "bytes": 15728
+  },
+  {
    "path": "assets/cards/gc_c7dccb08b9ee2503.jpg",
    "sha256": "0d151beb23f6e4486c70406106afb047a3aef5ffea7e4f57fe2198dd9b347cc2",
    "bytes": 16550
   },
   {
-   "path": "assets/cards/gc_cbc9ded83b878959.jpg",
-   "sha256": "3874841039d23c1715dddea1fb9c8b11dc864affb3a30ffafffdd3f3dc451b54",
-   "bytes": 17658
-  },
-  {
    "path": "assets/cards/gc_cd432fb53d6cb654.jpg",
    "sha256": "0fe52e9aaa3528375ba619df1bb004c1b217679088dfa101bb24d2f8141f6a09",
    "bytes": 17768
+  },
+  {
+   "path": "assets/cards/gc_cd7b5e2dfa900b02.jpg",
+   "sha256": "26de56b633919006ba13f64f3c69bec061cda02998e851072beddda6e2f7d01e",
+   "bytes": 15127
   },
   {
    "path": "assets/cards/gc_cdce0c5c0e71ea65.jpg",
@@ -639,11 +649,6 @@
    "path": "assets/cards/gc_d9cf9ea599455623.jpg",
    "sha256": "779b975d536e9a8eeda9f4807ccd991c3e8c7338094c2ef2e0913eb8b3d50694",
    "bytes": 16583
-  },
-  {
-   "path": "assets/cards/gc_da8b79432bb9919d.jpg",
-   "sha256": "da9433fe0031c20fc42e928921e371ab6fd06a69770c0e34ea64df08f430ab28",
-   "bytes": 17166
   },
   {
    "path": "assets/cards/gc_da9fb44224a52627.jpg",
@@ -686,11 +691,6 @@
    "bytes": 16478
   },
   {
-   "path": "assets/cards/gc_eeafa50bf094c73c.jpg",
-   "sha256": "7f71d65fa811f144d35ed5a2cb840dfd2fff282e82b6d8d7641f29b5c69d9263",
-   "bytes": 17053
-  },
-  {
    "path": "assets/cards/gc_eee1dea2f1639b0a.jpg",
    "sha256": "438da1849391458b89b891eda7f4e323704bb23543d1b2fcd6d57b3630acb15a",
    "bytes": 16479
@@ -726,11 +726,6 @@
    "bytes": 20101
   },
   {
-   "path": "assets/cards/gc_fcb7fb8fae92774c.jpg",
-   "sha256": "f9ea0da3989c08544a1ad6d5f8591db33e058e7091f04fd3a7a077f3d59ae54e",
-   "bytes": 15433
-  },
-  {
    "path": "assets/cards/gc_fd34b3b2354f3c7f.jpg",
    "sha256": "8feb4c2557004516183f610cfa9a290de1e08348c42c7017ec3ef29583a09c24",
    "bytes": 15992
@@ -739,6 +734,11 @@
    "path": "assets/cards/gc_fdc4983158e42d28.jpg",
    "sha256": "be5c569f84cd8b058e0017bc7a92b9ed6878140a60a14f66769253b7b60f5695",
    "bytes": 15477
+  },
+  {
+   "path": "assets/cards/gc_fdec3aa1142f9794.jpg",
+   "sha256": "a45a82463ecb0a714b36de6dbcbcb8a76122d7fd02eeb2d647869a7693f95ca6",
+   "bytes": 16778
   },
   {
    "path": "assets/cards/gc_fef0868e1c386284.jpg",
@@ -777,28 +777,28 @@
   },
   {
    "path": "core-global.json",
-   "sha256": "25d9eff95c1bf50e759acf3000c421637905f49116c55508c3f0dcd3d181a006",
-   "bytes": 22495
+   "sha256": "1455251cca4317d5eb946020c8675b52fb8febd0619bab2e3527beb92f6b8830",
+   "bytes": 23502
   },
   {
    "path": "core-packs.json",
-   "sha256": "c804dc36c407e99fec775879f7fa2d057a7fdf81586f4ec5e61e62e9912c149c",
-   "bytes": 470208
+   "sha256": "86d1fa008e261a4a515413c454a51a57ea44cba0a871607da68bc27e4ff40e85",
+   "bytes": 468809
   },
   {
    "path": "core-species.json",
-   "sha256": "ca886b07b7ca7708a996d20e13f5c36568e6035969083611faa22327aa991a54",
-   "bytes": 2525203
+   "sha256": "4ba64e38c4f0e1abf52838c910d6c04af374567d358ada7eb32bfb64d4ab6b8d",
+   "bytes": 2660941
   },
   {
    "path": "core-wallets.json",
-   "sha256": "4966e8419fe010426e73cd1818d46cf805dd358f96608dcc9f5acdba7ec71c22",
-   "bytes": 190905
+   "sha256": "697aa5a9047ee3549668993e54aaf87e5d0c147cf1db395811c6a9f4df00d7f9",
+   "bytes": 190934
   },
   {
    "path": "image-index.json",
-   "sha256": "6ed8e81f6614ef7e663353ded0423e417f9b3392def187b27fd9bd47bb7ad714",
-   "bytes": 125800
+   "sha256": "94eb07da4af8d2ba4c2577dc164062c673441e40a6d8d2e5ce53ef2b95cf9e74",
+   "bytes": 125722
   }
  ],
  "resources": [
@@ -824,6 +824,29 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA75854753/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
+   "key": "gc_01fd5d004dc161e0",
+   "path": "assets/cards/gc_01fd5d004dc161e0.jpg",
+   "sha256": "61d3bc66b723bc1a8c8cda68f0fd5c1c0f4495411e2d0c503497487230ce4c4e",
+   "bytes": 19456,
+   "graded_card_key": "gc_01fd5d004dc161e0",
+   "pack_key": "lucky",
+   "identity_checks": {
+    "title_from_same_fair_slot": "PSA 10 Gem Mint 2025 Pokémon Japanese M2A-Mega Dream ex #223 Mega Charizard X ex",
+    "card_name_en": "Mega Charizard X ex",
+    "issuer": "PSA",
+    "grade": 10.0,
+    "grade_label": "Gem Mint",
+    "year": 2025,
+    "language": "ja",
+    "series": "M2A-Mega Dream ex",
+    "card_number": "223",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": true
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA166457967/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
@@ -870,29 +893,6 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA140512001/nft_image_silver.jpg"
-  },
-  {
-   "kind": "card_image",
-   "key": "gc_05dff552de8d62d2",
-   "path": "assets/cards/gc_05dff552de8d62d2.jpg",
-   "sha256": "edbc1a51202ab7daa2026b40e17f04ebeea2f385d913506130d54f02cfcc3ff0",
-   "bytes": 14786,
-   "graded_card_key": "gc_05dff552de8d62d2",
-   "pack_key": "bronze",
-   "identity_checks": {
-    "title_from_same_fair_slot": "PSA 8 NM-MT 2026 Pokémon TEF-Temporal Forces #051 Pikachu",
-    "card_name_en": "Pikachu",
-    "issuer": "PSA",
-    "grade": 8.0,
-    "grade_label": "NM-MT",
-    "year": 2026,
-    "language": "en",
-    "series": "TEF-Temporal Forces",
-    "card_number": "051",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA167425135/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
@@ -985,6 +985,29 @@
     "catalogue_edition_confirmed": true
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA122689990/nft_image_golden.jpg"
+  },
+  {
+   "kind": "card_image",
+   "key": "gc_0a843cc399f20db3",
+   "path": "assets/cards/gc_0a843cc399f20db3.jpg",
+   "sha256": "264c94d214dde2ce8a025602de3c0d91dda79330248ed7b92af4ba11e8c75eda",
+   "bytes": 15066,
+   "graded_card_key": "gc_0a843cc399f20db3",
+   "pack_key": "bronze",
+   "identity_checks": {
+    "title_from_same_fair_slot": "CGC 9 Mint 2021 Pokémon Japanese S8B-VMAX Climax #195 Zekrom",
+    "card_name_en": "Zekrom",
+    "issuer": "CGC",
+    "grade": 9.0,
+    "grade_label": "Mint",
+    "year": 2021,
+    "language": "ja",
+    "series": "S8B-VMAX Climax",
+    "card_number": "195",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": true
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6051965107/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
@@ -1123,6 +1146,29 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA142692790/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
+   "key": "gc_1c057b96af89182a",
+   "path": "assets/cards/gc_1c057b96af89182a.jpg",
+   "sha256": "06734b5d4cbbd07ce293b0ecfb31b8b9b38e09624fb27178c286c26934638808",
+   "bytes": 17929,
+   "graded_card_key": "gc_1c057b96af89182a",
+   "pack_key": "gold",
+   "identity_checks": {
+    "title_from_same_fair_slot": "PSA 10 Gem Mint 2023 Pokémon SVP-Scarlet & Violet Promos #44 Charmander",
+    "card_name_en": "Charmander",
+    "issuer": "PSA",
+    "grade": 10.0,
+    "grade_label": "Gem Mint",
+    "year": 2023,
+    "language": "en",
+    "series": "SVP-Scarlet & Violet Promos",
+    "card_number": "44",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA132394160/nft_image_golden.jpg"
   },
   {
    "kind": "card_image",
@@ -1333,6 +1379,29 @@
   },
   {
    "kind": "card_image",
+   "key": "gc_2ff2df47c864ea53",
+   "path": "assets/cards/gc_2ff2df47c864ea53.jpg",
+   "sha256": "81ffb7a7e99dc4e0a0ff2748a8d38e6f51abe749a5d2998948ff40b00e151740",
+   "bytes": 18951,
+   "graded_card_key": "gc_2ff2df47c864ea53",
+   "pack_key": "storm",
+   "identity_checks": {
+    "title_from_same_fair_slot": "PSA 10 Gem Mint 1999 Pokémon Japanese Japanese Promo #— Ancient Mew I",
+    "card_name_en": "Ancient Mew I",
+    "issuer": "PSA",
+    "grade": 10.0,
+    "grade_label": "Gem Mint",
+    "year": 1999,
+    "language": "ja",
+    "series": "Japanese Promo",
+    "card_number": "—",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA155956653/nft_image_diamond.jpg"
+  },
+  {
+   "kind": "card_image",
    "key": "gc_3083b00d3bf1ff5c",
    "path": "assets/cards/gc_3083b00d3bf1ff5c.jpg",
    "sha256": "8403ef80cdfa79c3be39a8dca7a6acb528f7d0ba916ed964ff7721a778c0b83a",
@@ -1422,29 +1491,6 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA165954588/nft_image_silver.jpg"
-  },
-  {
-   "kind": "card_image",
-   "key": "gc_3437c4edcd23147b",
-   "path": "assets/cards/gc_3437c4edcd23147b.jpg",
-   "sha256": "59a905b497ac9418c037e538df02b0fc62cabdc347266af41727fefbad758220",
-   "bytes": 18406,
-   "graded_card_key": "gc_3437c4edcd23147b",
-   "pack_key": "storm",
-   "identity_checks": {
-    "title_from_same_fair_slot": "PSA 7 Near Mint 2019 Pokémon Team Up #170 Latias & Latios-GX",
-    "card_name_en": "Latias & Latios-GX",
-    "issuer": "PSA",
-    "grade": 7.0,
-    "grade_label": "Near Mint",
-    "year": 2019,
-    "language": "en",
-    "series": "Team Up",
-    "card_number": "170",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA179005657/nft_image_diamond.jpg"
   },
   {
    "kind": "card_image",
@@ -1675,6 +1721,29 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA114187506/nft_image_diamond.jpg"
+  },
+  {
+   "kind": "card_image",
+   "key": "gc_42278cb269133042",
+   "path": "assets/cards/gc_42278cb269133042.jpg",
+   "sha256": "fc13c88bf85d9d825ea029c848b3b68dfc9ad4e46b9c554b9b220115de6513ce",
+   "bytes": 16506,
+   "graded_card_key": "gc_42278cb269133042",
+   "pack_key": "bronze",
+   "identity_checks": {
+    "title_from_same_fair_slot": "CGC 10 Pristine 2025 Pokémon Japanese M2-Inferno X #89 Toxtricity",
+    "card_name_en": "Toxtricity",
+    "issuer": "CGC",
+    "grade": 10.0,
+    "grade_label": "Pristine",
+    "year": 2025,
+    "language": "ja",
+    "series": "M2-Inferno X",
+    "card_number": "89",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6166272032/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
@@ -1954,29 +2023,6 @@
   },
   {
    "kind": "card_image",
-   "key": "gc_5f0a277edab51ca4",
-   "path": "assets/cards/gc_5f0a277edab51ca4.jpg",
-   "sha256": "3115ad33b362cb194ec7d2c8aa87f357c7355625e2ffe9297f31a42b5b576f05",
-   "bytes": 16357,
-   "graded_card_key": "gc_5f0a277edab51ca4",
-   "pack_key": "bronze",
-   "identity_checks": {
-    "title_from_same_fair_slot": "CGC 9 Mint 2022 Pokémon Japanese S12A-VSTAR Universe #107 Rayquaza V",
-    "card_name_en": "Rayquaza V",
-    "issuer": "CGC",
-    "grade": 9.0,
-    "grade_label": "Mint",
-    "year": 2022,
-    "language": "ja",
-    "series": "S12A-VSTAR Universe",
-    "card_number": "107",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6182074001/nft_image_silver.jpg"
-  },
-  {
-   "kind": "card_image",
    "key": "gc_6035dd40aff22660",
    "path": "assets/cards/gc_6035dd40aff22660.jpg",
    "sha256": "0cf03d353cdf3af1d62d74608d03ffa58fc5f47262ab5692016bd55675cd8a2a",
@@ -2253,6 +2299,52 @@
   },
   {
    "kind": "card_image",
+   "key": "gc_778a940537144db6",
+   "path": "assets/cards/gc_778a940537144db6.jpg",
+   "sha256": "31d7ffaf8053f9f6456aa3791e5a6e706b805003bb27f1031ebe14199e612051",
+   "bytes": 16232,
+   "graded_card_key": "gc_778a940537144db6",
+   "pack_key": "bronze",
+   "identity_checks": {
+    "title_from_same_fair_slot": "PSA 9 Mint 2023 Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards #61 Squirtle",
+    "card_name_en": "Squirtle",
+    "issuer": "PSA",
+    "grade": 9.0,
+    "grade_label": "Mint",
+    "year": 2023,
+    "language": "ja",
+    "series": "SV-P-Scarlet & Violet Promotional Cards",
+    "card_number": "61",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA164995474/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
+   "key": "gc_77a62390c810bae0",
+   "path": "assets/cards/gc_77a62390c810bae0.jpg",
+   "sha256": "a338f952e2ed92120ba26c4d0c7bd889b0a929d4de955f68e112be2c924de81a",
+   "bytes": 16557,
+   "graded_card_key": "gc_77a62390c810bae0",
+   "pack_key": "bronze",
+   "identity_checks": {
+    "title_from_same_fair_slot": "CGC 10 Pristine 2025 Pokémon Japanese M1L-Mega Brave #72 Shroodle",
+    "card_name_en": "Shroodle",
+    "issuer": "CGC",
+    "grade": 10.0,
+    "grade_label": "Pristine",
+    "year": 2025,
+    "language": "ja",
+    "series": "M1L-Mega Brave",
+    "card_number": "72",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6166262120/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
    "key": "gc_7901875501284c93",
    "path": "assets/cards/gc_7901875501284c93.jpg",
    "sha256": "6bd84b9f7907e6f51f1c7e86f7fbea278781bdf37b838e2f32e0d81b3b47abbe",
@@ -2322,29 +2414,6 @@
   },
   {
    "kind": "card_image",
-   "key": "gc_7cfc19486f8aa8c2",
-   "path": "assets/cards/gc_7cfc19486f8aa8c2.jpg",
-   "sha256": "949f6a4fe7462e90f029435b335ff7f1bfb344fbb2c0f81a1916c6536700b8ee",
-   "bytes": 17830,
-   "graded_card_key": "gc_7cfc19486f8aa8c2",
-   "pack_key": "gold",
-   "identity_checks": {
-    "title_from_same_fair_slot": "PSA 10 Gem Mint 2021 Pokémon Japanese S5I-Single Strike Master #77 Tyranitar V",
-    "card_name_en": "Tyranitar V",
-    "issuer": "PSA",
-    "grade": 10.0,
-    "grade_label": "Gem Mint",
-    "year": 2021,
-    "language": "ja",
-    "series": "S5I-Single Strike Master",
-    "card_number": "77",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA104840491/nft_image_golden.jpg"
-  },
-  {
-   "kind": "card_image",
    "key": "gc_7e8906a6ae560078",
    "path": "assets/cards/gc_7e8906a6ae560078.jpg",
    "sha256": "77b66af6b4ac9ac741968a5f62dfe22a2962d4b5cf87626fd584c0ff19eb9b1f",
@@ -2365,6 +2434,29 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA141217477/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
+   "key": "gc_7ee75471aefdadf3",
+   "path": "assets/cards/gc_7ee75471aefdadf3.jpg",
+   "sha256": "937a426b2b68e0620f8cbbfe10cdae972d21ce004874317f2ed0a19fb9d48de1",
+   "bytes": 17575,
+   "graded_card_key": "gc_7ee75471aefdadf3",
+   "pack_key": "storm",
+   "identity_checks": {
+    "title_from_same_fair_slot": "PSA 9 Mint 1996 Pokémon Japanese Expansion Pack #25 Pikachu",
+    "card_name_en": "Pikachu",
+    "issuer": "PSA",
+    "grade": 9.0,
+    "grade_label": "Mint",
+    "year": 1996,
+    "language": "ja",
+    "series": "Expansion Pack",
+    "card_number": "25",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA119178296/nft_image_diamond.jpg"
   },
   {
    "kind": "card_image",
@@ -2414,52 +2506,6 @@
   },
   {
    "kind": "card_image",
-   "key": "gc_851aeb9fe16171b4",
-   "path": "assets/cards/gc_851aeb9fe16171b4.jpg",
-   "sha256": "422bdaf728ad4470e6780030d04f23c4c3d564afba9f147e5ab3d8e1de14da5c",
-   "bytes": 15280,
-   "graded_card_key": "gc_851aeb9fe16171b4",
-   "pack_key": "bronze",
-   "identity_checks": {
-    "title_from_same_fair_slot": "CGC 10 Gem Mint 2023 Pokémon Japanese SV2P-Snow Hazard #79 Rabsca",
-    "card_name_en": "Rabsca",
-    "issuer": "CGC",
-    "grade": 10.0,
-    "grade_label": "Gem Mint",
-    "year": 2023,
-    "language": "ja",
-    "series": "SV2P-Snow Hazard",
-    "card_number": "79",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6014669061/nft_image_silver.jpg"
-  },
-  {
-   "kind": "card_image",
-   "key": "gc_85b66e187dce7007",
-   "path": "assets/cards/gc_85b66e187dce7007.jpg",
-   "sha256": "33a958e6a8fdf1e69371edbaff1cd811a77016e92aaafd2672bc48191b05052a",
-   "bytes": 18083,
-   "graded_card_key": "gc_85b66e187dce7007",
-   "pack_key": "storm",
-   "identity_checks": {
-    "title_from_same_fair_slot": "PSA 10 Gem Mint 2003 Pokémon Japanese Magma VS Aqua: Two Ambitions #62 Umbreon",
-    "card_name_en": "Umbreon",
-    "issuer": "PSA",
-    "grade": 10.0,
-    "grade_label": "Gem Mint",
-    "year": 2003,
-    "language": "ja",
-    "series": "Magma VS Aqua: Two Ambitions",
-    "card_number": "62",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA135243689/nft_image_diamond.jpg"
-  },
-  {
-   "kind": "card_image",
    "key": "gc_86fd7c52384c0157",
    "path": "assets/cards/gc_86fd7c52384c0157.jpg",
    "sha256": "b28472b718cfac847b70101c498a92c08b742ce995dc6f575f340f704d9d8ac8",
@@ -2480,29 +2526,6 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA81317813/nft_image_diamond.jpg"
-  },
-  {
-   "kind": "card_image",
-   "key": "gc_89bfea3db14767f6",
-   "path": "assets/cards/gc_89bfea3db14767f6.jpg",
-   "sha256": "fcabcaca953974733c9e28c16a802937debef07ad72a02f01b6066b312411a00",
-   "bytes": 14087,
-   "graded_card_key": "gc_89bfea3db14767f6",
-   "pack_key": "bronze",
-   "identity_checks": {
-    "title_from_same_fair_slot": "CGC 9 Mint 2026 Pokémon Japanese M6A-30th Celebration #94 Eevee",
-    "card_name_en": "Eevee",
-    "issuer": "CGC",
-    "grade": 9.0,
-    "grade_label": "Mint",
-    "year": 2026,
-    "language": "ja",
-    "series": "M6A-30th Celebration",
-    "card_number": "94",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6244826014/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
@@ -2649,7 +2672,7 @@
    "sha256": "956ba40d36f90b48b962428db91eb355208792cbd3a77829cc73f66ca62b5517",
    "bytes": 17250,
    "graded_card_key": "gc_979f1156ed04f498",
-   "pack_key": "gold",
+   "pack_key": "lucky",
    "identity_checks": {
     "title_from_same_fair_slot": "PSA 10 Gem Mint 2022 Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards #1 Pikachu",
     "card_name_en": "Pikachu",
@@ -2874,6 +2897,29 @@
   },
   {
    "kind": "card_image",
+   "key": "gc_a1629b94d4ecc5a3",
+   "path": "assets/cards/gc_a1629b94d4ecc5a3.jpg",
+   "sha256": "201bec133e5c066c363d6fdb0d35590e7d262d0ee1b2ae8feb3bdc2d5b7a7e14",
+   "bytes": 16378,
+   "graded_card_key": "gc_a1629b94d4ecc5a3",
+   "pack_key": "bronze",
+   "identity_checks": {
+    "title_from_same_fair_slot": "CGC 10 Gem Mint 2023 Pokémon Card 151 #180 Omanyte",
+    "card_name_en": "Omanyte",
+    "issuer": "CGC",
+    "grade": 10.0,
+    "grade_label": "Gem Mint",
+    "year": 2023,
+    "language": "en",
+    "series": "Card 151",
+    "card_number": "180",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6166258208/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
    "key": "gc_a3e4aa5babf41eb5",
    "path": "assets/cards/gc_a3e4aa5babf41eb5.jpg",
    "sha256": "6b935a4294b9a70f0dc85175989c96c8a71feaff0ac14b70264df3e100c72ab7",
@@ -2940,29 +2986,6 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA127811222/nft_image_golden.jpg"
-  },
-  {
-   "kind": "card_image",
-   "key": "gc_a5092f4978944f62",
-   "path": "assets/cards/gc_a5092f4978944f62.jpg",
-   "sha256": "d5d46c86e611518dc1e3b8d758cd72373afa2ecaa1e23e03d35431bf16fc3281",
-   "bytes": 14516,
-   "graded_card_key": "gc_a5092f4978944f62",
-   "pack_key": "bronze",
-   "identity_checks": {
-    "title_from_same_fair_slot": "CGC 9 Mint 2026 Pokémon Japanese M6A-30th Celebration #54 Mewtwo",
-    "card_name_en": "Mewtwo",
-    "issuer": "CGC",
-    "grade": 9.0,
-    "grade_label": "Mint",
-    "year": 2026,
-    "language": "ja",
-    "series": "M6A-30th Celebration",
-    "card_number": "54",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6244826019/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
@@ -3078,29 +3101,6 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA131112514/nft_image_golden.jpg"
-  },
-  {
-   "kind": "card_image",
-   "key": "gc_abd4e47ebee43cfd",
-   "path": "assets/cards/gc_abd4e47ebee43cfd.jpg",
-   "sha256": "6cdf410c3bf951b3e5cbc6ef638fc757b6bbf6a923614ca12ac12ec155cccfe2",
-   "bytes": 16619,
-   "graded_card_key": "gc_abd4e47ebee43cfd",
-   "pack_key": "bronze",
-   "identity_checks": {
-    "title_from_same_fair_slot": "CGC 10 Gem Mint 2026 Pokémon ASC-Ascended Heroes #228 Weavile",
-    "card_name_en": "Weavile",
-    "issuer": "CGC",
-    "grade": 10.0,
-    "grade_label": "Gem Mint",
-    "year": 2026,
-    "language": "en",
-    "series": "ASC-Ascended Heroes",
-    "card_number": "228",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6192106011/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
@@ -3265,6 +3265,29 @@
   },
   {
    "kind": "card_image",
+   "key": "gc_ba092af5e4a3d3a4",
+   "path": "assets/cards/gc_ba092af5e4a3d3a4.jpg",
+   "sha256": "10d93f5cade74ef47d49d6590c54b2daf6104b94f488a917f19cbabd8f19da89",
+   "bytes": 15266,
+   "graded_card_key": "gc_ba092af5e4a3d3a4",
+   "pack_key": "bronze",
+   "identity_checks": {
+    "title_from_same_fair_slot": "CGC 8.5 NM/Mint+ 2021 Pokémon Chilling Reign #57 Gengar",
+    "card_name_en": "Gengar",
+    "issuer": "CGC",
+    "grade": 8.5,
+    "grade_label": "NM/Mint+",
+    "year": 2021,
+    "language": "en",
+    "series": "Chilling Reign",
+    "card_number": "57",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6288307017/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
    "key": "gc_bbdbe552ef741921",
    "path": "assets/cards/gc_bbdbe552ef741921.jpg",
    "sha256": "0fda3d5a1e997ce509daf5cf5ed0860fb75f39bfd0f3673d2461d377c6092171",
@@ -3426,6 +3449,29 @@
   },
   {
    "kind": "card_image",
+   "key": "gc_c5c55a6fdd516424",
+   "path": "assets/cards/gc_c5c55a6fdd516424.jpg",
+   "sha256": "6a928009dcb5da1b82e8a0a4c9d72db09b25fc2434919ae1ec0e6782c50d5d7e",
+   "bytes": 15728,
+   "graded_card_key": "gc_c5c55a6fdd516424",
+   "pack_key": "bronze",
+   "identity_checks": {
+    "title_from_same_fair_slot": "CGC 9 Mint 2024 Pokémon PAF-Paldean Fates #057 Gengar",
+    "card_name_en": "Gengar",
+    "issuer": "CGC",
+    "grade": 9.0,
+    "grade_label": "Mint",
+    "year": 2024,
+    "language": "en",
+    "series": "PAF-Paldean Fates",
+    "card_number": "057",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6284933088/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
    "key": "gc_c7dccb08b9ee2503",
    "path": "assets/cards/gc_c7dccb08b9ee2503.jpg",
    "sha256": "0d151beb23f6e4486c70406106afb047a3aef5ffea7e4f57fe2198dd9b347cc2",
@@ -3449,29 +3495,6 @@
   },
   {
    "kind": "card_image",
-   "key": "gc_cbc9ded83b878959",
-   "path": "assets/cards/gc_cbc9ded83b878959.jpg",
-   "sha256": "3874841039d23c1715dddea1fb9c8b11dc864affb3a30ffafffdd3f3dc451b54",
-   "bytes": 17658,
-   "graded_card_key": "gc_cbc9ded83b878959",
-   "pack_key": "silver",
-   "identity_checks": {
-    "title_from_same_fair_slot": "PSA 10 Gem Mint 2024 Pokémon Japanese SV7A-Paradise Dragona #67 Castform Sunny Form",
-    "card_name_en": "Castform Sunny Form",
-    "issuer": "PSA",
-    "grade": 10.0,
-    "grade_label": "Gem Mint",
-    "year": 2024,
-    "language": "ja",
-    "series": "SV7A-Paradise Dragona",
-    "card_number": "67",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA141742437/nft_image_silver.jpg"
-  },
-  {
-   "kind": "card_image",
    "key": "gc_cd432fb53d6cb654",
    "path": "assets/cards/gc_cd432fb53d6cb654.jpg",
    "sha256": "0fe52e9aaa3528375ba619df1bb004c1b217679088dfa101bb24d2f8141f6a09",
@@ -3492,6 +3515,29 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA83240575/nft_image_golden.jpg"
+  },
+  {
+   "kind": "card_image",
+   "key": "gc_cd7b5e2dfa900b02",
+   "path": "assets/cards/gc_cd7b5e2dfa900b02.jpg",
+   "sha256": "26de56b633919006ba13f64f3c69bec061cda02998e851072beddda6e2f7d01e",
+   "bytes": 15127,
+   "graded_card_key": "gc_cd7b5e2dfa900b02",
+   "pack_key": "bronze",
+   "identity_checks": {
+    "title_from_same_fair_slot": "PSA 9 Mint 2020 Pokémon Japanese S4-Amazing Volt Tackle #118 Nessa",
+    "card_name_en": "Nessa",
+    "issuer": "PSA",
+    "grade": 9.0,
+    "grade_label": "Mint",
+    "year": 2020,
+    "language": "ja",
+    "series": "S4-Amazing Volt Tackle",
+    "card_number": "118",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA92600589/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
@@ -3653,29 +3699,6 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA106227801/nft_image_silver.jpg"
-  },
-  {
-   "kind": "card_image",
-   "key": "gc_da8b79432bb9919d",
-   "path": "assets/cards/gc_da8b79432bb9919d.jpg",
-   "sha256": "da9433fe0031c20fc42e928921e371ab6fd06a69770c0e34ea64df08f430ab28",
-   "bytes": 17166,
-   "graded_card_key": "gc_da8b79432bb9919d",
-   "pack_key": "bronze",
-   "identity_checks": {
-    "title_from_same_fair_slot": "PSA 9 Mint 2025 Pokémon Japanese M2A-Mega Dream ex #44 Pikachu ex",
-    "card_name_en": "Pikachu ex",
-    "issuer": "PSA",
-    "grade": 9.0,
-    "grade_label": "Mint",
-    "year": 2025,
-    "language": "ja",
-    "series": "M2A-Mega Dream ex",
-    "card_number": "44",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA165331787/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
@@ -3863,29 +3886,6 @@
   },
   {
    "kind": "card_image",
-   "key": "gc_eeafa50bf094c73c",
-   "path": "assets/cards/gc_eeafa50bf094c73c.jpg",
-   "sha256": "7f71d65fa811f144d35ed5a2cb840dfd2fff282e82b6d8d7641f29b5c69d9263",
-   "bytes": 17053,
-   "graded_card_key": "gc_eeafa50bf094c73c",
-   "pack_key": "lucky",
-   "identity_checks": {
-    "title_from_same_fair_slot": "PSA 10 Gem Mint 2022 Pokémon Japanese S12A-VSTAR Universe #175 Magmortar",
-    "card_name_en": "Magmortar",
-    "issuer": "PSA",
-    "grade": 10.0,
-    "grade_label": "Gem Mint",
-    "year": 2022,
-    "language": "ja",
-    "series": "S12A-VSTAR Universe",
-    "card_number": "175",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": true
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA145451342/nft_image_silver.jpg"
-  },
-  {
-   "kind": "card_image",
    "key": "gc_eee1dea2f1639b0a",
    "path": "assets/cards/gc_eee1dea2f1639b0a.jpg",
    "sha256": "438da1849391458b89b891eda7f4e323704bb23543d1b2fcd6d57b3630acb15a",
@@ -4047,29 +4047,6 @@
   },
   {
    "kind": "card_image",
-   "key": "gc_fcb7fb8fae92774c",
-   "path": "assets/cards/gc_fcb7fb8fae92774c.jpg",
-   "sha256": "f9ea0da3989c08544a1ad6d5f8591db33e058e7091f04fd3a7a077f3d59ae54e",
-   "bytes": 15433,
-   "graded_card_key": "gc_fcb7fb8fae92774c",
-   "pack_key": "bronze",
-   "identity_checks": {
-    "title_from_same_fair_slot": "CGC 10 Pristine 2022 Pokémon Japanese S12A-VSTAR Universe #196 Hisuian Goodra",
-    "card_name_en": "Hisuian Goodra",
-    "issuer": "CGC",
-    "grade": 10.0,
-    "grade_label": "Pristine",
-    "year": 2022,
-    "language": "ja",
-    "series": "S12A-VSTAR Universe",
-    "card_number": "196",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6166263254/nft_image_silver.jpg"
-  },
-  {
-   "kind": "card_image",
    "key": "gc_fd34b3b2354f3c7f",
    "path": "assets/cards/gc_fd34b3b2354f3c7f.jpg",
    "sha256": "8feb4c2557004516183f610cfa9a290de1e08348c42c7017ec3ef29583a09c24",
@@ -4113,6 +4090,29 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA118052304/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
+   "key": "gc_fdec3aa1142f9794",
+   "path": "assets/cards/gc_fdec3aa1142f9794.jpg",
+   "sha256": "a45a82463ecb0a714b36de6dbcbcb8a76122d7fd02eeb2d647869a7693f95ca6",
+   "bytes": 16778,
+   "graded_card_key": "gc_fdec3aa1142f9794",
+   "pack_key": "silver",
+   "identity_checks": {
+    "title_from_same_fair_slot": "PSA 10 Gem Mint 2025 Pokémon Japanese M1S-Mega Symphonia #72 Shedinja",
+    "card_name_en": "Shedinja",
+    "issuer": "PSA",
+    "grade": 10.0,
+    "grade_label": "Gem Mint",
+    "year": 2025,
+    "language": "ja",
+    "series": "M1S-Mega Symphonia",
+    "card_number": "72",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA141306747/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
@@ -4208,7 +4208,7 @@
  ],
  "totals": {
   "files": 157,
-  "bytes": 6852556,
+  "bytes": 6992128,
   "card_images": 146,
   "pack_images": 5
  },

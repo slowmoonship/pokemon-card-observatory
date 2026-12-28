@@ -1,7 +1,7 @@
 {
  "schema_version": "1.0",
- "data_version": "v1.1.0-63e1e33bb8264af1",
- "generated_at": "2026-12-22T01:08:58+00:00",
+ "data_version": "v1.1.0-c8f535ebebab3132",
+ "generated_at": "2026-12-28T07:54:29+00:00",
  "policy": "Real Fair graded-slab renders from the same slot/title/grade identity, plus four official public pack assets and one local generic Lucky icon. Hashes bind every browser asset to this state.",
  "images": [
   {
@@ -26,6 +26,29 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA75854753/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
+   "key": "gc_01fd5d004dc161e0",
+   "path": "assets/cards/gc_01fd5d004dc161e0.jpg",
+   "sha256": "61d3bc66b723bc1a8c8cda68f0fd5c1c0f4495411e2d0c503497487230ce4c4e",
+   "bytes": 19456,
+   "graded_card_key": "gc_01fd5d004dc161e0",
+   "pack_key": "lucky",
+   "identity_checks": {
+    "title_from_same_fair_slot": "PSA 10 Gem Mint 2025 Pokémon Japanese M2A-Mega Dream ex #223 Mega Charizard X ex",
+    "card_name_en": "Mega Charizard X ex",
+    "issuer": "PSA",
+    "grade": 10.0,
+    "grade_label": "Gem Mint",
+    "year": 2025,
+    "language": "ja",
+    "series": "M2A-Mega Dream ex",
+    "card_number": "223",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": true
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA166457967/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
@@ -72,29 +95,6 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA140512001/nft_image_silver.jpg"
-  },
-  {
-   "kind": "card_image",
-   "key": "gc_05dff552de8d62d2",
-   "path": "assets/cards/gc_05dff552de8d62d2.jpg",
-   "sha256": "edbc1a51202ab7daa2026b40e17f04ebeea2f385d913506130d54f02cfcc3ff0",
-   "bytes": 14786,
-   "graded_card_key": "gc_05dff552de8d62d2",
-   "pack_key": "bronze",
-   "identity_checks": {
-    "title_from_same_fair_slot": "PSA 8 NM-MT 2026 Pokémon TEF-Temporal Forces #051 Pikachu",
-    "card_name_en": "Pikachu",
-    "issuer": "PSA",
-    "grade": 8.0,
-    "grade_label": "NM-MT",
-    "year": 2026,
-    "language": "en",
-    "series": "TEF-Temporal Forces",
-    "card_number": "051",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA167425135/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
@@ -187,6 +187,29 @@
     "catalogue_edition_confirmed": true
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA122689990/nft_image_golden.jpg"
+  },
+  {
+   "kind": "card_image",
+   "key": "gc_0a843cc399f20db3",
+   "path": "assets/cards/gc_0a843cc399f20db3.jpg",
+   "sha256": "264c94d214dde2ce8a025602de3c0d91dda79330248ed7b92af4ba11e8c75eda",
+   "bytes": 15066,
+   "graded_card_key": "gc_0a843cc399f20db3",
+   "pack_key": "bronze",
+   "identity_checks": {
+    "title_from_same_fair_slot": "CGC 9 Mint 2021 Pokémon Japanese S8B-VMAX Climax #195 Zekrom",
+    "card_name_en": "Zekrom",
+    "issuer": "CGC",
+    "grade": 9.0,
+    "grade_label": "Mint",
+    "year": 2021,
+    "language": "ja",
+    "series": "S8B-VMAX Climax",
+    "card_number": "195",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": true
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6051965107/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
@@ -325,6 +348,29 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA142692790/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
+   "key": "gc_1c057b96af89182a",
+   "path": "assets/cards/gc_1c057b96af89182a.jpg",
+   "sha256": "06734b5d4cbbd07ce293b0ecfb31b8b9b38e09624fb27178c286c26934638808",
+   "bytes": 17929,
+   "graded_card_key": "gc_1c057b96af89182a",
+   "pack_key": "gold",
+   "identity_checks": {
+    "title_from_same_fair_slot": "PSA 10 Gem Mint 2023 Pokémon SVP-Scarlet & Violet Promos #44 Charmander",
+    "card_name_en": "Charmander",
+    "issuer": "PSA",
+    "grade": 10.0,
+    "grade_label": "Gem Mint",
+    "year": 2023,
+    "language": "en",
+    "series": "SVP-Scarlet & Violet Promos",
+    "card_number": "44",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA132394160/nft_image_golden.jpg"
   },
   {
    "kind": "card_image",
@@ -535,6 +581,29 @@
   },
   {
    "kind": "card_image",
+   "key": "gc_2ff2df47c864ea53",
+   "path": "assets/cards/gc_2ff2df47c864ea53.jpg",
+   "sha256": "81ffb7a7e99dc4e0a0ff2748a8d38e6f51abe749a5d2998948ff40b00e151740",
+   "bytes": 18951,
+   "graded_card_key": "gc_2ff2df47c864ea53",
+   "pack_key": "storm",
+   "identity_checks": {
+    "title_from_same_fair_slot": "PSA 10 Gem Mint 1999 Pokémon Japanese Japanese Promo #— Ancient Mew I",
+    "card_name_en": "Ancient Mew I",
+    "issuer": "PSA",
+    "grade": 10.0,
+    "grade_label": "Gem Mint",
+    "year": 1999,
+    "language": "ja",
+    "series": "Japanese Promo",
+    "card_number": "—",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA155956653/nft_image_diamond.jpg"
+  },
+  {
+   "kind": "card_image",
    "key": "gc_3083b00d3bf1ff5c",
    "path": "assets/cards/gc_3083b00d3bf1ff5c.jpg",
    "sha256": "8403ef80cdfa79c3be39a8dca7a6acb528f7d0ba916ed964ff7721a778c0b83a",
@@ -624,29 +693,6 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA165954588/nft_image_silver.jpg"
-  },
-  {
-   "kind": "card_image",
-   "key": "gc_3437c4edcd23147b",
-   "path": "assets/cards/gc_3437c4edcd23147b.jpg",
-   "sha256": "59a905b497ac9418c037e538df02b0fc62cabdc347266af41727fefbad758220",
-   "bytes": 18406,
-   "graded_card_key": "gc_3437c4edcd23147b",
-   "pack_key": "storm",
-   "identity_checks": {
-    "title_from_same_fair_slot": "PSA 7 Near Mint 2019 Pokémon Team Up #170 Latias & Latios-GX",
-    "card_name_en": "Latias & Latios-GX",
-    "issuer": "PSA",
-    "grade": 7.0,
-    "grade_label": "Near Mint",
-    "year": 2019,
-    "language": "en",
-    "series": "Team Up",
-    "card_number": "170",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA179005657/nft_image_diamond.jpg"
   },
   {
    "kind": "card_image",
@@ -877,6 +923,29 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA114187506/nft_image_diamond.jpg"
+  },
+  {
+   "kind": "card_image",
+   "key": "gc_42278cb269133042",
+   "path": "assets/cards/gc_42278cb269133042.jpg",
+   "sha256": "fc13c88bf85d9d825ea029c848b3b68dfc9ad4e46b9c554b9b220115de6513ce",
+   "bytes": 16506,
+   "graded_card_key": "gc_42278cb269133042",
+   "pack_key": "bronze",
+   "identity_checks": {
+    "title_from_same_fair_slot": "CGC 10 Pristine 2025 Pokémon Japanese M2-Inferno X #89 Toxtricity",
+    "card_name_en": "Toxtricity",
+    "issuer": "CGC",
+    "grade": 10.0,
+    "grade_label": "Pristine",
+    "year": 2025,
+    "language": "ja",
+    "series": "M2-Inferno X",
+    "card_number": "89",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6166272032/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
@@ -1156,29 +1225,6 @@
   },
   {
    "kind": "card_image",
-   "key": "gc_5f0a277edab51ca4",
-   "path": "assets/cards/gc_5f0a277edab51ca4.jpg",
-   "sha256": "3115ad33b362cb194ec7d2c8aa87f357c7355625e2ffe9297f31a42b5b576f05",
-   "bytes": 16357,
-   "graded_card_key": "gc_5f0a277edab51ca4",
-   "pack_key": "bronze",
-   "identity_checks": {
-    "title_from_same_fair_slot": "CGC 9 Mint 2022 Pokémon Japanese S12A-VSTAR Universe #107 Rayquaza V",
-    "card_name_en": "Rayquaza V",
-    "issuer": "CGC",
-    "grade": 9.0,
-    "grade_label": "Mint",
-    "year": 2022,
-    "language": "ja",
-    "series": "S12A-VSTAR Universe",
-    "card_number": "107",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6182074001/nft_image_silver.jpg"
-  },
-  {
-   "kind": "card_image",
    "key": "gc_6035dd40aff22660",
    "path": "assets/cards/gc_6035dd40aff22660.jpg",
    "sha256": "0cf03d353cdf3af1d62d74608d03ffa58fc5f47262ab5692016bd55675cd8a2a",
@@ -1455,6 +1501,52 @@
   },
   {
    "kind": "card_image",
+   "key": "gc_778a940537144db6",
+   "path": "assets/cards/gc_778a940537144db6.jpg",
+   "sha256": "31d7ffaf8053f9f6456aa3791e5a6e706b805003bb27f1031ebe14199e612051",
+   "bytes": 16232,
+   "graded_card_key": "gc_778a940537144db6",
+   "pack_key": "bronze",
+   "identity_checks": {
+    "title_from_same_fair_slot": "PSA 9 Mint 2023 Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards #61 Squirtle",
+    "card_name_en": "Squirtle",
+    "issuer": "PSA",
+    "grade": 9.0,
+    "grade_label": "Mint",
+    "year": 2023,
+    "language": "ja",
+    "series": "SV-P-Scarlet & Violet Promotional Cards",
+    "card_number": "61",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA164995474/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
+   "key": "gc_77a62390c810bae0",
+   "path": "assets/cards/gc_77a62390c810bae0.jpg",
+   "sha256": "a338f952e2ed92120ba26c4d0c7bd889b0a929d4de955f68e112be2c924de81a",
+   "bytes": 16557,
+   "graded_card_key": "gc_77a62390c810bae0",
+   "pack_key": "bronze",
+   "identity_checks": {
+    "title_from_same_fair_slot": "CGC 10 Pristine 2025 Pokémon Japanese M1L-Mega Brave #72 Shroodle",
+    "card_name_en": "Shroodle",
+    "issuer": "CGC",
+    "grade": 10.0,
+    "grade_label": "Pristine",
+    "year": 2025,
+    "language": "ja",
+    "series": "M1L-Mega Brave",
+    "card_number": "72",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6166262120/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
    "key": "gc_7901875501284c93",
    "path": "assets/cards/gc_7901875501284c93.jpg",
    "sha256": "6bd84b9f7907e6f51f1c7e86f7fbea278781bdf37b838e2f32e0d81b3b47abbe",
@@ -1524,29 +1616,6 @@
   },
   {
    "kind": "card_image",
-   "key": "gc_7cfc19486f8aa8c2",
-   "path": "assets/cards/gc_7cfc19486f8aa8c2.jpg",
-   "sha256": "949f6a4fe7462e90f029435b335ff7f1bfb344fbb2c0f81a1916c6536700b8ee",
-   "bytes": 17830,
-   "graded_card_key": "gc_7cfc19486f8aa8c2",
-   "pack_key": "gold",
-   "identity_checks": {
-    "title_from_same_fair_slot": "PSA 10 Gem Mint 2021 Pokémon Japanese S5I-Single Strike Master #77 Tyranitar V",
-    "card_name_en": "Tyranitar V",
-    "issuer": "PSA",
-    "grade": 10.0,
-    "grade_label": "Gem Mint",
-    "year": 2021,
-    "language": "ja",
-    "series": "S5I-Single Strike Master",
-    "card_number": "77",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA104840491/nft_image_golden.jpg"
-  },
-  {
-   "kind": "card_image",
    "key": "gc_7e8906a6ae560078",
    "path": "assets/cards/gc_7e8906a6ae560078.jpg",
    "sha256": "77b66af6b4ac9ac741968a5f62dfe22a2962d4b5cf87626fd584c0ff19eb9b1f",
@@ -1567,6 +1636,29 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA141217477/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
+   "key": "gc_7ee75471aefdadf3",
+   "path": "assets/cards/gc_7ee75471aefdadf3.jpg",
+   "sha256": "937a426b2b68e0620f8cbbfe10cdae972d21ce004874317f2ed0a19fb9d48de1",
+   "bytes": 17575,
+   "graded_card_key": "gc_7ee75471aefdadf3",
+   "pack_key": "storm",
+   "identity_checks": {
+    "title_from_same_fair_slot": "PSA 9 Mint 1996 Pokémon Japanese Expansion Pack #25 Pikachu",
+    "card_name_en": "Pikachu",
+    "issuer": "PSA",
+    "grade": 9.0,
+    "grade_label": "Mint",
+    "year": 1996,
+    "language": "ja",
+    "series": "Expansion Pack",
+    "card_number": "25",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA119178296/nft_image_diamond.jpg"
   },
   {
    "kind": "card_image",
@@ -1616,52 +1708,6 @@
   },
   {
    "kind": "card_image",
-   "key": "gc_851aeb9fe16171b4",
-   "path": "assets/cards/gc_851aeb9fe16171b4.jpg",
-   "sha256": "422bdaf728ad4470e6780030d04f23c4c3d564afba9f147e5ab3d8e1de14da5c",
-   "bytes": 15280,
-   "graded_card_key": "gc_851aeb9fe16171b4",
-   "pack_key": "bronze",
-   "identity_checks": {
-    "title_from_same_fair_slot": "CGC 10 Gem Mint 2023 Pokémon Japanese SV2P-Snow Hazard #79 Rabsca",
-    "card_name_en": "Rabsca",
-    "issuer": "CGC",
-    "grade": 10.0,
-    "grade_label": "Gem Mint",
-    "year": 2023,
-    "language": "ja",
-    "series": "SV2P-Snow Hazard",
-    "card_number": "79",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6014669061/nft_image_silver.jpg"
-  },
-  {
-   "kind": "card_image",
-   "key": "gc_85b66e187dce7007",
-   "path": "assets/cards/gc_85b66e187dce7007.jpg",
-   "sha256": "33a958e6a8fdf1e69371edbaff1cd811a77016e92aaafd2672bc48191b05052a",
-   "bytes": 18083,
-   "graded_card_key": "gc_85b66e187dce7007",
-   "pack_key": "storm",
-   "identity_checks": {
-    "title_from_same_fair_slot": "PSA 10 Gem Mint 2003 Pokémon Japanese Magma VS Aqua: Two Ambitions #62 Umbreon",
-    "card_name_en": "Umbreon",
-    "issuer": "PSA",
-    "grade": 10.0,
-    "grade_label": "Gem Mint",
-    "year": 2003,
-    "language": "ja",
-    "series": "Magma VS Aqua: Two Ambitions",
-    "card_number": "62",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA135243689/nft_image_diamond.jpg"
-  },
-  {
-   "kind": "card_image",
    "key": "gc_86fd7c52384c0157",
    "path": "assets/cards/gc_86fd7c52384c0157.jpg",
    "sha256": "b28472b718cfac847b70101c498a92c08b742ce995dc6f575f340f704d9d8ac8",
@@ -1682,29 +1728,6 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA81317813/nft_image_diamond.jpg"
-  },
-  {
-   "kind": "card_image",
-   "key": "gc_89bfea3db14767f6",
-   "path": "assets/cards/gc_89bfea3db14767f6.jpg",
-   "sha256": "fcabcaca953974733c9e28c16a802937debef07ad72a02f01b6066b312411a00",
-   "bytes": 14087,
-   "graded_card_key": "gc_89bfea3db14767f6",
-   "pack_key": "bronze",
-   "identity_checks": {
-    "title_from_same_fair_slot": "CGC 9 Mint 2026 Pokémon Japanese M6A-30th Celebration #94 Eevee",
-    "card_name_en": "Eevee",
-    "issuer": "CGC",
-    "grade": 9.0,
-    "grade_label": "Mint",
-    "year": 2026,
-    "language": "ja",
-    "series": "M6A-30th Celebration",
-    "card_number": "94",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6244826014/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
@@ -1851,7 +1874,7 @@
    "sha256": "956ba40d36f90b48b962428db91eb355208792cbd3a77829cc73f66ca62b5517",
    "bytes": 17250,
    "graded_card_key": "gc_979f1156ed04f498",
-   "pack_key": "gold",
+   "pack_key": "lucky",
    "identity_checks": {
     "title_from_same_fair_slot": "PSA 10 Gem Mint 2022 Pokémon Japanese SV-P-Scarlet & Violet Promotional Cards #1 Pikachu",
     "card_name_en": "Pikachu",
@@ -2076,6 +2099,29 @@
   },
   {
    "kind": "card_image",
+   "key": "gc_a1629b94d4ecc5a3",
+   "path": "assets/cards/gc_a1629b94d4ecc5a3.jpg",
+   "sha256": "201bec133e5c066c363d6fdb0d35590e7d262d0ee1b2ae8feb3bdc2d5b7a7e14",
+   "bytes": 16378,
+   "graded_card_key": "gc_a1629b94d4ecc5a3",
+   "pack_key": "bronze",
+   "identity_checks": {
+    "title_from_same_fair_slot": "CGC 10 Gem Mint 2023 Pokémon Card 151 #180 Omanyte",
+    "card_name_en": "Omanyte",
+    "issuer": "CGC",
+    "grade": 10.0,
+    "grade_label": "Gem Mint",
+    "year": 2023,
+    "language": "en",
+    "series": "Card 151",
+    "card_number": "180",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6166258208/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
    "key": "gc_a3e4aa5babf41eb5",
    "path": "assets/cards/gc_a3e4aa5babf41eb5.jpg",
    "sha256": "6b935a4294b9a70f0dc85175989c96c8a71feaff0ac14b70264df3e100c72ab7",
@@ -2142,29 +2188,6 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA127811222/nft_image_golden.jpg"
-  },
-  {
-   "kind": "card_image",
-   "key": "gc_a5092f4978944f62",
-   "path": "assets/cards/gc_a5092f4978944f62.jpg",
-   "sha256": "d5d46c86e611518dc1e3b8d758cd72373afa2ecaa1e23e03d35431bf16fc3281",
-   "bytes": 14516,
-   "graded_card_key": "gc_a5092f4978944f62",
-   "pack_key": "bronze",
-   "identity_checks": {
-    "title_from_same_fair_slot": "CGC 9 Mint 2026 Pokémon Japanese M6A-30th Celebration #54 Mewtwo",
-    "card_name_en": "Mewtwo",
-    "issuer": "CGC",
-    "grade": 9.0,
-    "grade_label": "Mint",
-    "year": 2026,
-    "language": "ja",
-    "series": "M6A-30th Celebration",
-    "card_number": "54",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6244826019/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
@@ -2280,29 +2303,6 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA131112514/nft_image_golden.jpg"
-  },
-  {
-   "kind": "card_image",
-   "key": "gc_abd4e47ebee43cfd",
-   "path": "assets/cards/gc_abd4e47ebee43cfd.jpg",
-   "sha256": "6cdf410c3bf951b3e5cbc6ef638fc757b6bbf6a923614ca12ac12ec155cccfe2",
-   "bytes": 16619,
-   "graded_card_key": "gc_abd4e47ebee43cfd",
-   "pack_key": "bronze",
-   "identity_checks": {
-    "title_from_same_fair_slot": "CGC 10 Gem Mint 2026 Pokémon ASC-Ascended Heroes #228 Weavile",
-    "card_name_en": "Weavile",
-    "issuer": "CGC",
-    "grade": 10.0,
-    "grade_label": "Gem Mint",
-    "year": 2026,
-    "language": "en",
-    "series": "ASC-Ascended Heroes",
-    "card_number": "228",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6192106011/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
@@ -2467,6 +2467,29 @@
   },
   {
    "kind": "card_image",
+   "key": "gc_ba092af5e4a3d3a4",
+   "path": "assets/cards/gc_ba092af5e4a3d3a4.jpg",
+   "sha256": "10d93f5cade74ef47d49d6590c54b2daf6104b94f488a917f19cbabd8f19da89",
+   "bytes": 15266,
+   "graded_card_key": "gc_ba092af5e4a3d3a4",
+   "pack_key": "bronze",
+   "identity_checks": {
+    "title_from_same_fair_slot": "CGC 8.5 NM/Mint+ 2021 Pokémon Chilling Reign #57 Gengar",
+    "card_name_en": "Gengar",
+    "issuer": "CGC",
+    "grade": 8.5,
+    "grade_label": "NM/Mint+",
+    "year": 2021,
+    "language": "en",
+    "series": "Chilling Reign",
+    "card_number": "57",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6288307017/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
    "key": "gc_bbdbe552ef741921",
    "path": "assets/cards/gc_bbdbe552ef741921.jpg",
    "sha256": "0fda3d5a1e997ce509daf5cf5ed0860fb75f39bfd0f3673d2461d377c6092171",
@@ -2628,6 +2651,29 @@
   },
   {
    "kind": "card_image",
+   "key": "gc_c5c55a6fdd516424",
+   "path": "assets/cards/gc_c5c55a6fdd516424.jpg",
+   "sha256": "6a928009dcb5da1b82e8a0a4c9d72db09b25fc2434919ae1ec0e6782c50d5d7e",
+   "bytes": 15728,
+   "graded_card_key": "gc_c5c55a6fdd516424",
+   "pack_key": "bronze",
+   "identity_checks": {
+    "title_from_same_fair_slot": "CGC 9 Mint 2024 Pokémon PAF-Paldean Fates #057 Gengar",
+    "card_name_en": "Gengar",
+    "issuer": "CGC",
+    "grade": 9.0,
+    "grade_label": "Mint",
+    "year": 2024,
+    "language": "en",
+    "series": "PAF-Paldean Fates",
+    "card_number": "057",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6284933088/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
    "key": "gc_c7dccb08b9ee2503",
    "path": "assets/cards/gc_c7dccb08b9ee2503.jpg",
    "sha256": "0d151beb23f6e4486c70406106afb047a3aef5ffea7e4f57fe2198dd9b347cc2",
@@ -2651,29 +2697,6 @@
   },
   {
    "kind": "card_image",
-   "key": "gc_cbc9ded83b878959",
-   "path": "assets/cards/gc_cbc9ded83b878959.jpg",
-   "sha256": "3874841039d23c1715dddea1fb9c8b11dc864affb3a30ffafffdd3f3dc451b54",
-   "bytes": 17658,
-   "graded_card_key": "gc_cbc9ded83b878959",
-   "pack_key": "silver",
-   "identity_checks": {
-    "title_from_same_fair_slot": "PSA 10 Gem Mint 2024 Pokémon Japanese SV7A-Paradise Dragona #67 Castform Sunny Form",
-    "card_name_en": "Castform Sunny Form",
-    "issuer": "PSA",
-    "grade": 10.0,
-    "grade_label": "Gem Mint",
-    "year": 2024,
-    "language": "ja",
-    "series": "SV7A-Paradise Dragona",
-    "card_number": "67",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA141742437/nft_image_silver.jpg"
-  },
-  {
-   "kind": "card_image",
    "key": "gc_cd432fb53d6cb654",
    "path": "assets/cards/gc_cd432fb53d6cb654.jpg",
    "sha256": "0fe52e9aaa3528375ba619df1bb004c1b217679088dfa101bb24d2f8141f6a09",
@@ -2694,6 +2717,29 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA83240575/nft_image_golden.jpg"
+  },
+  {
+   "kind": "card_image",
+   "key": "gc_cd7b5e2dfa900b02",
+   "path": "assets/cards/gc_cd7b5e2dfa900b02.jpg",
+   "sha256": "26de56b633919006ba13f64f3c69bec061cda02998e851072beddda6e2f7d01e",
+   "bytes": 15127,
+   "graded_card_key": "gc_cd7b5e2dfa900b02",
+   "pack_key": "bronze",
+   "identity_checks": {
+    "title_from_same_fair_slot": "PSA 9 Mint 2020 Pokémon Japanese S4-Amazing Volt Tackle #118 Nessa",
+    "card_name_en": "Nessa",
+    "issuer": "PSA",
+    "grade": 9.0,
+    "grade_label": "Mint",
+    "year": 2020,
+    "language": "ja",
+    "series": "S4-Amazing Volt Tackle",
+    "card_number": "118",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA92600589/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
@@ -2855,29 +2901,6 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA106227801/nft_image_silver.jpg"
-  },
-  {
-   "kind": "card_image",
-   "key": "gc_da8b79432bb9919d",
-   "path": "assets/cards/gc_da8b79432bb9919d.jpg",
-   "sha256": "da9433fe0031c20fc42e928921e371ab6fd06a69770c0e34ea64df08f430ab28",
-   "bytes": 17166,
-   "graded_card_key": "gc_da8b79432bb9919d",
-   "pack_key": "bronze",
-   "identity_checks": {
-    "title_from_same_fair_slot": "PSA 9 Mint 2025 Pokémon Japanese M2A-Mega Dream ex #44 Pikachu ex",
-    "card_name_en": "Pikachu ex",
-    "issuer": "PSA",
-    "grade": 9.0,
-    "grade_label": "Mint",
-    "year": 2025,
-    "language": "ja",
-    "series": "M2A-Mega Dream ex",
-    "card_number": "44",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA165331787/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
@@ -3065,29 +3088,6 @@
   },
   {
    "kind": "card_image",
-   "key": "gc_eeafa50bf094c73c",
-   "path": "assets/cards/gc_eeafa50bf094c73c.jpg",
-   "sha256": "7f71d65fa811f144d35ed5a2cb840dfd2fff282e82b6d8d7641f29b5c69d9263",
-   "bytes": 17053,
-   "graded_card_key": "gc_eeafa50bf094c73c",
-   "pack_key": "lucky",
-   "identity_checks": {
-    "title_from_same_fair_slot": "PSA 10 Gem Mint 2022 Pokémon Japanese S12A-VSTAR Universe #175 Magmortar",
-    "card_name_en": "Magmortar",
-    "issuer": "PSA",
-    "grade": 10.0,
-    "grade_label": "Gem Mint",
-    "year": 2022,
-    "language": "ja",
-    "series": "S12A-VSTAR Universe",
-    "card_number": "175",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": true
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA145451342/nft_image_silver.jpg"
-  },
-  {
-   "kind": "card_image",
    "key": "gc_eee1dea2f1639b0a",
    "path": "assets/cards/gc_eee1dea2f1639b0a.jpg",
    "sha256": "438da1849391458b89b891eda7f4e323704bb23543d1b2fcd6d57b3630acb15a",
@@ -3249,29 +3249,6 @@
   },
   {
    "kind": "card_image",
-   "key": "gc_fcb7fb8fae92774c",
-   "path": "assets/cards/gc_fcb7fb8fae92774c.jpg",
-   "sha256": "f9ea0da3989c08544a1ad6d5f8591db33e058e7091f04fd3a7a077f3d59ae54e",
-   "bytes": 15433,
-   "graded_card_key": "gc_fcb7fb8fae92774c",
-   "pack_key": "bronze",
-   "identity_checks": {
-    "title_from_same_fair_slot": "CGC 10 Pristine 2022 Pokémon Japanese S12A-VSTAR Universe #196 Hisuian Goodra",
-    "card_name_en": "Hisuian Goodra",
-    "issuer": "CGC",
-    "grade": 10.0,
-    "grade_label": "Pristine",
-    "year": 2022,
-    "language": "ja",
-    "series": "S12A-VSTAR Universe",
-    "card_number": "196",
-    "grade_identity_matches_ranking": true,
-    "catalogue_edition_confirmed": false
-   },
-   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/CGC6166263254/nft_image_silver.jpg"
-  },
-  {
-   "kind": "card_image",
    "key": "gc_fd34b3b2354f3c7f",
    "path": "assets/cards/gc_fd34b3b2354f3c7f.jpg",
    "sha256": "8feb4c2557004516183f610cfa9a290de1e08348c42c7017ec3ef29583a09c24",
@@ -3315,6 +3292,29 @@
     "catalogue_edition_confirmed": false
    },
    "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA118052304/nft_image_silver.jpg"
+  },
+  {
+   "kind": "card_image",
+   "key": "gc_fdec3aa1142f9794",
+   "path": "assets/cards/gc_fdec3aa1142f9794.jpg",
+   "sha256": "a45a82463ecb0a714b36de6dbcbcb8a76122d7fd02eeb2d647869a7693f95ca6",
+   "bytes": 16778,
+   "graded_card_key": "gc_fdec3aa1142f9794",
+   "pack_key": "silver",
+   "identity_checks": {
+    "title_from_same_fair_slot": "PSA 10 Gem Mint 2025 Pokémon Japanese M1S-Mega Symphonia #72 Shedinja",
+    "card_name_en": "Shedinja",
+    "issuer": "PSA",
+    "grade": 10.0,
+    "grade_label": "Gem Mint",
+    "year": 2025,
+    "language": "ja",
+    "series": "M1S-Mega Symphonia",
+    "card_number": "72",
+    "grade_identity_matches_ranking": true,
+    "catalogue_edition_confirmed": false
+   },
+   "source_url": "https://8nothtoc5ds7a0x3.public.blob.vercel-storage.com/graded-cards-renders/PSA141306747/nft_image_silver.jpg"
   },
   {
    "kind": "card_image",
