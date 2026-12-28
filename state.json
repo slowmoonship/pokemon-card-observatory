@@ -844,12 +844,10 @@
     }
   ],
   "checkpoint": "516PtUSHfYKSRU89o2VUakf3sLrVV2PPWdWc3XapCnbUg1GZLuDdKZ6iiRqHT1jbj24S4jWTwqYM1pxZuaE8ShCu",
-  "pending": [
-    "3dqRpkkj7dDfiwxf6TpseHvYCd8gfLHrJW4dFr3T6UvmjbthJbd6tRGP73ncuYRqqsmYXUEgT7dQJMxzzmW4psX8"
-  ],
+  "pending": [],
   "poll_started": 1796115042,
-  "last_success": "2026-12-28T14:13:22Z",
-  "last_attempt": "2026-12-28T14:13:22Z",
+  "last_success": "2026-12-28T15:13:10Z",
+  "last_attempt": "2026-12-28T15:13:10Z",
   "status": "checked",
-  "requests": 3
+  "requests": 2
 }
